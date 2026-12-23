@@ -1,67 +1,67 @@
-fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acierto,anulado
-2026-12-23,SC2,Ross County,Montrose,Tiros a puerta por equipo,Th5.5,1,Ross County más de 5.5 tiros a puerta,0.7567,,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,Hándicap,AHh1.5,1,Ross County -1.5,0.6583,,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,Córners por equipo,Ca3.5,0,Montrose menos de 3.5 córners,0.7727,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta por equipo,Th3.5,0,Arbroath menos de 3.5 tiros a puerta,0.7199,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Córners por equipo,Ch4.5,0,Arbroath menos de 4.5 córners,0.6633,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Resultado,1X2:0,1,Gana Stranraer,0.6689,1.42,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,Goles,G2.5,1,Más de 2.5 goles,0.7543,1.29,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Tiros a puerta por equipo,Th4.5,1,Elgin más de 4.5 tiros a puerta,0.6593,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Tiros a puerta por equipo,Th4.5,1,Stranraer más de 4.5 tiros a puerta,0.6536,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Córners,C1X2:0,1,Stranraer saca más córners,0.678,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Córners,C1X2:0,1,Elgin saca más córners,0.6761,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Córners por equipo,Ca4.5,0,Forfar menos de 4.5 córners,0.7125,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Córners,C1X2:0,1,Ayr saca más córners,0.711,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Tiros a puerta por equipo,Th3.5,1,Ayr más de 3.5 tiros a puerta,0.7411,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Goles por equipo,Gh1.5,0,Arbroath menos de 1.5 goles,0.7432,,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.7497,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Córners por equipo,Ca4.5,0,Morton menos de 4.5 córners,0.7124,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Tarjetas por equipo,Kh2.5,0,Olympiakos menos de 2.5 tarjetas,0.7095,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Córners por equipo,Ca4.5,0,Annan Athletic menos de 4.5 córners,0.6728,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Goles por equipo,Ga1.5,0,Annan Athletic menos de 1.5 goles,0.7804,,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.7497,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Doble oportunidad,DO:2,1,Olympiakos o empate,0.7918,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.6867,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Tarjetas,K6.5,0,Menos de 6.5 tarjetas,0.7946,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Tarjetas por equipo,Ka2.5,0,Inverness C menos de 2.5 tarjetas,0.7144,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Goles por equipo,Ga1.5,0,Forfar menos de 1.5 goles,0.7472,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Tiros a puerta,T9.5,0,Menos de 9.5 tiros a puerta,0.7304,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.6715,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Tarjetas por equipo,Kh2.5,0,Elgin menos de 2.5 tarjetas,0.757,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Tarjetas por equipo,Kh2.5,0,Stranraer menos de 2.5 tarjetas,0.7438,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Tiros a puerta,T6.5,1,Más de 6.5 tiros a puerta,0.7131,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Doble oportunidad,DO:2,1,Alloa o empate,0.7523,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Tarjetas por equipo,Ka1.5,1,East Fife más de 1.5 tarjetas,0.6823,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Goles por equipo,Ga1.5,0,Morton menos de 1.5 goles,0.7609,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Goles por equipo,Ga1.5,0,AEK menos de 1.5 goles,0.7314,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta,T8.5,0,Menos de 8.5 tiros a puerta,0.7038,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Córners,C11.5,0,Menos de 11.5 córners,0.7559,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.798,,2026-12-23 15:49,,0
-2026-12-23,SC2,Ross County,Montrose,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7894,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Tarjetas,K5.5,0,Menos de 5.5 tarjetas,0.7832,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.783,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Córners,C11.5,0,Menos de 11.5 córners,0.7526,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.7573,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Goles,G1.5,1,Más de 1.5 goles,0.7631,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.656,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7441,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Goles,G3.5,0,Menos de 3.5 goles,0.7134,,2026-12-23 15:49,,0
-2026-12-23,SC3,Elgin,Forfar,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7404,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Goles,G1.5,1,Más de 1.5 goles,0.7521,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7152,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,1ª parte,H1.5,0,Menos de 1.5 goles en la 1ª parte,0.6771,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Goles,G1.5,1,Más de 1.5 goles,0.7533,,2026-12-23 15:49,,0
-2026-12-23,SC2,Alloa,East Fife,Hándicap,AHh1.5,0,East Fife +1.5,0.7513,,2026-12-23 15:49,,0
-2026-12-23,G1,Olympiakos,AEK,Hándicap,AHh1.5,0,AEK +1.5,0.7309,,2026-12-23 15:49,,0
-2026-12-23,SC1,Ayr,Morton,Hándicap,AHh1.5,0,Morton +1.5,0.6845,,2026-12-23 15:49,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Hándicap,AHh2.5,0,Annan Athletic +2.5,0.796,,2026-12-23 15:49,,0
-2026-12-23,SC1,Arbroath,Inverness C,Doble oportunidad,DO:0,1,Inverness C o empate,0.7973,,2026-12-23 19:14,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Tiros a puerta por equipo,Th3.5,1,Stranraer más de 3.5 tiros a puerta,0.7974,,2026-12-23 19:14,,0
-2026-12-23,SC2,Ross County,Montrose,Tarjetas por equipo,Kh2.5,0,Ross County menos de 2.5 tarjetas,0.7837,,2026-12-23 19:14,,0
-2026-12-23,SC2,Alloa,East Fife,Goles por equipo,Ga1.5,0,East Fife menos de 1.5 goles,0.713,,2026-12-23 19:14,,0
-2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta,T9.5,0,Menos de 9.5 tiros a puerta,0.7925,,2026-12-23 19:14,,0
-2026-12-23,SC2,Alloa,East Fife,Tarjetas,K2.5,1,Más de 2.5 tarjetas,0.7763,,2026-12-23 19:14,,0
-2026-12-23,SC2,Ross County,Montrose,Córners,C11.5,0,Menos de 11.5 córners,0.7494,,2026-12-23 19:14,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Tarjetas,K5.5,0,Menos de 5.5 tarjetas,0.7541,,2026-12-23 19:14,,0
-2026-12-23,SC3,Stranraer,Annan Athletic,Goles,G3.5,0,Menos de 3.5 goles,0.6555,,2026-12-23 19:14,,0
-2026-12-23,SC1,Arbroath,Inverness C,Hándicap,AHa1.5,0,Arbroath +1.5,0.7314,,2026-12-23 19:14,,0
+fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acierto,anulado,nivel,mejor,casa
+2026-12-23,SC2,Ross County,Montrose,Tiros a puerta por equipo,Th5.5,1,Ross County más de 5.5 tiros a puerta,0.7567,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Hándicap,AHh1.5,1,Ross County -1.5,0.6583,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Córners por equipo,Ca3.5,0,Montrose menos de 3.5 córners,0.7727,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta por equipo,Th3.5,0,Arbroath menos de 3.5 tiros a puerta,0.7199,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Córners por equipo,Ch4.5,0,Arbroath menos de 4.5 córners,0.6633,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Resultado,1X2:0,1,Gana Stranraer,0.6689,1.42,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Goles,G2.5,1,Más de 2.5 goles,0.7543,1.29,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Tiros a puerta por equipo,Th4.5,1,Elgin más de 4.5 tiros a puerta,0.6593,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Tiros a puerta por equipo,Th4.5,1,Stranraer más de 4.5 tiros a puerta,0.6536,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Córners,C1X2:0,1,Stranraer saca más córners,0.678,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Córners,C1X2:0,1,Elgin saca más córners,0.6761,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Córners por equipo,Ca4.5,0,Forfar menos de 4.5 córners,0.7125,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Córners,C1X2:0,1,Ayr saca más córners,0.711,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Tiros a puerta por equipo,Th3.5,1,Ayr más de 3.5 tiros a puerta,0.7411,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Goles por equipo,Gh1.5,0,Arbroath menos de 1.5 goles,0.7432,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.7497,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Córners por equipo,Ca4.5,0,Morton menos de 4.5 córners,0.7124,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Tarjetas por equipo,Kh2.5,0,Olympiakos menos de 2.5 tarjetas,0.7095,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Córners por equipo,Ca4.5,0,Annan Athletic menos de 4.5 córners,0.6728,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Goles por equipo,Ga1.5,0,Annan Athletic menos de 1.5 goles,0.7804,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.7497,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Doble oportunidad,DO:2,1,Olympiakos o empate,0.7918,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.6867,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Tarjetas,K6.5,0,Menos de 6.5 tarjetas,0.7946,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Tarjetas por equipo,Ka2.5,0,Inverness C menos de 2.5 tarjetas,0.7144,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Goles por equipo,Ga1.5,0,Forfar menos de 1.5 goles,0.7472,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Tiros a puerta,T9.5,0,Menos de 9.5 tiros a puerta,0.7304,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.6715,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Tarjetas por equipo,Kh2.5,0,Elgin menos de 2.5 tarjetas,0.757,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Tarjetas por equipo,Kh2.5,0,Stranraer menos de 2.5 tarjetas,0.7438,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Tiros a puerta,T6.5,1,Más de 6.5 tiros a puerta,0.7131,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Doble oportunidad,DO:2,1,Alloa o empate,0.7523,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Tarjetas por equipo,Ka1.5,1,East Fife más de 1.5 tarjetas,0.6823,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Goles por equipo,Ga1.5,0,Morton menos de 1.5 goles,0.7609,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Goles por equipo,Ga1.5,0,AEK menos de 1.5 goles,0.7314,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta,T8.5,0,Menos de 8.5 tiros a puerta,0.7038,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Córners,C11.5,0,Menos de 11.5 córners,0.7559,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.798,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7894,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Tarjetas,K5.5,0,Menos de 5.5 tarjetas,0.7832,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.783,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Córners,C11.5,0,Menos de 11.5 córners,0.7526,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Doble oportunidad,DO:1,1,Sin empate (gana uno de los dos),0.7573,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Goles,G1.5,1,Más de 1.5 goles,0.7631,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Tarjetas,K4.5,0,Menos de 4.5 tarjetas,0.656,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7441,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Goles,G3.5,0,Menos de 3.5 goles,0.7134,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Elgin,Forfar,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7404,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Goles,G1.5,1,Más de 1.5 goles,0.7521,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,1ª parte,H0.5,1,Más de 0.5 goles en la 1ª parte,0.7152,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,1ª parte,H1.5,0,Menos de 1.5 goles en la 1ª parte,0.6771,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Goles,G1.5,1,Más de 1.5 goles,0.7533,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Hándicap,AHh1.5,0,East Fife +1.5,0.7513,,2026-12-23 15:49,,0,media,,
+2026-12-23,G1,Olympiakos,AEK,Hándicap,AHh1.5,0,AEK +1.5,0.7309,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Ayr,Morton,Hándicap,AHh1.5,0,Morton +1.5,0.6845,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Hándicap,AHh2.5,0,Annan Athletic +2.5,0.796,,2026-12-23 15:49,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Doble oportunidad,DO:0,1,Inverness C o empate,0.7973,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Tiros a puerta por equipo,Th3.5,1,Stranraer más de 3.5 tiros a puerta,0.7974,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Tarjetas por equipo,Kh2.5,0,Ross County menos de 2.5 tarjetas,0.7837,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Goles por equipo,Ga1.5,0,East Fife menos de 1.5 goles,0.713,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Tiros a puerta,T9.5,0,Menos de 9.5 tiros a puerta,0.7925,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC2,Alloa,East Fife,Tarjetas,K2.5,1,Más de 2.5 tarjetas,0.7763,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC2,Ross County,Montrose,Córners,C11.5,0,Menos de 11.5 córners,0.7494,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Tarjetas,K5.5,0,Menos de 5.5 tarjetas,0.7541,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC3,Stranraer,Annan Athletic,Goles,G3.5,0,Menos de 3.5 goles,0.6555,,2026-12-23 19:14,,0,media,,
+2026-12-23,SC1,Arbroath,Inverness C,Hándicap,AHa1.5,0,Arbroath +1.5,0.7314,,2026-12-23 19:14,,0,media,,
