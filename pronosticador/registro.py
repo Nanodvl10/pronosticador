@@ -85,7 +85,7 @@ MIN_VIGILAR = 60
 
 
 def _lista(r: pd.DataFrame) -> list[dict]:
-    return [{"f": u.fecha, "a": str(u.apuesta).replace(".5", ",5"), "m": f"{u.local} - {u.visitante}", "p": round(float(u.prob), 4),
+    return [{"f": u.fecha, "a": str(u.apuesta).replace(".5", ",5"), "m": f"{u.local} - {u.visitante}", "p": round(float(u.prob), 4), "d": u.div, "n": u.nivel,
              **({"q": round(float(u.mejor), 2), "c": u.casa} if u.nivel == "bombazo" else {}),
              **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in r.itertuples()]
 

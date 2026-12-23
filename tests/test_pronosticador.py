@@ -189,7 +189,7 @@ def test_fichas(motor, liga):
 
 
 def test_vigilancia_por_categoria():
-    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0, "nivel": "c150",
+    r = pd.DataFrame({"fecha": "2026-12-23", "div": "E0", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0, "nivel": "c150",
                       "categoria": ["Córners"] * 100 + ["Goles"] * 100, "acierto": [1.] * 50 + [0.] * 50 + [1.] * 70 + [0.] * 30})
     obs = {c["c"]: c["observar"] for c in registro.resumen(r)["categorias"]}
     assert obs == {"Córners": True, "Goles": False}
@@ -325,3 +325,18 @@ def test_mejor_casa():
     d = datos.normalizar_fd(raw, casas=True)
     assert d["C1"].tolist() == ["Bwin", ""] and d["W1"].tolist() == [2.2, 2.0]
     assert datos.normalizar_fd(raw)["C1"].tolist() == ["", ""]
+
+
+def test_pagina(tmp_path):
+    """La página lleva los datos dentro sin que un nombre raro la rompa, y todos sus ficheros."""
+    import json
+    import re
+    from pronosticador import web
+    p = web.escribir({"x": "</script><b>A & B</b>"}, tmp_path)
+    h = p.read_text(encoding="utf-8")
+    assert "__DATOS__" not in h and "__EQUIPACIONES__" not in h and h.count("</script>") == 2
+    assert json.loads(re.search(r'type="application/json">(.*?)</script>', h, re.S)[1])["x"].startswith("</script>")
+    for f in re.findall(r'(?:href|src)="([\w.-]+)"|url\(([\w.-]+)\)', h):
+        assert (tmp_path / (f[0] or f[1])).exists(), f
+    kits = json.loads(web.EQUIPACIONES.read_text(encoding="utf-8"))
+    assert all(re.fullmatch(r"[svhmbcdegq] ([0-9a-f]{3}|[0-9a-f]{6}) ([0-9a-f]{3}|[0-9a-f]{6})", v) for v in kits.values())
