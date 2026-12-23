@@ -1,0 +1,143 @@
+"""Ranking diario: las mejores opciones de cada categoría."""
+from __future__ import annotations
+
+import math
+import re
+
+import numpy as np
+import pandas as pd
+
+from .ligas import LIGAS, nombre
+from .mercados import CATEGORIAS, Motor, acierto, resultados
+
+PMAX = .80      # cuota justa mínima 1,25: por encima no hay apuesta que merezca la pena
+PMIN = .65      # el ranking solo admite opciones claramente probables
+MIN_PARTIDOS = 10
+_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
+
+
+def cobertura(hist: pd.DataFrame) -> dict:
+    """Qué estadísticas publica de verdad cada liga (últimos 300 partidos)."""
+    ult = hist.groupby("Div").tail(300)
+    return {c: ult.groupby("Div")[s + "H"].apply(lambda v: v.notna().mean() > .8).to_dict() for c, s in _STAT.items()}
+
+
+def normales(hist: pd.DataFrame, mercados) -> dict:
+    """Con qué frecuencia sale cada apuesta en cada liga (3 últimos años), para saber qué es 'lo normal'."""
+    h = hist[hist["Fecha"] > hist["Fecha"].max() - pd.Timedelta(days=1100)]
+    res, div = resultados(h), h["Div"].to_numpy()
+    out = {}
+    for m in mercados:
+        y = pd.Series(acierto(m, *res))
+        g = y.groupby(div).agg(["sum", "count"])
+        media = y.mean()
+        out[m.clave] = (((g["sum"] + 100 * media) / (g["count"] + 100)).to_dict(), media)
+    return out
+
+
+def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFrame, con_resultado=False) -> pd.DataFrame:
+    """Todas las apuestas posibles (ambas caras), una fila por partido y apuesta."""
+    probs, cob = motor.probabilidades(x, l), cobertura(hist)
+    norm = normales(hist, probs)
+    res = resultados(x) if con_resultado else None
+    fiable = (np.minimum(x["exp_h"], x["exp_a"]) >= MIN_PARTIDOS).to_numpy()
+    loc, vis, div = x["Local"].to_numpy(), x["Visitante"].to_numpy(), x["Div"].to_numpy()
+    directas = {"1X2:0": ("O1", "M1"), "1X2:1": ("OX", "MX"), "1X2:2": ("O2", "M2")}
+    filas = []
+    for m, p in probs.items():
+        raiz = m.categoria.replace(" por equipo", "")
+        vale = fiable & np.array([cob[raiz].get(d, False) for d in div]) if raiz in cob else fiable
+        y = acierto(m, *res) if con_resultado else np.full(len(x), np.nan)
+        caras = [(m.texto, p, y, 1)] + ([(m.contra, 1 - p, 1 - y, 0)] if m.contra else [])
+        ligas, media = norm[m.clave]
+        b = np.array([ligas.get(d, media) for d in div])
+        for txt, q, r, cara in caras:
+            k = np.flatnonzero(vale & (q >= .02))
+            cu = directas.get(m.clave) or ((("O25", "MO25") if cara else ("U25", "MU25")) if m.clave == "G2.5" else None)
+            f = pd.DataFrame({"i": k, "p": q[k], "ok": r[k], "normal": (b if cara else 1 - b)[k]})
+            f["categoria"], f["clave"], f["cara"], f["plantilla"] = m.categoria, m.clave, cara, txt
+            f["cuota"] = x[cu[0]].to_numpy()[k] if cu else np.nan
+            f["cuota_max"] = x[cu[1]].to_numpy()[k] if cu else np.nan
+            filas.append(f)
+    f = pd.concat(filas, ignore_index=True)
+    f["Fecha"], f["Hora"] = x["Fecha"].to_numpy()[f["i"]], x["Hora"].to_numpy()[f["i"]]
+    f["Div"], f["Local"], f["Visitante"] = div[f["i"]], loc[f["i"]], vis[f["i"]]
+    return f
+
+
+def elegir(f: pd.DataFrame, n=5, pmin=PMIN, pmax=PMAX, por="ventaja") -> pd.DataFrame:
+    """Los n mejores partidos por día y categoría, con una sola línea por partido.
+
+    por="ventaja": opciones probables que además se salen de lo normal en esa liga. Así no gana
+    siempre la apuesta obvia ("menos de 6,5 tarjetas" en cualquier partido).
+    por="prob": simplemente las más probables.
+    """
+    g = f[(f["p"] >= pmin) & (f["p"] <= pmax)].copy()
+    g["ventaja"] = g["p"] - g["normal"]
+    clave = ["ventaja", "p"] if por == "ventaja" else ["p", "ventaja"]
+    g = g.sort_values(clave + ["i"], ascending=[False, False, True], kind="stable")
+    g = g.drop_duplicates(["Fecha", "categoria", "i"])
+    g = g.groupby(["Fecha", "categoria"], sort=False).head(n).copy()
+    g["puesto"] = g.groupby(["Fecha", "categoria"], sort=False).cumcount() + 1
+    return g
+
+
+def cuota_minima(p: float) -> float:
+    """Por debajo de esta cuota la apuesta pierde dinero aunque el pronóstico sea exacto."""
+    return math.ceil(100 / p) / 100
+
+
+def hora_espanola(h: str) -> str:
+    """La fuente da la hora del Reino Unido; en la península es siempre una más."""
+    try:
+        a, b = map(int, h.split(":")[:2])
+    except ValueError:
+        return ""
+    return f"{a + 1:02d}:{b:02d}" if a < 23 else f"00:{b:02d} (madrugada siguiente)"
+
+
+def presentar(f: pd.DataFrame) -> list[dict]:
+    out = []
+    for r in f.itertuples():
+        txt = r.plantilla.replace("{L}", r.Local).replace("{V}", r.Visitante)
+        d = {"fecha": f"{r.Fecha:%Y-%m-%d}", "hora": hora_espanola(r.Hora), "liga": nombre(r.Div), "partido": f"{r.Local} - {r.Visitante}",
+             "categoria": r.categoria, "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.p)}
+        if r.cuota_max == r.cuota_max:
+            d["cuota"] = round(float(r.cuota_max), 2)
+        if r.ok == r.ok:
+            d["acierto"] = int(r.ok)
+        out.append(d)
+    return out
+
+
+def catalogo(f: pd.DataFrame) -> list[dict]:
+    """Lista única de mercados, en el orden en que se enseñan."""
+    si_ = f[f["cara"] == 1].drop_duplicates("clave").set_index("clave")
+    no = f[f["cara"] == 0].drop_duplicates("clave").set_index("clave")["plantilla"]
+    num = lambda k: float(re.sub(r"[^0-9.]", "", k) or 0)
+    ks = sorted(si_.index, key=lambda k: (orden(si_.at[k, "categoria"]), re.sub(r"[0-9.]", "", k), num(k)))
+    return [{"k": k, "c": si_.at[k, "categoria"], "t": si_.at[k, "plantilla"].replace(".5", ",5"),
+             **({"n": no[k].replace(".5", ",5")} if k in no.index else {})} for k in ks]
+
+
+def fichas(f: pd.DataFrame, mercados: list[dict]) -> list[dict]:
+    """Un resumen por partido: datos básicos y la probabilidad de cada mercado (null si la liga no lo cubre)."""
+    ks, out = [m["k"] for m in mercados], []
+    # del lado "sí" pueden faltar los casi imposibles: se recuperan con el contrario
+    si = f[f["cara"] == 1].pivot(index="i", columns="clave", values="p").reindex(columns=ks)
+    no = f[f["cara"] == 0].pivot(index="i", columns="clave", values="p").reindex(index=si.index, columns=ks)
+    p = si.fillna(1 - no)
+    inf = f.drop_duplicates("i").set_index("i")
+    cu = {k: f[f["clave"] == f"1X2:{n}"].set_index("i")["cuota_max"] for n, k in enumerate("1X2")}
+    for i, fila in p.iterrows():
+        r = inf.loc[i]
+        c = [cu[k].get(i, float("nan")) for k in "1X2"]
+        out.append({"div": r["Div"], "liga": nombre(r["Div"]), "hora": hora_espanola(r["Hora"]), "l": r["Local"], "v": r["Visitante"],
+                    "q": [None if v != v else round(float(v), 2) for v in c],
+                    "p": [None if v != v else round(float(v), 3) for v in fila]})
+    n = {d: j for j, d in enumerate(LIGAS)}
+    return sorted(out, key=lambda m: (n[m["div"]], m["hora"], m["l"]))
+
+
+def orden(cat: str) -> int:
+    return CATEGORIAS.index(cat)

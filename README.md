@@ -1,0 +1,51 @@
+# Pronosticador
+
+Cada día analiza los partidos de 38 ligas, calcula la probabilidad de cada apuesta y saca un ranking por categorías en una web.
+
+## Ponerlo en marcha
+
+En tu PC (Python 3.11 o superior):
+
+    pip install -r requirements.txt
+    python -m pronosticador hoy
+
+Abre `web/index.html`. La primera vez baja el histórico y entrena (10-20 minutos). Después se reentrena solo una vez al día, en unos pocos minutos.
+
+Con Docker:
+
+    docker build -t pronosticador .
+    docker run --rm -v ./datos:/app/datos -v ./web:/app/web pronosticador
+
+Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Settings > Pages > Source: GitHub Actions** y lanza "Ranking diario" desde la pestaña Actions. Se ejecuta tres veces al día. En el iPhone, abre la web en Safari y elige Compartir > Añadir a pantalla de inicio. En un repositorio público la web también es pública.
+
+## Qué analiza
+
+| Ligas | Mercados |
+|---|---|
+| España, Inglaterra, Italia, Alemania, Francia, Holanda, Portugal, Bélgica, Turquía, Grecia, Escocia (22 divisiones) | Resultado, doble oportunidad, goles, ambos marcan, goles por equipo, hándicap, 1ª parte, córners, tarjetas, tiros a puerta |
+| Noruega, Suecia, Dinamarca, Finlandia, Austria, Suiza, Polonia, Rumanía, Irlanda, Rusia, Argentina, Brasil, México, EE. UU., Japón, China | Los que dependen de los goles: la fuente no publica córners, tarjetas ni 1ª parte |
+
+La National League inglesa no tiene córners ni tiros.
+
+## Cómo funciona
+
+1. `datos.py` baja y limpia. Una errata se convierte en hueco, nunca en un valor inventado.
+2. `ratings.py` da a cada equipo un ataque y una defensa en siete estadísticas, y los corrige tras cada partido.
+3. `modelo.py` combina eso con las cuotas (árboles de Poisson) y estima la media de cada equipo.
+4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
+5. `ranking.py` elige. Solo entran opciones del 65 al 80 %, ordenadas por cuánto se salen de lo normal en su liga.
+6. `registro.py` apunta cada pronóstico antes del partido y lo liquida después, en `datos/registro.csv`.
+
+### Cómo aprende
+
+Cada mañana baja los resultados nuevos, corrige la fuerza de cada equipo, vuelve a entrenar y recalibra con los pronósticos a ciegas de esta temporada. La pestaña Historial compara lo prometido con lo acertado. Si una categoría falla más de lo que explica la mala suerte (60 pronósticos o más), queda "en observación".
+
+`backtest.py` predice cada temporada solo con las anteriores. Para repetirlo con el [histórico público](https://github.com/xgabora/Club-Football-Match-Data-2000-2025):
+
+    python -m pronosticador backtest --historico Matches.csv
+
+## Lo que no sabe
+
+Lesiones, alineaciones, árbitro, motivación ni goleadores. Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
+
+Tests: `python -m pytest`

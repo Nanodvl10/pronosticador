@@ -1,0 +1,7 @@
+datos/csv/
+datos/*.joblib
+datos/ciegos/
+web/
+__pycache__/
+.pytest_cache/
+.venv/

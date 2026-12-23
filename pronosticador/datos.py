@@ -1,0 +1,203 @@
+"""Carga y normaliza partidos. Dos fuentes con el mismo formato de salida:
+
+* football-data.co.uk (diaria, para uso real)
+* Club-Football-Match-Data (histórico público en GitHub, para el backtest)
+"""
+from __future__ import annotations
+
+import io
+import logging
+import time
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+from .ligas import ALIAS, EXTRA, LIGAS, PRINCIPALES
+
+log = logging.getLogger(__name__)
+BASE = "https://football-data.co.uk"  # sin www: la otra solo redirige aquí
+
+STATS = ["GH", "GA", "H1H", "H1A", "SH", "SA", "TH", "TA", "CH", "CA", "FH", "FA", "YH", "YA", "RH", "RA"]
+CUOTAS = ["O1", "OX", "O2", "M1", "MX", "M2", "O25", "U25", "MO25", "MU25", "AHL", "AHH", "AHA", "MAHH", "MAHA"]
+COLUMNAS = ["Div", "Fecha", "Hora", "Local", "Visitante"] + STATS + CUOTAS
+
+_STATS_FD = dict(zip(["FTHG", "FTAG", "HTHG", "HTAG", "HS", "AS", "HST", "AST", "HC", "AC",
+                      "HF", "AF", "HY", "AY", "HR", "AR"], STATS))
+# Primera columna disponible gana (los nombres cambiaron en 2019/20)
+_CUOTAS_FD = {
+    "O1": ["B365H", "AvgH", "BbAvH"], "OX": ["B365D", "AvgD", "BbAvD"], "O2": ["B365A", "AvgA", "BbAvA"],
+    "M1": ["MaxH", "BbMxH"], "MX": ["MaxD", "BbMxD"], "M2": ["MaxA", "BbMxA"],
+    "O25": ["B365>2.5", "Avg>2.5", "BbAv>2.5"], "U25": ["B365<2.5", "Avg<2.5", "BbAv<2.5"],
+    "MO25": ["Max>2.5", "BbMx>2.5"], "MU25": ["Max<2.5", "BbMx<2.5"],
+    "AHL": ["AHh", "BbAHh"], "AHH": ["B365AHH", "AvgAHH", "BbAvAHH"], "AHA": ["B365AHA", "AvgAHA", "BbAvAHA"],
+    "MAHH": ["MaxAHH", "BbMxAHH"], "MAHA": ["MaxAHA", "BbMxAHA"],
+}
+_CUOTAS_EXTRA = {  # las ligas extra solo publican cuotas de cierre
+    "O1": ["B365CH", "AvgCH", "AvgH"], "OX": ["B365CD", "AvgCD", "AvgD"], "O2": ["B365CA", "AvgCA", "AvgA"],
+    "M1": ["MaxCH", "MaxH"], "MX": ["MaxCD", "MaxD"], "M2": ["MaxCA", "MaxA"],
+}
+
+
+def _primera(df: pd.DataFrame, nombres: list[str]) -> pd.Series:
+    out = pd.Series(np.nan, index=df.index, dtype=float)
+    for n in nombres:
+        if n in df:
+            out = out.fillna(pd.to_numeric(df[n], errors="coerce"))
+    return out
+
+
+def limpiar(df: pd.DataFrame) -> pd.DataFrame:
+    """Quita imposibles y duplicados; nunca inventa valores (lo que falta queda en NaN)."""
+    df = df.reindex(columns=COLUMNAS).copy()
+    df = df.dropna(subset=["Div", "Fecha", "Local", "Visitante"])
+    df["Div"] = df["Div"].astype(str).str.strip().replace(ALIAS)
+    df = df[df["Div"].isin(LIGAS)]
+    for c in ("Local", "Visitante"):
+        df[c] = df[c].astype(str).str.strip()
+    for c in STATS + CUOTAS:
+        df[c] = pd.to_numeric(df[c], errors="coerce").astype(float)
+    topes = {"G": 15, "H1": 10, "S": 60, "T": 35, "C": 30, "F": 50, "Y": 12, "R": 5}
+    for c in STATS:
+        df.loc[(df[c] < 0) | (df[c] > topes[c[:-1]]), c] = np.nan
+    for c in CUOTAS:
+        if c != "AHL":
+            df.loc[(df[c] <= 1.0) | (df[c] > 500), c] = np.nan
+    # Más tiros a puerta que tiros totales = fila mal volcada
+    for lado in "HA":
+        malo = df["T" + lado] > df["S" + lado]
+        df.loc[malo, ["T" + lado, "S" + lado]] = np.nan
+    # Un 1X2 cuyo margen es absurdo es una errata de la fuente
+    margen = 1 / df["O1"] + 1 / df["OX"] + 1 / df["O2"]
+    df.loc[~margen.between(0.98, 1.30), ["O1", "OX", "O2"]] = np.nan
+    m25 = 1 / df["O25"] + 1 / df["U25"]
+    df.loc[~m25.between(0.98, 1.25), ["O25", "U25"]] = np.nan
+    df["Hora"] = df["Hora"].fillna("").astype(str).str.slice(0, 5)
+    df = df.drop_duplicates(["Div", "Fecha", "Local", "Visitante"], keep="last")
+    return df.sort_values(["Fecha", "Div", "Local"], kind="stable").reset_index(drop=True)
+
+
+# --------------------------------------------------------------- histórico
+def cargar_historico(ruta: str | Path) -> pd.DataFrame:
+    d = pd.read_csv(ruta, low_memory=False)
+    ren = {"Division": "Div", "MatchDate": "Fecha", "MatchTime": "Hora", "HomeTeam": "Local", "AwayTeam": "Visitante",
+           "FTHome": "GH", "FTAway": "GA", "HTHome": "H1H", "HTAway": "H1A", "HomeShots": "SH", "AwayShots": "SA",
+           "HomeTarget": "TH", "AwayTarget": "TA", "HomeCorners": "CH", "AwayCorners": "CA", "HomeFouls": "FH",
+           "AwayFouls": "FA", "HomeYellow": "YH", "AwayYellow": "YA", "HomeRed": "RH", "AwayRed": "RA",
+           "OddHome": "O1", "OddDraw": "OX", "OddAway": "O2", "MaxHome": "M1", "MaxDraw": "MX", "MaxAway": "M2",
+           "Over25": "O25", "Under25": "U25", "MaxOver25": "MO25", "MaxUnder25": "MU25",
+           "HandiSize": "AHL", "HandiHome": "AHH", "HandiAway": "AHA"}
+    d = d.rename(columns=ren)
+    d["Fecha"] = pd.to_datetime(d["Fecha"], errors="coerce")
+    return limpiar(d)
+
+
+# --------------------------------------------------------- football-data.co.uk
+def normalizar_fd(raw: pd.DataFrame, div: str | None = None) -> pd.DataFrame:
+    """Convierte un CSV de football-data.co.uk (principal, extra o próximos) al formato común."""
+    raw = raw.rename(columns=lambda c: str(c).replace("\ufeff", "").replace("ï»¿", "").strip())
+    raw = raw.rename(columns={"Home": "HomeTeam", "Away": "AwayTeam", "HG": "FTHG", "AG": "FTAG"})
+    extra = div in EXTRA
+    out = pd.DataFrame(index=raw.index)
+    out["Div"] = div if div else raw["Div"]
+    out["Fecha"] = pd.to_datetime(raw["Date"], dayfirst=True, format="mixed", errors="coerce")
+    out["Hora"] = raw["Time"] if "Time" in raw else ""
+    out["Local"], out["Visitante"] = raw.get("HomeTeam"), raw.get("AwayTeam")
+    for a, b in _STATS_FD.items():
+        out[b] = pd.to_numeric(raw[a], errors="coerce") if a in raw else np.nan
+    for k in CUOTAS:
+        fuentes = _CUOTAS_EXTRA.get(k, []) if extra else _CUOTAS_FD[k]
+        out[k] = _primera(raw, fuentes)
+    return limpiar(out)
+
+
+def _leer_csv(contenido: bytes) -> pd.DataFrame:
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            return pd.read_csv(io.BytesIO(contenido), encoding=enc, on_bad_lines="skip", low_memory=False)
+        except UnicodeDecodeError:
+            continue
+    raise ValueError("CSV ilegible")
+
+
+def _bajar(url: str, destino: Path, caduca_h: float | None, intentos: int = 3) -> Path | None:
+    """Descarga con caché en disco. Si la web falla y hay copia previa, usa la copia y avisa."""
+    if destino.exists() and (caduca_h is None or time.time() - destino.stat().st_mtime < caduca_h * 3600):
+        return destino
+    for i in range(intentos):
+        try:
+            r = requests.get(url, timeout=30, headers={"User-Agent": "pronosticador/1.0"})
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            if b"Date" not in r.content[:400]:
+                raise ValueError("respuesta que no es un CSV de partidos")
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            tmp = destino.with_suffix(".tmp")
+            tmp.write_bytes(r.content)
+            tmp.replace(destino)
+            time.sleep(.15)  # sin prisas: es una web gratuita
+            return destino
+        except (requests.RequestException, ValueError) as e:
+            log.warning("Fallo %s/%s en %s: %s", i + 1, intentos, url, e)
+            time.sleep(2 ** i)
+    if destino.exists():
+        log.warning("Uso la copia guardada de %s", destino.name)
+        return destino
+    return None
+
+
+def temporada_actual(hoy: date | None = None) -> int:
+    hoy = hoy or date.today()
+    return hoy.year if hoy.month >= 7 else hoy.year - 1
+
+
+def descargar(carpeta: str | Path, desde: int = 2012) -> pd.DataFrame:
+    """Baja (o refresca) todas las ligas. Las temporadas cerradas se bajan una sola vez."""
+    carpeta, actual, trozos = Path(carpeta), temporada_actual(), []
+    for t in range(desde, actual + 1):
+        cod = f"{t % 100:02d}{(t + 1) % 100:02d}"
+        for div in PRINCIPALES:
+            f = _bajar(f"{BASE}/mmz4281/{cod}/{div}.csv", carpeta / cod / f"{div}.csv", 6 if t == actual else None)
+            if f:
+                trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), div))
+    for div in EXTRA:
+        f = _bajar(f"{BASE}/new/{div}.csv", carpeta / "extra" / f"{div}.csv", 6)
+        if f:
+            trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), div))
+    if not trozos:
+        raise RuntimeError("No se ha podido descargar ninguna liga de football-data.co.uk")
+    d = pd.concat(trozos, ignore_index=True)
+    return limpiar(d[d["GH"].notna() & d["GA"].notna()])
+
+
+def proximos(carpeta: str | Path) -> pd.DataFrame:
+    """Partidos próximos con sus cuotas."""
+    carpeta, trozos = Path(carpeta), []
+    f = _bajar(f"{BASE}/fixtures.csv", carpeta / "fixtures.csv", 1)
+    if f:
+        trozos.append(normalizar_fd(_leer_csv(f.read_bytes())))
+    f = _bajar(f"{BASE}/new_league_fixtures.csv", carpeta / "fixtures_extra.csv", 1)
+    if f:
+        raw = _leer_csv(f.read_bytes())
+        raw = raw.rename(columns=lambda c: str(c).replace("\ufeff", "").strip())
+        paises = {"Argentina": "ARG", "Austria": "AUT", "Brazil": "BRA", "China": "CHN", "Denmark": "DNK",
+                  "Finland": "FIN", "Ireland": "IRL", "Japan": "JPN", "Mexico": "MEX", "Norway": "NOR",
+                  "Poland": "POL", "Romania": "ROU", "Russia": "RUS", "Sweden": "SWE", "Switzerland": "SWZ", "USA": "USA"}
+        if "Country" in raw:
+            for p, g in raw.groupby(raw["Country"].astype(str).str.strip()):
+                if p in paises:
+                    trozos.append(normalizar_fd(g.reset_index(drop=True), paises[p]))
+    if not trozos:
+        raise RuntimeError("No se han podido descargar los próximos partidos")
+    d = limpiar(pd.concat(trozos, ignore_index=True))
+    d[STATS] = np.nan
+    return d
+
+
+def sin_empezar(prox: pd.DataFrame, ahora: pd.Timestamp) -> pd.DataFrame:
+    """Solo partidos que aún no han empezado. La fuente da la hora del Reino Unido; `ahora` lleva zona horaria."""
+    hora = pd.to_timedelta(prox["Hora"].where(prox["Hora"].str.match(r"^\d\d:\d\d$"), "23:59") + ":00")
+    return prox[(prox["Fecha"] + hora).dt.tz_localize("Europe/London", ambiguous=True, nonexistent="shift_forward") > ahora].reset_index(drop=True)

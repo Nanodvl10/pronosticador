@@ -1,0 +1,172 @@
+"""Uso:
+  python -m pronosticador hoy                   ranking de los próximos partidos (entrena solo si hace falta)
+  python -m pronosticador entrenar              reentrena con todo lo jugado
+  python -m pronosticador backtest --historico Matches.csv
+  python -m pronosticador demo --historico Matches.csv --desde 2026-08-28 --hasta 2026-08-31
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import joblib
+import pandas as pd
+
+from . import backtest as bt
+from . import datos, registro, web
+from .mercados import CATEGORIAS, Motor
+from .modelo import Modelo, preparar
+from .ranking import candidatas, catalogo, elegir, fichas, presentar
+
+log = logging.getLogger("pronosticador")
+DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
+MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
+CADUCA_HORAS, VERSION = 20, 2
+MADRID = ZoneInfo("Europe/Madrid")
+
+
+def fiabilidad(f: pd.DataFrame) -> dict:
+    top = elegir(f)
+    cat = bt.por_categoria(f, top)
+    r = top[top["categoria"] == "Resultado"]
+    casa, mejor = bt.rentabilidad(r, "cuota"), bt.rentabilidad(r, "cuota_max")
+    return {
+        "desde": f"{f['Fecha'].min():%Y-%m-%d}", "hasta": f"{f['Fecha'].max():%Y-%m-%d}", "partidos": int(f["i"].nunique()),
+        "n": int(top["ok"].notna().sum()), "dicho": round(float(top.loc[top["ok"].notna(), "p"].mean()), 4), "real": round(float(top["ok"].mean()), 4),
+        "tramos": [{"dicho": round(float(t.dicho), 4), "real": round(float(t.real), 4), "n": int(t.n)} for t in bt.calibracion(top).itertuples()],
+        "categorias": [{"c": t.categoria, "n": int(t.top_n), "dicho": round(float(t.top_dicho), 4), "real": round(float(t.top_real), 4)}
+                       for t in cat.itertuples() if t.top_n],
+        "roi": {k: {"n": int(v["n"]), "roi": round(float(v["roi"]), 4), "err": round(float(v["err"]), 4)}
+                for k, v in (("casa", casa), ("mejor", mejor)) if v["n"] > 1},
+    }
+
+
+def entrenar(hist: pd.DataFrame, temporadas_ciegas=8) -> dict:
+    x = preparar(hist)
+    fin = int(bt.temporada(x["Fecha"]).max())
+    print(f"Entrenando con {len(x):,} partidos hasta el {x['Fecha'].max():%d/%m/%Y}. Tarda unos minutos.", flush=True)
+    l = bt.predicciones_ciegas(x, fin - temporadas_ciegas, fin, avisar=lambda m: print("  prueba a ciegas,", m, flush=True), cache=DATOS / "ciegos")
+    f = bt.ejecutar(x, l, fin - temporadas_ciegas + 3)
+    paquete = {"version": VERSION, "fecha": datetime.now(MADRID), "motor": Motor().ajustar(x.loc[l.index], l),
+               "modelo": Modelo().entrenar(x[bt.temporada(x["Fecha"]) >= bt.DESDE]), "fiabilidad": fiabilidad(f), "partidos": len(x), "ultimo": f"{x['Fecha'].max():%Y-%m-%d}"}
+    MODELO.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(paquete, MODELO, compress=3)
+    return paquete
+
+
+def modelo_vigente(hist: pd.DataFrame) -> dict:
+    if MODELO.exists():
+        try:
+            p = joblib.load(MODELO)
+            if p["version"] == VERSION and (datetime.now(MADRID) - p["fecha"]).total_seconds() < CADUCA_HORAS * 3600:
+                return p
+        except Exception as e:  # un modelo corrupto o de otra versión de scikit-learn se rehace
+            log.warning("Modelo guardado no utilizable (%s): se reentrena", e)
+    return entrenar(hist)
+
+
+def predecir(hist: pd.DataFrame, prox: pd.DataFrame, paquete: dict) -> pd.DataFrame:
+    """Candidatas para partidos sin jugar. `hist` solo aporta lo ya jugado."""
+    clave = ["Div", "Fecha", "Local", "Visitante"]
+    ya = set(map(tuple, hist[clave].itertuples(index=False)))
+    prox = prox[[t not in ya for t in map(tuple, prox[clave].itertuples(index=False))]].copy()
+    if prox.empty:
+        return pd.DataFrame()
+    prox[datos.STATS] = float("nan")
+    todo = pd.concat([hist.assign(_n=0), prox.assign(_n=1)], ignore_index=True).sort_values(["Fecha", "_n"], kind="stable").reset_index(drop=True)
+    x = preparar(todo)
+    x = x[x["_n"] == 1]
+    return candidatas(x, paquete["modelo"].predecir(x), paquete["motor"], hist)
+
+
+def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
+    return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
+            "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
+            "fiabilidad": paquete["fiabilidad"], "registro": reg}
+
+
+def armar(f: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
+    listas = {o: elegir(f, por_cat, por=o) for o in ("ventaja", "prob")}
+    info = cabecera(paquete, reg, prueba)
+    info["mercados"] = catalogo(f)
+    info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"]),
+                     **{o: presentar(t[t["Fecha"] == d]) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
+    return info
+
+
+def imprimir(dia: dict, n=3) -> None:
+    print(f"\n=== {dia['fecha']} · {len(dia['partidos'])} partidos ===")
+    for c in CATEGORIAS:
+        ps = [p for p in dia["ventaja"] if p["categoria"] == c][:n]
+        if ps:
+            print(f"\n{c}")
+        for p in ps:
+            fin = {1: "  ACIERTO", 0: "  FALLO"}.get(p.get("acierto"), "")
+            print(f"  {p['prob']:.0%}  {p['apuesta']}  [{p['partido']}, {p['liga']}]  cuota mínima {p['cuota_min']:.2f}{fin}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="pronosticador", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("orden", choices=["hoy", "entrenar", "backtest", "demo"])
+    ap.add_argument("--historico", help="Matches.csv del histórico público")
+    ap.add_argument("--desde")
+    ap.add_argument("--hasta")
+    a = ap.parse_args(argv)
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+
+    if a.orden in ("backtest", "demo"):
+        if not a.historico:
+            ap.error("falta --historico")
+        hist = datos.cargar_historico(a.historico)
+        if a.orden == "backtest":
+            fb = entrenar(hist)["fiabilidad"]
+            print(f"\n{fb['n']:,} pronósticos a ciegas: el modelo decía {fb['dicho']:.1%}, acertó {fb['real']:.1%}")
+            for c in fb["categorias"]:
+                print(f"  {c['c']:<27}{c['n']:>6}   decía {c['dicho']:.1%}   acertó {c['real']:.1%}")
+            return 0
+        if not (a.desde and a.hasta):
+            ap.error("demo necesita --desde y --hasta")
+        d0, d1 = pd.Timestamp(a.desde), pd.Timestamp(a.hasta)
+        antes, dias = hist[hist["Fecha"] < d0], hist[hist["Fecha"].between(d0, d1)]
+        paquete = entrenar(antes.reset_index(drop=True))
+        f = predecir(antes, dias, paquete)
+        # solo ahora se miran los resultados, para poner acierto o fallo
+        from .mercados import Mercado, acierto, resultados
+        clave = ["Div", "Fecha", "Local", "Visitante"]
+        dias = dias.reset_index(drop=True)
+        res = resultados(dias)
+        pos = f[clave].merge(dias[clave].assign(pos=range(len(dias))), on=clave, how="left")["pos"].to_numpy()
+        for (k, cara), g in f.groupby(["clave", "cara"]):
+            y = acierto(Mercado(k, "", ""), *res)[pos[g.index]]
+            f.loc[g.index, "ok"] = y if cara else 1 - y
+        info = armar(f, paquete, None, True)
+    else:
+        hist = datos.descargar(DATOS / "csv")
+        if a.orden == "entrenar":
+            entrenar(hist)
+            return 0
+        paquete = modelo_vigente(hist)
+        registro.liquidar(REGISTRO, hist)
+        ahora = datetime.now(MADRID)
+        prox = datos.proximos(DATOS / "csv")
+        prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
+        f = predecir(hist, prox, paquete) if len(prox) else pd.DataFrame()
+        if f.empty:
+            print("No hay partidos próximos publicados. La web se actualiza igualmente.")
+            info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
+        else:
+            r = registro.apuntar(REGISTRO, elegir(f), f"{ahora:%Y-%m-%d %H:%M}")
+            info = armar(f, paquete, registro.resumen(r), False)
+    for d in info["dias"]:
+        imprimir(d)
+    print(f"\nPágina: {web.escribir(info, WEB)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

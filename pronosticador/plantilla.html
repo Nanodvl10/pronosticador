@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ranking de pronósticos</title>
+<meta name="claude:search" content="App de pronósticos de fútbol con tres pantallas: mejores opciones del día por categoría, partidos por liga con todos sus mercados, e historial de aciertos. Cada opción muestra probabilidad y cuota mínima. Aspecto minimalista, blanco y azul, pensada para el móvil.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15181d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pronósticos">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80..100,400..750&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#15181d,#f1f3f6);--soft:light-dark(#5f6672,#a0a8b5);--line:light-dark(#e6e8ec,#282c34);--cell:light-dark(#f3f4f6,#1c2027);--ac:light-dark(#1746d1,#8ba8ff);--on:light-dark(#fff,#101216);--ok:light-dark(#0b7a4b,#62d39c);--no:light-dark(#c02637,#ff8b96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.w{max-width:760px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:700}small{font-size:14px;color:var(--soft)}
+button,select,input{font:600 16px Archivo,system-ui,sans-serif;color:var(--ink);min-height:44px;border:0;border-radius:8px;background:var(--cell);padding:0 14px}
+button{cursor:pointer}[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.sc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.sc>*{flex:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#15181d;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:2}
+header .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font-size:22px;font-weight:750}header small{color:#b5bcc8}
+#dias{margin-top:10px}#dias button{background:#2a2f38;color:#fff}#dias [aria-pressed=true]{background:#fff;color:#15181d}
+</style>
+<header><div class="w"><div class="t"><h1>Pronósticos</h1><small id="gen"></small></div><div class="sc" id="dias"></div></div></header>
+<style>
+main{padding-top:14px}
+.aviso{background:var(--cell);border-radius:8px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+.fil{display:flex;gap:8px;margin:10px 0 2px}.fil>*{flex:1}
+.gr{margin-top:22px}.gr>h2{padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;font-weight:400}
+.pk b{font-size:17px;font-weight:650;line-height:1.25;display:block}.pk small{display:block;margin-top:2px}
+.pr{background:var(--cell);border-radius:8px;min-width:82px;padding:7px 10px;text-align:center;line-height:1.15}
+.pr b{font-size:21px;font-weight:750;color:var(--ac)}.pr small{font-size:13px;margin:0}
+.si{color:var(--ok);font-weight:650}.no{color:var(--no);font-weight:650}
+.vacio{padding:40px 0;color:var(--soft)}
+</style>
+<main class="w">
+<section id="v-mejores"><p class="aviso" id="av"></p><div class="sc" id="cats"></div>
+<div class="fil"><select id="ord" aria-label="Orden"><option value="ventaja">Más destacadas</option><option value="prob">Más probables</option></select></div>
+<div id="lista"></div></section>
+<style>
+.lg{margin-top:20px}.lg .h,.pt{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,54px);gap:6px;align-items:center}
+.lg .h{border-bottom:2px solid var(--ink);padding-bottom:6px}.lg .h span{text-align:center;font-size:14px;font-weight:650;color:var(--soft)}
+.pt{width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0;font-weight:400}
+.pt b{display:block;font-weight:600;line-height:1.3}
+.ce{background:var(--cell);border-radius:8px;min-height:46px;display:grid;place-content:center;text-align:center;font-weight:650;font-size:16px;line-height:1.15}
+.ce.m{background:var(--ac);color:var(--on)}.ce small{font-size:13px;font-weight:500}.ce.m small{color:inherit}
+</style>
+<section id="v-partidos" hidden><input id="busca" type="search" placeholder="Buscar equipo o liga" aria-label="Buscar equipo o liga" style="width:100%"><div id="pts"></div></section>
+<style>
+#v-partido h2{font-size:26px;line-height:1.15;margin:14px 0 4px}
+.tr{display:flex;gap:6px;margin-top:16px}.tr .ce{flex:1;min-height:60px;font-size:20px;padding:4px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}details[open] summary::after{transform:rotate(-135deg)}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:14px}
+.mk .ce{grid-template-columns:minmax(0,1fr) auto;place-content:stretch;align-items:center;gap:0 8px;padding:8px 10px;text-align:left;font-size:15px}
+.mk .ce span{font-weight:500;line-height:1.2}.mk .ce em{font-style:normal;text-align:right;font-size:17px}.mk .ce small{display:block}.mk .solo{grid-column:1/3}
+</style>
+<section id="v-partido" hidden></section>
+<style>
+.big{font-size:54px;font-weight:750;font-stretch:85%;line-height:1;color:var(--ac)}
+.bl{margin-top:30px}.bl p{margin-top:8px;max-width:62ch}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}.fi span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.fi.c{color:var(--soft);font-size:14px}.fi strong{font-weight:700}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:14px}.dos strong{display:block;font-size:34px;font-weight:750;font-stretch:85%}
+</style>
+<section id="v-historial" hidden></section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav .w{display:flex}nav button{flex:1;background:none;min-height:58px;border-radius:0;color:var(--soft);border-top:3px solid transparent;margin-top:-1px}
+nav [aria-pressed=true]{background:none;color:var(--ac);border-color:var(--ac)}
+</style>
+<nav><div class="w"><button data-ir="mejores">Mejores</button><button data-ir="partidos">Partidos</button><button data-ir="historial">Historial</button></div></nav>
+<script id="datos" type="application/json">__DATOS__</script>
+<script>{
+const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pc=(x,d=0)=>(100*x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const nu=x=>x.toLocaleString('es-ES',{useGrouping:'always'}),cu=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mi=p=>cu(Math.ceil(100/p-1e-9)/100);
+const fd=(f,o)=>{const[a,m,d]=f.split(' ')[0].split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-ES',o)};
+const S={dia:0,cat:'',ord:'ventaja',v:'mejores',p:null};
+const obs=new Set((D.registro?.categorias||[]).filter(c=>c.observar).map(c=>c.c));
+if(D.prueba)S.dia=D.dias.reduce((a,d,i)=>d.partidos.length>D.dias[a].partidos.length?i:a,0);
+
+function mejores(){
+  const d=D.dias[S.dia];
+  if(!d){$('av').textContent='No hay partidos próximos con cuotas publicadas. El ranking vuelve solo en cuanto salgan.';$('cats').hidden=$('ord').hidden=true;$('lista').innerHTML='';return}
+  const ps=d[S.ord],con=ps.filter(p=>p.cuota&&p.cuota>=p.cuota_min).length;
+  const j=ps.filter(p=>p.acierto!==undefined);
+  $('av').textContent=D.prueba?`Prueba con resultados que el modelo no conocía: acertó ${j.filter(p=>p.acierto).length} de ${j.length}.`
+    :con?`${con===1?'1 opción llega':con+' opciones llegan'} a su cuota mínima. Llevan la marca «compensa».`:'Ninguna opción con cuota conocida compensa. En las demás, compara la mínima con la de tu casa.';
+  const hay=D.categorias.filter(c=>ps.some(p=>p.categoria===c));if(!hay.includes(S.cat))S.cat='';
+  $('cats').innerHTML=['',...hay].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c||'Todas')}</button>`).join('');
+  $('ord').value=S.ord;
+  $('lista').innerHTML=hay.filter(c=>!S.cat||c===S.cat).map(c=>`<section class="gr"><h2>${esc(c)}</h2>${obs.has(c)?'<p class="no" style="padding-top:8px;font-size:15px">En observación: últimamente acierta menos de lo que promete.</p>':''}${
+    ps.filter(p=>p.categoria===c).slice(0,S.cat?12:3).map(p=>{
+      const i=d.partidos.findIndex(m=>m.l+' - '+m.v===p.partido);
+      const x=p.acierto!==undefined?` · <span class="${p.acierto?'si':'no'}">${p.acierto?'Acierto':'Fallo'}</span>`:p.cuota?` · paga ${cu(p.cuota)}, <span class="${p.cuota>=p.cuota_min?'si':'no'}">${p.cuota>=p.cuota_min?'compensa':'no compensa'}</span>`:'';
+      return `<button class="pk" data-pt="${i}"><span><b>${esc(p.apuesta)}</b><small>${esc(p.partido)}</small><small>${esc(p.liga)}${p.hora?' · '+esc(p.hora):''}${x}</small></span><span class="pr"><b>${pc(p.prob)}</b><small>mín. ${cu(p.cuota_min)}</small></span></button>`}).join('')}</section>`).join('');
+}
+const ix=Object.fromEntries(D.mercados.map((m,i)=>[m.k,i]));
+const res=m=>[0,1,2].map(c=>m.p[ix['1X2:'+c]]);
+const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function partidos(){
+  const d=D.dias[S.dia],q=plano($('busca').value.trim());
+  if(!d){$('pts').innerHTML='<p class="vacio">No hay partidos próximos.</p>';return}
+  const g=new Map();
+  d.partidos.forEach((m,i)=>{if(q&&!plano(m.l+' '+m.v+' '+m.liga).includes(q))return;if(!g.has(m.liga))g.set(m.liga,[]);g.get(m.liga).push([m,i])});
+  $('pts').innerHTML=[...g].map(([l,ms])=>`<section class="lg"><div class="h"><h2>${esc(l)}</h2><span>1</span><span>X</span><span>2</span></div>${ms.map(([m,i])=>{
+    const r=res(m),t=Math.max(...r);
+    return `<button class="pt" data-pt="${i}"><span><b>${esc(m.l)}</b><b>${esc(m.v)}</b><small>${esc(m.hora)}</small></span>${r.map(p=>`<span class="ce${p===t&&p!=null?' m':''}">${p==null?'–':pc(p)}</span>`).join('')}</button>`}).join('')}</section>`).join('')||'<p class="vacio">Ningún partido coincide con la búsqueda.</p>';
+}
+function partido(){
+  const m=D.dias[S.dia]?.partidos[S.p];if(!m){ir('partidos');return}
+  const n=t=>esc(t.replace('{L}',m.l).replace('{V}',m.v)),r=res(m),t=Math.max(...r);
+  const ce=(x,p,solo)=>`<div class="ce${p>=.65?' m':''}${solo?' solo':''}"><span>${n(x)}</span><em>${pc(p)}<small>mín. ${mi(p)}</small></em></div>`;
+  $('v-partido').innerHTML=`<button id="volver">Volver</button><h2>${esc(m.l)} - ${esc(m.v)}</h2><small>${esc(m.liga)}${m.hora?' · '+esc(m.hora):''}</small>
+  <div class="tr">${['1','X','2'].map((x,c)=>`<div class="ce${r[c]===t?' m':''}"><small>${x}</small>${r[c]==null?'–':pc(r[c])}<small>${m.q[c]?'paga '+cu(m.q[c]):'mín. '+mi(r[c])}</small></div>`).join('')}</div>
+  <p style="margin:16px 0 6px"><small>En azul, lo que tiene un 65% o más. «Mín.» es la cuota a partir de la cual compensa.</small></p>`+
+  D.categorias.filter(c=>c!=='Resultado').map(c=>{
+    const f=D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===c&&p!=null&&p>.01&&p<.99);
+    return f.length?`<details${['Doble oportunidad','Goles','Córners','Tarjetas'].includes(c)?' open':''}><summary>${esc(c)}</summary><div class="mk">${f.map(([k,p])=>k.n?ce(k.t,p)+ce(k.n,1-p):ce(k.t,p,1)).join('')}</div></details>`:''}).join('');
+}
+function historial(){
+  const F=D.fiabilidad,G=D.registro,M=D.modelo,me=f=>fd(f,{month:'long',year:'numeric'}),dm=f=>fd(f,{day:'numeric',month:'long'}),sg=x=>(x>0?'+':'')+pc(x,1);
+  const tabla=(cs)=>`<div style="margin-top:12px"><div class="fi c"><span>Categoría</span><span>Prometía</span><span>Acertó</span></div>${cs.map(c=>`<div class="fi"><span>${esc(c.c)}</span><span>${pc(c.dicho,1)}</span><span><strong class="${c.observar?'no':''}">${pc(c.real,1)}</strong></span></div>`).join('')}</div>`;
+  const vivo=G&&G.n?`<p class="big">${pc(G.aciertos/G.n,1)}</p><p>${nu(G.aciertos)} aciertos de ${nu(G.n)} pronósticos desde el ${dm(G.desde)}. Prometía un ${pc(G.dicho,1)}.${G.n<300?' Todavía son pocos para sacar conclusiones.':''}</p>${tabla(D.categorias.map(c=>G.categorias.find(x=>x.c===c)).filter(Boolean))}
+    <details style="margin-top:12px"><summary>Últimos resultados</summary><div style="padding-bottom:12px">${G.ultimos.map(u=>`<div class="fi"><span>${esc(u.a)}<br><small>${esc(u.m)} · ${dm(u.f)}</small></span><span>${pc(u.p)}</span><span class="${u.ok?'si':'no'}">${u.ok?'Acierto':'Fallo'}</span></div>`).join('')}</div></details>`
+    :`<p>${G&&G.pendientes?nu(G.pendientes)+' pronósticos apuntados, a la espera de resultado.':'Aún no hay pronósticos terminados.'} Cada uno se apunta antes del partido y no se cambia después.</p>`;
+  const R=F.roi;
+  $('v-historial').innerHTML=`<section><h2>En directo</h2><div style="margin-top:10px">${vivo}</div></section>
+  <section class="bl"><h2>Cómo aprende</h2><p>Cada mañana baja los resultados nuevos, corrige la fuerza de cada equipo y se vuelve a entrenar. Último entrenamiento: ${dm(M.fecha)}, con ${nu(M.partidos)} partidos hasta el ${dm(M.ultimo)}. Si una categoría falla más de lo que explica la mala suerte, queda en observación.</p></section>
+  <section class="bl"><h2>Prueba a ciegas desde ${me(F.desde)}</h2><p>${nu(F.n)} pronósticos, cada temporada predicha solo con las anteriores. Prometía un ${pc(F.dicho,1)} y acertó un ${pc(F.real,1)}.</p>${tabla(F.categorias)}</section>
+  <section class="bl"><h2>¿Se gana dinero?</h2><p>No está demostrado. Esto habría pasado apostando lo mismo a cada pronóstico de Resultado. De córners, tarjetas y tiros no hay cuotas antiguas para comprobarlo.</p>
+  <div class="dos">${[['casa','en una sola casa (Bet365)'],['mejor','con la mejor cuota del mercado']].filter(([k])=>R[k]).map(([k,t])=>`<div><strong>${sg(R[k].roi)}</strong><small>por euro ${t}, ±${pc(R[k].err,1)} de margen de error</small></div>`).join('')}</div></section>
+  <p style="margin-top:32px"><small>Son probabilidades, no certezas. Solo mayores de 18. No apuestes dinero que necesites. Si el juego deja de ser un juego, FEJAR atiende en el 900 200 225. Datos: football-data.co.uk. Proyecto personal, sin relación con ninguna casa de apuestas.</small></p>`;
+}
+const V={mejores,partidos,partido,historial};
+function pinta(){
+  $('dias').hidden=S.v==='historial'||S.v==='partido'||!D.dias.length;
+  $('dias').innerHTML=D.dias.map((x,i)=>`<button data-dia="${i}" aria-pressed="${i===S.dia}">${esc(fd(x.fecha,{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('');
+  for(const k in V)$('v-'+k).hidden=k!==S.v;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===(S.v==='partido'?S.de:S.v)));
+  V[S.v]();
+}
+let alto=0;
+function ir(v,p){if(v==='partido'){alto=scrollY;S.de=S.v}const vuelve=S.v==='partido'&&v===S.de;S.v=v;S.p=p??null;pinta();scrollTo(0,vuelve?alto:0)}
+$('gen').textContent='Actualizado '+fd(D.generado,{day:'numeric',month:'short'})+', '+D.generado.split(' ')[1];
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.ir)ir(x.ir);
+  else if(x.dia!==undefined){S.dia=+x.dia;const l=$('dias').scrollLeft;pinta();$('dias').scrollLeft=l;scrollTo(0,0)}
+  else if(x.cat!==undefined){S.cat=x.cat;const l=$('cats').scrollLeft;mejores();$('cats').scrollLeft=l}
+  else if(x.pt!==undefined&&+x.pt>=0)ir('partido',+x.pt);
+  else if(b.id==='volver')ir(S.de);
+});
+$('ord').addEventListener('change',e=>{S.ord=e.target.value;mejores()});
+$('busca').addEventListener('input',partidos);
+// Abierta desde el icono del móvil puede llevar horas en memoria: al volver, mira si hay datos nuevos
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||D.prueba)return;try{const r=await fetch('datos.json',{cache:'no-store'});if(r.ok&&(await r.json()).generado!==D.generado)location.reload()}catch{}});
+pinta();
+}</script></body></html>
