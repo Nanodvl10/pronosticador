@@ -19,31 +19,45 @@ import pandas as pd
 
 from . import backtest as bt
 from . import datos, registro, web
+from .ligas import PRINCIPALES
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import NIVELES, candidatas, catalogo, contexto, elegir, fichas, presentar, rachas
+from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, contexto, elegir, fichas, presentar, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 4
+CADUCA_HORAS, VERSION = 20, 6
 MADRID = ZoneInfo("Europe/Madrid")
+
+
+def _roi(v: dict) -> dict:
+    return {"n": int(v["n"]), "roi": round(float(v["roi"]), 4), "err": round(float(v["err"]), 4)}
 
 
 def fiabilidad(f: pd.DataFrame) -> dict:
     """Qué habría pasado con cada nivel del ranking en la prueba a ciegas."""
     out = {"desde": f"{f['Fecha'].min():%Y-%m-%d}", "hasta": f"{f['Fecha'].max():%Y-%m-%d}", "partidos": int(f["i"].nunique()), "niveles": {}}
-    for niv, (a, b) in NIVELES.items():
-        top = elegir(f, pmin=a, pmax=b)
+    for niv in NIVELES:
+        top = elegir(f, niv)
         top = top[top["ok"].notna()]
-        r = top[top["categoria"] == "Resultado"]
         cats = top.groupby("categoria").agg(n=("ok", "size"), dicho=("p", "mean"), real=("ok", "mean"))
+        con = top[top["cuota"].notna() & top["cuota_max"].notna()]
         out["niveles"][niv] = {
             "n": int(len(top)), "dicho": round(float(top["p"].mean()), 4), "real": round(float(top["ok"].mean()), 4),
             "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
                            for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
-            "roi": {k: {"n": int(v["n"]), "roi": round(float(v["roi"]), 4), "err": round(float(v["err"]), 4)}
-                    for k, v in (("casa", bt.rentabilidad(r, "cuota")), ("mejor", bt.rentabilidad(r, "cuota_max"))) if v["n"] > 1}}
+            "roi": {k: _roi(bt.rentabilidad(con, c)) for k, c in (("casa", "cuota"), ("mejor", "cuota_max")) if len(con) > 1}}
+    # Solo ligas grandes: en las otras el histórico trae cuotas de cierre, que no son las que se ven al apostar
+    b = bombazos(f[f["Div"].isin(PRINCIPALES)])
+    b = b[b["ok"].notna() & b["cuota"].notna() & (b["ventaja"] <= BOMBAZO["errata"])].sort_values("Fecha", kind="stable")
+    if len(b) > 1:
+        saldo = (b["ok"] * b["cuota_max"] - 1).cumsum()
+        out["niveles"]["bombazo"] = {
+            "n": int(len(b)), "dicho": round(float(b["p"].mean()), 4), "real": round(float(b["ok"].mean()), 4), "cuota": round(float(b["cuota_max"].mean()), 2),
+            "dias": round(float(b["Fecha"].nunique() / f.loc[f["Div"].isin(PRINCIPALES), "Fecha"].nunique()), 3),
+            "peor": round(float((saldo.cummax().clip(lower=0) - saldo).max()), 1),
+            "roi": {"casa": _roi(bt.rentabilidad(b, "cuota")), "mejor": _roi(bt.rentabilidad(b, "cuota_max"))}}
     return out
 
 
@@ -94,7 +108,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
-    listas = {f"{n}-{o}": elegir(f, por_cat, a, b, o) for n, (a, b) in NIVELES.items() for o in ("ventaja", "prob")}
+    listas = {f"{n}-{o}": elegir(f, n, por_cat, o) for n in NIVELES for o in ("ventaja", "prob")} | {"bombazo": bombazos(f)}
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
     info["mercados"] = catalogo(f)
@@ -103,10 +117,17 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
     return info
 
 
+def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
+    b = bombazos(f)
+    return pd.concat([b[b["ventaja"] <= BOMBAZO["errata"]]] + [elegir(f, n) for n in NIVELES])
+
+
 def imprimir(dia: dict, n=3) -> None:
     print(f"\n=== {dia['fecha']} · {len(dia['partidos'])} partidos ===")
+    for p in dia["bombazo"]:
+        print(f"  BOMBAZO  {p['apuesta']}  [{p['partido']}, {p['liga']}]  {p['cuota']:.2f} en {next(iter(p['casas']))}, tocaría {p['cuota_min']:.2f}")
     for c in CATEGORIAS:
-        ps = [p for p in dia["segura-ventaja"] if p["categoria"] == c][:n]
+        ps = [p for p in dia["quince-ventaja"] if p["categoria"] == c][:n]
         if ps:
             print(f"\n{c}")
         for p in ps:
@@ -131,7 +152,7 @@ def main(argv=None) -> int:
             fb = entrenar(hist)["fiabilidad"]
             for niv, v in fb["niveles"].items():
                 print(f"\n{niv}: {v['n']:,} pronósticos a ciegas, decía {v['dicho']:.1%}, acertó {v['real']:.1%}")
-                for c in v["categorias"]:
+                for c in v.get("categorias", []):
                     print(f"  {c['c']:<27}{c['n']:>6}   decía {c['dicho']:.1%}   acertó {c['real']:.1%}")
             return 0
         if not (a.desde and a.hasta):
@@ -165,7 +186,7 @@ def main(argv=None) -> int:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
         else:
-            r = registro.apuntar(REGISTRO, pd.concat([elegir(f, pmin=a, pmax=b) for a, b in NIVELES.values()]), f"{ahora:%Y-%m-%d %H:%M}")
+            r = registro.apuntar(REGISTRO, a_apuntar(f), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
     for d in info["dias"]:
         imprimir(d)

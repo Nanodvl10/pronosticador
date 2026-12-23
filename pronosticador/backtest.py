@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 
-from .mercados import CATEGORIAS, Motor
+from .mercados import Motor
 from .modelo import Modelo, preparar
 from .ranking import candidatas
 
@@ -64,32 +64,6 @@ def ejecutar(x: pd.DataFrame, l: pd.DataFrame, evaluar_desde: int) -> pd.DataFra
         f["temporada"] = s
         out.append(f)
     return pd.concat(out, ignore_index=True)
-
-
-def calibracion(f: pd.DataFrame, cortes=(.5, .55, .6, .65, .7, .75, .8, .85, .9, 1.)) -> pd.DataFrame:
-    g = f[f["ok"].notna() & (f["p"] >= cortes[0])]
-    b = pd.cut(g["p"], cortes, right=False)
-    return g.groupby(b, observed=True).agg(n=("ok", "size"), dicho=("p", "mean"), real=("ok", "mean")).reset_index(names="tramo")
-
-
-def error_calibracion(f: pd.DataFrame, k=20) -> float:
-    g = f[f["ok"].notna()]
-    q = g.groupby(np.minimum((g["p"] * k).astype(int), k - 1)).agg(n=("ok", "size"), p=("p", "mean"), r=("ok", "mean"))
-    return float((q["n"] * (q["p"] - q["r"]).abs()).sum() / q["n"].sum())
-
-
-def por_categoria(f: pd.DataFrame, top: pd.DataFrame) -> pd.DataFrame:
-    filas = []
-    for c in CATEGORIAS:
-        g = f[(f["categoria"] == c) & (f["cara"] == 1) & f["ok"].notna()]
-        if g.empty:
-            continue
-        base = g.groupby("clave")["ok"].transform("mean")
-        mejora = 1 - ((g["p"] - g["ok"]) ** 2).mean() / ((base - g["ok"]) ** 2).mean()
-        t = top[(top["categoria"] == c) & top["ok"].notna()]
-        filas.append({"categoria": c, "partidos": g["i"].nunique(), "error_cal": error_calibracion(g), "mejora_brier": mejora,
-                      "top_n": len(t), "top_dicho": t["p"].mean(), "top_real": t["ok"].mean()})
-    return pd.DataFrame(filas)
 
 
 def rentabilidad(g: pd.DataFrame, col="cuota") -> dict:

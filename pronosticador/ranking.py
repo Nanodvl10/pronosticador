@@ -10,10 +10,12 @@ import pandas as pd
 from .ligas import LIGAS, nombre, pais
 from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
-PMAX = .80      # cuota justa mínima 1,25: por encima no hay apuesta que merezca la pena
-PMIN = .65      # el ranking solo admite opciones claramente probables
-PTOPE = .92     # las "seguras" llegan hasta aquí: más arriba se pagan a menos de 1,09
-NIVELES = {"segura": (PMAX, PTOPE), "media": (PMIN, PMAX)}
+# Niveles del ranking: probabilidad mínima, máxima y cuota mínima que tiene que pagar
+NIVELES = {"quince": (.58, 2 / 3, 1.50),     # cuota justa de 1,50 a 1,72
+           "segura": (.80, .92, 1.)}         # más arriba del 92 % se pagan a menos de 1,09
+# Bombazo: a 2,00 o más y pagada un 5 % (o más) por encima de lo que toca. Por encima de 6 el error del modelo pesa demasiado
+# y si pagan más de un 25 % de más, casi siempre es una errata: se enseña con aviso, pero no cuenta
+BOMBAZO = {"ventaja": .05, "cuota": (2., 6.), "errata": .25}
 MIN_PARTIDOS = 10
 STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
 _STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
@@ -45,7 +47,8 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
     res = resultados(x) if con_resultado else None
     fiable = (np.minimum(x["exp_h"], x["exp_a"]) >= MIN_PARTIDOS).to_numpy()
     loc, vis, div = x["Local"].to_numpy(), x["Visitante"].to_numpy(), x["Div"].to_numpy()
-    directas = {"1X2:0": ("O1", "M1"), "1X2:1": ("OX", "MX"), "1X2:2": ("O2", "M2")}
+    # mercado: (Bet365, la mejor, Bwin, qué casa da la mejor)
+    directas = {"1X2:0": ("O1", "M1", "W1", "C1"), "1X2:1": ("OX", "MX", "WX", "CX"), "1X2:2": ("O2", "M2", "W2", "C2")}
     filas = []
     for m, p in probs.items():
         raiz = m.categoria.replace(" por equipo", "")
@@ -56,11 +59,13 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
         b = np.array([ligas.get(d, media) for d in div])
         for txt, q, r, cara in caras:
             k = np.flatnonzero(vale & (q >= .02))
-            cu = directas.get(m.clave) or ((("O25", "MO25") if cara else ("U25", "MU25")) if m.clave == "G2.5" else None)
+            cu = directas.get(m.clave) or ((("O25", "MO25", None, "CO25") if cara else ("U25", "MU25", None, "CU25")) if m.clave == "G2.5" else None)
             f = pd.DataFrame({"i": k, "p": q[k], "ok": r[k], "normal": (b if cara else 1 - b)[k]})
             f["categoria"], f["clave"], f["cara"], f["plantilla"] = m.categoria, m.clave, cara, txt
             f["cuota"] = x[cu[0]].to_numpy()[k] if cu else np.nan
             f["cuota_max"] = x[cu[1]].to_numpy()[k] if cu else np.nan
+            f["bwin"] = x[cu[2]].to_numpy()[k] if cu and cu[2] else np.nan
+            f["casa"] = x[cu[3]].to_numpy()[k] if cu else ""
             filas.append(f)
     f = pd.concat(filas, ignore_index=True)
     f["Fecha"], f["Hora"] = x["Fecha"].to_numpy()[f["i"]], x["Hora"].to_numpy()[f["i"]]
@@ -68,20 +73,33 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
     return f
 
 
-def elegir(f: pd.DataFrame, n=5, pmin=PMIN, pmax=PMAX, por="ventaja") -> pd.DataFrame:
+def elegir(f: pd.DataFrame, nivel: str, n=5, por="ventaja") -> pd.DataFrame:
     """Los n mejores partidos por día y categoría, con una sola línea por partido.
 
     por="ventaja": opciones probables que además se salen de lo normal en esa liga. Así no gana
     siempre la apuesta obvia ("menos de 6,5 tarjetas" en cualquier partido).
     por="prob": simplemente las más probables.
     """
-    g = f[(f["p"] >= pmin) & (f["p"] <= pmax)].copy()
+    pmin, pmax, paga = NIVELES[nivel]
+    g = f[(f["p"] >= pmin) & (f["p"] <= pmax) & ~(f["cuota_max"] < paga)].copy()
+    g["nivel"] = nivel
     g["ventaja"] = g["p"] - g["normal"]
     clave = ["ventaja", "p"] if por == "ventaja" else ["p", "ventaja"]
     g = g.sort_values(clave + ["i"], ascending=[False, False, True], kind="stable")
     g = g.drop_duplicates(["Fecha", "categoria", "i"])
     g = g.groupby(["Fecha", "categoria"], sort=False).head(n).copy()
     g["puesto"] = g.groupby(["Fecha", "categoria"], sort=False).cumcount() + 1
+    return g
+
+
+def bombazos(f: pd.DataFrame, n=12) -> pd.DataFrame:
+    """Apuestas mal pagadas a nuestro favor: la mejor cuota supera con claridad a la que correspondería."""
+    a, b = BOMBAZO["cuota"]
+    g = f[f["cuota_max"].between(a, b)].copy()
+    g["ventaja"] = g["cuota_max"] * g["p"] - 1
+    g = g[g["ventaja"] >= BOMBAZO["ventaja"]].sort_values(["ventaja", "i"], ascending=[False, True], kind="stable")
+    g = g.drop_duplicates("i").groupby("Fecha", sort=False).head(n).copy()     # una por partido: no son independientes
+    g["nivel"] = "bombazo"
     return g
 
 
@@ -165,6 +183,7 @@ def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
              "categoria": r.categoria, "k": r.clave, "s": int(r.cara), "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.p)}
         if r.cuota_max == r.cuota_max:
             d["cuota"] = round(float(r.cuota_max), 2)
+            d["casas"] = {k: round(float(v), 2) for k, v in ((r.casa or "otra casa", r.cuota_max), ("Bet365", r.cuota), ("Bwin", r.bwin)) if v == v}
         if racha and (v := racha.get((r.i, r.clave, r.cara))) and min(v[1], v[3]) >= 5:
             d["racha"] = v
         if r.ok == r.ok:

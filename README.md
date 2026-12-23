@@ -33,7 +33,7 @@ La National League inglesa no tiene córners ni tiros.
 2. `ratings.py` da a cada equipo un ataque y una defensa en siete estadísticas, y los corrige tras cada partido.
 3. `modelo.py` combina eso con las cuotas y estima la media de cada equipo. Junta dos modelos: árboles (30 %) y regresión de Poisson (70 %).
 4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
-5. `ranking.py` elige en dos niveles: "Seguras" (80-92 %) y "Equilibradas" (65-80 %), ordenadas por cuánto se salen de lo normal en su liga.
+5. `ranking.py` elige en tres niveles: "Desde 1,50" (58-67 %), "Bombazos" (cuota de 2 a 6 que paga al menos un 5 % más de lo que toca) y "Muy seguras" (80-92 %). El primero y el último van ordenados por cuánto se salen de lo normal en su liga.
 6. `registro.py` apunta antes del partido los 5 primeros por día, categoría y nivel, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
 
 ### Cómo aprende

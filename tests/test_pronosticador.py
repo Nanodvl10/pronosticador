@@ -8,7 +8,7 @@ from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
 from pronosticador.mercados import Motor, _nb, matriz_goles
 from pronosticador.modelo import Lineal, Modelo, preparar
-from pronosticador.ranking import NIVELES, candidatas, catalogo, cuota_minima, elegir, fichas, forma, hora_espanola, rachas
+from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, cuota_minima, elegir, fichas, forma, hora_espanola, rachas
 
 
 @pytest.fixture(scope="module")
@@ -99,10 +99,11 @@ def test_liga_sin_corners_no_da_corners(motor, liga):
 def test_ranking(motor, liga):
     _, mt, x, l = motor
     for por in ("ventaja", "prob"):
-        t = elegir(candidatas(x, l, mt, liga), 5, por=por)
-        assert t["p"].between(.65, .80).all()
-        assert t.groupby(["Fecha", "categoria"]).size().max() <= 5
-        assert not t.duplicated(["Fecha", "categoria", "i"]).any()
+        for niv, (a, b, paga) in NIVELES.items():
+            t = elegir(candidatas(x, l, mt, liga), niv, por=por)
+            assert len(t) and t["p"].between(a, b).all() and not (t["cuota_max"] < paga).any()
+            assert t.groupby(["Fecha", "categoria"]).size().max() <= 5
+            assert not t.duplicated(["Fecha", "categoria", "i"]).any()
 
 
 def test_cuota_minima_nunca_pierde():
@@ -130,16 +131,20 @@ def test_registro(tmp_path, motor, liga):
     mod, mt, *_ = motor
     corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
     prox = liga[liga["Fecha"] == corte]
-    t = elegir(predecir(liga[liga["Fecha"] < corte], prox, {"modelo": mod, "motor": mt})[0])
+    t = app.a_apuntar(predecir(liga[liga["Fecha"] < corte], prox, {"modelo": mod, "motor": mt})[0])
     registro.apuntar(ruta, t, "ahora")
     n = len(registro.apuntar(ruta, t.assign(p=.99), "luego"))
     r = registro.leer(ruta)
-    assert n == len(r) and r["prob"].max() < .9 and registro.resumen(r)["n"] == 0
+    assert n == len(r) and r["prob"].max() < .95 and registro.resumen(r)["n"] == 0
     r = registro.liquidar(ruta, liga)
     assert r["acierto"].isin([0, 1]).all()
-    uno = r[(r["clave"] == "1X2:0")].iloc[0]
-    q = prox[(prox["Local"] == uno["local"]) & (prox["Div"] == uno["div"])].iloc[0]
-    assert uno["acierto"] == float(q["GH"] > q["GA"])
+    n = 0
+    for uno in r[r["clave"].isin(["1X2:0", "DO:0", "G2.5"])].itertuples():
+        q = prox[(prox["Local"] == uno.local) & (prox["Div"] == uno.div)].iloc[0]
+        real = {"1X2:0": q["GH"] > q["GA"], "DO:0": q["GH"] <= q["GA"], "G2.5": (q["GH"] + q["GA"] > 2.5) == bool(uno.cara)}[uno.clave]
+        assert uno.acierto == float(real)
+        n += 1
+    assert n
 
 
 def test_formato_football_data():
@@ -183,7 +188,7 @@ def test_fichas(motor, liga):
 
 
 def test_vigilancia_por_categoria():
-    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0,
+    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0, "nivel": "quince",
                       "categoria": ["Córners"] * 100 + ["Goles"] * 100, "acierto": [1.] * 50 + [0.] * 50 + [1.] * 70 + [0.] * 30})
     obs = {c["c"]: c["observar"] for c in registro.resumen(r)["categorias"]}
     assert obs == {"Córners": True, "Goles": False}
@@ -209,10 +214,9 @@ def test_historial_cupo_y_anulados(tmp_path, motor, liga):
     mod, mt, *_ = motor
     corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
     f = predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]
-    todos = lambda g: pd.concat([elegir(g, pmin=a, pmax=b) for a, b in NIVELES.values()])
-    a = registro.apuntar(ruta, todos(f), "1")
-    b = registro.apuntar(ruta, todos(f.assign(p=lambda d: 1 - (1 - d["p"]) * .93)), "2")
-    assert b.groupby(["fecha", "categoria", registro.nivel(b["prob"])]).size().max() <= 5
+    a = registro.apuntar(ruta, app.a_apuntar(f), "1")
+    b = registro.apuntar(ruta, app.a_apuntar(f.assign(p=lambda d: 1 - (1 - d["p"]) * .93)), "2")
+    assert b[b["nivel"] != "bombazo"].groupby(["fecha", "categoria", "nivel"]).size().max() <= 5
     assert a[registro.ID + ["prob"]].values.tolist() == b[registro.ID + ["prob"]].iloc[:len(a)].values.tolist()
     sin = liga[(liga["Fecha"] < corte)]
     r = registro.liquidar(ruta, sin)
@@ -225,14 +229,15 @@ def test_historial_cupo_y_anulados(tmp_path, motor, liga):
 def test_partido_movido_un_dia(tmp_path, motor, liga):
     mod, mt, *_ = motor
     corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
-    registro.apuntar(ruta, elegir(predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]), "1")
+    registro.apuntar(ruta, app.a_apuntar(predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]), "1")
     movido = liga.assign(Fecha=liga["Fecha"].where(liga["Fecha"] < corte, corte + pd.Timedelta(days=1)))
     assert registro.liquidar(ruta, movido)["acierto"].notna().all()
 
 
 def test_historial_antiguo_sin_columna_anulado(tmp_path):
     (tmp_path / "r.csv").write_text("fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acierto\n2026-12-23,SC1,Ayr,Morton,Goles,G2.5,1,x,0.7,,a,\n")
-    assert registro.leer(tmp_path / "r.csv")["anulado"].tolist() == [0]
+    r = registro.leer(tmp_path / "r.csv")
+    assert r["anulado"].tolist() == [0] and r["nivel"].tolist() == ["media"]
 
 
 def test_rachas_y_forma():
@@ -290,3 +295,23 @@ def test_lineal_aguanta_huecos():
     assert np.corrcoef(m.predict(X), y)[0, 1] > .95
     raro = np.array([[50., np.nan, np.nan, 1e9]])
     assert .3 <= m.predict(raro)[0] <= 3
+
+
+def test_bombazos(tmp_path):
+    """Solo entra lo que paga un 5 % de más, a 2,00 o más, y uno por partido. El saldo sale de la cuota apuntada."""
+    dia = pd.Timestamp("2026-12-26")
+    f = pd.DataFrame({"i": [0, 0, 1, 2, 3], "Fecha": dia, "Hora": "15:00", "Div": "E0", "Local": list("AABCD"), "Visitante": list("EEFGH"), "categoria": "Resultado",
+                      "clave": ["1X2:0", "1X2:1", "1X2:0", "1X2:0", "1X2:2"], "cara": 1, "plantilla": "Gana {L}", "p": [.50, .30, .40, .70, .20], "normal": .45, "ok": np.nan,
+                      "cuota": 2.0, "cuota_max": [2.30, 3.60, 2.55, 1.90, 9.0], "bwin": np.nan, "casa": "Bwin"})
+    b = bombazos(f)
+    assert list(b["i"]) == [0] and b["cuota_max"].iloc[0] == 2.30 and BOMBAZO["ventaja"] == .05
+    r = registro.apuntar(tmp_path / "r.csv", b, "x")
+    r["acierto"] = 1.
+    assert registro.resumen(r)["niveles"]["bombazo"] == {"n": 1, "aciertos": 1, "dicho": .5, "saldo": 1.3}
+
+
+def test_mejor_casa():
+    raw = pd.DataFrame({"Div": ["E0", "E0"], "Date": ["26/12/2026"] * 2, "HomeTeam": ["A", "B"], "AwayTeam": ["C", "D"], "B365H": [2.0, 2.1], "BWH": [2.2, 2.0], "MaxH": [2.2, 2.5]})
+    d = datos.normalizar_fd(raw, casas=True)
+    assert d["C1"].tolist() == ["Bwin", ""] and d["W1"].tolist() == [2.2, 2.0]
+    assert datos.normalizar_fd(raw)["C1"].tolist() == ["", ""]

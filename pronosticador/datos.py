@@ -23,8 +23,13 @@ BASE = "https://football-data.co.uk"  # sin www: la otra solo redirige aquí
 STATS = ["GH", "GA", "H1H", "H1A", "SH", "SA", "TH", "TA", "CH", "CA", "FH", "FA", "YH", "YA", "RH", "RA"]
 CUOTAS = ["O1", "OX", "O2", "M1", "MX", "M2", "O25", "U25", "MO25", "MU25", "AHL", "AHH", "AHA", "MAHH", "MAHA",
           # medias de todas las casas: lo que piensa el mercado en conjunto
-          "P1", "PX", "P2", "PO25", "PU25", "PAHH", "PAHA"]
-COLUMNAS = ["Div", "Fecha", "Hora", "Local", "Visitante", "Arbitro"] + STATS + CUOTAS
+          "P1", "PX", "P2", "PO25", "PU25", "PAHH", "PAHA",
+          "W1", "WX", "W2"]        # Bwin: con Bet365 (O*), las dos que se enseñan siempre
+# Qué casa da la mejor cuota de cada opción. Solo se rellena en los próximos partidos.
+MEJOR_CASA = {"C1": "H", "CX": "D", "C2": "A", "CO25": ">2.5", "CU25": "<2.5"}
+CASAS = {"B365": "Bet365", "BW": "Bwin", "BFD": "Betfred", "BV": "BetVictor", "PP": "Paddy Power", "SKB": "Sky Bet",
+         "LB": "Ladbrokes", "CL": "Coral", "WH": "William Hill", "PS": "Pinnacle", "P": "Pinnacle", "VC": "BetVictor", "1XB": "1xBet", "BFE": "Betfair Exchange"}
+COLUMNAS = ["Div", "Fecha", "Hora", "Local", "Visitante", "Arbitro"] + STATS + CUOTAS + list(MEJOR_CASA)
 
 _STATS_FD = dict(zip(["FTHG", "FTAG", "HTHG", "HTAG", "HS", "AS", "HST", "AST", "HC", "AC",
                       "HF", "AF", "HY", "AY", "HR", "AR"], STATS))
@@ -38,6 +43,7 @@ _CUOTAS_FD = {
     "MAHH": ["MaxAHH", "BbMxAHH"], "MAHA": ["MaxAHA", "BbMxAHA"],
     "P1": ["AvgH", "BbAvH"], "PX": ["AvgD", "BbAvD"], "P2": ["AvgA", "BbAvA"],
     "PO25": ["Avg>2.5", "BbAv>2.5"], "PU25": ["Avg<2.5", "BbAv<2.5"], "PAHH": ["AvgAHH", "BbAvAHH"], "PAHA": ["AvgAHA", "BbAvAHA"],
+    "W1": ["BWH"], "WX": ["BWD"], "W2": ["BWA"],
 }
 _CUOTAS_EXTRA = {  # las ligas extra solo publican cuotas de cierre
     "O1": ["B365CH", "AvgCH", "AvgH"], "OX": ["B365CD", "AvgCD", "AvgD"], "O2": ["B365CA", "AvgCA", "AvgA"],
@@ -51,6 +57,17 @@ def _primera(df: pd.DataFrame, nombres: list[str]) -> pd.Series:
     for n in nombres:
         if n in df:
             out = out.fillna(pd.to_numeric(df[n], errors="coerce"))
+    return out
+
+
+def _mejor_casa(raw: pd.DataFrame, sufijo: str) -> pd.Series:
+    """Nombre de la casa cuya cuota coincide con la máxima publicada ("" si no es ninguna conocida)."""
+    tope = _primera(raw, ["Max" + sufijo])
+    out = pd.Series("", index=raw.index, dtype=object)
+    for pre, nombre in CASAS.items():
+        if pre + sufijo in raw:
+            igual = (pd.to_numeric(raw[pre + sufijo], errors="coerce") - tope).abs() < .005
+            out = out.mask(igual & (out == ""), nombre)
     return out
 
 
@@ -86,6 +103,8 @@ def limpiar(df: pd.DataFrame) -> pd.DataFrame:
     for cs, tope in ((["O1", "OX", "O2"], 1.30), (["P1", "PX", "P2"], 1.30), (["O25", "U25"], 1.25), (["PO25", "PU25"], 1.25), (["PAHH", "PAHA"], 1.20)):
         df.loc[~(1 / df[cs]).sum(axis=1, skipna=False).between(0.98, tope), cs] = np.nan
     df["Arbitro"] = df["Arbitro"].map(nombre_arbitro)
+    for c in MEJOR_CASA:
+        df[c] = df[c].fillna("").astype(str)
     df["Hora"] = df["Hora"].fillna("").astype(str).str.slice(0, 5)
     df = df.drop_duplicates(["Div", "Fecha", "Local", "Visitante"], keep="last")
     return df.sort_values(["Fecha", "Div", "Local"], kind="stable").reset_index(drop=True)
@@ -107,7 +126,7 @@ def cargar_historico(ruta: str | Path) -> pd.DataFrame:
 
 
 # --------------------------------------------------------- football-data.co.uk
-def normalizar_fd(raw: pd.DataFrame, div: str | None = None) -> pd.DataFrame:
+def normalizar_fd(raw: pd.DataFrame, div: str | None = None, casas=False) -> pd.DataFrame:
     """Convierte un CSV de football-data.co.uk (principal, extra o próximos) al formato común."""
     raw = raw.rename(columns=lambda c: str(c).replace("\ufeff", "").replace("ï»¿", "").strip())
     raw = raw.rename(columns={"Home": "HomeTeam", "Away": "AwayTeam", "HG": "FTHG", "AG": "FTAG"})
@@ -123,6 +142,8 @@ def normalizar_fd(raw: pd.DataFrame, div: str | None = None) -> pd.DataFrame:
     for k in CUOTAS:
         fuentes = _CUOTAS_EXTRA.get(k, []) if extra else _CUOTAS_FD[k]
         out[k] = _primera(raw, fuentes)
+    for k, suf in MEJOR_CASA.items():
+        out[k] = _mejor_casa(raw, suf) if casas else ""
     return limpiar(out)
 
 
@@ -198,7 +219,7 @@ def proximos(carpeta: str | Path) -> pd.DataFrame:
     carpeta, trozos = Path(carpeta), []
     f = _bajar(f"{BASE}/fixtures.csv", carpeta / "fixtures.csv", 1)
     if f:
-        trozos.append(normalizar_fd(_leer_csv(f.read_bytes())))
+        trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), casas=True))
     f = _bajar(f"{BASE}/new_league_fixtures.csv", carpeta / "fixtures_extra.csv", 1)
     if f:
         raw = _leer_csv(f.read_bytes())
@@ -209,7 +230,7 @@ def proximos(carpeta: str | Path) -> pd.DataFrame:
         if "Country" in raw:
             for p, g in raw.groupby(raw["Country"].astype(str).str.strip()):
                 if p in paises:
-                    trozos.append(normalizar_fd(g.reset_index(drop=True), paises[p]))
+                    trozos.append(normalizar_fd(g.reset_index(drop=True), paises[p], casas=True))
     if not trozos:
         log.warning("No se han podido descargar los próximos partidos")
         return limpiar(pd.DataFrame(columns=COLUMNAS))
