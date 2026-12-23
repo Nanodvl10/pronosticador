@@ -7,12 +7,15 @@ import re
 import numpy as np
 import pandas as pd
 
-from .ligas import LIGAS, nombre
-from .mercados import CATEGORIAS, Motor, acierto, goles_finales, matriz_goles, resultados
+from .ligas import LIGAS, nombre, pais
+from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
 PMAX = .80      # cuota justa mínima 1,25: por encima no hay apuesta que merezca la pena
 PMIN = .65      # el ranking solo admite opciones claramente probables
+PTOPE = .92     # las "seguras" llegan hasta aquí: más arriba se pagan a menos de 1,09
+NIVELES = {"segura": (PMAX, PTOPE), "media": (PMIN, PMAX)}
 MIN_PARTIDOS = 10
+STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
 _STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
 
 
@@ -82,6 +85,64 @@ def elegir(f: pd.DataFrame, n=5, pmin=PMIN, pmax=PMAX, por="ventaja") -> pd.Data
     return g
 
 
+def rachas(t: pd.DataFrame, hist: pd.DataFrame, n=10) -> dict:
+    """Cuántas veces se cumplió cada apuesta en los últimos n partidos de cada equipo.
+
+    Los partidos del local se giran para verlo siempre como local, y los del visitante como visitante:
+    así "{L} más de 4,5 córners" mira los córners de ese equipo jugase donde jugase.
+    """
+    equipos = {(r.Div, r.Local, 0) for r in t.itertuples()} | {(r.Div, r.Visitante, 1) for r in t.itertuples()}
+    rec = hist[hist["Fecha"] > hist["Fecha"].max() - pd.Timedelta(days=500)]
+    rec = rec.assign(_p=rec["Div"].map(pais))
+    pares = STATS_BASE
+    por = {}
+    for lado in ("Local", "Visitante"):
+        for k, g in rec.groupby(["_p", lado]):
+            por.setdefault(k, {})[lado] = g
+    trozos, quien = [], []
+    for div, eq, fuera in sorted(equipos):
+        g = por.get((pais(div), eq), {})
+        casa, visita = g.get("Local"), g.get("Visitante")
+        partes = []
+        for df, es_visita in ((casa, 0), (visita, 1)):
+            if df is None:
+                continue
+            if es_visita != fuera:
+                df = df.rename(columns={**{c + "H": c + "A" for c in pares}, **{c + "A": c + "H" for c in pares}})
+            partes.append(df)
+        if partes:
+            u = pd.concat(partes).sort_values("Fecha", kind="stable").tail(n)
+            trozos.append(u)
+            quien += [(div, eq, fuera)] * len(u)
+    if not trozos:
+        return {}
+    todo = pd.concat(trozos, ignore_index=True)
+    res, idx = resultados(todo), {}
+    for i, q in enumerate(quien):
+        idx.setdefault(q, []).append(i)
+    out, cache = {}, {}
+    for r in t.itertuples():
+        y = cache.setdefault(r.clave, acierto(Mercado(r.clave, "", ""), *res))
+        v = []
+        for q in ((r.Div, r.Local, 0), (r.Div, r.Visitante, 1)):
+            z = y[idx.get(q, [])]
+            z = z[~np.isnan(z)]
+            v += [int(z.sum() if r.cara else len(z) - z.sum()), len(z)]
+        out[(r.i, r.clave, r.cara)] = v
+    return out
+
+
+def forma(x: pd.DataFrame, hist: pd.DataFrame, n=5) -> dict:
+    """Últimos n resultados de cada equipo, del más antiguo al más reciente: G, E o P."""
+    rec = hist[hist["Fecha"] > hist["Fecha"].max() - pd.Timedelta(days=300)]
+    p = rec["Div"].map(pais)
+    d = (rec["GH"] - rec["GA"]).to_numpy()
+    largo = pd.concat([pd.DataFrame({"k": list(zip(p, rec[c])), "f": rec["Fecha"], "r": np.select([s * d > 0, d == 0], ["G", "E"], "P")})
+                       for c, s in (("Local", 1), ("Visitante", -1))]).sort_values("f", kind="stable")
+    f = largo.groupby("k")["r"].apply(lambda v: "".join(v.tail(n))).to_dict()
+    return {i: [f.get((pais(a), b), ""), f.get((pais(a), c), "")] for i, (a, b, c) in enumerate(zip(x["Div"], x["Local"], x["Visitante"]))}
+
+
 def cuota_minima(p: float) -> float:
     """Por debajo de esta cuota la apuesta pierde dinero aunque el pronóstico sea exacto."""
     return math.ceil(100 / p) / 100
@@ -96,14 +157,16 @@ def hora_espanola(h: str) -> str:
     return f"{a + 1:02d}:{b:02d}" if a < 23 else f"00:{b:02d} (madrugada siguiente)"
 
 
-def presentar(f: pd.DataFrame) -> list[dict]:
+def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
     out = []
     for r in f.itertuples():
         txt = r.plantilla.replace("{L}", r.Local).replace("{V}", r.Visitante)
         d = {"fecha": f"{r.Fecha:%Y-%m-%d}", "hora": hora_espanola(r.Hora), "liga": nombre(r.Div), "partido": f"{r.Local} - {r.Visitante}",
-             "categoria": r.categoria, "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.p)}
+             "categoria": r.categoria, "k": r.clave, "s": int(r.cara), "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.p)}
         if r.cuota_max == r.cuota_max:
             d["cuota"] = round(float(r.cuota_max), 2)
+        if racha and (v := racha.get((r.i, r.clave, r.cara))) and min(v[1], v[3]) >= 5:
+            d["racha"] = v
         if r.ok == r.ok:
             d["acierto"] = int(r.ok)
         out.append(d)
@@ -115,11 +178,12 @@ def contexto(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFrame)
     cob = cobertura(hist)
     gh, ga = goles_finales(x, l)
     M = matriz_goles(gh, ga, motor.rho)
+    fo = forma(x, hist)
     out = {}
     for i, d in enumerate(x["Div"]):
         top = np.argsort(M[i], axis=None)[::-1][:3]
         r = {"g": [round(float(gh[i]), 1), round(float(ga[i]), 1)],
-             "m": [[int(a), int(b), round(float(M[i, a, b]), 3)] for a, b in zip(*np.unravel_index(top, M[i].shape))]}
+             "f": fo[i], "m": [[int(a), int(b), round(float(M[i, a, b]), 3)] for a, b in zip(*np.unravel_index(top, M[i].shape))]}
         for z, c in (("C", "Córners"), ("K", "Tarjetas"), ("T", "Tiros a puerta")):
             if cob[c].get(d, False):
                 r[z] = [round(float(l[f"L{z}{q}"].iloc[i]), 1) for q in "ha"]
@@ -148,14 +212,14 @@ def fichas(f: pd.DataFrame, mercados: list[dict], ctx: dict | None = None) -> li
     p = si.fillna(1 - no)
     inf = f.drop_duplicates("i").set_index("i")
     cu = {k: f[f["clave"] == f"1X2:{n}"].set_index("i")["cuota_max"] for n, k in enumerate("1X2")}
-    for i, fila in p.iterrows():
+    n = {d: j for j, d in enumerate(LIGAS)}
+    for i, fila in sorted(p.iterrows(), key=lambda t: (n[inf.at[t[0], "Div"]], inf.at[t[0], "Hora"], inf.at[t[0], "Local"])):
         r = inf.loc[i]
         c = [cu[k].get(i, float("nan")) for k in "1X2"]
         out.append({"div": r["Div"], "liga": nombre(r["Div"]), "hora": hora_espanola(r["Hora"]), "l": r["Local"], "v": r["Visitante"],
                     "q": [None if v != v else round(float(v), 2) for v in c],
                     "p": [None if v != v else round(float(v), 3) for v in fila], "e": (ctx or {}).get(i, {})})
-    n = {d: j for j, d in enumerate(LIGAS)}
-    return sorted(out, key=lambda m: (n[m["div"]], m["hora"], m["l"]))
+    return out
 
 
 def orden(cat: str) -> int:

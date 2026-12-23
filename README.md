@@ -31,10 +31,10 @@ La National League inglesa no tiene córners ni tiros.
 
 1. `datos.py` baja y limpia. Una errata se convierte en hueco, nunca en un valor inventado.
 2. `ratings.py` da a cada equipo un ataque y una defensa en siete estadísticas, y los corrige tras cada partido.
-3. `modelo.py` combina eso con las cuotas (árboles de Poisson) y estima la media de cada equipo.
+3. `modelo.py` combina eso con las cuotas y estima la media de cada equipo. Junta dos modelos: árboles (30 %) y regresión de Poisson (70 %).
 4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
-5. `ranking.py` elige. Solo entran opciones del 65 al 80 %, ordenadas por cuánto se salen de lo normal en su liga.
-6. `registro.py` apunta cada pronóstico antes del partido y lo liquida después, en `datos/registro.csv`.
+5. `ranking.py` elige en dos niveles: "Seguras" (80-92 %) y "Equilibradas" (65-80 %), ordenadas por cuánto se salen de lo normal en su liga.
+6. `registro.py` apunta antes del partido los 5 primeros por día, categoría y nivel, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
 
 ### Cómo aprende
 
@@ -58,5 +58,7 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 |---|---|---|---|
 | Severidad del árbitro (Inglaterra y Escocia) | Tarjetas | 1,15 % (z = 11) | Dentro |
 | Media de casas en vez de una sola | Resultado | 0,025 % (z = 2,8) | Dentro |
+| Combinar dos modelos distintos | 1ª parte, córners, tarjetas y tiros | 0,08-0,21 % (z de 6 a 15) | Dentro |
+| Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |

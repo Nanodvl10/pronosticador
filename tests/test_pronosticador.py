@@ -3,11 +3,12 @@ import pandas as pd
 import pytest
 
 from pronosticador import datos, ratings, registro
+from pronosticador import __main__ as app
 from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
 from pronosticador.mercados import Motor, _nb, matriz_goles
-from pronosticador.modelo import Modelo, preparar
-from pronosticador.ranking import candidatas, catalogo, cuota_minima, elegir, fichas, hora_espanola
+from pronosticador.modelo import Lineal, Modelo, preparar
+from pronosticador.ranking import NIVELES, candidatas, catalogo, cuota_minima, elegir, fichas, forma, hora_espanola, rachas
 
 
 @pytest.fixture(scope="module")
@@ -182,7 +183,7 @@ def test_fichas(motor, liga):
 
 
 def test_vigilancia_por_categoria():
-    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72,
+    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0,
                       "categoria": ["Córners"] * 100 + ["Goles"] * 100, "acierto": [1.] * 50 + [0.] * 50 + [1.] * 70 + [0.] * 30})
     obs = {c["c"]: c["observar"] for c in registro.resumen(r)["categorias"]}
     assert obs == {"Córners": True, "Goles": False}
@@ -201,3 +202,91 @@ def test_arbitros():
     otro = d.copy()
     otro.loc[200, "YH"] = 9
     np.testing.assert_allclose(ratings.severidad(otro, ratings.calcular(otro))["arb"][:201], s["arb"][:201])
+
+
+def test_historial_cupo_y_anulados(tmp_path, motor, liga):
+    """Aunque el ranking cambie, solo cuentan los 5 primeros; y un partido que no llega a jugarse se anula."""
+    mod, mt, *_ = motor
+    corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
+    f = predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]
+    todos = lambda g: pd.concat([elegir(g, pmin=a, pmax=b) for a, b in NIVELES.values()])
+    a = registro.apuntar(ruta, todos(f), "1")
+    b = registro.apuntar(ruta, todos(f.assign(p=lambda d: 1 - (1 - d["p"]) * .93)), "2")
+    assert b.groupby(["fecha", "categoria", registro.nivel(b["prob"])]).size().max() <= 5
+    assert a[registro.ID + ["prob"]].values.tolist() == b[registro.ID + ["prob"]].iloc[:len(a)].values.tolist()
+    sin = liga[(liga["Fecha"] < corte)]
+    r = registro.liquidar(ruta, sin)
+    assert r["acierto"].isna().all() and (r["anulado"] == 0).all()                      # aún es pronto
+    luego = pd.concat([sin, liga[liga["Fecha"] < corte].tail(1).assign(Fecha=corte + pd.Timedelta(days=30))])
+    r = registro.liquidar(ruta, luego)
+    assert (r["anulado"] == 1).all() and registro.resumen(r) == {"n": 0, "pendientes": 0, "espera": []}
+
+
+def test_partido_movido_un_dia(tmp_path, motor, liga):
+    mod, mt, *_ = motor
+    corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
+    registro.apuntar(ruta, elegir(predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]), "1")
+    movido = liga.assign(Fecha=liga["Fecha"].where(liga["Fecha"] < corte, corte + pd.Timedelta(days=1)))
+    assert registro.liquidar(ruta, movido)["acierto"].notna().all()
+
+
+def test_historial_antiguo_sin_columna_anulado(tmp_path):
+    (tmp_path / "r.csv").write_text("fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acierto\n2026-12-23,SC1,Ayr,Morton,Goles,G2.5,1,x,0.7,,a,\n")
+    assert registro.leer(tmp_path / "r.csv")["anulado"].tolist() == [0]
+
+
+def test_rachas_y_forma():
+    """Ayr: 3 victorias (una fuera) y 1 derrota. Se cuentan igual jugase donde jugase."""
+    d = datos.limpiar(pd.DataFrame({"Div": "SC1", "Fecha": pd.to_datetime(["2026-12-01", "2026-12-05", "2026-12-09", "2026-12-12"]), "Local": ["Ayr", "X", "Ayr", "Ayr"],
+                                    "Visitante": ["X", "Ayr", "Morton", "Morton"], "GH": [2, 0, 0, 3], "GA": [0, 1, 1, 0], "CH": [8, 2, 3, 9], "CA": [1, 7, 6, 2]}))
+    t = pd.DataFrame({"i": 0, "Div": "SC1", "Local": "Ayr", "Visitante": "Morton", "clave": ["1X2:0", "Ch4.5", "G2.5"], "cara": [1, 1, 0]})
+    r = rachas(t, d)
+    assert r[(0, "1X2:0", 1)] == [3, 4, 1, 2] and r[(0, "Ch4.5", 1)] == [3, 4, 1, 2] and r[(0, "G2.5", 0)] == [3, 4, 1, 2]
+    assert forma(t.head(1), d) == {0: ["GGPG", "GP"]}
+
+
+def test_reentrena_si_hay_resultados_nuevos(monkeypatch, tmp_path, liga):
+    import joblib
+    monkeypatch.setattr(app, "MODELO", tmp_path / "m.joblib")
+    monkeypatch.setattr(app, "entrenar", lambda h: "nuevo")
+    joblib.dump({"version": app.VERSION, "fecha": app.datetime.now(app.MADRID), "partidos": len(liga)}, tmp_path / "m.joblib")
+    assert app.modelo_vigente(liga) != "nuevo"
+    assert app.modelo_vigente(liga.iloc[:-1]) == "nuevo"
+    (tmp_path / "m.joblib").write_bytes(b"roto")
+    assert app.modelo_vigente(liga) == "nuevo"
+
+
+def test_web_caida(monkeypatch, tmp_path):
+    """Sin conexión y sin copia no hay partidos, pero nada revienta; con copia, se usa."""
+    import requests
+    monkeypatch.setattr(datos.time, "sleep", lambda s: None)
+    monkeypatch.setattr(datos.requests, "get", lambda *a, **k: (_ for _ in ()).throw(requests.ConnectionError()))
+    v = datos.sin_empezar(datos.proximos(tmp_path), pd.Timestamp("2026-12-23", tz="Europe/Madrid"))
+    assert v.empty
+    (tmp_path / "fixtures.csv").write_text("Div,Date,Time,HomeTeam,AwayTeam\n")          # publicado pero vacío
+    assert datos.proximos(tmp_path).empty
+    (tmp_path / "fixtures.csv").write_text("Div,Date,Time,HomeTeam,AwayTeam\nSP1,24/12/2026,20:00,Betis,Celta\n")
+    import os
+    os.utime(tmp_path / "fixtures.csv", (0, 0))
+    assert len(datos.proximos(tmp_path)) == 1
+
+
+def test_temporada_cerrada_a_medias(tmp_path):
+    import os
+    f = tmp_path / "SP1.csv"
+    f.write_text("x")
+    os.utime(f, (datos.datetime(2025, 5, 1).timestamp(),) * 2)
+    assert datos._caduca_cerrada(f, 2024) == 24                 # la copia es de mayo: faltan jornadas
+    os.utime(f, (datos.datetime(2025, 8, 1).timestamp(),) * 2)
+    assert datos._caduca_cerrada(f, 2024) is None
+
+
+def test_lineal_aguanta_huecos():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(3000, 4))
+    y = np.exp(.3 * X[:, 0])
+    X[:, 3], X[::7, 2] = np.nan, np.nan
+    m = Lineal().fit(X, y, np.ones(3000))
+    assert np.corrcoef(m.predict(X), y)[0, 1] > .95
+    raro = np.array([[50., np.nan, np.nan, 1e9]])
+    assert .3 <= m.predict(raro)[0] <= 3

@@ -1,7 +1,8 @@
-numpy>=2.0,<3
-pandas>=2.2,<4
-scipy>=1.13,<2
-scikit-learn>=1.5,<1.14
-requests>=2.31,<3
-joblib>=1.4,<2
+# Versiones exactas con las que se ha probado: así una actualización ajena no rompe la app
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+requests==2.34.2
+joblib==1.6.0
 tzdata

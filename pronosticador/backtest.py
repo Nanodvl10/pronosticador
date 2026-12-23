@@ -15,7 +15,7 @@ from .ranking import candidatas
 
 log = logging.getLogger(__name__)
 DESDE = 2005
-VERSION = 3
+VERSION = 4
 
 
 def temporada(f: pd.Series) -> pd.Series:

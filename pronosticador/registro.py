@@ -7,25 +7,41 @@ import numpy as np
 import pandas as pd
 
 from .mercados import Mercado, acierto, resultados
+from .ranking import PMAX
 
-COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto"]
+COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara"]
+ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
 
 def leer(ruta: Path) -> pd.DataFrame:
-    return pd.read_csv(ruta) if Path(ruta).exists() else pd.DataFrame(columns=COLS)
+    r = pd.read_csv(ruta) if Path(ruta).exists() else pd.DataFrame(columns=COLS)
+    if "anulado" not in r:
+        r["anulado"] = 0
+    r["anulado"] = r["anulado"].fillna(0).astype(int)
+    return r
 
 
-def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str) -> pd.DataFrame:
-    """Añade pronósticos nuevos. Si ya estaba apuntado, se respeta la probabilidad original."""
+def nivel(p: pd.Series) -> np.ndarray:
+    return np.where(p >= PMAX, "segura", "media")
+
+
+def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=5) -> pd.DataFrame:
+    """Añade pronósticos nuevos. Si ya estaba apuntado, se respeta la probabilidad original.
+
+    El cupo es por día, categoría y nivel: aunque el ranking cambie entre una actualización y otra,
+    cuentan los primeros. Así el historial no se llena de cambios de opinión."""
     n = pd.DataFrame({
         "fecha": picks["Fecha"].dt.strftime("%Y-%m-%d"), "div": picks["Div"], "local": picks["Local"], "visitante": picks["Visitante"],
         "categoria": picks["categoria"], "clave": picks["clave"], "cara": picks["cara"],
         "apuesta": [t.replace("{L}", a).replace("{V}", b) for t, a, b in zip(picks["plantilla"], picks["Local"], picks["Visitante"])],
-        "prob": picks["p"].round(4), "cuota": picks["cuota"], "apuntado": ahora, "acierto": np.nan})
+        "prob": picks["p"].round(4), "cuota": picks["cuota"], "apuntado": ahora, "acierto": np.nan, "anulado": 0})
     r = leer(ruta)
     r = n if r.empty else pd.concat([r, n], ignore_index=True)
     r = r.drop_duplicates(ID, keep="first")
+    viejos = r["apuntado"] != ahora
+    puesto = r.groupby(["fecha", "categoria", nivel(r["prob"])]).cumcount()
+    r = r[viejos | (puesto < cupo)].reset_index(drop=True)
     guardar(ruta, r)
     return r
 
@@ -33,20 +49,25 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str) -> pd.DataFrame:
 def liquidar(ruta: Path, hist: pd.DataFrame) -> pd.DataFrame:
     """Pone acierto (1) o fallo (0) a los pendientes cuyo partido ya se ha jugado."""
     r = leer(ruta)
-    pend = r["acierto"].isna() if len(r) else pd.Series(dtype=bool)
+    pend = r["acierto"].isna() & (r["anulado"] == 0) if len(r) else pd.Series(dtype=bool)
     if not len(r) or not pend.any():
         return r
-    h = hist[hist["Fecha"] >= pd.Timestamp(r.loc[pend, "fecha"].min())].reset_index(drop=True)
-    pos = {k: i for i, k in enumerate(zip(h["Fecha"].dt.strftime("%Y-%m-%d"), h["Div"], h["Local"], h["Visitante"]))}
+    h = hist[hist["Fecha"] >= pd.Timestamp(r.loc[pend, "fecha"].min()) - pd.Timedelta(days=1)].reset_index(drop=True)
+    # la fecha puede bailar un día (partidos de madrugada o movidos a la víspera)
+    pos = {}
+    for i, (d, *k) in enumerate(zip(h["Fecha"], h["Div"], h["Local"], h["Visitante"])):
+        for salto in (0, 1, -1):
+            pos.setdefault((f"{d + pd.Timedelta(days=salto):%Y-%m-%d}", *k), i)
+    limite = f"{hist['Fecha'].max() - pd.Timedelta(days=ESPERA):%Y-%m-%d}"
     res = resultados(h)
     for i in r.index[pend]:
         f = r.loc[i]
         j = pos.get((f["fecha"], f["div"], f["local"], f["visitante"]))
-        if j is None:
-            continue
-        y = acierto(Mercado(f["clave"], f["categoria"], ""), *res)[j]
+        y = np.nan if j is None else acierto(Mercado(f["clave"], f["categoria"], ""), *res)[j]
         if not np.isnan(y):
             r.loc[i, "acierto"] = y if f["cara"] == 1 else 1 - y
+        elif f["fecha"] < limite:     # aplazado, suspendido o sin ese dato: ni acierto ni fallo
+            r.loc[i, "anulado"] = 1
     guardar(ruta, r)
     return r
 
@@ -62,20 +83,28 @@ def guardar(ruta: Path, r: pd.DataFrame) -> None:
 MIN_VIGILAR = 60
 
 
+def _lista(r: pd.DataFrame) -> list[dict]:
+    return [{"f": u.fecha, "a": str(u.apuesta).replace(".5", ",5"), "m": f"{u.local} - {u.visitante}", "p": round(float(u.prob), 4),
+             **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in r.itertuples()]
+
+
 def resumen(r: pd.DataFrame, recientes=80) -> dict:
     """Aciertos reales frente a lo prometido. Una categoría pasa a "observación" si falla
     más de lo que la mala suerte puede explicar (2,5 desviaciones típicas)."""
     h = r[r["acierto"].notna()] if len(r) else r
-    pend = int(len(r) - len(h))
+    esp = r[r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
+    pend = {"pendientes": int(len(esp)), "espera": _lista(esp.sort_values(["fecha", "prob"], ascending=[True, False], kind="stable").head(recientes * 2))}
     if not len(h):
-        return {"n": 0, "pendientes": pend}
+        return {"n": 0, **pend}
     cats = []
     for c, g in h.groupby("categoria"):
         z = (g["acierto"].sum() - g["prob"].sum()) / np.sqrt((g["prob"] * (1 - g["prob"])).sum())
         cats.append({"c": c, "n": int(len(g)), "real": round(float(g["acierto"].mean()), 4), "dicho": round(float(g["prob"].mean()), 4),
                      "observar": bool(len(g) >= MIN_VIGILAR and z < -2.5)})
+    niv = {}
+    for c, g in h.groupby(nivel(h["prob"])):
+        niv[c] = {"n": int(len(g)), "aciertos": int(g["acierto"].sum()), "dicho": round(float(g["prob"].mean()), 4)}
     ult = h.sort_values(["fecha", "prob"], ascending=False, kind="stable").head(recientes)
-    return {"n": int(len(h)), "pendientes": pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
-            "desde": h["fecha"].min(), "categorias": cats,
-            "ultimos": [{"f": u.fecha, "a": str(u.apuesta).replace(".5", ",5"), "m": f"{u.local} - {u.visitante}", "p": round(float(u.prob), 4), "ok": int(u.acierto)}
-                        for u in ult.itertuples()]}
+    return {"n": int(len(h)), **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
+            "desde": h["fecha"].min(), "categorias": cats, "niveles": niv,
+            "ultimos": _lista(ult)}

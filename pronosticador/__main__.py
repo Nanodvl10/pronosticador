@@ -21,29 +21,30 @@ from . import backtest as bt
 from . import datos, registro, web
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import candidatas, catalogo, contexto, elegir, fichas, presentar
+from .ranking import NIVELES, candidatas, catalogo, contexto, elegir, fichas, presentar, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 3
+CADUCA_HORAS, VERSION = 20, 4
 MADRID = ZoneInfo("Europe/Madrid")
 
 
 def fiabilidad(f: pd.DataFrame) -> dict:
-    top = elegir(f)
-    cat = bt.por_categoria(f, top)
-    r = top[top["categoria"] == "Resultado"]
-    casa, mejor = bt.rentabilidad(r, "cuota"), bt.rentabilidad(r, "cuota_max")
-    return {
-        "desde": f"{f['Fecha'].min():%Y-%m-%d}", "hasta": f"{f['Fecha'].max():%Y-%m-%d}", "partidos": int(f["i"].nunique()),
-        "n": int(top["ok"].notna().sum()), "dicho": round(float(top.loc[top["ok"].notna(), "p"].mean()), 4), "real": round(float(top["ok"].mean()), 4),
-        "tramos": [{"dicho": round(float(t.dicho), 4), "real": round(float(t.real), 4), "n": int(t.n)} for t in bt.calibracion(top).itertuples()],
-        "categorias": [{"c": t.categoria, "n": int(t.top_n), "dicho": round(float(t.top_dicho), 4), "real": round(float(t.top_real), 4)}
-                       for t in cat.itertuples() if t.top_n],
-        "roi": {k: {"n": int(v["n"]), "roi": round(float(v["roi"]), 4), "err": round(float(v["err"]), 4)}
-                for k, v in (("casa", casa), ("mejor", mejor)) if v["n"] > 1},
-    }
+    """Qué habría pasado con cada nivel del ranking en la prueba a ciegas."""
+    out = {"desde": f"{f['Fecha'].min():%Y-%m-%d}", "hasta": f"{f['Fecha'].max():%Y-%m-%d}", "partidos": int(f["i"].nunique()), "niveles": {}}
+    for niv, (a, b) in NIVELES.items():
+        top = elegir(f, pmin=a, pmax=b)
+        top = top[top["ok"].notna()]
+        r = top[top["categoria"] == "Resultado"]
+        cats = top.groupby("categoria").agg(n=("ok", "size"), dicho=("p", "mean"), real=("ok", "mean"))
+        out["niveles"][niv] = {
+            "n": int(len(top)), "dicho": round(float(top["p"].mean()), 4), "real": round(float(top["ok"].mean()), 4),
+            "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
+                           for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
+            "roi": {k: {"n": int(v["n"]), "roi": round(float(v["roi"]), 4), "err": round(float(v["err"]), 4)}
+                    for k, v in (("casa", bt.rentabilidad(r, "cuota")), ("mejor", bt.rentabilidad(r, "cuota_max"))) if v["n"] > 1}}
+    return out
 
 
 def entrenar(hist: pd.DataFrame, temporadas_ciegas=8) -> dict:
@@ -63,7 +64,8 @@ def modelo_vigente(hist: pd.DataFrame) -> dict:
     if MODELO.exists():
         try:
             p = joblib.load(MODELO)
-            if p["version"] == VERSION and (datetime.now(MADRID) - p["fecha"]).total_seconds() < CADUCA_HORAS * 3600:
+            reciente = (datetime.now(MADRID) - p["fecha"]).total_seconds() < CADUCA_HORAS * 3600
+            if p["version"] == VERSION and reciente and p["partidos"] == len(hist):   # con resultados nuevos, aprende ya
                 return p
         except Exception as e:  # un modelo corrupto o de otra versión de scikit-learn se rehace
             log.warning("Modelo guardado no utilizable (%s): se reentrena", e)
@@ -91,19 +93,20 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
             "fiabilidad": paquete["fiabilidad"], "registro": reg}
 
 
-def armar(f: pd.DataFrame, ctx: dict, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
-    listas = {o: elegir(f, por_cat, por=o) for o in ("ventaja", "prob")}
+def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
+    listas = {f"{n}-{o}": elegir(f, por_cat, a, b, o) for n, (a, b) in NIVELES.items() for o in ("ventaja", "prob")}
+    racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
     info["mercados"] = catalogo(f)
     info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx),
-                     **{o: presentar(t[t["Fecha"] == d]) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
+                     **{o: presentar(t[t["Fecha"] == d], racha) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
     return info
 
 
 def imprimir(dia: dict, n=3) -> None:
     print(f"\n=== {dia['fecha']} · {len(dia['partidos'])} partidos ===")
     for c in CATEGORIAS:
-        ps = [p for p in dia["ventaja"] if p["categoria"] == c][:n]
+        ps = [p for p in dia["segura-ventaja"] if p["categoria"] == c][:n]
         if ps:
             print(f"\n{c}")
         for p in ps:
@@ -126,9 +129,10 @@ def main(argv=None) -> int:
         hist = datos.cargar_historico(a.historico)
         if a.orden == "backtest":
             fb = entrenar(hist)["fiabilidad"]
-            print(f"\n{fb['n']:,} pronósticos a ciegas: el modelo decía {fb['dicho']:.1%}, acertó {fb['real']:.1%}")
-            for c in fb["categorias"]:
-                print(f"  {c['c']:<27}{c['n']:>6}   decía {c['dicho']:.1%}   acertó {c['real']:.1%}")
+            for niv, v in fb["niveles"].items():
+                print(f"\n{niv}: {v['n']:,} pronósticos a ciegas, decía {v['dicho']:.1%}, acertó {v['real']:.1%}")
+                for c in v["categorias"]:
+                    print(f"  {c['c']:<27}{c['n']:>6}   decía {c['dicho']:.1%}   acertó {c['real']:.1%}")
             return 0
         if not (a.desde and a.hasta):
             ap.error("demo necesita --desde y --hasta")
@@ -145,7 +149,7 @@ def main(argv=None) -> int:
         for (k, cara), g in f.groupby(["clave", "cara"]):
             y = acierto(Mercado(k, "", ""), *res)[pos[g.index]]
             f.loc[g.index, "ok"] = y if cara else 1 - y
-        info = armar(f, ctx, paquete, None, True)
+        info = armar(f, ctx, antes, paquete, None, True)
     else:
         hist = datos.descargar(DATOS / "csv")
         if a.orden == "entrenar":
@@ -161,8 +165,8 @@ def main(argv=None) -> int:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
         else:
-            r = registro.apuntar(REGISTRO, elegir(f), f"{ahora:%Y-%m-%d %H:%M}")
-            info = armar(f, ctx, paquete, registro.resumen(r), False)
+            r = registro.apuntar(REGISTRO, pd.concat([elegir(f, pmin=a, pmax=b) for a, b in NIVELES.values()]), f"{ahora:%Y-%m-%d %H:%M}")
+            info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

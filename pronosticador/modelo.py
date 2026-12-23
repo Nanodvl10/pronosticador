@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import PoissonRegressor
 
 from . import ratings
 from .cuotas import goles_implicitos, sin_margen
@@ -69,6 +70,29 @@ def _matriz(x: pd.DataFrame, mercado: bool, arbitro=False) -> np.ndarray:
     return np.vstack(lados)
 
 
+PESO_LINEAL = .7     # elegido con 2018-2022 y confirmado con 2023-2026
+
+
+class Lineal:
+    """Regresión de Poisson. Es más simple que los árboles y se equivoca en cosas distintas: juntos aciertan más."""
+
+    def _z(self, X):
+        Z = np.clip((X - self.mu) / self.sd, -6, 6)
+        return np.hstack([np.nan_to_num(Z), np.isnan(X[:, self.huecos]).astype(float)])
+
+    def fit(self, X, y, sample_weight):
+        vacias = np.isnan(X).all(0)
+        X = np.where(vacias, 0., X)
+        self.mu, self.sd = np.nanmean(X, 0), np.nanstd(X, 0)
+        self.sd[self.sd < 1e-9] = 1.
+        self.huecos = np.flatnonzero(np.isnan(X).any(0))
+        self.g = PoissonRegressor(alpha=1e-4, max_iter=300).fit(self._z(X), y, sample_weight=sample_weight)
+        return self
+
+    def predict(self, X):
+        return np.clip(self.g.predict(self._z(X)), .3, 3.)
+
+
 @dataclass
 class Modelo:
     """Predice la media esperada de cada equipo en cada estadística."""
@@ -100,12 +124,13 @@ class Modelo:
             Z = X[ok]
             Z[:, np.isnan(Z).all(0)] = 0          # un dato que nadie publica no aporta nada, pero tampoco debe romper
             g.fit(Z, y[ok] / base[ok], sample_weight=peso[ok] * base[ok])
-            self.modelos[s] = g
+            self.modelos[s] = (g, Lineal().fit(X[ok], y[ok] / base[ok], peso[ok] * base[ok]))
         return self
 
     def predecir(self, x: pd.DataFrame) -> pd.DataFrame:
         Xs, n, out = self._x(x), len(x), {}
-        for s, g in self.modelos.items():
-            l = g.predict(Xs(s)) * np.r_[x[f"{s}h_l"], x[f"{s}a_l"]]
+        for s, (g, lin) in self.modelos.items():
+            X = Xs(s)
+            l = g.predict(X) ** (1 - PESO_LINEAL) * lin.predict(X) ** PESO_LINEAL * np.r_[x[f"{s}h_l"], x[f"{s}a_l"]]
             out[f"L{s}h"], out[f"L{s}a"] = l[:n], l[n:]
         return pd.DataFrame(out, index=x.index)

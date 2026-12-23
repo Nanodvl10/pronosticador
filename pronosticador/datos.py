@@ -8,7 +8,7 @@ from __future__ import annotations
 import io
 import logging
 import time
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -167,13 +167,19 @@ def temporada_actual(hoy: date | None = None) -> int:
     return hoy.year if hoy.month >= 7 else hoy.year - 1
 
 
+def _caduca_cerrada(f: Path, t: int) -> float | None:
+    """Una temporada cerrada no cambia, salvo que la copia sea de antes de acabar: entonces se baja otra vez."""
+    fin = datetime(t + 1, 7, 15).timestamp()
+    return 24 if f.exists() and f.stat().st_mtime < fin <= time.time() else None
+
+
 def descargar(carpeta: str | Path, desde: int = 2012) -> pd.DataFrame:
     """Baja (o refresca) todas las ligas. Las temporadas cerradas se bajan una sola vez."""
     carpeta, actual, trozos = Path(carpeta), temporada_actual(), []
     for t in range(desde, actual + 1):
         cod = f"{t % 100:02d}{(t + 1) % 100:02d}"
         for div in PRINCIPALES:
-            f = _bajar(f"{BASE}/mmz4281/{cod}/{div}.csv", carpeta / cod / f"{div}.csv", 6 if t == actual else None)
+            f = _bajar(f"{BASE}/mmz4281/{cod}/{div}.csv", carpeta / cod / f"{div}.csv", 6 if t == actual else _caduca_cerrada(carpeta / cod / f"{div}.csv", t))
             if f:
                 trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), div))
     for div in EXTRA:
@@ -183,7 +189,8 @@ def descargar(carpeta: str | Path, desde: int = 2012) -> pd.DataFrame:
     if not trozos:
         raise RuntimeError("No se ha podido descargar ninguna liga de football-data.co.uk")
     d = pd.concat(trozos, ignore_index=True)
-    return limpiar(d[d["GH"].notna() & d["GA"].notna()])
+    # una fecha mal escrita en el futuro desordenaría todas las valoraciones
+    return limpiar(d[d["GH"].notna() & d["GA"].notna() & (d["Fecha"] <= pd.Timestamp(date.today()) + pd.Timedelta(days=1))])
 
 
 def proximos(carpeta: str | Path) -> pd.DataFrame:
@@ -204,7 +211,8 @@ def proximos(carpeta: str | Path) -> pd.DataFrame:
                 if p in paises:
                     trozos.append(normalizar_fd(g.reset_index(drop=True), paises[p]))
     if not trozos:
-        raise RuntimeError("No se han podido descargar los próximos partidos")
+        log.warning("No se han podido descargar los próximos partidos")
+        return limpiar(pd.DataFrame(columns=COLUMNAS))
     d = limpiar(pd.concat(trozos, ignore_index=True))
     d[STATS] = np.nan
     return d
@@ -212,5 +220,7 @@ def proximos(carpeta: str | Path) -> pd.DataFrame:
 
 def sin_empezar(prox: pd.DataFrame, ahora: pd.Timestamp) -> pd.DataFrame:
     """Solo partidos que aún no han empezado. La fuente da la hora del Reino Unido; `ahora` lleva zona horaria."""
+    if prox.empty:
+        return prox
     hora = pd.to_timedelta(prox["Hora"].where(prox["Hora"].str.match(r"^\d\d:\d\d$"), "23:59") + ":00")
     return prox[(prox["Fecha"] + hora).dt.tz_localize("Europe/London", ambiguous=True, nonexistent="shift_forward") > ahora].reset_index(drop=True)
