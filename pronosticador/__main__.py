@@ -22,12 +22,12 @@ from . import datos, registro, web
 from .ligas import PRINCIPALES
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, contexto, elegir, fichas, presentar, rachas
+from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 6
+CADUCA_HORAS, VERSION = 20, 7
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -38,18 +38,22 @@ def _roi(v: dict) -> dict:
 def fiabilidad(f: pd.DataFrame) -> dict:
     """Qué habría pasado con cada nivel del ranking en la prueba a ciegas."""
     out = {"desde": f"{f['Fecha'].min():%Y-%m-%d}", "hasta": f"{f['Fecha'].max():%Y-%m-%d}", "partidos": int(f["i"].nunique()), "niveles": {}}
-    for niv in NIVELES:
-        top = elegir(f, niv)
-        top = top[top["ok"].notna()]
-        cats = top.groupby("categoria").agg(n=("ok", "size"), dicho=("p", "mean"), real=("ok", "mean"))
-        con = top[top["cuota"].notna() & top["cuota_max"].notna()]
+    grandes = f[f["Div"].isin(PRINCIPALES) & f["ok"].notna()]
+    con = grandes[grandes["cuota"].notna()]
+    for niv, (_, _, (a, b)) in NIVELES.items():
+        top, cat = lo_mejor(f, niv), elegir(f, niv)
+        top, cat = top[top["ok"].notna()], cat[cat["ok"].notna()]
+        cats = cat.groupby("categoria").agg(n=("ok", "size"), dicho=("p", "mean"), real=("ok", "mean"))
+        tramo = con[(con["cuota"] >= a) & (con["cuota"] < b)]
         out["niveles"][niv] = {
             "n": int(len(top)), "dicho": round(float(top["p"].mean()), 4), "real": round(float(top["ok"].mean()), 4),
             "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
                            for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
-            "roi": {k: _roi(bt.rentabilidad(con, c)) for k, c in (("casa", "cuota"), ("mejor", "cuota_max")) if len(con) > 1}}
+            "todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
+    tramo = con[con["cuota"].between(1.25, 2.2999)]
+    out["b365"] = {"todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
     # Solo ligas grandes: en las otras el histórico trae cuotas de cierre, que no son las que se ven al apostar
-    b = bombazos(f[f["Div"].isin(PRINCIPALES)])
+    b = bombazos(grandes)
     b = b[b["ok"].notna() & b["cuota"].notna() & (b["ventaja"] <= BOMBAZO["errata"])].sort_values("Fecha", kind="stable")
     if len(b) > 1:
         saldo = (b["ok"] * b["cuota_max"] - 1).cumsum()
@@ -108,7 +112,9 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
-    listas = {f"{n}-{o}": elegir(f, n, por_cat, o) for n in NIVELES for o in ("ventaja", "prob")} | {"bombazo": bombazos(f)}
+    listas = {"bombazo": bombazos(f)}
+    for n in NIVELES:
+        listas |= {n: elegir(f, n, por_cat), n + "-top": lo_mejor(f, n), n + "-365": compensan(f, n)}
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
     info["mercados"] = catalogo(f)
@@ -119,18 +125,16 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
 
 def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
     b = bombazos(f)
-    return pd.concat([b[b["ventaja"] <= BOMBAZO["errata"]]] + [elegir(f, n) for n in NIVELES])
+    return pd.concat([b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15)] + [lo_mejor(f, n) for n in NIVELES])
 
 
-def imprimir(dia: dict, n=3) -> None:
+def imprimir(dia: dict, n=5) -> None:
     print(f"\n=== {dia['fecha']} · {len(dia['partidos'])} partidos ===")
     for p in dia["bombazo"]:
         print(f"  BOMBAZO  {p['apuesta']}  [{p['partido']}, {p['liga']}]  {p['cuota']:.2f} en {next(iter(p['casas']))}, tocaría {p['cuota_min']:.2f}")
-    for c in CATEGORIAS:
-        ps = [p for p in dia["quince-ventaja"] if p["categoria"] == c][:n]
-        if ps:
-            print(f"\n{c}")
-        for p in ps:
+    for niv in NIVELES:
+        print(f"\nCuota {int(niv[1:]) / 100:.2f}")
+        for p in dia[niv + "-top"][:n]:
             fin = {1: "  ACIERTO", 0: "  FALLO"}.get(p.get("acierto"), "")
             print(f"  {p['prob']:.0%}  {p['apuesta']}  [{p['partido']}, {p['liga']}]  cuota mínima {p['cuota_min']:.2f}{fin}")
 

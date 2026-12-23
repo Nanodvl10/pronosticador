@@ -10,7 +10,8 @@ from .mercados import Mercado, acierto, resultados
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"bombazo": 12}
+CUPO = {"compensa": 15, "bombazo": 12}
+PAGA = {"compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
 
@@ -25,10 +26,10 @@ def leer(ruta: Path) -> pd.DataFrame:
     return r
 
 
-def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=5) -> pd.DataFrame:
+def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFrame:
     """Añade pronósticos nuevos. Si ya estaba apuntado, se respeta la probabilidad original.
 
-    El cupo es por día, categoría y nivel: aunque el ranking cambie entre una actualización y otra,
+    El cupo es por día y nivel: aunque el ranking cambie entre una actualización y otra,
     cuentan los primeros. Así el historial no se llena de cambios de opinión."""
     n = pd.DataFrame({
         "fecha": picks["Fecha"].dt.strftime("%Y-%m-%d"), "div": picks["Div"], "local": picks["Local"], "visitante": picks["Visitante"],
@@ -40,7 +41,7 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=5) -> pd.DataFrame
     r = n if r.empty else pd.concat([r, n], ignore_index=True)
     r = r.drop_duplicates(ID, keep="first")
     viejos = r["apuntado"] != ahora
-    puesto = r.groupby(["fecha", "categoria", "nivel"]).cumcount()
+    puesto = r.groupby(["fecha", "nivel"]).cumcount()
     r = r[viejos | (puesto < r["nivel"].map(CUPO).fillna(cupo))].reset_index(drop=True)
     guardar(ruta, r)
     return r
@@ -98,15 +99,15 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
     if not len(h):
         return {"n": 0, **pend}
     cats = []
-    for c, g in h[h["nivel"] != "bombazo"].groupby("categoria"):
+    for c, g in h[~h["nivel"].isin(list(PAGA))].groupby("categoria"):
         z = (g["acierto"].sum() - g["prob"].sum()) / np.sqrt((g["prob"] * (1 - g["prob"])).sum())
         cats.append({"c": c, "n": int(len(g)), "real": round(float(g["acierto"].mean()), 4), "dicho": round(float(g["prob"].mean()), 4),
                      "observar": bool(len(g) >= MIN_VIGILAR and z < -2.5)})
     niv = {}
     for c, g in h.groupby("nivel"):
         niv[c] = {"n": int(len(g)), "aciertos": int(g["acierto"].sum()), "dicho": round(float(g["prob"].mean()), 4)}
-        if c == "bombazo":           # aquí lo que cuenta es el dinero: una unidad a cada uno, a la cuota apuntada
-            niv[c]["saldo"] = round(float((g["acierto"] * g["mejor"] - 1).sum()), 2)
+        if c in PAGA:           # aquí lo que cuenta es el dinero: una unidad a cada uno, a la cuota apuntada
+            niv[c]["saldo"] = round(float((g["acierto"] * g[PAGA[c]] - 1).sum()), 2)
     ult = h.sort_values(["fecha", "prob"], ascending=False, kind="stable").head(recientes)
     return {"n": int(len(h)), **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
             "desde": h["fecha"].min(), "categorias": cats, "niveles": niv,

@@ -8,7 +8,7 @@ from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
 from pronosticador.mercados import Motor, _nb, matriz_goles
 from pronosticador.modelo import Lineal, Modelo, preparar
-from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, cuota_minima, elegir, fichas, forma, hora_espanola, rachas
+from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, cuota_minima, elegir, fichas, forma, hora_espanola, lo_mejor, rachas
 
 
 @pytest.fixture(scope="module")
@@ -98,12 +98,13 @@ def test_liga_sin_corners_no_da_corners(motor, liga):
 
 def test_ranking(motor, liga):
     _, mt, x, l = motor
-    for por in ("ventaja", "prob"):
-        for niv, (a, b, paga) in NIVELES.items():
-            t = elegir(candidatas(x, l, mt, liga), niv, por=por)
-            assert len(t) and t["p"].between(a, b).all() and not (t["cuota_max"] < paga).any()
-            assert t.groupby(["Fecha", "categoria"]).size().max() <= 5
-            assert not t.duplicated(["Fecha", "categoria", "i"]).any()
+    f = candidatas(x, l, mt, liga)
+    for niv, (a, b, _) in NIVELES.items():
+        t, u = elegir(f, niv), lo_mejor(f, niv)
+        for v in (t, u):
+            assert len(v) and v["p"].between(a, b).all() and not (v["cuota"] < 1 / b - 1e-9).any()
+        assert t.groupby(["Fecha", "categoria"]).size().max() <= 5 and not t.duplicated(["Fecha", "categoria", "i"]).any()
+        assert u.groupby("Fecha").size().max() <= 10 and not u.duplicated(["Fecha", "i"]).any()
 
 
 def test_cuota_minima_nunca_pierde():
@@ -188,7 +189,7 @@ def test_fichas(motor, liga):
 
 
 def test_vigilancia_por_categoria():
-    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0, "nivel": "quince",
+    r = pd.DataFrame({"fecha": "2026-12-23", "local": "a", "visitante": "b", "apuesta": "x", "prob": .72, "anulado": 0, "nivel": "c150",
                       "categoria": ["Córners"] * 100 + ["Goles"] * 100, "acierto": [1.] * 50 + [0.] * 50 + [1.] * 70 + [0.] * 30})
     obs = {c["c"]: c["observar"] for c in registro.resumen(r)["categorias"]}
     assert obs == {"Córners": True, "Goles": False}
@@ -216,7 +217,7 @@ def test_historial_cupo_y_anulados(tmp_path, motor, liga):
     f = predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]
     a = registro.apuntar(ruta, app.a_apuntar(f), "1")
     b = registro.apuntar(ruta, app.a_apuntar(f.assign(p=lambda d: 1 - (1 - d["p"]) * .93)), "2")
-    assert b[b["nivel"] != "bombazo"].groupby(["fecha", "categoria", "nivel"]).size().max() <= 5
+    assert b[b["nivel"].isin(list(NIVELES))].groupby(["fecha", "nivel"]).size().max() <= 10
     assert a[registro.ID + ["prob"]].values.tolist() == b[registro.ID + ["prob"]].iloc[:len(a)].values.tolist()
     sin = liga[(liga["Fecha"] < corte)]
     r = registro.liquidar(ruta, sin)
@@ -308,6 +309,15 @@ def test_bombazos(tmp_path):
     r = registro.apuntar(tmp_path / "r.csv", b, "x")
     r["acierto"] = 1.
     assert registro.resumen(r)["niveles"]["bombazo"] == {"n": 1, "aciertos": 1, "dicho": .5, "saldo": 1.3}
+
+
+def test_compensan_en_bet365(tmp_path):
+    f = pd.DataFrame({"i": [0, 1, 2, 3], "Fecha": pd.Timestamp("2026-12-26"), "Div": "E0", "Local": list("ABCD"), "Visitante": list("EFGH"), "categoria": "Resultado", "clave": "1X2:0",
+                      "cara": 1, "plantilla": "Gana {L}", "p": [.65, .65, .65, .52], "ok": np.nan, "cuota": [1.60, 1.50, np.nan, 2.0], "cuota_max": 2.1, "casa": ""})
+    assert list(compensan(f, "c150")["i"]) == [0] and list(compensan(f, "c200")["i"]) == [3] and set(compensan(f)["i"]) == {0, 3}
+    r = registro.apuntar(tmp_path / "r.csv", compensan(f), "x")
+    r["acierto"] = [1., 0.]
+    assert registro.resumen(r)["niveles"]["compensa"]["saldo"] in (0., -.4)       # se cuenta a la cuota de Bet365, no a la mejor
 
 
 def test_mejor_casa():

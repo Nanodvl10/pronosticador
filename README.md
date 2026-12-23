@@ -33,8 +33,8 @@ La National League inglesa no tiene córners ni tiros.
 2. `ratings.py` da a cada equipo un ataque y una defensa en siete estadísticas, y los corrige tras cada partido.
 3. `modelo.py` combina eso con las cuotas y estima la media de cada equipo. Junta dos modelos: árboles (30 %) y regresión de Poisson (70 %).
 4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
-5. `ranking.py` elige en tres niveles: "Desde 1,50" (58-67 %), "Bombazos" (cuota de 2 a 6 que paga al menos un 5 % más de lo que toca) y "Muy seguras" (80-92 %). El primero y el último van ordenados por cuánto se salen de lo normal en su liga.
-6. `registro.py` apunta antes del partido los 5 primeros por día, categoría y nivel, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
+5. `ranking.py` elige según la cuota que se busca (1,30, 1,50 o 2,00). Cada nivel tiene una lista del día con todos los mercados, ordenada por cuánto se sale cada opción de lo normal en su liga, y las que compensan en Bet365. "Bombazos" son cuotas de 2 a 6 que pagan al menos un 5 % más de lo que toca.
+6. `registro.py` apunta antes del partido los 10 primeros por día y nivel, más los que compensan y los bombazos, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
 
 ### Cómo aprende
 
@@ -62,3 +62,13 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
+
+### Qué habría pasado en Bet365 (2021 a diciembre de 2026, resultado y 2,5 goles)
+
+| Cuota | Apostando a todo | Solo las que compensan |
+|---|---|---|
+| 1,25-1,45 | -1,2 % (±1,5) | +0,1 % (±3,6) |
+| 1,45-1,80 | -3,5 % (±0,9) | +4,0 % (±5,6) |
+| 1,80-2,30 | -5,7 % (±0,8) | -2,4 % (±6,3) |
+
+El hándicap asiático de Bet365 también se probó: elegir las que compensan no mejora nada.
