@@ -114,21 +114,22 @@ def test_partidos_por_jugar(motor, liga):
     mod, mt, x, _ = motor
     corte = liga["Fecha"].max()
     hist, prox = liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte]
-    f = predecir(hist, prox, {"modelo": mod, "motor": mt})
+    f, ctx = predecir(hist, prox, {"modelo": mod, "motor": mt})
+    assert set(f["i"]) <= set(ctx) and all("C" not in c for c, d in zip(ctx.values(), prox["Div"]) if d == "NOR")
     y = x[x["Fecha"] == corte]
     g = candidatas(y, mod.predecir(y), mt, hist)
     c = ["Div", "Local", "clave", "cara"]
     m = f.merge(g, on=c)
     assert len(m) == len(f) == len(g)
     np.testing.assert_allclose(m["p_x"], m["p_y"], atol=1e-9)
-    assert predecir(liga, prox, {"modelo": mod, "motor": mt}).empty   # ya jugados
+    assert predecir(liga, prox, {"modelo": mod, "motor": mt})[0].empty   # ya jugados
 
 
 def test_registro(tmp_path, motor, liga):
     mod, mt, *_ = motor
     corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
     prox = liga[liga["Fecha"] == corte]
-    t = elegir(predecir(liga[liga["Fecha"] < corte], prox, {"modelo": mod, "motor": mt}))
+    t = elegir(predecir(liga[liga["Fecha"] < corte], prox, {"modelo": mod, "motor": mt})[0])
     registro.apuntar(ruta, t, "ahora")
     n = len(registro.apuntar(ruta, t.assign(p=.99), "luego"))
     r = registro.leer(ruta)
@@ -185,3 +186,18 @@ def test_vigilancia_por_categoria():
                       "categoria": ["Córners"] * 100 + ["Goles"] * 100, "acierto": [1.] * 50 + [0.] * 50 + [1.] * 70 + [0.] * 30})
     obs = {c["c"]: c["observar"] for c in registro.resumen(r)["categorias"]}
     assert obs == {"Córners": True, "Goles": False}
+
+
+def test_arbitros():
+    """Uno saca el doble que el otro: se nota, no se usa su propio partido y sin árbitro no hay dato."""
+    n = 400
+    d = pd.DataFrame({"Div": "E0", "Fecha": pd.date_range("2020-08-01", periods=n), "Local": [f"E{i % 10}" for i in range(n)], "Visitante": [f"E{(i + 3) % 10}" for i in range(n)],
+                      "Arbitro": ["Mike Dean" if i % 2 else "Mr. A Taylor" for i in range(n)], "GH": 1, "GA": 1, "YH": [3 if i % 2 else 1 for i in range(n)], "YA": 2, "RH": 0, "RA": 0})
+    d.loc[n - 1, "Arbitro"] = None
+    d = datos.limpiar(d)
+    assert set(d["Arbitro"]) == {"M DEAN", "A TAYLOR", ""}
+    s = ratings.severidad(d, ratings.calcular(d))
+    assert s["arb"].iloc[0] == 0 and s["arb"].iloc[-3] > .1 and s["arb"].iloc[-2] < -.1 and np.isnan(s["arb"].iloc[-1])
+    otro = d.copy()
+    otro.loc[200, "YH"] = 9
+    np.testing.assert_allclose(ratings.severidad(otro, ratings.calcular(otro))["arb"][:201], s["arb"][:201])

@@ -115,3 +115,29 @@ def calcular(df: pd.DataFrame, pasos=PASOS, salto=SALTO, encoge=ENCOGE) -> pd.Da
         out[f"{s}h_m"], out[f"{s}a_m"] = MH[:, j], MA[:, j]
     out |= {"desc_h": DH, "desc_a": DA, "exp_h": NH, "exp_a": NA}
     return pd.DataFrame(out, index=df.index)
+
+
+def severidad(df: pd.DataFrame, r: pd.DataFrame, previo=45., olvido=.985) -> pd.DataFrame:
+    """Cuántas tarjetas saca cada árbitro respecto a las esperadas para los equipos que le tocan.
+
+    0 = normal; 0,1 = un 10 % más. Con pocos partidos se queda cerca de 0. Usa solo lo anterior a cada día.
+    """
+    n = len(df)
+    total = (df["YH"] + df["YA"] + df["RH"] + df["RA"]).to_numpy(float)
+    esp = (r["Kh_l"] + r["Ka_l"]).to_numpy(float)
+    con = (df["Arbitro"] != "").to_numpy()
+    cod, nombres = pd.factorize(df["Div"].map(pais) + "|" + df["Arbitro"])
+    act, exp_, jug = np.zeros(len(nombres)), np.zeros(len(nombres)), np.zeros(len(nombres))
+    sev, exper = np.full(n, np.nan), np.zeros(n)
+    dia = df["Fecha"].to_numpy().astype("datetime64[D]").astype(np.int64)
+    cortes = np.flatnonzero(np.r_[True, dia[1:] != dia[:-1], True])
+    for b, e in zip(cortes[:-1], cortes[1:]):
+        k = np.arange(b, e)[con[b:e]]
+        c = cod[k]
+        sev[k] = np.log((act[c] + previo) / (exp_[c] + previo))
+        exper[k] = jug[c]
+        k = k[~np.isnan(total[k])]
+        for i in k:
+            q = cod[i]
+            act[q], exp_[q], jug[q] = act[q] * olvido + total[i], exp_[q] * olvido + esp[i], jug[q] + 1
+    return pd.DataFrame({"arb": sev, "arb_n": exper}, index=df.index)

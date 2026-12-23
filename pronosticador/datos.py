@@ -21,8 +21,10 @@ log = logging.getLogger(__name__)
 BASE = "https://football-data.co.uk"  # sin www: la otra solo redirige aquí
 
 STATS = ["GH", "GA", "H1H", "H1A", "SH", "SA", "TH", "TA", "CH", "CA", "FH", "FA", "YH", "YA", "RH", "RA"]
-CUOTAS = ["O1", "OX", "O2", "M1", "MX", "M2", "O25", "U25", "MO25", "MU25", "AHL", "AHH", "AHA", "MAHH", "MAHA"]
-COLUMNAS = ["Div", "Fecha", "Hora", "Local", "Visitante"] + STATS + CUOTAS
+CUOTAS = ["O1", "OX", "O2", "M1", "MX", "M2", "O25", "U25", "MO25", "MU25", "AHL", "AHH", "AHA", "MAHH", "MAHA",
+          # medias de todas las casas: lo que piensa el mercado en conjunto
+          "P1", "PX", "P2", "PO25", "PU25", "PAHH", "PAHA"]
+COLUMNAS = ["Div", "Fecha", "Hora", "Local", "Visitante", "Arbitro"] + STATS + CUOTAS
 
 _STATS_FD = dict(zip(["FTHG", "FTAG", "HTHG", "HTAG", "HS", "AS", "HST", "AST", "HC", "AC",
                       "HF", "AF", "HY", "AY", "HR", "AR"], STATS))
@@ -34,10 +36,13 @@ _CUOTAS_FD = {
     "MO25": ["Max>2.5", "BbMx>2.5"], "MU25": ["Max<2.5", "BbMx<2.5"],
     "AHL": ["AHh", "BbAHh"], "AHH": ["B365AHH", "AvgAHH", "BbAvAHH"], "AHA": ["B365AHA", "AvgAHA", "BbAvAHA"],
     "MAHH": ["MaxAHH", "BbMxAHH"], "MAHA": ["MaxAHA", "BbMxAHA"],
+    "P1": ["AvgH", "BbAvH"], "PX": ["AvgD", "BbAvD"], "P2": ["AvgA", "BbAvA"],
+    "PO25": ["Avg>2.5", "BbAv>2.5"], "PU25": ["Avg<2.5", "BbAv<2.5"], "PAHH": ["AvgAHH", "BbAvAHH"], "PAHA": ["AvgAHA", "BbAvAHA"],
 }
 _CUOTAS_EXTRA = {  # las ligas extra solo publican cuotas de cierre
     "O1": ["B365CH", "AvgCH", "AvgH"], "OX": ["B365CD", "AvgCD", "AvgD"], "O2": ["B365CA", "AvgCA", "AvgA"],
     "M1": ["MaxCH", "MaxH"], "MX": ["MaxCD", "MaxD"], "M2": ["MaxCA", "MaxA"],
+    "P1": ["AvgCH", "AvgH"], "PX": ["AvgCD", "AvgD"], "P2": ["AvgCA", "AvgA"],
 }
 
 
@@ -47,6 +52,14 @@ def _primera(df: pd.DataFrame, nombres: list[str]) -> pd.Series:
         if n in df:
             out = out.fillna(pd.to_numeric(df[n], errors="coerce"))
     return out
+
+
+def nombre_arbitro(v) -> str:
+    """La fuente escribe "M Dean", "Mike Dean" o "Mr M. Dean": se queda en "M DEAN"."""
+    if not isinstance(v, str):
+        return ""
+    t = [x for x in v.replace(".", " ").replace(",", " ").upper().split() if x not in ("MR", "REF")]
+    return f"{t[0][0]} {t[-1]}" if len(t) > 1 else ""
 
 
 def limpiar(df: pd.DataFrame) -> pd.DataFrame:
@@ -70,10 +83,9 @@ def limpiar(df: pd.DataFrame) -> pd.DataFrame:
         malo = df["T" + lado] > df["S" + lado]
         df.loc[malo, ["T" + lado, "S" + lado]] = np.nan
     # Un 1X2 cuyo margen es absurdo es una errata de la fuente
-    margen = 1 / df["O1"] + 1 / df["OX"] + 1 / df["O2"]
-    df.loc[~margen.between(0.98, 1.30), ["O1", "OX", "O2"]] = np.nan
-    m25 = 1 / df["O25"] + 1 / df["U25"]
-    df.loc[~m25.between(0.98, 1.25), ["O25", "U25"]] = np.nan
+    for cs, tope in ((["O1", "OX", "O2"], 1.30), (["P1", "PX", "P2"], 1.30), (["O25", "U25"], 1.25), (["PO25", "PU25"], 1.25), (["PAHH", "PAHA"], 1.20)):
+        df.loc[~(1 / df[cs]).sum(axis=1, skipna=False).between(0.98, tope), cs] = np.nan
+    df["Arbitro"] = df["Arbitro"].map(nombre_arbitro)
     df["Hora"] = df["Hora"].fillna("").astype(str).str.slice(0, 5)
     df = df.drop_duplicates(["Div", "Fecha", "Local", "Visitante"], keep="last")
     return df.sort_values(["Fecha", "Div", "Local"], kind="stable").reset_index(drop=True)
@@ -105,6 +117,7 @@ def normalizar_fd(raw: pd.DataFrame, div: str | None = None) -> pd.DataFrame:
     out["Fecha"] = pd.to_datetime(raw["Date"], dayfirst=True, format="mixed", errors="coerce")
     out["Hora"] = raw["Time"] if "Time" in raw else ""
     out["Local"], out["Visitante"] = raw.get("HomeTeam"), raw.get("AwayTeam")
+    out["Arbitro"] = raw["Referee"] if "Referee" in raw else ""
     for a, b in _STATS_FD.items():
         out[b] = pd.to_numeric(raw[a], errors="coerce") if a in raw else np.nan
     for k in CUOTAS:

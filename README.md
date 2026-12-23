@@ -46,6 +46,17 @@ Cada mañana baja los resultados nuevos, corrige la fuerza de cada equipo, vuelv
 
 ## Lo que no sabe
 
-Lesiones, alineaciones, árbitro, motivación ni goleadores. Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
+Lesiones, alineaciones, motivación ni goleadores. El árbitro solo se conoce en Inglaterra y Escocia. Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
 
 Tests: `python -m pytest`
+
+## Qué se ha probado
+
+Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y también en la de 2024-2026.
+
+| Idea | Mercados | Mejora de log-loss | Decisión |
+|---|---|---|---|
+| Severidad del árbitro (Inglaterra y Escocia) | Tarjetas | 1,15 % (z = 11) | Dentro |
+| Media de casas en vez de una sola | Resultado | 0,025 % (z = 2,8) | Dentro |
+| Línea del hándicap asiático | Todos | Ninguna | Fuera |
+| Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |

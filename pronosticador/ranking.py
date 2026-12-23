@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .ligas import LIGAS, nombre
-from .mercados import CATEGORIAS, Motor, acierto, resultados
+from .mercados import CATEGORIAS, Motor, acierto, goles_finales, matriz_goles, resultados
 
 PMAX = .80      # cuota justa mínima 1,25: por encima no hay apuesta que merezca la pena
 PMIN = .65      # el ranking solo admite opciones claramente probables
@@ -110,6 +110,25 @@ def presentar(f: pd.DataFrame) -> list[dict]:
     return out
 
 
+def contexto(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFrame) -> dict[int, dict]:
+    """Lo que se espera de cada partido, para su ficha. La clave es la misma `i` de las candidatas."""
+    cob = cobertura(hist)
+    gh, ga = goles_finales(x, l)
+    M = matriz_goles(gh, ga, motor.rho)
+    out = {}
+    for i, d in enumerate(x["Div"]):
+        top = np.argsort(M[i], axis=None)[::-1][:3]
+        r = {"g": [round(float(gh[i]), 1), round(float(ga[i]), 1)],
+             "m": [[int(a), int(b), round(float(M[i, a, b]), 3)] for a, b in zip(*np.unravel_index(top, M[i].shape))]}
+        for z, c in (("C", "Córners"), ("K", "Tarjetas"), ("T", "Tiros a puerta")):
+            if cob[c].get(d, False):
+                r[z] = [round(float(l[f"L{z}{q}"].iloc[i]), 1) for q in "ha"]
+        if x["Arbitro"].iloc[i] and x["arb_n"].iloc[i] >= 5 and "K" in r:
+            r["arb"] = [x["Arbitro"].iloc[i].title(), round(float(np.exp(x["arb"].iloc[i]) - 1), 3), int(x["arb_n"].iloc[i])]
+        out[i] = r
+    return out
+
+
 def catalogo(f: pd.DataFrame) -> list[dict]:
     """Lista única de mercados, en el orden en que se enseñan."""
     si_ = f[f["cara"] == 1].drop_duplicates("clave").set_index("clave")
@@ -120,7 +139,7 @@ def catalogo(f: pd.DataFrame) -> list[dict]:
              **({"n": no[k].replace(".5", ",5")} if k in no.index else {})} for k in ks]
 
 
-def fichas(f: pd.DataFrame, mercados: list[dict]) -> list[dict]:
+def fichas(f: pd.DataFrame, mercados: list[dict], ctx: dict | None = None) -> list[dict]:
     """Un resumen por partido: datos básicos y la probabilidad de cada mercado (null si la liga no lo cubre)."""
     ks, out = [m["k"] for m in mercados], []
     # del lado "sí" pueden faltar los casi imposibles: se recuperan con el contrario
@@ -134,7 +153,7 @@ def fichas(f: pd.DataFrame, mercados: list[dict]) -> list[dict]:
         c = [cu[k].get(i, float("nan")) for k in "1X2"]
         out.append({"div": r["Div"], "liga": nombre(r["Div"]), "hora": hora_espanola(r["Hora"]), "l": r["Local"], "v": r["Visitante"],
                     "q": [None if v != v else round(float(v), 2) for v in c],
-                    "p": [None if v != v else round(float(v), 3) for v in fila]})
+                    "p": [None if v != v else round(float(v), 3) for v in fila], "e": (ctx or {}).get(i, {})})
     n = {d: j for j, d in enumerate(LIGAS)}
     return sorted(out, key=lambda m: (n[m["div"]], m["hora"], m["l"]))
 

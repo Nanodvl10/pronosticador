@@ -21,12 +21,12 @@ from . import backtest as bt
 from . import datos, registro, web
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import candidatas, catalogo, elegir, fichas, presentar
+from .ranking import candidatas, catalogo, contexto, elegir, fichas, presentar
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 2
+CADUCA_HORAS, VERSION = 20, 3
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -70,18 +70,19 @@ def modelo_vigente(hist: pd.DataFrame) -> dict:
     return entrenar(hist)
 
 
-def predecir(hist: pd.DataFrame, prox: pd.DataFrame, paquete: dict) -> pd.DataFrame:
-    """Candidatas para partidos sin jugar. `hist` solo aporta lo ya jugado."""
+def predecir(hist: pd.DataFrame, prox: pd.DataFrame, paquete: dict) -> tuple[pd.DataFrame, dict]:
+    """Candidatas y contexto de los partidos sin jugar. `hist` solo aporta lo ya jugado."""
     clave = ["Div", "Fecha", "Local", "Visitante"]
     ya = set(map(tuple, hist[clave].itertuples(index=False)))
     prox = prox[[t not in ya for t in map(tuple, prox[clave].itertuples(index=False))]].copy()
     if prox.empty:
-        return pd.DataFrame()
+        return pd.DataFrame(), {}
     prox[datos.STATS] = float("nan")
     todo = pd.concat([hist.assign(_n=0), prox.assign(_n=1)], ignore_index=True).sort_values(["Fecha", "_n"], kind="stable").reset_index(drop=True)
     x = preparar(todo)
     x = x[x["_n"] == 1]
-    return candidatas(x, paquete["modelo"].predecir(x), paquete["motor"], hist)
+    l = paquete["modelo"].predecir(x)
+    return candidatas(x, l, paquete["motor"], hist), contexto(x, l, paquete["motor"], hist)
 
 
 def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
@@ -90,11 +91,11 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
             "fiabilidad": paquete["fiabilidad"], "registro": reg}
 
 
-def armar(f: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
+def armar(f: pd.DataFrame, ctx: dict, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
     listas = {o: elegir(f, por_cat, por=o) for o in ("ventaja", "prob")}
     info = cabecera(paquete, reg, prueba)
     info["mercados"] = catalogo(f)
-    info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"]),
+    info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx),
                      **{o: presentar(t[t["Fecha"] == d]) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
     return info
 
@@ -134,7 +135,7 @@ def main(argv=None) -> int:
         d0, d1 = pd.Timestamp(a.desde), pd.Timestamp(a.hasta)
         antes, dias = hist[hist["Fecha"] < d0], hist[hist["Fecha"].between(d0, d1)]
         paquete = entrenar(antes.reset_index(drop=True))
-        f = predecir(antes, dias, paquete)
+        f, ctx = predecir(antes, dias, paquete)
         # solo ahora se miran los resultados, para poner acierto o fallo
         from .mercados import Mercado, acierto, resultados
         clave = ["Div", "Fecha", "Local", "Visitante"]
@@ -144,7 +145,7 @@ def main(argv=None) -> int:
         for (k, cara), g in f.groupby(["clave", "cara"]):
             y = acierto(Mercado(k, "", ""), *res)[pos[g.index]]
             f.loc[g.index, "ok"] = y if cara else 1 - y
-        info = armar(f, paquete, None, True)
+        info = armar(f, ctx, paquete, None, True)
     else:
         hist = datos.descargar(DATOS / "csv")
         if a.orden == "entrenar":
@@ -155,13 +156,13 @@ def main(argv=None) -> int:
         ahora = datetime.now(MADRID)
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
-        f = predecir(hist, prox, paquete) if len(prox) else pd.DataFrame()
+        f, ctx = predecir(hist, prox, paquete)
         if f.empty:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
         else:
             r = registro.apuntar(REGISTRO, elegir(f), f"{ahora:%Y-%m-%d %H:%M}")
-            info = armar(f, paquete, registro.resumen(r), False)
+            info = armar(f, ctx, paquete, registro.resumen(r), False)
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

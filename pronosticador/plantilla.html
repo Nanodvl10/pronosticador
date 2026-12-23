@@ -56,6 +56,8 @@ main{padding-top:14px}
 .tr{display:flex;gap:6px;margin-top:16px}.tr .ce{flex:1;min-height:60px;font-size:20px;padding:4px}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:17px;list-style:none}
 summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}details[open] summary::after{transform:rotate(-135deg)}
+.es{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
+.es b{font-size:17px}.es b:last-child{text-align:right}.es span{text-align:center;font-size:15px;color:var(--soft)}
 .mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:14px}
 .mk .ce{grid-template-columns:minmax(0,1fr) auto;place-content:stretch;align-items:center;gap:0 8px;padding:8px 10px;text-align:left;font-size:15px}
 .mk .ce span{font-weight:500;line-height:1.2}.mk .ce em{font-style:normal;text-align:right;font-size:17px}.mk .ce small{display:block}.mk .solo{grid-column:1/3}
@@ -82,6 +84,7 @@ const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.g
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pc=(x,d=0)=>(100*x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const nu=x=>x.toLocaleString('es-ES',{useGrouping:'always'}),cu=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const n1=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
 const mi=p=>cu(Math.ceil(100/p-1e-9)/100);
 const fd=(f,o)=>{const[a,m,d]=f.split(' ')[0].split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-ES',o)};
 const S={dia:0,cat:'',ord:'ventaja',v:'mejores',p:null};
@@ -122,6 +125,8 @@ function partido(){
   const ce=(x,p,solo)=>`<div class="ce${p>=.65?' m':''}${solo?' solo':''}"><span>${n(x)}</span><em>${pc(p)}<small>mín. ${mi(p)}</small></em></div>`;
   $('v-partido').innerHTML=`<button id="volver">Volver</button><h2>${esc(m.l)} - ${esc(m.v)}</h2><small>${esc(m.liga)}${m.hora?' · '+esc(m.hora):''}</small>
   <div class="tr">${['1','X','2'].map((x,c)=>`<div class="ce${r[c]===t?' m':''}"><small>${x}</small>${r[c]==null?'–':pc(r[c])}<small>${m.q[c]?'paga '+cu(m.q[c]):'mín. '+mi(r[c])}</small></div>`).join('')}</div>
+  <h3 style="margin:22px 0 4px;font-size:17px">Lo que se espera</h3>${[['g','goles'],['T','tiros a puerta'],['C','córners'],['K','tarjetas']].filter(([k])=>m.e[k]).map(([k,t])=>`<div class="es"><b>${n1(m.e[k][0])}</b><span>${t}</span><b>${n1(m.e[k][1])}</b></div>`).join('')}
+  <p style="margin-top:10px"><small>Marcadores más probables: ${m.e.m.map(x=>`${x[0]}-${x[1]} (${pc(x[2])})`).join(', ')}.${m.e.arb?` Árbitro: ${esc(m.e.arb[0])}, ${Math.abs(m.e.arb[1])<.03?'saca las tarjetas normales':`saca un ${pc(Math.abs(m.e.arb[1]))} ${m.e.arb[1]>0?'más':'menos'} de tarjetas de lo normal`}.`:''}</small></p>
   <p style="margin:16px 0 6px"><small>En azul, lo que tiene un 65% o más. «Mín.» es la cuota a partir de la cual compensa.</small></p>`+
   D.categorias.filter(c=>c!=='Resultado').map(c=>{
     const f=D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===c&&p!=null&&p>.01&&p<.99);
