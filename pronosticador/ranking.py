@@ -11,7 +11,8 @@ from .ligas import LIGAS, nombre, pais
 from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
 # Un nivel por cuota buscada: probabilidad mínima, máxima (la que da justo esa cuota) y tramo de cuotas de Bet365
-NIVELES = {"c130": (.70, 1 / 1.3, (1.25, 1.45)),
+NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
+           "c130": (.70, 1 / 1.3, (1.25, 1.45)),
            "c150": (.58, 1 / 1.5, (1.45, 1.80)),
            "c200": (.45, 1 / 2.0, (1.80, 2.30))}
 # Bombazo: a 2,00 o más y pagada un 5 % (o más) por encima de lo que toca. Por encima de 6 el error del modelo pesa demasiado

@@ -27,7 +27,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 7
+CADUCA_HORAS, VERSION = 20, 8
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -50,7 +50,7 @@ def fiabilidad(f: pd.DataFrame) -> dict:
             "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
                            for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
             "todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
-    tramo = con[con["cuota"].between(1.25, 2.2999)]
+    tramo = con[con["cuota"].between(1.15, 2.2999)]
     out["b365"] = {"todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
     # Solo ligas grandes: en las otras el histórico trae cuotas de cierre, que no son las que se ven al apostar
     b = bombazos(grandes)

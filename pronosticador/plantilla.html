@@ -38,7 +38,7 @@ main{padding-top:14px}
 .si{color:var(--ok);font-weight:650}.no{color:var(--no);font-weight:650}
 .pk{grid-template-columns:minmax(0,1fr) auto auto}.pk .in{background:none;border-radius:4px;min-height:0;padding:0;text-align:left;font-weight:400}
 .mas{width:44px;padding:0;font-size:24px;font-weight:500;color:var(--ac)}.mas[aria-pressed=true]{font-size:20px;color:var(--on)}
-.niv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--cell);border-radius:10px;padding:4px;margin-bottom:12px}.niv button{line-height:1.15;padding:7px 4px;font-size:15px;background:none}.niv button[aria-pressed=true]{background:var(--ac)}.niv small{display:block;color:inherit;font-weight:500;font-size:13px}
+.niv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--cell);border-radius:10px;padding:4px;margin-bottom:12px}.niv button{line-height:1.15;padding:7px 4px;font-size:15px;background:none}.niv button[aria-pressed=true]{background:var(--ac)}.niv [data-niv=bombazo]{grid-column:1/-1}.niv small{display:block;color:inherit;font-weight:500;font-size:13px}
 .cq{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;flex-wrap:wrap}.cq input{width:92px}.pk small.si{color:var(--ok)}.pk small.no{color:var(--no)}
 .vacio{padding:40px 0;color:var(--soft)}
 </style>
@@ -95,8 +95,8 @@ const n1=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDig
 const mi=p=>cu(Math.ceil(100/p-1e-9)/100);
 const fd=(f,o)=>{const[a,m,d]=f.split(' ')[0].split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-ES',o)};
 const S={dia:0,cat:'',niv:'c150',v:'mejores',p:null,pk:null};
-const NIV=Object.fromEntries([...['c130','c150','c200'].map(k=>[k,[{c130:'1,30',c150:'1,50',c200:'2,00'}[k],'acierta '+pc(D.fiabilidad.niveles[k].real)]]),['bombazo',['Bombazos','2,00 o más']]]);
-const NOM={compensa:'Compensan en Bet365',c130:'Cuota 1,30',c150:'Cuota 1,50',c200:'Cuota 2,00',bombazo:'Bombazos',media:'Primer día (65-80%)'};
+const NIV=Object.fromEntries([...['c120','c130','c150','c200'].map(k=>[k,[{c120:'1,20',c130:'1,30',c150:'1,50',c200:'2,00'}[k],'acierta '+pc(D.fiabilidad.niveles[k].real)]]),['bombazo',['Bombazos','2,00 o más']]]);
+const NOM={compensa:'Compensan en Bet365',c120:'Cuota 1,20',c130:'Cuota 1,30',c150:'Cuota 1,50',c200:'Cuota 2,00',bombazo:'Bombazos',media:'Primer día (65-80%)'};
 const val=(p,q)=>{const e=p*q-1;return e<0?['no','No compensa']:e>.25?['no','Demasiado buena: comprueba que es la misma apuesta']:e>=.05&&q>=2?['si','Bombazo']:['si','Compensa']};
 const sig=x=>(x>0?'+':'')+pc(x,1),num=s=>{const v=parseFloat(String(s).replace(',','.'));return v>1&&v<1000?v:0};
 const TOP='Lo mejor del día',lista=()=>{const d=D.dias[S.dia];return S.niv==='bombazo'?d.bombazo:[...d[S.niv+'-365'],...d[S.niv+'-top'],...d[S.niv]]};
