@@ -440,6 +440,33 @@ def test_dobles(tmp_path):
     assert (n["n"], n["aciertos"], n["pendientes"], n["saldo"]) == (2, 1, 0, round(4.1 - 1 - 1, 2))      # la B cobró por la oferta: sin aumento
 
 
+def test_elegidas(tmp_path):
+    """Como mucho 2 dobles y 3 sueltas al día, sin repetir partido, y lo elegido no cambia aunque salgan más cuotas."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    def f(desde, cuotas):
+        k = len(cuotas)
+        return pd.DataFrame({"i": range(k), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{desde + j}" for j in range(k)], "Visitante": [f"V{desde + j}" for j in range(k)],
+                             "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}", "p": .4, "normal": .45, "ok": np.nan, "p2g": .42, "bono": .015,
+                             "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    apunta = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.dobles(g), oferta.con_ventaja(g)]), t)
+    apunta(f(0, [2.59, 2.58, 2.57, 2.50, 2.41, 2.40]), "a")                 # dos dobles fuertes y ninguna suelta libre que llegue al 4 %
+    e = registro.elegidas(registro.leer(tmp_path / "r.csv"))
+    assert [[p["partido"][:2] for p in x["p"]] for x in e["dias"][0]["j"]] == [["L0", "L1"], ["L2", "L3"]] and e["pendientes"] == 2
+    r = apunta(f(6, [2.60, 2.60, 2.80, 2.70, 2.75, 2.50, 2.50]), "b")           # ya hay dos dobles: solo entran sueltas, y tres
+    e = registro.elegidas(r)["dias"][0]["j"]
+    assert [len(x["p"]) for x in e] == [2, 2, 1, 1, 1] and [x["p"][0]["partido"][:2] for x in e[:2]] == ["L0", "L2"]
+    assert e[2]["b365"] == 2.8 and e[2]["p"][0]["hora"] == "16:00" and e[2]["cuota_min"] == cuota_minima(.42)
+    usados = [p["partido"] for x in e for p in x["p"]]
+    assert len(usados) == len(set(usados))
+    g = lambda j, gh, ga: {"Div": "SP1", "Fecha": dia, "Local": f"L{j}", "Visitante": f"V{j}", "GH": gh, "GA": ga, "H1H": 0, "H1A": 0, "Z1": 2.4, "ZX": 3.5, "Z2": 3.2}
+    registro.liquidar(tmp_path / "r.csv", datos.limpiar(pd.DataFrame([g(0, 1, 0), g(1, 2, 0), g(2, 0, 1), g(8, 3, 0)])))
+    t = registro.elegidas(registro.leer(tmp_path / "r.csv"))
+    o = 2.59 * 2.58
+    assert (t["n"], t["cobradas"], t["pendientes"]) == (3, 2, 2) and t["saldo"] == round(o + .025 * (o - 1) - 1 - 1 + 1.8, 2)
+    assert [x.get("ok") for x in t["dias"][0]["j"]] == [1, 0, 1, None, None]
+
+
 def test_calendario():
     """Lee fechas, horas heredadas, cambio de año y aplazados; pasa la hora a la del Reino Unido y empareja nombres."""
     from pronosticador import calendario

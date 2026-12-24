@@ -106,6 +106,11 @@ Solo cuentan las 7 ligas con la oferta y con datos. **Sueltas:** cuota hasta 4 y
 Probado y descartado: un modelo que anticipa el precio final a partir de todas las cuotas (0,1-0,3 puntos más, y nada desde 2024), triples y más (rinden parecido por apuesta usada y las rachas son mucho más largas), exigir que el modelo esté de acuerdo (no mejora),
 cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la oferta (una al mes) y apuestas cubiertas entre casas (0,1 al mes).
 
+### Elegidas: las que haría cada día
+
+De todas las que tienen ventaja, cada día se quedan como mucho 2 dobles (desde un 5 % a favor) y 3 sueltas (desde un 4 %), sin repetir partido (`oferta.DIA`). Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. Los días sin ninguna, la página lo dice.
+Con las cuotas de Bet365 de 2012 a 2026 salen 3.457 apuestas, unas 17 al mes: valían un +6,8 % (±0,3) según el precio final y cobraron un +12,9 % (±5,9), con parte de suerte. Se cobran 3 de cada 10, hubo 16 fallos seguidos y un bache de 38 € con 1 € a cada una. Se probaron ocho variantes de la regla y todas valían entre un 6 y un 7,5 %. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
+
 ### ¿Es fiable la ventaja? El medidor del historial
 
 Al liquidar cada apuesta con ventaja se guarda `cierre`: la probabilidad de cobrarla según el último precio del mercado de intercambio (o Pinnacle, o la media). Cuota por `cierre` menos 1 es lo que valía de verdad.

@@ -7,10 +7,12 @@ import numpy as np
 import pandas as pd
 
 from .cuotas import sin_margen
-from .oferta import AUMENTO
+from .ligas import nombre
+from .oferta import AUMENTO, DIA, de_la_pareja
 from .mercados import Mercado, acierto, resultados
+from .ranking import cuota_minima, hora_espanola
 
-COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre"]
+COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
 CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12}
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
@@ -31,6 +33,9 @@ def leer(ruta: Path) -> pd.DataFrame:
     for c in ("bono", "cierre"):       # lo que suma el pago anticipado y la probabilidad de cobrar según el precio final
         if c not in r:
             r[c] = np.nan
+    if "mia" not in r:                 # las elegidas del día
+        r["mia"], r["hora"] = 0, ""
+    r["mia"], r["hora"] = r["mia"].fillna(0).astype(int), r["hora"].fillna("").astype(str)
     return r
 
 
@@ -48,6 +53,58 @@ def _dobles_nuevas(r: pd.DataFrame, n: pd.DataFrame) -> pd.DataFrame:
     return n.drop(index=fuera)
 
 
+def _jugadas(r: pd.DataFrame) -> list[dict]:
+    """Cada apuesta que se puede hacer (una suelta o las dos filas de una doble), con sus números de cuando se apuntó."""
+    out = []
+    for (f, niv, _), g in r[r["nivel"].isin(["ventaja", "doble"])].assign(_g=lambda d: d["grupo"].where(d["nivel"] == "doble", d.index)).groupby(["fecha", "nivel", "_g"]):
+        if len(g) != (2 if niv == "doble" else 1):
+            continue
+        p, o, gana = g["prob"].prod(), g["cuota"].prod(), (g["prob"] - g["bono"]).prod()
+        v, minimo = de_la_pareja(p, o, gana) if niv == "doble" else (p * o - 1, 1 / p)
+        out.append({"f": f, "nivel": niv, "g": g, "p": p, "o": o, "v": v, "min": minimo})
+    return sorted(out, key=lambda j: (j["f"], j["nivel"] != "doble", -j["v"]))
+
+
+def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
+    """Marca las que haría cada día. Lo elegido no se quita: si salen más cuotas, solo se añade hasta llenar el cupo."""
+    ya, quedan = r[r["mia"] == 1], {}
+    usados = set(zip(ya["fecha"], ya["local"]))
+    for j in _jugadas(r[r["apuntado"] == ahora]):
+        minimo, cupo = DIA["doble" if j["nivel"] == "doble" else "suelta"]
+        k = (j["f"], j["nivel"])
+        quedan.setdefault(k, cupo - ((ya["fecha"] == j["f"]) & (ya["nivel"] == j["nivel"])).sum() // len(j["g"]))
+        partidos = {(j["f"], a) for a in j["g"]["local"]}
+        if quedan[k] > 0 and j["v"] >= minimo and not partidos & usados:
+            r.loc[j["g"].index, "mia"] = 1
+            quedan[k], usados = quedan[k] - 1, usados | partidos
+    return r
+
+
+def elegidas(r: pd.DataFrame, dias=12) -> dict:
+    """Las que haría cada día, con lo que pasó después, y el balance de todas."""
+    val, por = [], {}
+    tot = {"n": 0, "cobradas": 0, "saldo": 0., "pendientes": 0}
+    for j in _jugadas(r[r["mia"] == 1]) if len(r) else []:
+        g, doble = j["g"], j["nivel"] == "doble"
+        x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
+                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob), "v": round(float(u.prob * u.cuota - 1), 4),
+                    **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in g.itertuples()],
+             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"]), "v": round(float(j["v"]), 4)}
+        por.setdefault(j["f"], []).append(x)
+        if g["anulado"].any():
+            x["nula"] = 1
+        elif (g["acierto"] == 0).any() or g["acierto"].notna().all():
+            x["ok"] = int((g["acierto"] == 1).all())
+            aum = AUMENTO * (j["o"] - 1) if doble else 0
+            tot["n"], tot["cobradas"] = tot["n"] + 1, tot["cobradas"] + x["ok"]
+            tot["saldo"] += x["ok"] * (j["o"] + (aum if not g["oferta"].any() else 0)) - 1
+            val.append(g["cierre"].prod(skipna=False) * j["o"] + aum * (g["cierre"] - g["bono"]).prod(skipna=False) - 1)
+        else:
+            tot["pendientes"] += 1
+    tot["saldo"] = round(float(tot["saldo"]), 2)
+    return {**tot, **_valor(val), "dias": [{"f": f, "j": v} for f, v in sorted(por.items())][-dias:]}
+
+
 def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFrame:
     """Añade pronósticos nuevos. Si ya estaba apuntado, se respeta la probabilidad original.
 
@@ -60,7 +117,7 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
         "prob": picks["p"].round(4), "cuota": picks["cuota"], "apuntado": ahora, "acierto": np.nan, "anulado": 0,
         "nivel": picks["nivel"], "mejor": picks["cuota_max"], "casa": picks["casa"],
         "grupo": picks["grupo"] if "grupo" in picks else np.nan, "oferta": 0,
-        "bono": picks["bono"].round(4) if "bono" in picks else np.nan, "cierre": np.nan}).reset_index(drop=True)
+        "bono": picks["bono"].round(4) if "bono" in picks else np.nan, "cierre": np.nan, "mia": 0, "hora": picks["Hora"].map(hora_espanola) if "Hora" in picks else ""}).reset_index(drop=True)
     r = leer(ruta)
     n = _dobles_nuevas(r, n)
     r = n if r.empty else pd.concat([r, n], ignore_index=True)
@@ -68,6 +125,7 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     viejos = r["apuntado"] != ahora
     puesto = r.groupby(["fecha", "nivel"]).cumcount()
     r = r[viejos | (puesto < r["nivel"].map(CUPO).fillna(cupo))].reset_index(drop=True)
+    r = _elegir(r, ahora)
     guardar(ruta, r)
     return r
 

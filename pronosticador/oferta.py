@@ -30,6 +30,11 @@ PRUEBA = {"n": 11869, "desde": "2012-07-01", "dicho": .383, "real": .382, "cuota
           "roi": {"casa": {"n": 11869, "roi": .025, "err": .024}, "sin": {"n": 11869, "roi": -.035, "err": .025}}}
 PRUEBA_DOBLES = {"n": 4690, "desde": "2012-07-01", "dicho": .271, "real": .275, "cuota": 4.13, "meses": .51, "roi": {"n": 4690, "roi": .059, "err": .050},
                  "fina": {"roi": .060, "err": .003}, "fuertes": .083, "tarde": .019}
+# Las elegidas del día: solo las que más de más se pagan, pocas y sin repetir partido. `temporadas`: acabadas en positivo; `racha`: fallos
+# seguidos; `peor`: lo más que se llegó a perder, con 1 € a cada una. Se probaron ocho variantes de la regla y todas valían entre un 6 y un 7,5 %
+DIA = {"doble": (.05, 2), "suelta": (.04, 3)}                    # ventaja mínima y cuántas al día
+PRUEBA_DIA = {"n": 3457, "desde": "2012-07-01", "cobra": .296, "cuota": 3.99, "mes": 17, "temporadas": [13, 15], "racha": 16, "peor": 38,
+              "roi": {"roi": .129, "err": .059}, "fina": {"roi": .068, "err": .003}}
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
@@ -94,6 +99,11 @@ def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
     return _compensan(f, VENTAJA, CUOTA_MAX).groupby("Fecha", sort=False).head(n).copy()
 
 
+def de_la_pareja(p, o, gana):
+    """Ventaja y cuota mínima de una doble. `gana`: que ganen las dos sin pago anticipado, que es cuando hay aumento."""
+    return p * o + AUMENTO * (o - 1) * gana - 1, (1 + AUMENTO * gana) / (p + AUMENTO * gana)
+
+
 def dobles(f: pd.DataFrame, n=12) -> pd.DataFrame:
     """Parejas de favoritos que compensan, sin repetir partido: la mejor con la segunda, la tercera con la cuarta...
 
@@ -107,5 +117,5 @@ def dobles(f: pd.DataFrame, n=12) -> pd.DataFrame:
     g["gana"] = g["p"] - g["bono"]                                # sin pago anticipado: solo entonces hay aumento
     p, o, w = (g.groupby(k)[c].transform("prod") for c in ("p", "cuota", "gana"))
     g["d_prob"], g["d_cuota"] = p, o
-    g["d_ventaja"], g["d_min"] = p * o + AUMENTO * (o - 1) * w - 1, (1 + AUMENTO * w) / (p + AUMENTO * w)
+    g["d_ventaja"], g["d_min"] = de_la_pareja(p, o, w)
     return g
