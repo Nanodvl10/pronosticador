@@ -100,6 +100,11 @@ Solo cuentan las 7 ligas con la oferta y con datos. **Sueltas:** cuota hasta 4 y
 Probado y descartado: un modelo que anticipa el precio final a partir de todas las cuotas (0,1-0,3 puntos más, y nada desde 2024), triples y más (rinden parecido por apuesta usada y las rachas son mucho más largas), exigir que el modelo esté de acuerdo (no mejora),
 cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la oferta (una al mes) y apuestas cubiertas entre casas (0,1 al mes).
 
+### ¿Es fiable la ventaja? El medidor del historial
+
+Al liquidar cada apuesta con ventaja se guarda `cierre`: la probabilidad de cobrarla según el último precio del mercado de intercambio (o Pinnacle, o la media). Cuota por `cierre` menos 1 es lo que valía de verdad.
+Con 60 sueltas el margen es de unos ±2 puntos frente a los ±33 del saldo, así que en un mes dice lo que el saldo tardaría años. La página lo da por confirmado solo si, con 30 o más, el peor caso sigue por encima de cero.
+
 ### Partidos sin cuotas todavía
 
 football-data.co.uk solo publica partidos con cuotas, los martes y los viernes. Hasta entonces, `calendario.py` saca los de los próximos 6 días de openfootball y los predice un segundo modelo entrenado sin cuotas.

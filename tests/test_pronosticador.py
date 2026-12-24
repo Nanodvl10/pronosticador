@@ -397,8 +397,10 @@ def test_dobles(tmp_path):
     otra = oferta.dobles(f.assign(cuota=[2.05, 1.95, 2.02, 1.96, 2.5]))               # cambia el orden: A con C
     r = registro.apuntar(ruta, otra, "y")
     assert r.groupby("grupo")["local"].agg("".join).to_dict() == {0: "AB", 1: "CD"}
-    g = lambda a, v, gh, ga, h1=0, h2=0: {"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": v, "GH": gh, "GA": ga, "H1H": h1, "H1A": h2}
+    g = lambda a, v, gh, ga, h1=0, h2=0: {"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": v, "GH": gh, "GA": ga, "H1H": h1, "H1A": h2, "Z1": 2.0, "ZX": 4.0, "Z2": 4.0}
     registro.liquidar(ruta, datos.limpiar(pd.DataFrame([g("A", "V", 1, 0), g("B", "W", 2, 2, 2), g("C", "X", 0, 1)])))
+    c = registro.leer(ruta)["cierre"].dropna()
+    assert len(c) == 3 and np.allclose(c, .5 + .015)                                  # precio final (2, 4 y 4 sin margen) más el pago anticipado
     n = registro.resumen(registro.leer(ruta))["dobles"]
     assert (n["n"], n["aciertos"], n["pendientes"], n["saldo"]) == (2, 1, 0, round(4.1 - 1 - 1, 2))      # la B cobró por la oferta: sin aumento
 
@@ -441,3 +443,10 @@ def test_sin_cuotas_no_se_apunta(motor, liga):
     assert len(a) and set(a["Local"]) <= set(con["Local"])
     f, ctx = app.predecir_todo(hist, con.iloc[:0], sin, paquete)
     assert f["i"].nunique() == 4 and app.a_apuntar(f).empty and all(c["sc"] for c in ctx.values())
+
+
+def test_medidor():
+    """El valor según el precio final, con su margen; con pocas apuestas no dice nada."""
+    assert registro._valor([.03, np.nan, .02]) == {}
+    v = registro._valor([.02, .04] * 50 + [np.nan])["valor"]
+    assert v["n"] == 100 and v["roi"] == .03 and .0019 < v["err"] < .0021

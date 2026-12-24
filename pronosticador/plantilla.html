@@ -75,6 +75,9 @@ header .w{position:relative;padding-top:calc(12px + env(safe-area-inset-top));pa
 .dob.uno .s,.dob.uno .le .cu3{color:#dfe6ff}
 .fu{display:inline-block;background:var(--ok);color:#04311f;font:800 17px/1 var(--xc);padding:4px 7px 3px;border-radius:7px;margin-left:6px;vertical-align:2px}
 .reloj{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14.5px;line-height:1.35;color:var(--soft)}.reloj .i{flex:none;width:22px;height:22px}.reloj b{color:#fff}.reloj.ya .i{color:var(--ok)}.reloj.va .i{color:#ffc46b}
+.nue{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--ok);color:#04311f;text-align:left;line-height:1.25}.nue .i{width:28px;height:28px;stroke-width:2.6;flex:none}.nue span{flex:1}.nue small{display:block;font-size:14.5px;font-weight:500}
+.fu.n{background:#fff;color:#10206b;margin:0 0 0 auto;align-self:center}
+.vere{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--panel);border-radius:18px;padding:16px;margin-top:12px}.vere .x{font-size:46px}.vere p{grid-column:1/3;margin-top:8px}
 .res{display:flex;gap:10px;align-items:center}.res .i{width:18px;height:18px;stroke-width:3}.gp .res span{flex:1}
 
 /* listas */
@@ -156,7 +159,7 @@ details{background:var(--panel);border-radius:18px;margin-top:12px;overflow:hidd
 
 nav{position:fixed;inset:auto 0 0;z-index:4;background:#111b43;box-shadow:0 -1px var(--raya);padding-bottom:env(safe-area-inset-bottom)}
 nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:8px}nav button{position:relative;height:60px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:13px;color:var(--soft);transition:color .2s}nav [aria-pressed=true]{color:#fff}nav .i{transition:transform .3s var(--ir)}nav [aria-pressed=true] .i{transform:translateY(-1px) scale(1.1);stroke:var(--ac);stroke-width:2.4}
-#nb{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:var(--ok);color:#04311f;font:800 14px/20px Sofia}#nb:empty{display:none}#nb.bota{animation:bo .4s var(--ir)}@keyframes bo{40%{transform:scale(1.5)}}
+.nb{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:var(--ok);color:#04311f;font:800 14px/20px Sofia}.nb:empty{display:none}#nb.bota{animation:bo .4s var(--ir)}@keyframes bo{40%{transform:scale(1.5)}}
 #aviso{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#10206b;font-weight:650;padding:12px 18px;border-radius:14px;z-index:9;transition:.3s var(--ir);white-space:nowrap}#aviso.in{opacity:1;transform:translate(-50%,0)}
 @media(max-width:389px){.niv span i{display:none}}@media(max-width:374px){.niv b{font-size:23px}.pr .x{font-size:31px}.tique .cu{font-size:70px}.dice .x{font-size:60px}}
 </style></head><body>
@@ -179,7 +182,7 @@ nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:8px}nav b
 <section id="v-historial" hidden></section>
 </main>
 <div id="barra" class="w"><button data-ir="boleto"><b class="x"></b><span></span>Ver boleto</button></div>
-<nav><div class="w"><button data-ir="mejores"><svg class="i"><use href="#mejores"/></svg>Mejores</button><button data-ir="partidos"><svg class="i"><use href="#partidos"/></svg>Partidos</button><button data-ir="boleto"><svg class="i"><use href="#boleto"/></svg>Boleto<span id="nb"></span></button><button data-ir="historial"><svg class="i"><use href="#historial"/></svg>Historial</button></div></nav>
+<nav><div class="w"><button data-ir="mejores"><svg class="i"><use href="#mejores"/></svg>Mejores<span id="nm" class="nb"></span></button><button data-ir="partidos"><svg class="i"><use href="#partidos"/></svg>Partidos</button><button data-ir="boleto"><svg class="i"><use href="#boleto"/></svg>Boleto<span id="nb" class="nb"></span></button><button data-ir="historial"><svg class="i"><use href="#historial"/></svg>Historial</button></div></nav>
 <dialog id="ficha" aria-label="Ficha del partido"><div class="hoja" id="hoja"></div></dialog>
 <div id="aviso" role="status"></div>
 <script id="datos" type="application/json">__DATOS__</script>
@@ -227,6 +230,18 @@ else{const j=D.dias.findIndex(d=>d.partidos.some(m=>!empezo(d.fecha,m.hora)));if
 const cuo=d=>d.partidos.some(m=>!m.e.sc);
 if(D.dias[S.dia]&&D.dias[S.dia].ventaja.length+D.dias[S.dia].doble.length)S.niv='ventaja';
 
+/* ---------- novedades: lo que no estaba la última vez que abriste la app en este móvil ---------- */
+const cla=ps=>ps.map(p=>p.fecha+'|'+p.partido+'|'+p.k).join('+');
+let visto=new Set();try{visto=new Set(JSON.parse(localStorage.getItem('visto')||'[]'))}catch{}
+const NU=new Map(D.dias.map(d=>[d,new Set([...d.doble.map(x=>x.p),...d.ventaja.map(p=>[p])].filter(ps=>!ps.some(p=>empezo(p.fecha,p.hora))).map(cla).filter(k=>!visto.has(k)))]));
+const sinver=new Map([...NU].map(([d,s])=>[d,s.size]));
+function anotado(d){if(!sinver.get(d))return;sinver.set(d,0);NU.get(d).forEach(k=>visto.add(k));const hoy=HOY();try{localStorage.setItem('visto',JSON.stringify([...visto].filter(k=>k.slice(0,10)>=hoy)))}catch{}globo()}
+function globo(){const n=[...sinver.values()].reduce((a,b)=>a+b,0);$('nm').textContent=n||''}
+function novedad(){
+  const j=D.dias.findIndex(d=>sinver.get(d)&&!(S.niv==='ventaja'&&d===D.dias[S.dia]));if(j<0)return '';
+  const d=D.dias[j],s=NU.get(d),a=d.doble.filter(x=>s.has(cla(x.p))).length,b=s.size-a,f=(n,x,y)=>n?`${n} ${n===1?x:y}`:'';
+  return `<button class="nue" data-nue="${j}">${ico('sube')}<span>${[f(a,'doble','dobles'),f(b,'suelta','sueltas')].filter(Boolean).join(' y ')} con ventaja<small>Nuevas para el ${esc(fd(d.fecha,{weekday:'long',day:'numeric'}))}. Cuanto antes, mejor cuota.</small></span></button>`}
+
 /* ---------- boleto: vive en este móvil. Uno por partido, porque dentro del mismo partido no son independientes ---------- */
 let B=[];try{B=JSON.parse(localStorage.getItem('boleto')||'[]').filter(b=>b&&b.f&&b.m&&b.a&&b.p>0&&b.p<1&&(D.prueba||b.f>=HOY()))}catch{}
 const en=(f,m,k,s)=>B.some(b=>b.f===f&&b.m===m&&b.k===k&&b.s===s),junta=()=>B.reduce((a,b)=>a*b.p,1);
@@ -270,7 +285,7 @@ function reloj(){
 function doble(x,j,d,uno){
   const pas=x.p.some(p=>empezo(p.fecha,p.hora)),si=x.p.every(p=>en(p.fecha,p.partido,p.k,p.s));
   return `<div class="dob${uno?' uno':''}${pas?' pas':''}">${uno?cancha:''}${x.p.map((p,n)=>{const i=d.i.get(p.partido),m=d.partidos[i];return `${n?`<div class="une"><i>${ico('pl')}</i></div>`:''}<button class="le" data-pt="${i}" data-r="${esc(p.k)}|${p.s}">${par(m.l,m.v)}<span><b class="q">${esc(p.apuesta)}</b><span class="me s"><span>${esc(p.partido)}</span></span><span class="me s">${meta(m,p)}</span></span><span class="cu3"><b class="x">${cu(p.b365)}</b>mín. ${cu(p.cuota_min)}</span></button>`}).join('')}
-  <div class="to"><b class="x">${cu(x.b365)}</b><span>${pas?'Ya ha empezado':`Se cobra el <b>${pc(x.prob)}</b><br><b class="si">+${pc(x.v,1)}</b> a favor${x.v>=D.fuerte?'<b class="fu">×2</b>':''}`}</span><button class="mete" data-doble="${j}" aria-pressed="${si}">${si?'En tu boleto':'Al boleto'}</button></div></div>`}
+  <div class="to"><b class="x">${cu(x.b365)}</b><span>${pas?'Ya ha empezado':`Se cobra el <b>${pc(x.prob)}</b><br><b class="si">+${pc(x.v,1)}</b> a favor${x.v>=D.fuerte?'<b class="fu">×2</b>':''}${NU.get(d).has(cla(x.p))?'<b class="fu" style="background:#fff;color:#10206b">Nueva</b>':''}`}</span><button class="mete" data-doble="${j}" aria-pressed="${si}">${si?'En tu boleto':'Al boleto'}</button></div></div>`}
 function tique(p,d){
   const i=d.i.get(p.partido),m=d.partidos[i],e=p.cuota*p.prob-1,dud=e>ERRATA,top=Math.max(...Object.values(p.casas))*1.04,pas=empezo(p.fecha,p.hora);
   return `<div class="tique${dud?' dud':''}${pas?' pas':''}"><button class="arr" data-pt="${i}" data-r="${esc(p.k)}|${p.s}"><span><span class="duo">${cam(m.l,38)}${cam(m.v,38)}</span><h3>${esc(p.apuesta)}</h3><span class="me"><span>${esc(p.partido)}</span></span><span class="me">${meta(m,p)}</span></span><b class="x cu">${cu(p.cuota)}</b>
@@ -284,7 +299,7 @@ function sinPartidos(){
 const barras=cs=>`<div class="lista">${cs.map(c=>`<div class="fi"><b${c.observar?' class="no"':''}>${esc(c.c)}</b><span class="x">${pc(c.real,1)}</span><span class="ba"><i style="width:${100*c.real}%"></i><u style="left:${100*c.dicho}%"></u></span></div>`).join('')}</div>`;
 function mejores(){
   const d=D.dias[S.dia],V=$('v-mejores');if(!d){V.innerHTML=sinPartidos();return}
-  const vivo=ps=>[...ps].sort((a,b)=>empezo(a.fecha,a.hora)-empezo(b.fecha,b.hora));let h=selector();
+  const vivo=ps=>[...ps].sort((a,b)=>empezo(a.fecha,a.hora)-empezo(b.fecha,b.hora));let h=novedad()+selector();
   if(S.niv==='bombazo'){
     const F=D.fiabilidad.niveles.bombazo,ps=vivo(d.bombazo).sort((a,b)=>(a.cuota*a.prob-1>ERRATA)-(b.cuota*b.prob-1>ERRATA));
     h+=ps.length?ps.map(p=>tique(p,d)).join(''):`<div class="vac">${cancha}<h2>Hoy no hay cuotón</h2><p>${F?`En las ligas grandes solo aparecen el ${pc(F.dias)} de los días.`:''} Si ves una cuota rara en Bet365, escríbela en el boleto y te digo si lo es.</p></div>`;
@@ -293,6 +308,7 @@ function mejores(){
   if(S.niv==='ventaja'){
     const F=D.fiabilidad.niveles.ventaja,X=D.fiabilidad.niveles.doble,db=d.doble.map((x,j)=>[x,j]),va=([x])=>x.p.some(p=>empezo(p.fecha,p.hora)),d1=db.filter(x=>!va(x)),d2=db.filter(va),ps=vivo(d.ventaja),g=ps.filter(p=>!empezo(p.fecha,p.hora)),r=ps.filter(p=>empezo(p.fecha,p.hora)),L=x=>`<div class="lista">${x.map(p=>fila(p,d)).join('')}</div>`;
     if(d.fecha>D.oferta)h+=`<p class="nota no">La oferta estaba publicada hasta el ${dm(D.oferta)}. Antes de apostar, mira en Bet365 que siga: sin ella estas apuestas pierden.</p>`;
+    setTimeout(()=>{if(S.v==='mejores'&&S.niv==='ventaja'&&D.dias[S.dia]===d&&!document.hidden)anotado(d)},600);
     if(!cuo(d)){V.innerHTML=h+`<div class="vac">${cancha}<h2>Aún sin cuotas</h2><p>Las publican los martes y los viernes, normalmente por la mañana. En cuanto salgan, aquí estarán las apuestas con ventaja.</p></div><button class="sec2" data-niv="c130">Ver los pronósticos de este día</button>`;return}
     if(g.length+d1.length)h+=reloj();
     if(d1.length)h+=`<section class="sec" style="margin-top:20px"><h2>${d1.length===1?'La doble':'Las dobles'} ${d.fecha===HOY()?'de hoy':'del '+fd(d.fecha,{weekday:'long'})}</h2><p class="s">Dos victorias que compensan, en una sola apuesta. Es lo que mejor ha funcionado.${d1.some(([x])=>x.v>=D.fuerte)?' A las marcadas con ×2, ponles el doble de lo normal.':''}</p>${d1.map(([x,j],n)=>doble(x,j,d,!n)).join('')}</section>`;
@@ -378,6 +394,9 @@ function historial(){
   const F=D.fiabilidad,G=D.registro,M=D.modelo,N=F.niveles[S.niv],bo=S.niv==='bombazo',ve=S.niv==='ventaja',C=2*Math.PI*56;
   const R=ve?[[F.niveles.doble.roi,'en dobles, según lo que pagaron'],[F.niveles.doble.fina,'en dobles, según el precio final del mercado'],[N.roi.casa,'en sueltas, según lo que pagaron'],[N.fina,'en sueltas, según el precio final del mercado']]:bo?[[N.roi.casa,'en Bet365'],[N.roi.mejor,'en la casa que más paga']]:[[N.todas,'en Bet365, a todas las de esta cuota'],[N.compensan,'en Bet365, solo a las que compensan']];
   let h='';
+  const med=[[G?.dobles?.valor,'dobles'],[G?.niveles?.ventaja?.valor,'sueltas']].filter(x=>x[0]);
+  h+=`<section class="sec" style="margin-top:18px"><h2>¿Es fiable la ventaja?</h2><p class="s">Compara la cuota que te di con el precio final del mercado. No depende de la suerte de cada partido, así que avisa mucho antes que el saldo.</p>${med.length?med.map(([v,t])=>{const lo=v.roi-v.err,hi=v.roi+v.err,[c,z]=hi<0?['no','<b>No hay ventaja.</b> No la uses.']:v.n<30?['','<b>Aún es pronto.</b> Con unas 60 ya se podrá decir.']:lo>0?['si','<b>De momento se confirma:</b> ni en el peor caso baja de cero.']:['','<b>Todavía no está claro.</b> Mejor sin dinero.'];
+    return `<div class="vere"><b class="x ${c}">${sig(v.roi)}</b><span class="s">en ${nu(v.n)} ${t}<br>margen de ±${pc(v.err,1)}</span><p>${z}</p></div>`}).join(''):`<div class="vere"><b class="x">0</b><span class="s">apuestas medidas</span><p>Empieza con las primeras cuotas que salgan. <b>Hasta que aquí ponga que se confirma, úsala sin dinero.</b></p></div>`}</section>`;
   if(G?.n){const r=G.aciertos/G.n,nv=Object.keys(NOM).filter(k=>G.niveles[k]).map(k=>({c:NOM[k],dicho:G.niveles[k].dicho,real:G.niveles[k].aciertos/G.niveles[k].n}));
     h+=`<div class="anillo"><div><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56"/><circle cx="66" cy="66" r="56" stroke-dasharray="${C*r} ${C}"/></svg><b class="x">${pc(r)}</b></div><div><h2 class="h2">${nu(G.aciertos)} de ${nu(G.n)} acertados</h2><p class="s" style="margin-top:6px">Prometía un ${pc(G.dicho,1)}, desde el ${dm(G.desde)}.${G.n<300?' Aún son pocos para fiarse.':''}</p></div></div>
     <section class="sec"><h2>Día a día</h2><div class="lista">${G.dias.map(x=>`<div class="fi"><b>${may(fd(x.f,{weekday:'long',day:'numeric',month:'short'}))}</b><span class="x">${nu(x.ok)} de ${nu(x.n)}</span><span class="ba"><i style="width:${100*x.ok/x.n}%"></i><u style="left:${100*x.dicho/x.n}%"></u></span><span class="s" style="grid-column:1/3">Esperaba ${nu(x.dicho)}.${x.pend?` Faltan ${nu(x.pend)} por resolver.`:''}</span></div>`).join('')}</div></section>
@@ -409,7 +428,8 @@ const nivel=k=>{const v=S.v,n=document.querySelector(`#v-${v} .niv`);S.niv=k;S.c
   setTimeout(()=>{if(S.v!==v)return;const y=scrollY;V[v]();document.querySelector(`#v-${v} .niv`)?.replaceWith(n);scrollTo(0,y)},90)};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=b.dataset;
-  if(x.ir)ir(x.ir);
+  if(x.nue!==undefined){suave(()=>{S.dia=+x.nue;S.niv='ventaja';pinta();scrollTo(0,0)})}
+  else if(x.ir)ir(x.ir);
   else if(x.dia!==undefined){if(+x.dia===S.dia)return;const l=$('dias').scrollLeft;suave(()=>{S.dia=+x.dia;pinta();$('dias').scrollLeft=l;scrollTo(0,0)})}
   else if(x.niv){if(b.classList.contains('avisa'))scrollTo(0,0);nivel(x.niv)}
   else if(x.cat!==undefined){const l=$('cats').scrollLeft;suave(()=>{S.cat=x.cat;mejores();$('cats').scrollLeft=l})}
@@ -430,7 +450,8 @@ const edad=(([f,h])=>{const[a,m,d]=f.split('-').map(Number),[i,j]=h.split(':').m
 $('gen').textContent=(D.generado.slice(0,10)===HOY()?'Hoy, ':fd(D.generado,{day:'numeric',month:'short'})+', ')+D.generado.split(' ')[1];
 if(edad>30&&!D.prueba){const a=document.createElement('p');a.className='nota no';a.textContent='Los datos tienen más de un día. No los uses para apostar hoy.';document.querySelector('main').prepend(a)}
 async function refresca(mano){if(D.prueba)return;if(mano)$('ref').classList.add('gira');try{const r=await fetch('datos.json',{cache:'no-store'});if(r.ok&&(await r.json()).generado!==D.generado){location.reload();return}if(mano)avisa('Ya tienes lo último')}catch{if(mano)avisa('Sin conexión')}finally{$('ref').classList.remove('gira')}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresca()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresca();if(S.v==='mejores'&&S.niv==='ventaja'&&D.dias[S.dia])anotado(D.dias[S.dia])}});
+setInterval(()=>{if(!document.hidden&&!dlg.open&&S.v!=='boleto')refresca()},6e5);
 history.scrollRestoration='manual';if(history.state?.ficha)history.replaceState(null,'');
-pinta();
+pinta();globo();
 }</script></body></html>
