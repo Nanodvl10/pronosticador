@@ -65,3 +65,125 @@ fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acier
 2026-12-23,SC3,Stranraer,Annan Athletic,Tarjetas,K5.5,0,Menos de 5.5 tarjetas,0.7541,,2026-12-23 19:14,1.0,0,media,,,,0,,,0,
 2026-12-23,SC3,Stranraer,Annan Athletic,Goles,G3.5,0,Menos de 3.5 goles,0.6555,,2026-12-23 19:14,0.0,0,media,,,,0,,,0,
 2026-12-23,SC1,Arbroath,Inverness C,Hándicap,AHa1.5,0,Arbroath +1.5,0.7314,,2026-12-23 19:14,1.0,0,media,,,,0,,,0,
+2026-12-26,E1,Cardiff,Millwall,Resultado,1X2:0,1,Gana Cardiff,0.493,2.1,2026-12-24 16:41,,0,doble,2.1,Bet365,0.0,0,0.0331,,1,16:00
+2026-12-26,E1,Bolton,Burnley,Resultado,1X2:0,1,Gana Bolton,0.4442,2.3,2026-12-24 16:41,,0,doble,2.3,Bet365,0.0,0,0.026,,1,13:30
+2026-12-26,E0,Hull,Liverpool,Resultado,1X2:2,1,Gana Liverpool,0.6457,1.57,2026-12-24 16:41,,0,doble,1.57,Bet365,1.0,0,0.0192,,0,18:30
+2026-12-26,E0,Fulham,Brighton,Resultado,1X2:2,1,Gana Brighton,0.5299,1.91,2026-12-24 16:41,,0,doble,1.93,Betfair Exchange,1.0,0,0.0196,,0,16:00
+2026-12-26,E0,Tottenham,Bournemouth,Resultado,1X2:0,1,Gana Tottenham,0.4491,2.25,2026-12-24 16:41,,0,doble,2.3,,2.0,0,0.0232,,0,16:00
+2026-12-26,E1,Charlton,Southampton,Resultado,1X2:2,1,Gana Southampton,0.5281,1.91,2026-12-24 16:41,,0,doble,1.95,Betfair Exchange,2.0,0,0.0223,,0,16:00
+2026-12-26,E0,Newcastle,Man City,Resultado,1X2:2,1,Gana Man City,0.545,1.85,2026-12-24 16:41,,0,doble,1.88,,3.0,0,0.0272,,0,21:00
+2026-12-26,E1,Preston,Derby,Resultado,1X2:0,1,Gana Preston,0.4103,2.45,2026-12-24 16:41,,0,doble,2.45,Bet365,3.0,0,0.0184,,0,16:00
+2026-12-27,E0,Coventry,Chelsea,Resultado,1X2:2,1,Gana Chelsea,0.6097,1.65,2026-12-24 16:41,,0,doble,1.67,Betfred,0.0,0,0.0236,,0,15:00
+2026-12-27,E0,Crystal Palace,Arsenal,Resultado,1X2:2,1,Gana Arsenal,0.6979,1.44,2026-12-24 16:41,,0,doble,1.44,Bet365,0.0,0,0.0158,,0,20:00
+2026-12-26,E0,Newcastle,Man City,Resultado,1X2:0,1,Gana Newcastle,0.2761,3.9,2026-12-24 16:41,,0,ventaja,3.9,Bet365,,0,0.0297,,1,21:00
+2026-12-27,E0,Man United,Nott'm Forest,Resultado,1X2:2,1,Gana Nott'm Forest,0.2959,3.6,2026-12-24 16:41,,0,ventaja,3.6,Bet365,,0,0.027,,1,17:30
+2026-12-26,E1,Blackburn,Birmingham,Resultado,1X2:0,1,Gana Blackburn,0.2929,3.6,2026-12-24 16:41,,0,ventaja,3.6,Bet365,,0,0.0217,,1,16:00
+2026-12-26,E1,Cardiff,Millwall,Resultado,1X2:0,1,Gana Cardiff,0.493,2.1,2026-12-24 16:41,,0,ventaja,2.1,Bet365,,0,0.0331,,0,16:00
+2026-12-26,E1,Bolton,Burnley,Resultado,1X2:0,1,Gana Bolton,0.4442,2.3,2026-12-24 16:41,,0,ventaja,2.3,Bet365,,0,0.026,,0,13:30
+2026-12-26,E1,Sheffield United,Middlesbrough,Resultado,1X2:0,1,Gana Sheffield United,0.3143,3.25,2026-12-24 16:41,,0,ventaja,3.25,Bet365,,0,0.0208,,0,13:30
+2026-12-26,E1,Charlton,Southampton,Resultado,1X2:0,1,Gana Charlton,0.2718,3.75,2026-12-24 16:41,,0,ventaja,3.8,,,0,0.024,,0,16:00
+2026-12-26,E0,Hull,Liverpool,Resultado,1X2:2,1,Gana Liverpool,0.6457,1.57,2026-12-24 16:41,,0,ventaja,1.57,Bet365,,0,0.0192,,0,18:30
+2026-12-26,E0,Fulham,Brighton,Resultado,1X2:2,1,Gana Brighton,0.5299,1.91,2026-12-24 16:41,,0,ventaja,1.93,Betfair Exchange,,0,0.0196,,0,16:00
+2026-12-26,E0,Tottenham,Bournemouth,Resultado,1X2:0,1,Gana Tottenham,0.4491,2.25,2026-12-24 16:41,,0,ventaja,2.3,,,0,0.0232,,0,16:00
+2026-12-26,E0,Hull,Liverpool,Resultado,1X2:2,1,Gana Liverpool,0.6498,1.57,2026-12-24 16:41,,0,compensa,1.57,Bet365,,0,0.0192,,0,18:30
+2026-12-27,I2,Cesena,Pisa,Goles,G2.5,1,Más de 2.5 goles,0.5667,1.8,2026-12-24 16:41,,0,compensa,1.8,Bet365,,0,,,0,17:15
+2026-12-28,P1,Maritimo,Sp Braga,Goles,G2.5,1,Más de 2.5 goles,0.5231,1.95,2026-12-24 16:41,,0,compensa,1.95,Bet365,,0,,,0,19:00
+2026-12-26,SC1,Livingston,Stenhousemuir,Resultado,1X2:0,1,Gana Livingston,0.7478,1.36,2026-12-24 16:41,,0,compensa,1.36,Bet365,,0,,,0,16:00
+2026-12-26,E1,Cardiff,Millwall,Goles,G2.5,1,Más de 2.5 goles,0.677,1.5,2026-12-24 16:41,,0,compensa,1.5,Bet365,,0,,,0,16:00
+2026-12-26,E1,Charlton,Southampton,Goles,G2.5,1,Más de 2.5 goles,0.5853,1.73,2026-12-24 16:41,,0,compensa,1.73,Bet365,,0,,,0,16:00
+2026-12-27,E0,Crystal Palace,Arsenal,Resultado,1X2:2,1,Gana Arsenal,0.7021,1.44,2026-12-24 16:41,,0,compensa,1.44,Bet365,,0,0.0158,,0,20:00
+2026-12-26,SC0,Celtic,Motherwell,Goles,G2.5,1,Más de 2.5 goles,0.7553,1.33,2026-12-24 16:41,,0,compensa,1.33,Bet365,,0,,,0,16:00
+2026-12-26,SC0,Falkirk,Dundee United,Goles,G2.5,1,Más de 2.5 goles,0.6389,1.57,2026-12-24 16:41,,0,compensa,1.58,,,0,,,0,16:00
+2026-12-28,P1,Porto,Nacional,Goles,G2.5,1,Más de 2.5 goles,0.7532,1.33,2026-12-24 16:41,,0,compensa,1.35,,,0,,,0,21:45
+2026-12-26,SC0,Kilmarnock,Rangers,Tiros a puerta por equipo,Ta4.5,1,Rangers más de 4.5 tiros a puerta,0.8196,,2026-12-24 16:41,,0,c120,,,,0,,,0,18:45
+2026-12-26,SC0,Celtic,Motherwell,Tiros a puerta por equipo,Th5.5,1,Celtic más de 5.5 tiros a puerta,0.8249,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-26,EC,Gateshead,Carlisle,Tiros a puerta por equipo,Ta4.5,1,Carlisle más de 4.5 tiros a puerta,0.7905,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-28,P1,Porto,Nacional,Córners por equipo,Ch5.5,1,Porto más de 5.5 córners,0.7891,,2026-12-24 16:41,,0,c120,,,,0,,,0,21:45
+2026-12-26,SC2,East Kilbride,Queen of Sth,Tiros a puerta por equipo,Th4.5,1,East Kilbride más de 4.5 tiros a puerta,0.8163,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-26,E2,Luton,Bromley,Resultado,1X2:0,1,Gana Luton,0.7981,1.25,2026-12-24 16:41,,0,c120,1.26,Bwin,,0,,,0,16:00
+2026-12-26,SC1,Partick,Queens Park,Resultado,1X2:0,1,Gana Partick,0.7883,1.25,2026-12-24 16:41,,0,c120,1.25,Bet365,,0,,,0,16:00
+2026-12-26,E2,Leicester,AFC Wimbledon,Tiros a puerta por equipo,Th4.5,1,Leicester más de 4.5 tiros a puerta,0.7977,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-27,E0,Crystal Palace,Arsenal,Tiros a puerta por equipo,Th4.5,0,Crystal Palace menos de 4.5 tiros a puerta,0.8115,,2026-12-24 16:41,,0,c120,,,,0,,,0,20:00
+2026-12-26,B1,Standard,St. Gilloise,Tiros a puerta por equipo,Th4.5,0,Standard menos de 4.5 tiros a puerta,0.7895,,2026-12-24 16:41,,0,c120,,,,0,,,0,20:45
+2026-12-27,I2,Mantova,Padova,Tiros a puerta por equipo,Th4.5,1,Mantova más de 4.5 tiros a puerta,0.7988,,2026-12-24 16:41,,0,c120,,,,0,,,0,15:00
+2026-12-26,E1,Lincoln,West Brom,Tiros a puerta por equipo,Th4.5,0,Lincoln menos de 4.5 tiros a puerta,0.8019,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-26,E2,Oxford,Plymouth,Tarjetas,K3.5,1,Más de 3.5 tarjetas,0.8022,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-27,E0,Coventry,Chelsea,Doble oportunidad,DO:0,1,Chelsea o empate,0.8178,,2026-12-24 16:41,,0,c120,,,,0,,,0,15:00
+2026-12-28,P1,Maritimo,Sp Braga,Córners por equipo,Ch5.5,0,Maritimo menos de 5.5 córners,0.8136,,2026-12-24 16:41,,0,c120,,,,0,,,0,19:00
+2026-12-27,B1,Genk,Lommel SK,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.8278,,2026-12-24 16:41,,0,c120,,,,0,,,0,16:00
+2026-12-27,SC0,Hearts,Hibernian,Tiros a puerta por equipo,Ta4.5,0,Hibernian menos de 4.5 tiros a puerta,0.8015,,2026-12-24 16:41,,0,c120,,,,0,,,0,13:00
+2026-12-27,I2,Sudtirol,Carrarese,Tiros a puerta por equipo,Th5.5,0,Sudtirol menos de 5.5 tiros a puerta,0.8228,,2026-12-24 16:41,,0,c120,,,,0,,,0,15:00
+2026-12-27,I2,Virtus Entella,Benevento,Tiros a puerta por equipo,Th5.5,0,Virtus Entella menos de 5.5 tiros a puerta,0.8201,,2026-12-24 16:41,,0,c120,,,,0,,,0,15:00
+2026-12-27,B1,Gent,Antwerp,Tarjetas por equipo,Ka1.5,1,Antwerp más de 1.5 tarjetas,0.7846,,2026-12-24 16:41,,0,c120,,,,0,,,0,18:30
+2026-12-27,I2,Cesena,Pisa,Goles por equipo,Ga0.5,1,Pisa más de 0.5 goles,0.8095,,2026-12-24 16:41,,0,c120,,,,0,,,0,17:15
+2026-12-27,I2,Cremonese,Ascoli,Tiros a puerta,T6.5,1,Más de 6.5 tiros a puerta,0.8208,,2026-12-24 16:41,,0,c120,,,,0,,,0,15:00
+2026-12-28,P1,Gil Vicente,Arouca,Córners por equipo,Ca5.5,0,Arouca menos de 5.5 córners,0.7933,,2026-12-24 16:41,,0,c120,,,,0,,,0,19:45
+2026-12-28,P1,Porto,Nacional,Hándicap,AHh1.5,1,Porto -1.5,0.7345,,2026-12-24 16:41,,0,c130,,,,0,,,0,21:45
+2026-12-26,SC0,Celtic,Motherwell,Tiros a puerta por equipo,Th6.5,1,Celtic más de 6.5 tiros a puerta,0.7049,,2026-12-24 16:41,,0,c130,,,,0,,,0,16:00
+2026-12-26,SC0,Kilmarnock,Rangers,Resultado,1X2:2,1,Gana Rangers,0.768,1.3,2026-12-24 16:41,,0,c130,1.33,Betfair Exchange,,0,,,0,18:45
+2026-12-26,EC,Gateshead,Carlisle,Resultado,1X2:2,1,Gana Carlisle,0.7604,1.3,2026-12-24 16:41,,0,c130,1.33,Betfair Exchange,,0,,,0,16:00
+2026-12-26,E2,Luton,Bromley,Tiros a puerta por equipo,Th5.5,1,Luton más de 5.5 tiros a puerta,0.715,,2026-12-24 16:41,,0,c130,,,,0,,,0,16:00
+2026-12-27,E0,Crystal Palace,Arsenal,Resultado,1X2:2,1,Gana Arsenal,0.7021,1.44,2026-12-24 16:41,,0,c130,1.44,Bet365,,0,0.0158,,0,20:00
+2026-12-26,E0,Hull,Liverpool,Tiros a puerta por equipo,Ta4.5,1,Liverpool más de 4.5 tiros a puerta,0.7593,,2026-12-24 16:41,,0,c130,,,,0,,,0,18:30
+2026-12-26,SC1,Partick,Queens Park,Tiros a puerta por equipo,Th4.5,1,Partick más de 4.5 tiros a puerta,0.7582,,2026-12-24 16:41,,0,c130,,,,0,,,0,16:00
+2026-12-26,E2,Leicester,AFC Wimbledon,Goles por equipo,Gh1.5,1,Leicester más de 1.5 goles,0.7396,,2026-12-24 16:41,,0,c130,,,,0,,,0,16:00
+2026-12-26,SC1,Livingston,Stenhousemuir,Resultado,1X2:0,1,Gana Livingston,0.7478,1.36,2026-12-24 16:41,,0,c130,1.36,Bet365,,0,,,0,16:00
+2026-12-27,B1,Genk,Lommel SK,Tiros a puerta por equipo,Th5.5,1,Genk más de 5.5 tiros a puerta,0.7135,,2026-12-24 16:41,,0,c130,,,,0,,,0,16:00
+2026-12-26,EC,Boreham Wood,Wealdstone,Resultado,1X2:0,1,Gana Boreham Wood,0.7513,1.33,2026-12-24 16:41,,0,c130,1.33,Bet365,,0,,,0,16:00
+2026-12-26,B1,Club Brugge,Charleroi,Goles por equipo,Gh1.5,1,Club Brugge más de 1.5 goles,0.7517,,2026-12-24 16:41,,0,c130,,,,0,,,0,13:30
+2026-12-27,I2,Cesena,Pisa,Tiros a puerta por equipo,Ta3.5,1,Pisa más de 3.5 tiros a puerta,0.744,,2026-12-24 16:41,,0,c130,,,,0,,,0,17:15
+2026-12-27,E0,Coventry,Chelsea,Córners por equipo,Ch5.5,0,Coventry menos de 5.5 córners,0.7654,,2026-12-24 16:41,,0,c130,,,,0,,,0,15:00
+2026-12-27,I2,Mantova,Padova,Córners,C1X2:0,1,Mantova saca más córners,0.7436,,2026-12-24 16:41,,0,c130,,,,0,,,0,15:00
+2026-12-28,P1,Maritimo,Sp Braga,Tiros a puerta por equipo,Ta3.5,1,Sp Braga más de 3.5 tiros a puerta,0.7244,,2026-12-24 16:41,,0,c130,,,,0,,,0,19:00
+2026-12-27,I2,Virtus Entella,Benevento,Doble oportunidad,DO:0,1,Benevento o empate,0.7379,,2026-12-24 16:41,,0,c130,,,,0,,,0,15:00
+2026-12-27,B1,Mechelen,Waregem,Tiros a puerta por equipo,Th5.5,0,Mechelen menos de 5.5 tiros a puerta,0.7478,,2026-12-24 16:41,,0,c130,,,,0,,,0,19:15
+2026-12-27,SC0,Hearts,Hibernian,Córners por equipo,Ch4.5,1,Hearts más de 4.5 córners,0.7339,,2026-12-24 16:41,,0,c130,,,,0,,,0,13:00
+2026-12-27,I2,Cremonese,Ascoli,Tiros a puerta,T7.5,1,Más de 7.5 tiros a puerta,0.714,,2026-12-24 16:41,,0,c130,,,,0,,,0,15:00
+2026-12-27,I2,Sudtirol,Carrarese,Córners por equipo,Ch5.5,0,Sudtirol menos de 5.5 córners,0.7076,,2026-12-24 16:41,,0,c130,,,,0,,,0,15:00
+2026-12-28,P1,Gil Vicente,Arouca,Tiros a puerta por equipo,Ta4.5,0,Arouca menos de 4.5 tiros a puerta,0.7506,,2026-12-24 16:41,,0,c130,,,,0,,,0,19:45
+2026-12-28,P1,Porto,Nacional,Tiros a puerta por equipo,Th6.5,1,Porto más de 6.5 tiros a puerta,0.6461,,2026-12-24 16:41,,0,c150,,,,0,,,0,21:45
+2026-12-26,EC,Gateshead,Carlisle,Tiros a puerta por equipo,Ta5.5,1,Carlisle más de 5.5 tiros a puerta,0.661,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,E0,Hull,Liverpool,Tiros a puerta por equipo,Ta5.5,1,Liverpool más de 5.5 tiros a puerta,0.6211,,2026-12-24 16:41,,0,c150,,,,0,,,0,18:30
+2026-12-26,E2,Leicester,AFC Wimbledon,Tiros a puerta por equipo,Th5.5,1,Leicester más de 5.5 tiros a puerta,0.6589,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,SC0,Celtic,Motherwell,Goles por equipo,Gh2.5,1,Celtic más de 2.5 goles,0.5895,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,E2,Huddersfield,Blackpool,Tiros a puerta por equipo,Th5.5,1,Huddersfield más de 5.5 tiros a puerta,0.6322,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,B1,Standard,St. Gilloise,Resultado,1X2:2,1,Gana St. Gilloise,0.6539,1.5,2026-12-24 16:41,,0,c150,1.53,Bwin,,0,,,0,20:45
+2026-12-27,E0,Crystal Palace,Arsenal,Tiros a puerta por equipo,Th3.5,0,Crystal Palace menos de 3.5 tiros a puerta,0.6594,,2026-12-24 16:41,,0,c150,,,,0,,,0,20:00
+2026-12-26,SC1,Partick,Queens Park,Tiros a puerta por equipo,Th5.5,1,Partick más de 5.5 tiros a puerta,0.6083,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-27,I2,Mantova,Padova,Tiros a puerta por equipo,Th5.5,1,Mantova más de 5.5 tiros a puerta,0.6603,,2026-12-24 16:41,,0,c150,,,,0,,,0,15:00
+2026-12-26,E2,Oxford,Plymouth,Tarjetas,K4.5,1,Más de 4.5 tarjetas,0.6521,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,E2,Luton,Bromley,Córners por equipo,Ch6.5,1,Luton más de 6.5 córners,0.6085,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-26,E1,Charlton,Southampton,Tiros a puerta por equipo,Ta4.5,1,Southampton más de 4.5 tiros a puerta,0.6043,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-27,E0,Coventry,Chelsea,Resultado,1X2:2,1,Gana Chelsea,0.602,1.65,2026-12-24 16:41,,0,c150,1.67,Betfred,,0,0.0236,,0,15:00
+2026-12-28,P1,Maritimo,Sp Braga,Resultado,1X2:2,1,Gana Sp Braga,0.5903,1.61,2026-12-24 16:41,,0,c150,1.7,,,0,,,0,19:00
+2026-12-27,B1,Genk,Lommel SK,Córners por equipo,Ch5.5,1,Genk más de 5.5 córners,0.6517,,2026-12-24 16:41,,0,c150,,,,0,,,0,16:00
+2026-12-27,I2,Cesena,Pisa,Córners por equipo,Ca4.5,1,Pisa más de 4.5 córners,0.5972,,2026-12-24 16:41,,0,c150,,,,0,,,0,17:15
+2026-12-27,SC0,Hearts,Hibernian,Resultado,1X2:0,1,Gana Hearts,0.62,1.57,2026-12-24 16:41,,0,c150,1.6,,,0,,,0,13:00
+2026-12-27,I2,Cremonese,Ascoli,Tiros a puerta,T8.5,1,Más de 8.5 tiros a puerta,0.5898,,2026-12-24 16:41,,0,c150,,,,0,,,0,15:00
+2026-12-27,B1,Mechelen,Waregem,Tiros a puerta por equipo,Th4.5,0,Mechelen menos de 4.5 tiros a puerta,0.5913,,2026-12-24 16:41,,0,c150,,,,0,,,0,19:15
+2026-12-27,I2,Catanzaro,Empoli,Tiros a puerta por equipo,Th4.5,1,Catanzaro más de 4.5 tiros a puerta,0.6123,,2026-12-24 16:41,,0,c150,,,,0,,,0,15:00
+2026-12-27,I2,Sampdoria,Verona,Tiros a puerta por equipo,Th4.5,0,Sampdoria menos de 4.5 tiros a puerta,0.6381,,2026-12-24 16:41,,0,c150,,,,0,,,0,19:30
+2026-12-28,P1,Gil Vicente,Arouca,Córners,C1X2:0,1,Gil Vicente saca más córners,0.6164,,2026-12-24 16:41,,0,c150,,,,0,,,0,19:45
+2026-12-26,E0,Hull,Liverpool,Tiros a puerta por equipo,Ta6.5,1,Liverpool más de 6.5 tiros a puerta,0.483,,2026-12-24 16:41,,0,c200,,,,0,,,0,18:30
+2026-12-26,SC0,Kilmarnock,Rangers,Goles por equipo,Ga2.5,1,Rangers más de 2.5 goles,0.4686,,2026-12-24 16:41,,0,c200,,,,0,,,0,18:45
+2026-12-26,EC,Gateshead,Carlisle,Goles por equipo,Ga2.5,1,Carlisle más de 2.5 goles,0.462,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,SC1,Partick,Queens Park,Tiros a puerta por equipo,Th6.5,1,Partick más de 6.5 tiros a puerta,0.4506,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,E2,Huddersfield,Blackpool,Tiros a puerta por equipo,Th6.5,1,Huddersfield más de 6.5 tiros a puerta,0.4756,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,E2,Leicester,AFC Wimbledon,Goles por equipo,Gh2.5,1,Leicester más de 2.5 goles,0.4731,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,SC0,Celtic,Motherwell,Tiros a puerta,T11.5,1,Más de 11.5 tiros a puerta,0.4738,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,E2,Oxford,Plymouth,Tarjetas,K5.5,1,Más de 5.5 tarjetas,0.4839,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-26,E2,Luton,Bromley,Córners por equipo,Ch7.5,1,Luton más de 7.5 córners,0.4851,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-27,E0,Crystal Palace,Arsenal,Tiros a puerta por equipo,Th2.5,0,Crystal Palace menos de 2.5 tiros a puerta,0.4514,,2026-12-24 16:41,,0,c200,,,,0,,,0,20:00
+2026-12-26,B1,Club Brugge,Charleroi,Goles por equipo,Gh2.5,1,Club Brugge más de 2.5 goles,0.4891,,2026-12-24 16:41,,0,c200,,,,0,,,0,13:30
+2026-12-27,B1,Genk,Lommel SK,Goles por equipo,Gh2.5,1,Genk más de 2.5 goles,0.4752,,2026-12-24 16:41,,0,c200,,,,0,,,0,16:00
+2026-12-27,E0,Coventry,Chelsea,Tiros a puerta por equipo,Ta5.5,1,Chelsea más de 5.5 tiros a puerta,0.4985,,2026-12-24 16:41,,0,c200,,,,0,,,0,15:00
+2026-12-27,I2,Mantova,Padova,Córners por equipo,Ch6.5,1,Mantova más de 6.5 córners,0.4726,,2026-12-24 16:41,,0,c200,,,,0,,,0,15:00
+2026-12-27,I2,Cesena,Pisa,Córners por equipo,Ca5.5,1,Pisa más de 5.5 córners,0.4505,,2026-12-24 16:41,,0,c200,,,,0,,,0,17:15
+2026-12-28,P1,Porto,Nacional,Tarjetas,K3.5,0,Menos de 3.5 tarjetas,0.4747,,2026-12-24 16:41,,0,c200,,,,0,,,0,21:45
+2026-12-28,P1,Maritimo,Sp Braga,Córners por equipo,Ca5.5,1,Sp Braga más de 5.5 córners,0.4649,,2026-12-24 16:41,,0,c200,,,,0,,,0,19:00
+2026-12-27,SC0,Hearts,Hibernian,Tiros a puerta por equipo,Th5.5,1,Hearts más de 5.5 tiros a puerta,0.484,,2026-12-24 16:41,,0,c200,,,,0,,,0,13:00
+2026-12-27,I2,Sudtirol,Carrarese,Córners,C1X2:2,1,Carrarese saca más córners,0.4869,,2026-12-24 16:41,,0,c200,,,,0,,,0,15:00
+2026-12-27,I2,Cremonese,Ascoli,Tiros a puerta,T9.5,1,Más de 9.5 tiros a puerta,0.4634,,2026-12-24 16:41,,0,c200,,,,0,,,0,15:00
+2026-12-27,B1,Mechelen,Waregem,Tiros a puerta por equipo,Ta4.5,1,Waregem más de 4.5 tiros a puerta,0.4991,,2026-12-24 16:41,,0,c200,,,,0,,,0,19:15
+2026-12-27,B1,Anderlecht,St Truiden,Tarjetas por equipo,Ka2.5,1,St Truiden más de 2.5 tarjetas,0.4564,,2026-12-24 16:41,,0,c200,,,,0,,,0,13:30
+2026-12-28,P1,Gil Vicente,Arouca,Córners por equipo,Ca3.5,0,Arouca menos de 3.5 córners,0.4987,,2026-12-24 16:41,,0,c200,,,,0,,,0,19:45
