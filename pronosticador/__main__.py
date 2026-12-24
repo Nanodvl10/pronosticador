@@ -1,6 +1,7 @@
 """Uso:
   python -m pronosticador hoy                   ranking de los próximos partidos (entrena solo si hace falta)
   python -m pronosticador entrenar              reentrena con todo lo jugado
+  python -m pronosticador arbitros --paginas 8  rellena hacia atrás los árbitros de España
   python -m pronosticador backtest --historico Matches.csv
   python -m pronosticador demo --historico Matches.csv --desde 2026-08-28 --hasta 2026-08-31
 """
@@ -18,7 +19,7 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import calendario, datos, registro, web
+from . import arbitros, calendario, datos, registro, web
 from .ligas import PRINCIPALES
 from .oferta import FUERTE, HASTA, PRUEBA, PRUEBA_DOBLES, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
@@ -27,8 +28,8 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
-MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 9
+MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
+CADUCA_HORAS, VERSION = 20, 10
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -96,6 +97,15 @@ def modelo_vigente(hist: pd.DataFrame) -> dict:
         except Exception as e:  # un modelo corrupto o de otra versión de scikit-learn se rehace
             log.warning("Modelo guardado no utilizable (%s): se reentrena", e)
     return entrenar(hist)
+
+
+def con_arbitros(hist: pd.DataFrame, paginas=1) -> tuple[pd.DataFrame, str]:
+    """La tabla de árbitros al día. Si las webs de las designaciones fallan o cambian, se sigue con lo guardado."""
+    try:
+        return arbitros.actualizar(ARBITROS, hist, pd.Timestamp(datetime.now(MADRID).date()), paginas)
+    except Exception as e:
+        log.warning("No se han podido leer las designaciones (%s): sigo sin ellas", e)
+        return arbitros.leer(ARBITROS), ""
 
 
 def predecir(hist: pd.DataFrame, prox: pd.DataFrame, paquete: dict) -> tuple[pd.DataFrame, dict]:
@@ -172,10 +182,11 @@ def imprimir(dia: dict, n=5) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="pronosticador", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("orden", choices=["hoy", "entrenar", "backtest", "demo"])
+    ap.add_argument("orden", choices=["hoy", "entrenar", "arbitros", "backtest", "demo"])
     ap.add_argument("--historico", help="Matches.csv del histórico público")
     ap.add_argument("--desde")
     ap.add_argument("--hasta")
+    ap.add_argument("--paginas", type=int, default=1)
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 
@@ -208,6 +219,11 @@ def main(argv=None) -> int:
         info = armar(f, ctx, antes, paquete, None, True)
     else:
         hist = datos.descargar(DATOS / "csv")
+        tabla, desig = con_arbitros(hist, a.paginas)
+        if a.orden == "arbitros":
+            print(tabla.tail(25).to_string(index=False))
+            return 0
+        hist = arbitros.poner(hist, tabla)
         if a.orden == "entrenar":
             entrenar(hist)
             return 0
@@ -216,14 +232,15 @@ def main(argv=None) -> int:
         ahora = datetime.now(MADRID)
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
-        f, ctx = predecir_todo(hist, prox, calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora)), paquete)
+        sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
+        f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
         if f.empty:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
         else:
             r = registro.apuntar(REGISTRO, a_apuntar(f), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
-        info |= {"cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv")}
+        info |= {"cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

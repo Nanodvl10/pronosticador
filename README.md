@@ -46,7 +46,7 @@ Cada mañana baja los resultados nuevos, corrige la fuerza de cada equipo, vuelv
 
 ## Lo que no sabe
 
-Lesiones, alineaciones, motivación ni goleadores. El árbitro solo se conoce en Inglaterra y Escocia. Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
+Lesiones, alineaciones, motivación ni goleadores. El árbitro solo se conoce en Inglaterra, Escocia, España e Italia (Serie A). Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
 
 Tests: `python -m pytest`
 
@@ -59,6 +59,11 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Severidad del árbitro (Inglaterra y Escocia) | Tarjetas | 1,15 % (z = 11) | Dentro |
 | Media de casas en vez de una sola | Resultado | 0,025 % (z = 2,8) | Dentro |
 | Combinar dos modelos distintos | 1ª parte, córners, tarjetas y tiros | 0,08-0,21 % (z de 6 a 15) | Dentro |
+| Árbitro en España e Italia (`arbitros.py`) | Tarjetas | España 0,5 y 1,0 %; Italia 0,0 y 1,6 % (z = 1,9 / 4,0 / 0,1 / 6,7) | Dentro |
+| Árbitro en Alemania y Francia | Tarjetas | Ninguna | Fuera |
+| Goles esperados (xG), posesión, centros, tiros bloqueados y fueras de juego de 22.000 partidos | Todos | Ninguna | Fuera |
+| Partido europeo entre semana, antes o después | Todos | Ninguna | Fuera |
+| Enfrentamientos directos | Todos | Ninguna que se note | Fuera |
 | Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
@@ -92,7 +97,8 @@ Solo cuentan las 7 ligas con la oferta y con datos. **Sueltas:** cuota hasta 4 y
 - **Medir contra el precio final** (Pinnacle o intercambio al cierre) quita casi todo el azar. Por periodos, las dobles valían un +6,5 %, un +5,5 % y un +5,0 %. Supone que ese precio es justo y que el pago anticipado está bien calculado.
 - **Hay que apostar pronto.** Las mismas apuestas con la cuota de cierre de Bet365 valen un +0,1 % sueltas y un +1,9 % en dobles. Por eso el workflow mira cada hora si hay cuotas nuevas y la página dice de cuándo son.
 - **Las fuertes** (ventaja calculada del 5 % o más) valen un +8,3 %. Ponerles el doble sube el conjunto del 6,0 al 6,7 %.
-- El pago anticipado está calculado, no observado, porque el histórico no trae el minuto de los goles. Se corrige un 10 % al alza (`CORRECCION`): ir 2 arriba al descanso y no ganar pasó 1.406 veces en 111.000 partidos y el cálculo daba 1.230.
+- El pago anticipado se calcula, y se corrige un 10 % al alza (`CORRECCION`): ir 2 arriba al descanso y no ganar pasó 1.406 veces en 111.000 partidos y el cálculo daba 1.230.
+- **Comprobado con goles reales.** Con el minuto de cada gol de 27.062 partidos de estas ligas (11footy), ir 2 arriba y no ganar pasó 964 veces; con la corrección se contaba con 941. Pagadas con esos goles, 2.556 dobles dejaron un +6,9 % (±6,8) y 7.599 sueltas un +2,3 % (±3,1).
 - La regla se eligió entre varias, y eso siempre infla un poco el resultado. La mitad de los meses acaban en pérdidas.
 - La oferta está publicada hasta `HASTA` (`oferta.py`). Hay que cambiar la fecha cuando la renueven.
 - En el historial, un pago anticipado solo consta si ya iba 2 arriba al descanso; si fue en la 2ª parte cuenta como fallo.
@@ -104,6 +110,11 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 Al liquidar cada apuesta con ventaja se guarda `cierre`: la probabilidad de cobrarla según el último precio del mercado de intercambio (o Pinnacle, o la media). Cuota por `cierre` menos 1 es lo que valía de verdad.
 Con 60 sueltas el margen es de unos ±2 puntos frente a los ±33 del saldo, así que en un mes dice lo que el saldo tardaría años. La página lo da por confirmado solo si, con 30 o más, el peor caso sigue por encima de cero.
+
+### De dónde sale el árbitro
+
+En Inglaterra y Escocia lo trae football-data. En España, `arbitros.py` lee las designaciones que la RFEF publica el día anterior; en Italia, las de la Lega Serie A. Se guardan en `datos/arbitros.csv` y el workflow mira cada hora si la RFEF ha publicado alguna.
+Las temporadas anteriores vienen de [11footy](https://github.com/fm-devlab/11footy-dataset) (CC BY-NC 4.0). La web de la Bundesliga prohíbe leerla con programas, así que no se usa.
 
 ### Partidos sin cuotas todavía
 

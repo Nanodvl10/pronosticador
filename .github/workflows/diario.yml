@@ -28,9 +28,15 @@ jobs:
             for f in fixtures.csv new_league_fixtures.csv "mmz4281/$t$((t + 1))/E0.csv"; do
               ahora="$ahora|$(curl -sIL -m 30 "https://football-data.co.uk/$f" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: //p' | tail -1)"
             done
-            antes="|$(curl -sL -m 30 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/datos.json" | jq -r '.fuente // ""')"
-            echo "publicado: $antes"; echo "ahora:     $ahora"
-            if [ "$ahora" = "$antes" ]; then echo "sigue=no" >> "$GITHUB_OUTPUT"; fi
+            json=$(curl -sL -m 30 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/datos.json")
+            antes="|$(echo "$json" | jq -r '.fuente // ""')"
+            arb_antes=$(echo "$json" | jq -r '.designaciones // ""')
+            # árbitros recién designados: la misma cuenta que hace arbitros.huella
+            lista=$(curl -sL -m 30 -A "pronosticador/1.0" "https://rfef.es/es/noticias/arbitros/designaciones" | grep -oE '/es/noticias/designaciones-estos-son-los-arbitros[a-z0-9-]*' | LC_ALL=C sort -u || true)
+            arb=$arb_antes
+            if [ -n "$lista" ]; then arb=$(printf '%s\n' "$lista" | md5sum | cut -d' ' -f1); fi
+            echo "publicado: $antes $arb_antes"; echo "ahora:     $ahora $arb"
+            if [ "$ahora" = "$antes" ] && [ "$arb" = "$arb_antes" ]; then echo "sigue=no" >> "$GITHUB_OUTPUT"; fi
           fi
 
   ranking:
@@ -59,7 +65,7 @@ jobs:
           git config user.name "ranking-bot"
           git config user.email "ranking-bot@users.noreply.github.com"
           if [ -f datos/registro.csv ]; then
-            git add datos/registro.csv
+            git add datos/registro.csv datos/arbitros.csv
             git diff --cached --quiet || (git commit -m "Registro del $(date +%F)" && git pull --rebase && git push)
           fi
       - uses: actions/configure-pages@v5
