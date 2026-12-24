@@ -19,9 +19,9 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import arbitros, calendario, datos, registro, web
+from . import arbitros, calendario, casas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import FUERTE, HASTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, con_ventaja, dobles
+from .oferta import FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -228,12 +228,16 @@ def main(argv=None) -> int:
             entrenar(hist)
             return 0
         paquete = modelo_vigente(hist)
-        registro.liquidar(REGISTRO, hist)
         ahora = datetime.now(MADRID)
+        registro.liquidar(REGISTRO, hist, casas.dos_goles(DATOS / "csv", hist, LIGAS_OFERTA))
+        t = casas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
+        mas = casas.partidos(t, prox)
+        prox = pd.concat([prox, mas], ignore_index=True) if len(mas) else prox
         sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
         f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
+        f = casas.poner(f, t)
         if f.empty:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             r = registro.leer(REGISTRO)
@@ -241,7 +245,12 @@ def main(argv=None) -> int:
         else:
             r = registro.apuntar(REGISTRO, a_apuntar(f), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
-        info |= {"elegidas": registro.elegidas(r), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
+            info["coste"], nuevos = casas.coste(f), set(mas[casas.PARTIDO].itertuples(index=False, name=None))
+            for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra
+                con = [(p["div"], p["l"], p["v"]) in nuevos for p in d["partidos"] if not p["e"].get("sc")]
+                if con and all(con):
+                    d["om"] = 1
+        info |= {"elegidas": registro.elegidas(r, ahora=casas.precios(t)), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

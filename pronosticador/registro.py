@@ -80,14 +80,15 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
     return r
 
 
-def elegidas(r: pd.DataFrame, dias=12) -> dict:
-    """Las que haría cada día, con lo que pasó después, y el balance de todas."""
+def elegidas(r: pd.DataFrame, dias=12, ahora: dict | None = None) -> dict:
+    """Las que haría cada día, con lo que pasó después, y el balance de todas. `ahora`: lo que paga hoy Bet365 a cada una."""
     val, por = [], {}
     tot = {"n": 0, "cobradas": 0, "saldo": 0., "pendientes": 0}
     for j in _jugadas(r[r["mia"] == 1]) if len(r) else []:
         g, doble = j["g"], j["nivel"] == "doble"
         x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
                     "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob), "v": round(float(u.prob * u.cuota - 1), 4),
+                    **({"a": round(q, 2)} if (q := (ahora or {}).get((u.div, u.local, u.visitante, u.clave))) and np.isnan(u.acierto) else {}),
                     **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in g.itertuples()],
              "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"]), "v": round(float(j["v"]), 4)}
         por.setdefault(j["f"], []).append(x)
@@ -130,11 +131,23 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     return r
 
 
-def liquidar(ruta: Path, hist: pd.DataFrame) -> pd.DataFrame:
-    """Pone acierto (1) o fallo (0) a los pendientes cuyo partido ya se ha jugado."""
+def _pagadas_antes(r: pd.DataFrame, dos) -> None:
+    """Corrige las que salían como falladas y Bet365 pagó, porque el equipo fue 2 arriba en la 2ª parte."""
+    for i in r.index[r["nivel"].isin(["ventaja", "doble"]) & (r["acierto"] == 0)] if len(r) and dos else ():
+        f = r.loc[i]
+        if any((f["div"], f"{pd.Timestamp(f['fecha']) + pd.Timedelta(days=s):%Y-%m-%d}", f["local"], f["visitante"], f["clave"]) in dos for s in (0, 1, -1)):
+            r.loc[i, "oferta"], r.loc[i, "acierto"] = 1, 1.
+
+
+def liquidar(ruta: Path, hist: pd.DataFrame, dos=None) -> pd.DataFrame:
+    """Pone acierto (1) o fallo (0) a los pendientes cuyo partido ya se ha jugado. `dos`: quién fue 2 goles arriba (`casas.dos_goles`)."""
     r = leer(ruta)
     pend = r["acierto"].isna() & (r["anulado"] == 0) if len(r) else pd.Series(dtype=bool)
-    if not len(r) or not pend.any():
+    if not len(r):
+        return r
+    if not pend.any():
+        _pagadas_antes(r, dos)
+        guardar(ruta, r)
         return r
     h = hist[hist["Fecha"] >= pd.Timestamp(r.loc[pend, "fecha"].min()) - pd.Timedelta(days=1)].reset_index(drop=True)
     # la fecha puede bailar un día (partidos de madrugada o movidos a la víspera)
@@ -152,12 +165,13 @@ def liquidar(ruta: Path, hist: pd.DataFrame) -> pd.DataFrame:
         if not np.isnan(y):
             y = y if f["cara"] == 1 else 1 - y
             if f["nivel"] in ("ventaja", "doble") and y == 0 and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
-                r.loc[i, "oferta"], y = 1, 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte no hay forma de saberlo y cuenta como fallo
+                r.loc[i, "oferta"], y = 1, 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte lo dice `dos`, si trae ese partido; si no, cuenta como fallo
             r.loc[i, "acierto"] = y
             if f["nivel"] in ("ventaja", "doble"):
                 r.loc[i, "cierre"] = round(float(fin[j, 0 if f["clave"] == "1X2:0" else 2] + f["bono"]), 4)
         elif f["fecha"] < limite:     # aplazado, suspendido o sin ese dato: ni acierto ni fallo
             r.loc[i, "anulado"] = 1
+    _pagadas_antes(r, dos)
     guardar(ruta, r)
     return r
 

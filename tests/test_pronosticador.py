@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pronosticador import datos, ratings, registro
+from pronosticador import calendario, casas, datos, ratings, registro
 from pronosticador import __main__ as app
 from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
@@ -512,3 +512,88 @@ def test_medidor():
     assert registro._valor([.03, np.nan, .02]) == {}
     v = registro._valor([.02, .04] * 50 + [np.nan])["valor"]
     assert v["n"] == 100 and v["roi"] == .03 and .0019 < v["err"] < .0021
+
+
+def _cuotas_om(casas=("bet365", "A", "B", "C", "D", "E"), rotas=()):
+    """Un fichero como los de open-matchday: cada mercado con sus cuotas en cada casa. Bet365 paga menos que las demás."""
+    filas = []
+    for c in casas:
+        k = .95 if c == "bet365" else 1.
+        for mk, parte, linea, sel, o in (("home_draw_away", "full_time", None, "home", 2.0), ("home_draw_away", "full_time", None, "draw", 3.6), ("home_draw_away", "full_time", None, "away", 4.0),
+                                         ("double_chance", "full_time", None, "1X", 1.28), ("double_chance", "full_time", None, "X2", 1.9), ("double_chance", "full_time", None, "12", 1.33),
+                                         ("over_under", "full_time", 2.5, "over", 1.9), ("over_under", "full_time", 2.5, "under", 2.0), ("over_under", "first_half", .5, "over", 1.4), ("over_under", "first_half", .5, "under", 3.0),
+                                         ("asian_handicap", "full_time", -1.5, "home", 3.5), ("asian_handicap", "full_time", 1.5, "away", 1.32), ("over_under", "second_half", 1.5, "over", 2.2), ("cosa_nueva", "full_time", 1., "rara", 2.)):
+            filas.append(("ESP_20260105T2000_e-uno_vs_e-dos", c, mk, parte, linea, sel, 9. if (c, mk) in rotas else round(o * k, 2)))
+    return pd.DataFrame(filas, columns=["match_id", "bookmaker", "market", "scope", "line", "selection", "odds"])
+
+
+def test_cuotas_de_mas_mercados():
+    t = casas.leer(_cuotas_om(), "SP1", ["E Uno", "E Dos", "Otro"])
+    q = t.set_index(["clave", "cara"])
+    assert set(zip(t["Local"], t["Visitante"])) == {("E Uno", "E Dos")} and f"{t['hora'].iloc[0]:%d %H:%M}" == "05 20:00"
+    assert q.at[("1X2:0", 1), "b365"] == 1.9 and q.at[("BTTS" if "BTTS" in t["clave"].values else "G2.5", 1), "b365"] == pytest.approx(1.8, abs=.01)
+    assert q.loc[["1X2:0", "1X2:1", "1X2:2"], "justa"].sum() == pytest.approx(1)
+    assert q.at[("DO:2", 1), "justa"] == pytest.approx(1 - q.at[("1X2:2", 1), "justa"]) and q.at[("DO:2", 1), "b365"] == 1.22      # local o empate
+    assert q.at[("AHh1.5", 1), "b365"] == pytest.approx(3.32, abs=.01) and q.at[("AHh1.5", 0), "b365"] == 1.25                       # local -1,5 y visitante +1,5
+    assert ("H0.5", 1) in q.index and not any(k.startswith("cosa") for k in t["clave"])
+    # con pocas casas no se dice lo que vale, y una casa con cuotas absurdas no cuenta
+    assert casas.leer(_cuotas_om(("bet365", "A", "B")), "SP1", ["E Uno", "E Dos"])["justa"].isna().all()
+    r = casas.leer(_cuotas_om(rotas={("E", "home_draw_away")}), "SP1", ["E Uno", "E Dos"]).set_index(["clave", "cara"])
+    assert np.isnan(r.at[("1X2:0", 1), "justa"]) and r.at[("1X2:0", 1), "b365"] == 1.9
+
+
+def test_partidos_que_faltaban(monkeypatch, tmp_path, liga):
+    """Los que football-data aún no trae entran con las cuotas de open-matchday; los que ya trae, no se tocan."""
+    f = tmp_path / "x.csv"
+    _cuotas_om().to_csv(f, index=False)
+    monkeypatch.setattr(casas, "_bajar", lambda c, div, cual, señal: f if div == "SP1" else None)
+    monkeypatch.setattr(calendario, "emparejar", lambda a, b: {"e uno": "E1", "e dos": "E2"})
+    monkeypatch.setattr(datos, "temporada_actual", lambda h=None: 2022)
+    ahora = pd.Timestamp("2026-01-03 10:00", tz="Europe/Madrid")
+    t = casas.cuotas(tmp_path, liga, ahora)
+    p = casas.partidos(t, liga.iloc[:0])
+    assert len(p) == 1 and p.at[0, "Hora"] == "20:00" and p.at[0, "O1"] == 1.9 and p.at[0, "P1"] == 2.0 and np.isnan(p.at[0, "M1"])
+    fina = sin_margen(p["N1"], p["NX"], p["N2"])[0]
+    assert fina[0] == pytest.approx(t.set_index(["clave", "cara"]).at[("1X2:0", 1), "justa"] - casas.PRUDENCIA, abs=1e-3)
+    assert casas.partidos(t, p).empty and casas.partidos(t.iloc[:0], p).empty
+    assert casas.precios(t) == {("SP1", "E1", "E2", "1X2:0"): 1.9, ("SP1", "E1", "E2", "1X2:2"): 3.8}
+    assert casas.cuotas(tmp_path, liga, ahora + pd.Timedelta(days=3)).empty          # ya empezado
+    f.write_text("match_id,otra\n1,2\n")
+    assert casas.cuotas(tmp_path, liga, ahora).empty                                  # si cambian el formato, se sigue sin ello
+
+
+def test_el_precio_se_juzga_con_lo_mas_prudente(motor, liga):
+    mod, mot, x, l = motor
+    f = candidatas(x.tail(20), l.tail(20), mot, liga)
+    k = f["clave"].eq("DO:2")
+    f.loc[k, "cuota"] = 1.02 / f.loc[k, "p"]                     # según nosotros, todas compensan
+    t = f.loc[k, casas.APUESTA].assign(b365=1.5, justa=f.loc[k, "p"] * .9)
+    solo = compensan(f[k].assign(cuota=lambda d: d["cuota"].clip(1.2, 2.2)))
+    con = casas.poner(f, t)
+    assert con.loc[k, "cuota"].equals(f.loc[k, "cuota"]) and compensan(con[k]).empty and solo is not None      # pero las demás casas dicen que no
+    m = fichas(con, catalogo(con))
+    assert all("DO:2" in p["b"] and "DO:2|1" not in p.get("c", []) for p in m)
+    c = con[k].assign(cuota=1.2)
+    assert casas.poner(f.iloc[:0], t).empty and casas.coste(pd.concat([c, c]))["Doble oportunidad"] == pytest.approx((c["justa"] * 1.2 - 1).mean(), abs=1e-3)
+
+
+def test_dos_goles_en_la_segunda_parte(tmp_path):
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": a, "Visitante": b, "GH": 2, "GA": 2, "H1H": 0, "H1A": 0} for a, b in (("Betis", "Celta"), ("Elche", "Getafe"))]))
+    g = pd.DataFrame([("Betis", "Celta", 1, 0), ("Betis", "Celta", 2, 0), ("Betis", "Celta", 2, 1), ("Betis", "Celta", 2, 2), ("Elche", "Getafe", 1, 0), ("Elche", "Getafe", 2, 0)], columns=["home", "away", "score_home", "score_away"])
+    dos = casas.llegaron_a_dos(g, h, "SP1")
+    assert dos == {("SP1", "2026-12-26", "Betis", "Celta", "1X2:0")}                     # al otro le faltan goles: no se usa
+    f = tmp_path / "r.csv"
+    base = {"fecha": "2026-12-26", "div": "SP1", "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "prob": .5, "cuota": 2.1, "apuntado": "x", "acierto": np.nan, "anulado": 0, "bono": .03, "mia": 1, "hora": "16:00", "casa": "", "mejor": 2.1}
+    pd.DataFrame([{**base, "local": a, "visitante": b, "apuesta": "Gana " + a, "nivel": n} for a, b in (("Betis", "Celta"), ("Elche", "Getafe")) for n in ("ventaja", "c200")]).to_csv(f, index=False)
+    r = registro.liquidar(f, h)
+    assert list(r["acierto"]) == [0, 0, 0, 0]
+    r = registro.liquidar(f, h, dos)                                                      # los minutos pueden llegar otro día
+    assert list(r["acierto"]) == [1, 0, 0, 0] and list(r["oferta"]) == [1, 0, 0, 0]
+    assert registro.elegidas(r)["cobradas"] == 1
+
+
+def test_precio_de_ahora():
+    r = pd.DataFrame([{**dict.fromkeys(registro.COLS), "fecha": "2026-12-26", "div": "E0", "local": "A", "visitante": "B", "clave": "1X2:0", "cara": 1, "apuesta": "Gana A", "prob": .5, "bono": .02, "cuota": 2.1,
+                       "acierto": np.nan, "cierre": np.nan, "anulado": 0, "nivel": "ventaja", "oferta": 0, "mia": 1, "hora": "16:00"}])
+    p = registro.elegidas(r, ahora={("E0", "A", "B", "1X2:0"): 1.95})["dias"][0]["j"][0]["p"][0]
+    assert p["a"] == 1.95 and p["b365"] == 2.1 and "a" not in registro.elegidas(r)["dias"][0]["j"][0]["p"][0]

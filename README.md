@@ -46,7 +46,7 @@ Cada mañana baja los resultados nuevos, corrige la fuerza de cada equipo, vuelv
 
 ## Lo que no sabe
 
-Lesiones, alineaciones, motivación ni goleadores. El árbitro solo se conoce en Inglaterra, Escocia, España e Italia (Serie A). Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
+Lesiones, alineaciones, motivación ni goleadores. El árbitro solo se conoce en Inglaterra, Escocia, España e Italia (Serie A). De córners, tarjetas y tiros no hay ninguna fuente abierta con la cuota de Bet365. Parte de eso llega a través de las cuotas en resultado y goles, pero no en córners ni tarjetas.
 
 Tests: `python -m pytest`
 
@@ -65,9 +65,21 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Partido europeo entre semana, antes o después | Todos | Ninguna | Fuera |
 | Bajas y alineaciones de 25.000 partidos (las cinco grandes ligas), aun sabiendo el once exacto | Todos | Entre 0,0 y 0,3 %; acertar quién gana pasa del 67,3 al 67,5 % | Fuera, por ahora |
 | Enfrentamientos directos | Todos | Ninguna que se note | Fuera |
+| Cuotas de una veintena de casas en más mercados ([open-matchday](https://github.com/oladeeayo/open-matchday), `casas.py`) | Precio, no pronóstico | Ver abajo | Dentro, para juzgar el precio |
 | Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
+
+### Las cuotas de open-matchday (`casas.py`)
+
+[open-matchday](https://github.com/oladeeayo/open-matchday) publica cada día las cuotas de Bet365 y otras 19 casas. Es gratis para uso personal citando el origen. Se comprobó con sus copias diarias del 19 de noviembre al 24 de diciembre de 2026:
+
+- La hora coincide en los 816 partidos comparados, y la cuota de Bet365 es la misma o difiere menos de un 5 % en el 90 % (mirada uno o dos días antes, frente a la de football-data).
+- **Fuera del pago anticipado, Bet365 no paga de más.** Por cada euro, en 815 partidos: doble oportunidad -5,7 %, más o menos goles -6,0 %, ambos marcan -7,4 %, 1ª parte -8 %. Cuando solo nuestro modelo veía valor (162 apuestas), pagaron un -17 % (±13). Por eso «compensa» exige que lo digan también las demás casas.
+- **Sirve para encontrar ventaja en los días que football-data no trae.** Quitando un punto a cada equipo por prudencia, las que pasaban del 4 % valían un +7,5 % (±4) según el precio final; con football-data, un +8,4 % (±3). Son solo 20 apuestas, y el punto se eligió con esos mismos partidos.
+- Trae los minutos de los goles, así que se sabe si un equipo fue 2 arriba en la 2ª parte. Le faltan goles en 4 de cada 10 partidos de las ligas grandes: en esos solo cuenta el descanso.
+
+Lo mantiene una persona y puede desaparecer. Si falla, la app sigue sin ello.
 
 ### Qué habría pasado en Bet365 (2021 a diciembre de 2026, resultado y 2,5 goles)
 

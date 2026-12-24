@@ -104,11 +104,18 @@ def lo_mejor(f: pd.DataFrame, nivel: str, n=10) -> pd.DataFrame:
     return _del_nivel(f, nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
 
 
+def prudente(f: pd.DataFrame) -> pd.Series:
+    """La probabilidad con la que se juzga el precio: la nuestra o la de las demás casas, la que sea menor.
+
+    Donde solo nuestros números veían valor no lo había: 162 apuestas en cinco semanas pagaron un -17 % (±13)."""
+    return np.fmin(f["p"], f["justa"]) if "justa" in f else f["p"]
+
+
 def compensan(f: pd.DataFrame, nivel: str | None = None, n=5) -> pd.DataFrame:
     """Opciones en las que la propia Bet365 paga al menos lo que toca. Solo donde se conoce su cuota."""
     a, b = NIVELES[nivel][2] if nivel else (min(v[2][0] for v in NIVELES.values()), max(v[2][1] for v in NIVELES.values()))
     g = f[(f["cuota"] >= a) & (f["cuota"] < b)].copy()
-    g["ventaja"], g["nivel"] = g["cuota"] * g["p"] - 1, "compensa"
+    g["ventaja"], g["nivel"] = g["cuota"] * prudente(g) - 1, "compensa"
     g = g[g["ventaja"].between(0, BOMBAZO["errata"])].sort_values(["ventaja", "i"], ascending=[False, True], kind="stable")
     return g.drop_duplicates("i").groupby("Fecha", sort=False).head(n).copy()
 
@@ -198,10 +205,11 @@ def hora_espanola(h: str) -> str:
 
 def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
     out = []
-    for r in f.itertuples():
+    con_pago = f["nivel"].isin(["ventaja", "doble"]) if "nivel" in f else pd.Series(False, f.index)     # ahí `p` ya es la más prudente
+    for r in f.assign(juez=f["p"].where(con_pago, prudente(f))).itertuples():
         txt = r.plantilla.replace("{L}", r.Local).replace("{V}", r.Visitante)
         d = {"fecha": f"{r.Fecha:%Y-%m-%d}", "hora": hora_espanola(r.Hora), "liga": nombre(r.Div), "partido": f"{r.Local} - {r.Visitante}",
-             "categoria": r.categoria, "k": r.clave, "s": int(r.cara), "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.p)}
+             "categoria": r.categoria, "k": r.clave, "s": int(r.cara), "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.juez)}
         if r.cuota == r.cuota:
             d["b365"] = round(float(r.cuota), 2)
         if r.cuota_max == r.cuota_max:
@@ -264,12 +272,20 @@ def fichas(f: pd.DataFrame, mercados: list[dict], ctx: dict | None = None) -> li
     inf = f.drop_duplicates("i").set_index("i")
     cu = {k: f[f["clave"] == f"1X2:{n}"].set_index("i")["cuota"] for n, k in enumerate("1X2")}
     n = {d: j for j, d in enumerate(LIGAS)}
+    # la cuota de Bet365 de los demás mercados: {clave: [sí, no]}, y en cuáles compensa
+    o = f[f["cuota"].notna() & ~f["clave"].str.startswith("1X2")]
+    paga, bien = {}, {}
+    for i, k, s, q, v in zip(o["i"], o["clave"], o["cara"], o["cuota"], o["cuota"] * prudente(o) >= 1):
+        paga.setdefault(i, {}).setdefault(k, [None, None])[1 - s] = round(float(q), 2)
+        if v:
+            bien.setdefault(i, []).append(f"{k}|{s}")
     for i, fila in sorted(p.iterrows(), key=lambda t: (n[inf.at[t[0], "Div"]], inf.at[t[0], "Hora"], inf.at[t[0], "Local"])):
         r = inf.loc[i]
         c = [cu[k].get(i, float("nan")) for k in "1X2"]
         out.append({"div": r["Div"], "liga": nombre(r["Div"]), "hora": hora_espanola(r["Hora"]), "l": r["Local"], "v": r["Visitante"],
                     "q": [None if v != v else round(float(v), 2) for v in c],
-                    "p": [None if v != v else round(float(v), 3) for v in fila], "e": (ctx or {}).get(i, {})})
+                    "p": [None if v != v else round(float(v), 3) for v in fila], "e": (ctx or {}).get(i, {}),
+                    **({"b": paga[i]} if i in paga else {}), **({"c": bien[i]} if i in bien else {})})
     return out
 
 

@@ -39,7 +39,11 @@ APODO = {"manchester united": "man united", "manchester city": "man city", "nott
          "bayer 04 leverkusen": "leverkusen", "eintracht frankfurt": "ein frankfurt", "nec": "nijmegen",
          "real sociedad de futbol": "sociedad", "espanyol de barcelona": "espanol", "rcd espanyol de barcelona": "espanol", "olympique de marseille": "marseille",
          "athletic": "ath bilbao", "stade rennais": "rennes", "az": "az alkmaar", "psv": "psv eindhoven", "willem ii tilburg": "willem ii",
-         "sporting de braga": "sp braga", "sporting de portugal": "sp lisbon", "ofi": "ofi crete", "volos": "volos nfc", "istanbul basaksehir": "buyuksehyr", "sheffield wednesday": "sheffield weds", "real racing club de santander": "santander", "deportivo la coruna": "la coruna", "deportivo": "la coruna", "rayo vallecano de madrid": "vallecano", "rayo vallecano": "vallecano", "deportivo alaves": "alaves", "celta fortuna": "celta b", "celta de vigo b": "celta b", "real sporting de gijon": "sp gijon", "sporting de gijon": "sp gijon", "real sociedad b": "sociedad b", "real sociedad de futbol b": "sociedad b", "real sociedad de futbol sad": "sociedad b", "hellas verona": "verona", "h verona": "verona"}
+         "sporting de braga": "sp braga", "sporting de portugal": "sp lisbon", "ofi": "ofi crete", "volos": "volos nfc", "istanbul basaksehir": "buyuksehyr", "sheffield wednesday": "sheffield weds", "real racing club de santander": "santander", "deportivo la coruna": "la coruna", "deportivo": "la coruna", "rayo vallecano de madrid": "vallecano", "rayo vallecano": "vallecano", "deportivo alaves": "alaves", "celta fortuna": "celta b", "celta de vigo b": "celta b", "real sporting de gijon": "sp gijon", "sporting de gijon": "sp gijon", "real sociedad b": "sociedad b", "real sociedad de futbol b": "sociedad b", "real sociedad de futbol sad": "sociedad b", "hellas verona": "verona", "h verona": "verona",
+         # y cómo los abrevia open-matchday
+         "nottingham": "nottm forest", "psg": "paris sg", "b monchengladbach": "mgladbach", "newport": "newport county", "olympiacos piraeus": "olympiakos",
+         "olympiacos": "olympiakos", "entella": "virtus entella", "raith": "raith rvs", "airdrieonians": "airdrie utd", "queen of the south": "queen of sth", "annan": "annan athletic",
+         "basaksehir": "buyuksehyr", "spurs": "tottenham", "man utd": "man united", "havre athletic": "le havre", "r racing": "santander", "real sociedad ii": "sociedad b", "sporting gijon": "sp gijon"}
 
 
 def limpio(s: str) -> str:
