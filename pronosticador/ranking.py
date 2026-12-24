@@ -207,7 +207,7 @@ def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
         if r.cuota_max == r.cuota_max:
             d["cuota"] = round(float(r.cuota_max), 2)
             d["casas"] = {k: round(float(v), 2) for k, v in ((r.casa or "otra casa", r.cuota_max), ("Bet365", r.cuota), ("Bwin", r.bwin)) if v == v}
-        if getattr(r, "nivel", "") == "ventaja":
+        if getattr(r, "nivel", "") in ("ventaja", "doble"):
             d["v"] = round(float(r.ventaja), 4)
         if racha and (v := racha.get((r.i, r.clave, r.cara))) and min(v[1], v[3]) >= 5:
             d["racha"] = v
@@ -215,6 +215,13 @@ def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
             d["acierto"] = int(r.ok)
         out.append(d)
     return out
+
+
+def presentar_dobles(f: pd.DataFrame) -> list[dict]:
+    """`f` viene de `dobles`: dos filas seguidas por pareja."""
+    p, r = presentar(f), list(f.itertuples())
+    return [{"p": p[k:k + 2], "prob": round(float(a.d_prob), 4), "b365": round(float(a.d_cuota), 2), "cuota_min": math.ceil(100 * a.d_min) / 100, "v": round(float(a.d_ventaja), 4)}
+            for k, a in enumerate(r) if k % 2 == 0]
 
 
 def contexto(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFrame) -> dict[int, dict]:

@@ -6,11 +6,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .oferta import AUMENTO
 from .mercados import Mercado, acierto, resultados
 
-COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa"]
+COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"ventaja": 40, "compensa": 15, "bombazo": 12}
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12}
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -23,7 +24,24 @@ def leer(ruta: Path) -> pd.DataFrame:
     if "nivel" not in r:                       # los primeros días solo había un nivel, del 65 al 80 %
         r["nivel"], r["mejor"], r["casa"] = "media", np.nan, ""
     r["casa"] = r["casa"].fillna("").astype(str)
+    if "grupo" not in r:
+        r["grupo"], r["oferta"] = np.nan, 0    # pareja de una doble, y si se cobró por ir 2 arriba al descanso
+    r["oferta"] = r["oferta"].fillna(0).astype(int)
     return r
+
+
+def _dobles_nuevas(r: pd.DataFrame, n: pd.DataFrame) -> pd.DataFrame:
+    """Las parejas apuntadas no se deshacen: solo entran las que no usan un partido que ya está en otra."""
+    d, v = r[r["nivel"] == "doble"], n["nivel"] == "doble"
+    usados, sigue = set(zip(d["fecha"], d["local"])), d.groupby("fecha")["grupo"].max().to_dict()
+    fuera = []
+    for (f, _), g in n[v].groupby(["fecha", "grupo"], sort=False):
+        if any((f, a) in usados for a in g["local"]):
+            fuera += list(g.index)
+        else:
+            sigue[f] = sigue.get(f, -1) + 1
+            n.loc[g.index, "grupo"] = sigue[f]
+    return n.drop(index=fuera)
 
 
 def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFrame:
@@ -36,8 +54,10 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
         "categoria": picks["categoria"], "clave": picks["clave"], "cara": picks["cara"],
         "apuesta": [t.replace("{L}", a).replace("{V}", b) for t, a, b in zip(picks["plantilla"], picks["Local"], picks["Visitante"])],
         "prob": picks["p"].round(4), "cuota": picks["cuota"], "apuntado": ahora, "acierto": np.nan, "anulado": 0,
-        "nivel": picks["nivel"], "mejor": picks["cuota_max"], "casa": picks["casa"]})
+        "nivel": picks["nivel"], "mejor": picks["cuota_max"], "casa": picks["casa"],
+        "grupo": picks["grupo"] if "grupo" in picks else np.nan, "oferta": 0}).reset_index(drop=True)
     r = leer(ruta)
+    n = _dobles_nuevas(r, n)
     r = n if r.empty else pd.concat([r, n], ignore_index=True)
     r = r.drop_duplicates(ID, keep="first")
     viejos = r["apuntado"] != ahora
@@ -67,8 +87,8 @@ def liquidar(ruta: Path, hist: pd.DataFrame) -> pd.DataFrame:
         y = np.nan if j is None else acierto(Mercado(f["clave"], f["categoria"], ""), *res)[j]
         if not np.isnan(y):
             y = y if f["cara"] == 1 else 1 - y
-            if f["nivel"] == "ventaja" and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
-                y = 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte no hay forma de saberlo y cuenta como fallo
+            if f["nivel"] in ("ventaja", "doble") and y == 0 and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
+                r.loc[i, "oferta"], y = 1, 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte no hay forma de saberlo y cuenta como fallo
             r.loc[i, "acierto"] = y
         elif f["fecha"] < limite:     # aplazado, suspendido o sin ese dato: ni acierto ni fallo
             r.loc[i, "anulado"] = 1
@@ -93,14 +113,34 @@ def _lista(r: pd.DataFrame) -> list[dict]:
              **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in r.itertuples()]
 
 
+def _dobles(r: pd.DataFrame) -> dict:
+    """Cada pareja es una apuesta: se cobra si aciertan las dos, con el aumento si ninguna necesitó el pago anticipado."""
+    out = {"n": 0, "aciertos": 0, "dicho": 0., "saldo": 0., "pendientes": 0}
+    for _, g in (r.groupby(["fecha", "grupo"]) if len(r) else ()):
+        if g["anulado"].any() or len(g) != 2:
+            continue
+        if g["acierto"].isna().any() and not (g["acierto"] == 0).any():
+            out["pendientes"] += 1
+            continue
+        ok, o = int((g["acierto"] == 1).all()), g["cuota"].prod()
+        out["n"], out["aciertos"], out["dicho"] = out["n"] + 1, out["aciertos"] + ok, out["dicho"] + g["prob"].prod()
+        out["saldo"] += ok * (o + (AUMENTO * (o - 1) if not g["oferta"].any() else 0)) - 1
+    if out["n"]:
+        out["dicho"] = round(float(out["dicho"] / out["n"]), 4)
+    out["saldo"] = round(float(out["saldo"]), 2)
+    return out
+
+
 def resumen(r: pd.DataFrame, recientes=80) -> dict:
     """Aciertos reales frente a lo prometido. Una categoría pasa a "observación" si falla
     más de lo que la mala suerte puede explicar (2,5 desviaciones típicas)."""
+    par = _dobles(r[r["nivel"] == "doble"] if len(r) else r)
+    r = r[r["nivel"] != "doble"] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
     h = r[r["acierto"].notna()] if len(r) else r
     esp = r[r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
     pend = {"pendientes": int(len(esp)), "espera": _lista(esp.sort_values(["fecha", "prob"], ascending=[True, False], kind="stable").head(recientes * 2))}
     if not len(h):
-        return {"n": 0, **pend}
+        return {"n": 0, "dobles": par, **pend}
     cats = []
     for c, g in h[~h["nivel"].isin(list(PAGA))].groupby("categoria"):
         z = (g["acierto"].sum() - g["prob"].sum()) / np.sqrt((g["prob"] * (1 - g["prob"])).sum())
@@ -112,6 +152,6 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
         if c in PAGA:           # aquí lo que cuenta es el dinero: una unidad a cada uno, a la cuota apuntada
             niv[c]["saldo"] = round(float((g["acierto"] * g[PAGA[c]] - 1).sum()), 2)
     ult = h.sort_values(["fecha", "prob"], ascending=False, kind="stable").head(recientes)
-    return {"n": int(len(h)), **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
+    return {"n": int(len(h)), "dobles": par, **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
             "desde": h["fecha"].min(), "categorias": cats, "niveles": niv,
             "ultimos": _lista(ult)}

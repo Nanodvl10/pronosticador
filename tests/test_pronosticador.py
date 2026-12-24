@@ -8,7 +8,7 @@ from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
 from pronosticador.mercados import Motor, _nb, matriz_goles
 from pronosticador.modelo import Lineal, Modelo, preparar
-from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, cuota_minima, elegir, fichas, forma, hora_espanola, lo_mejor, rachas
+from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, cuota_minima, elegir, fichas, forma, hora_espanola, lo_mejor, presentar_dobles, rachas
 
 
 @pytest.fixture(scope="module")
@@ -224,7 +224,7 @@ def test_historial_cupo_y_anulados(tmp_path, motor, liga):
     assert r["acierto"].isna().all() and (r["anulado"] == 0).all()                      # aún es pronto
     luego = pd.concat([sin, liga[liga["Fecha"] < corte].tail(1).assign(Fecha=corte + pd.Timedelta(days=30))])
     r = registro.liquidar(ruta, luego)
-    assert (r["anulado"] == 1).all() and registro.resumen(r) == {"n": 0, "pendientes": 0, "espera": []}
+    assert (r["anulado"] == 1).all() and {k: v for k, v in registro.resumen(r).items() if k != "dobles"} == {"n": 0, "pendientes": 0, "espera": []}
 
 
 def test_partido_movido_un_dia(tmp_path, motor, liga):
@@ -361,7 +361,7 @@ def test_dos_arriba():
 def test_con_ventaja(tmp_path):
     """Solo ligas con la oferta, cuotas hasta 4 y al menos un 1 % a favor. Si iba 2 arriba al descanso, se cobra."""
     from pronosticador import oferta
-    x = pd.DataFrame({"Div": ["SP1", "NOR", "E0"], "P1": [1.9, 1.9, np.nan], "PX": 3.5, "P2": 4.2, "PO25": 1.9, "PU25": 1.9})
+    x = pd.DataFrame({"Div": ["SP1", "NOR", "E0"], "P1": [1.9, 1.9, np.nan], "PX": 3.5, "P2": 4.2, "N1": 1.95, "NX": 3.8, "N2": 4.6, "PO25": 1.9, "PU25": 1.9})
     c = oferta.con_oferta(x)
     assert c.loc[0, "p0"] > c.loc[0, "b0"] > .005 and c.loc[1:].isna().all().all()
     p = c.loc[0, "p0"]
@@ -376,3 +376,28 @@ def test_con_ventaja(tmp_path):
     h["H1H"] = 1.
     registro.apuntar(tmp_path / "s.csv", g, "x")
     assert registro.liquidar(tmp_path / "s.csv", h)["acierto"].tolist() == [0.]
+
+
+def test_dobles(tmp_path):
+    """Parejas sin repetir partido; una vez apuntadas no se deshacen, y se cobran solo si salen las dos."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    f = pd.DataFrame({"i": range(5), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": list("ABCDE"), "Visitante": list("VWXYZ"), "categoria": "Resultado", "clave": "1X2:0", "cara": 1,
+                      "plantilla": "Gana {L}", "p": .5, "normal": .45, "ok": np.nan, "p2g": .52, "bono": .015, "cuota": [2.05, 2.0, 1.98, 1.96, 2.7], "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    d = oferta.dobles(f)
+    assert list(d["i"]) == [0, 1, 2, 3] and list(d["grupo"]) == [0, 0, 1, 1]          # la de 2,70 queda fuera
+    o, p, w = 2.05 * 2, .52 ** 2, .505 ** 2
+    assert abs(d["d_ventaja"].iloc[0] - (p * o + .025 * (o - 1) * w - 1)) < 1e-9
+    m = d["d_min"].iloc[0]
+    assert abs(p * m + .025 * (m - 1) * w - 1) < 1e-9
+    x = presentar_dobles(d)
+    assert len(x) == 2 and [q["partido"] for q in x[0]["p"]] == ["A - V", "B - W"] and x[0]["b365"] == 4.1
+    ruta = tmp_path / "r.csv"
+    registro.apuntar(ruta, d, "x")
+    otra = oferta.dobles(f.assign(cuota=[2.05, 1.95, 2.02, 1.96, 2.5]))               # cambia el orden: A con C
+    r = registro.apuntar(ruta, otra, "y")
+    assert r.groupby("grupo")["local"].agg("".join).to_dict() == {0: "AB", 1: "CD"}
+    g = lambda a, v, gh, ga, h1=0, h2=0: {"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": v, "GH": gh, "GA": ga, "H1H": h1, "H1A": h2}
+    registro.liquidar(ruta, datos.limpiar(pd.DataFrame([g("A", "V", 1, 0), g("B", "W", 2, 2, 2), g("C", "X", 0, 1)])))
+    n = registro.resumen(registro.leer(ruta))["dobles"]
+    assert (n["n"], n["aciertos"], n["pendientes"], n["saldo"]) == (2, 1, 0, round(4.1 - 1 - 1, 2))      # la B cobró por la oferta: sin aumento

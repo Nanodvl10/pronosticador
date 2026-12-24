@@ -20,10 +20,10 @@ import pandas as pd
 from . import backtest as bt
 from . import datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import HASTA, PRUEBA, con_ventaja
+from .oferta import HASTA, PRUEBA, PRUEBA_DOBLES, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, rachas
+from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
@@ -110,7 +110,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
-            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA}}}
+            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES}}}
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
@@ -119,19 +119,21 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
         listas |= {n: elegir(f, n, por_cat), n + "-top": lo_mejor(f, n), n + "-365": compensan(f, n)}
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
-    info["mercados"] = catalogo(f)
-    info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx),
+    info["mercados"], par = catalogo(f), dobles(f)
+    info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx), "doble": presentar_dobles(par[par["Fecha"] == d]),
                      **{o: presentar(t[t["Fecha"] == d], racha) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
     return info
 
 
 def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
     b = bombazos(f)
-    return pd.concat([con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15)] + [lo_mejor(f, n) for n in NIVELES])
+    return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15)] + [lo_mejor(f, n) for n in NIVELES])
 
 
 def imprimir(dia: dict, n=5) -> None:
     print(f"\n=== {dia['fecha']} · {len(dia['partidos'])} partidos ===")
+    for p in dia["doble"]:
+        print(f"  DOBLE {p['v']:+.1%}  {' + '.join(q['apuesta'] for q in p['p'])}  cuota {p['b365']:.2f}, mínima {p['cuota_min']:.2f}")
     for p in dia["ventaja"]:
         print(f"  VENTAJA {p['v']:+.1%}  {p['apuesta']}  [{p['partido']}, {p['liga']}]  Bet365 {p['b365']:.2f}, mínima {p['cuota_min']:.2f}")
     for p in dia["bombazo"]:

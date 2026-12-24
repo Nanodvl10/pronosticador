@@ -2,6 +2,9 @@
 
 La cuota es la misma que sin oferta, así que cada apuesta vale un poco más de lo que dice el mercado. Aquí se calcula
 cuánto: la probabilidad de ir 2 arriba en algún momento y no ganar, minuto a minuto, a partir de los goles que espera el mercado.
+
+Lo que vale cada equipo lo dicen dos referencias (la media de casas y el mercado de intercambio) y se usa la menos optimista:
+solo se elige si las dos creen que Bet365 paga de más.
 """
 from __future__ import annotations
 
@@ -16,13 +19,15 @@ from .cuotas import goles_implicitos, sin_margen
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
 HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
 VENTAJA, CUOTA_MAX, ERRATA = .01, 4., .15
+CUOTA_DOBLE, AUMENTO = 2.6, .025     # dobles: cuota máxima de cada una y lo que Bet365 añade a la ganancia ("combinadas aumentadas")
 # Reparto de goles por parte y cuánto cambia el ritmo (local, visitante) según la diferencia en el marcador.
 # Medido en 111.000 partidos comparando los goles de la 2ª parte con el marcador al descanso.
 PARTE = (.438, .556)
 RITMO = {-2: (1.107, 1.019), -1: (1.090, .972), 0: (.968, .974), 1: (.941, 1.096), 2: (.956, 1.100)}
-# La misma regla de 2012 a 2026 con las cuotas de Bet365 de entonces, y las mismas apuestas sin contar la oferta
-PRUEBA = {"n": 12900, "desde": "2012-07-01", "dicho": .373, "real": .368, "cuota": 2.98, "meses": .5,
-          "roi": {"casa": {"n": 12900, "roi": .0144, "err": .024}, "sin": {"n": 12900, "roi": -.0401, "err": .024}}}
+# Las mismas reglas de 2012 a 2026 con las cuotas de Bet365 de entonces, y las mismas apuestas sin contar la oferta
+PRUEBA = {"n": 10017, "desde": "2012-07-01", "dicho": .377, "real": .374, "cuota": 2.93,
+          "roi": {"casa": {"n": 10017, "roi": .019, "err": .026}, "sin": {"n": 10017, "roi": -.037, "err": .027}}}
+PRUEBA_DOBLES = {"n": 3834, "desde": "2012-07-01", "dicho": .269, "real": .277, "cuota": 4.16, "meses": .56, "roi": {"n": 3834, "roi": .073, "err": .056}}
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
 
 
@@ -57,8 +62,8 @@ def _tabla():
 
 
 def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
-    """Probabilidad de cobrar cada equipo con la oferta: la del mercado (media de casas, sin margen) más el pago anticipado."""
-    p = sin_margen(x["P1"], x["PX"], x["P2"])
+    """Probabilidad de cobrar cada equipo con la oferta: la del mercado sin margen más el pago anticipado."""
+    p, fina = sin_margen(x["P1"], x["PX"], x["P2"]), sin_margen(x["N1"], x["NX"], x["N2"])
     p[~x["Div"].isin(LIGAS_OFERTA).to_numpy()] = np.nan
     po = sin_margen(x["PO25"], x["PU25"])[:, 0]
     lh, la = goles_implicitos(p[:, 0], p[:, 2], po, np.full(len(x), 2.65))
@@ -68,14 +73,35 @@ def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
         q = np.clip(np.column_stack([lh, la])[ok], _EJE[0], _EJE[-1])
         for c, k, f in (("0", 0, _tabla()[0]), ("2", 2, _tabla()[1])):
             out.loc[ok, "b" + c] = f(q)
-            out.loc[ok, "p" + c] = p[ok, k] + out.loc[ok, "b" + c]
+            out.loc[ok, "p" + c] = np.minimum(p[ok, k], fina[ok, k]) + out.loc[ok, "b" + c]
     return out
+
+
+def _compensan(f: pd.DataFrame, minimo: float, tope: float) -> pd.DataFrame:
+    g = f[f["p2g"].notna() & f["cuota"].between(1.1, tope)].copy()
+    g = g[(g["p2g"] - g["bono"]) * g["cuota"] - 1 < ERRATA]
+    g["p"], g["ventaja"], g["nivel"] = g["p2g"], g["p2g"] * g["cuota"] - 1, "ventaja"
+    g = g[g["ventaja"] >= minimo].sort_values(["ventaja", "i"], ascending=[False, True], kind="stable")
+    return g.drop_duplicates("i")
 
 
 def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
     """Victorias que Bet365 paga por encima de lo que valen contando la oferta. Una por partido."""
-    g = f[f["p2g"].notna() & f["cuota"].between(1.1, CUOTA_MAX)].copy()
-    g = g[(g["p2g"] - g["bono"]) * g["cuota"] - 1 < ERRATA]
-    g["p"], g["ventaja"], g["nivel"] = g["p2g"], g["p2g"] * g["cuota"] - 1, "ventaja"
-    g = g[g["ventaja"] >= VENTAJA].sort_values(["ventaja", "i"], ascending=[False, True], kind="stable")
-    return g.drop_duplicates("i").groupby("Fecha", sort=False).head(n).copy()
+    return _compensan(f, VENTAJA, CUOTA_MAX).groupby("Fecha", sort=False).head(n).copy()
+
+
+def dobles(f: pd.DataFrame, n=12) -> pd.DataFrame:
+    """Parejas de favoritos que compensan, sin repetir partido: la mejor con la segunda, la tercera con la cuarta...
+
+    Si las dos tienen ventaja, en una doble las ventajas se multiplican, y Bet365 añade un 2,5 % a la ganancia.
+    Salen dos filas seguidas por doble, con el mismo `grupo` y los números de la pareja en las columnas `d_`."""
+    g = _compensan(f, 0., CUOTA_DOBLE).sort_values("Fecha", kind="stable")
+    puesto, total = g.groupby("Fecha").cumcount(), g.groupby("Fecha")["i"].transform("size")
+    g = g[(puesto < total // 2 * 2) & (puesto < 2 * n)].copy()
+    g["grupo"], g["nivel"] = g.groupby("Fecha").cumcount() // 2, "doble"
+    k = [g["Fecha"], g["grupo"]]
+    g["gana"] = g["p"] - g["bono"]                                # sin pago anticipado: solo entonces hay aumento
+    p, o, w = (g.groupby(k)[c].transform("prod") for c in ("p", "cuota", "gana"))
+    g["d_prob"], g["d_cuota"] = p, o
+    g["d_ventaja"], g["d_min"] = p * o + AUMENTO * (o - 1) * w - 1, (1 + AUMENTO * w) / (p + AUMENTO * w)
+    return g

@@ -24,6 +24,7 @@ STATS = ["GH", "GA", "H1H", "H1A", "SH", "SA", "TH", "TA", "CH", "CA", "FH", "FA
 CUOTAS = ["O1", "OX", "O2", "M1", "MX", "M2", "O25", "U25", "MO25", "MU25", "AHL", "AHH", "AHA", "MAHH", "MAHA",
           # medias de todas las casas: lo que piensa el mercado en conjunto
           "P1", "PX", "P2", "PO25", "PU25", "PAHH", "PAHA",
+          "N1", "NX", "N2",        # la referencia más fina: el mercado de intercambio (antes de 2024, Pinnacle)
           "W1", "WX", "W2"]        # Bwin: con Bet365 (O*), las dos que se enseñan siempre
 # Qué casa da la mejor cuota de cada opción. Solo se rellena en los próximos partidos.
 MEJOR_CASA = {"C1": "H", "CX": "D", "C2": "A", "CO25": ">2.5", "CU25": "<2.5"}
@@ -43,6 +44,7 @@ _CUOTAS_FD = {
     "MAHH": ["MaxAHH", "BbMxAHH"], "MAHA": ["MaxAHA", "BbMxAHA"],
     "P1": ["AvgH", "BbAvH"], "PX": ["AvgD", "BbAvD"], "P2": ["AvgA", "BbAvA"],
     "PO25": ["Avg>2.5", "BbAv>2.5"], "PU25": ["Avg<2.5", "BbAv<2.5"], "PAHH": ["AvgAHH", "BbAvAHH"], "PAHA": ["AvgAHA", "BbAvAHA"],
+    "N1": ["BFEH", "PSH"], "NX": ["BFED", "PSD"], "N2": ["BFEA", "PSA"],
     "W1": ["BWH"], "WX": ["BWD"], "W2": ["BWA"],
 }
 _CUOTAS_EXTRA = {  # las ligas extra solo publican cuotas de cierre
@@ -100,7 +102,7 @@ def limpiar(df: pd.DataFrame) -> pd.DataFrame:
         malo = df["T" + lado] > df["S" + lado]
         df.loc[malo, ["T" + lado, "S" + lado]] = np.nan
     # Un 1X2 cuyo margen es absurdo es una errata de la fuente
-    for cs, tope in ((["O1", "OX", "O2"], 1.30), (["P1", "PX", "P2"], 1.30), (["O25", "U25"], 1.25), (["PO25", "PU25"], 1.25), (["PAHH", "PAHA"], 1.20)):
+    for cs, tope in ((["O1", "OX", "O2"], 1.30), (["N1", "NX", "N2"], 1.10), (["P1", "PX", "P2"], 1.30), (["O25", "U25"], 1.25), (["PO25", "PU25"], 1.25), (["PAHH", "PAHA"], 1.20)):
         df.loc[~(1 / df[cs]).sum(axis=1, skipna=False).between(0.98, tope), cs] = np.nan
     df["Arbitro"] = df["Arbitro"].map(nombre_arbitro)
     for c in MEJOR_CASA:

@@ -72,23 +72,29 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | 1,45-1,80 | -3,5 % (±0,9) | +4,0 % (±5,6) |
 | 1,80-2,30 | -5,7 % (±0,8) | -2,4 % (±6,3) |
 
-### Lista «Ventaja»: el pago anticipado de Bet365
+### Lista «Ventaja»: lo que Bet365 regala
 
-Bet365 paga la apuesta al ganador cuando tu equipo se pone 2 goles arriba, aunque luego no gane, y no baja la cuota por ello.
-`oferta.py` calcula cuánto vale eso en cada partido y elige las victorias (cuota hasta 4) que compensan un 1 % o más contando la oferta, en las 7 ligas en las que se aplica y de las que hay datos.
+- **Pago anticipado.** Bet365 paga la apuesta al ganador cuando tu equipo se pone 2 goles arriba, aunque luego no gane, y no baja la cuota por ello. `oferta.py` calcula cuánto vale en cada partido.
+- **Combinadas aumentadas.** Añade un 2,5 % a la ganancia de una doble al resultado final (5 % a una triple...). No se suma si una de las dos se cobró por el pago anticipado.
 
-| Periodo | Apuestas | Con la oferta | Las mismas, sin la oferta |
-|---|---|---|---|
-| 2012-2019 | 7.336 | +2,4 % (±3,2) | -2,6 % |
-| 2019-2024 | 3.737 | -0,8 % (±4,5) | -6,8 % |
-| 2024-2026 | 1.827 | +2,3 % (±6,2) | -4,0 % |
-| Todo | 12.900 | +1,4 % (±2,4) | -4,0 % |
+Lo que vale cada equipo lo dicen dos referencias, la media de casas y el mercado de intercambio (Pinnacle antes de 2024), y se usa la menos optimista.
+Solo cuentan las 7 ligas con la oferta y con datos. **Sueltas:** cuota hasta 4 y al menos un 1 % a favor. **Dobles:** dos victorias del mismo día, cuota hasta 2,60 cada una, que al menos no pierdan.
 
+| Periodo | Sueltas | Dobles |
+|---|---|---|
+| 2012-2019 | 5.978: +3,4 % (±3,3) | 2.463: +8,0 % (±7,0) |
+| 2019-2024 | 2.976: -0,8 % (±4,9) | 946: +3,9 % (±11,0) |
+| 2024-2026 | 1.063: +1,3 % (±8,0) | 425: +10,6 % (±15,8) |
+| Todo | 10.017: +1,9 % (±2,6) | 3.834: **+7,3 % (±5,6)** |
+| Las mismas sin oferta ni aumento | -3,7 % | -1,6 % |
+
+- El cálculo promete un 4,4 % a las dobles, y midiendo contra el precio final sale parecido: lo prudente es contar con eso y no con el 7,3 %. La regla se eligió entre varias, y eso siempre infla un poco el resultado.
 - El pago anticipado está calculado, no observado, porque el histórico no trae el minuto de los goles. En 4.160 partidos que sí lo traen pasó un 2,35 % de las veces y el cálculo decía un 2,0 %.
-- El margen de error incluye perder. La mitad de los meses acaban en negativo.
+- Con 25 dobles al mes y un 5 % de ventaja se acaba en positivo un 53 % de los meses, un 68 % de los años y un 80 % de los periodos de 3 años.
 - La oferta está publicada hasta `HASTA` (`oferta.py`). Hay que cambiar la fecha cuando la renueven.
 - En el historial, un pago anticipado solo consta si ya iba 2 arriba al descanso; si fue en la 2ª parte cuenta como fallo.
 
-También se probó buscar cuotas de Bet365 por encima de las de Pinnacle o de la media, sin contar la oferta: valían un +0,3-0,7 % de 2012 a 2024 y nada en 2025-2026.
+Probado y descartado: triples y más (rinden parecido por apuesta usada y las rachas son mucho más largas), exigir que el modelo esté de acuerdo (no mejora),
+cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la oferta (una al mes) y apuestas cubiertas entre casas (0,1 al mes).
 
 El hándicap asiático de Bet365 también se probó: elegir las que compensan no mejora nada.
