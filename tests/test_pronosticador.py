@@ -210,6 +210,38 @@ def test_arbitros():
     np.testing.assert_allclose(ratings.severidad(otro, ratings.calcular(otro))["arb"][:201], s["arb"][:201])
 
 
+def test_designaciones(monkeypatch, tmp_path):
+    """El acta de la RFEF y la página de la Lega: equipos seguidos, nombres cortos, tocayos y tablas que se guardan."""
+    from pronosticador import arbitros as A
+    acta = """20-12-2026 Rayo Vallecano de Madrid Málaga CF 14:00
+Árbitro:Adrián Cordero 4º Árbitro:Pedro Oreiro
+A. Asistente 1: Israel Bárcena VAR: Iván Caparrós
+Oficial Informador: Óliver De La Fuente | TV Observer Árbitro: Rubén Eiriz
+20-12-2026 RC Deportivo Real Madrid CF 21:00
+Árbitro:José María Sánchez 4º Árbitro:Nadie Más"""
+    lega = """<p><b>CAGLIARI – MILAN</b> <em>Sabato 02/01 h. 20.45</em></p><p>LA PENNA</p><p>ROSSI L. – BARONE</p>
+<p>COMO – UDINESE (Domenica 03/01 h. 12.30)</p><p>GALIPO’ (ZINGARELLI – MORO) IV: PAIRETTO</p>"""
+    assert [x[1:] for x in A.leer_rfef(acta)] == [("Rayo Vallecano de Madrid Málaga CF", "Adrián Cordero"), ("RC Deportivo Real Madrid CF", "José María Sánchez")]
+    assert A.leer_lega(lega, pd.Timestamp("2026-12-30")) == [(pd.Timestamp("2027-01-02"), "CAGLIARI – MILAN", "LA PENNA"), (pd.Timestamp("2027-01-03"), "COMO – UDINESE", "GALIPO’")]
+    assert A.equipos("Real Sociedad de Fútbol Athletic Club", ["Real Madrid", "Sociedad", "Ath Bilbao", "Ath Madrid"]) == ("Sociedad", "Ath Bilbao")
+    con = {"José María Sánchez Martínez": 80, "José María Sánchez Santos": 1, "Manuel Ángel Pérez Lima": 9, "Manuel Ángel Pérez Hernández": 9, "Alejandro José Hernández Hernández": 5}
+    assert A.identificar("José María Sánchez", con) == "José María Sánchez Martínez" and A.identificar("Alejandro Hernández", con) == "Alejandro José Hernández Hernández"
+    assert A.identificar("Manuel Ángel Pérez", con) == "" and A.identificar("Pepe Nuevo", con) == "Pepe Nuevo"
+    h = pd.DataFrame({"Div": ["SP1"] * 4 + ["I1"] * 4, "Fecha": pd.Timestamp("2026-10-01"), "Local": ["Vallecano", "Malaga", "La Coruna", "Real Madrid", "Cagliari", "Milan", "Como", "Udinese"],
+                      "Visitante": ["Malaga", "Vallecano", "Real Madrid", "La Coruna", "Milan", "Cagliari", "Udinese", "Como"], "Arbitro": ""})
+    monkeypatch.setattr(A, "_pide", lambda u: b'<a href="/es/noticias/designaciones-estos-son-los-arbitros-x">' if u.endswith(A.LISTA) else None)
+    monkeypatch.setattr(A, "_de_rfef", lambda lista: [("SP1", A.leer_rfef(acta))])
+    monkeypatch.setattr(A, "_de_lega", lambda hoy: [("I1", A.leer_lega(lega, hoy))])
+    for _ in range(2):                                     # leer dos veces lo mismo no duplica
+        t, marca = A.actualizar(tmp_path / "a.csv", h, pd.Timestamp("2026-12-30"))
+    assert len(t) == len(A.leer(tmp_path / "a.csv")) == 4 and len(marca) == 32
+    p = A.poner(h, A.leer(tmp_path / "a.csv"))
+    assert list(p["Arbitro"]) == ["Adrián Cordero", "", "José María Sánchez", "", "La Penna", "", "Galipo’", ""]
+    assert (A.poner(h.assign(Arbitro="M DEAN"), t)["Arbitro"] == "M DEAN").all()
+    monkeypatch.setattr(A, "_pide", lambda u: None)          # webs caídas
+    monkeypatch.undo()
+
+
 def test_historial_cupo_y_anulados(tmp_path, motor, liga):
     """Aunque el ranking cambie, solo cuentan los 5 primeros; y un partido que no llega a jugarse se anula."""
     mod, mt, *_ = motor

@@ -1,0 +1,28 @@
+name: Prueba de árbitros
+on: { push: { branches: [prueba-arbitros] } }
+permissions: { contents: read }
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with: { path: "datos/csv", key: datos-x, restore-keys: datos- }
+      - run: |
+          python - <<'P'
+          from pronosticador import arbitros as A
+          import re,io
+          l=A._pide(A.RFEF+A.LISTA); print('lista', len(l or b''), A._NOTICIA.findall((l or b'').decode())[:12])
+          for r in list(dict.fromkeys(A._NOTICIA.findall((l or b'').decode())))[:2]:
+              t=A._pide(A.RFEF+r).decode(); print(re.findall(r'(?is)<title>(.*?)</title>',t)[:2], re.findall(r'href="([^"]+\.pdf[^"]*)"',t)[:3])
+          from pypdf import PdfReader
+          u=re.search(r'href="([^"]+\.pdf[^"]*)"',t); d=A._pide(A.RFEF+u[1]) if u else b''
+          print(repr(PdfReader(io.BytesIO(d)).pages[0].extract_text()[:1200]) if d else 'sin pdf')
+          m=(A._pide(A.LEGA+'/sitemap-article.xml') or b'').decode('utf-8','replace'); print('mapa',len(m)); print(m[:700]); print([x for x in re.findall(r'<loc>([^<]*)</loc>',m) if 'designaz' in x][:10])
+          p=(A._pide(A.LEGA+'/serie-a/news/le-designazioni-arbitrali-della-18a') or b'').decode('utf-8','replace'); print('pagina',len(p)); q=A.lineas(p); i=next((i for i,x in enumerate(q) if 'CAGLIARI' in x.upper() and 'MILAN' in x.upper()),0); print(q[i:i+16])
+          P
+      - run: python -m pronosticador arbitros --paginas 2

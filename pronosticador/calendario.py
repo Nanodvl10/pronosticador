@@ -8,6 +8,7 @@ import logging
 import re
 import unicodedata
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,7 +39,7 @@ APODO = {"manchester united": "man united", "manchester city": "man city", "nott
          "bayer 04 leverkusen": "leverkusen", "eintracht frankfurt": "ein frankfurt", "nec": "nijmegen",
          "real sociedad de futbol": "sociedad", "espanyol de barcelona": "espanol", "rcd espanyol de barcelona": "espanol", "olympique de marseille": "marseille",
          "athletic": "ath bilbao", "stade rennais": "rennes", "az": "az alkmaar", "psv": "psv eindhoven", "willem ii tilburg": "willem ii",
-         "sporting de braga": "sp braga", "sporting de portugal": "sp lisbon", "ofi": "ofi crete", "volos": "volos nfc", "istanbul basaksehir": "buyuksehyr", "sheffield wednesday": "sheffield weds", "real racing club de santander": "santander", "deportivo la coruna": "la coruna"}
+         "sporting de braga": "sp braga", "sporting de portugal": "sp lisbon", "ofi": "ofi crete", "volos": "volos nfc", "istanbul basaksehir": "buyuksehyr", "sheffield wednesday": "sheffield weds", "real racing club de santander": "santander", "deportivo la coruna": "la coruna", "deportivo": "la coruna", "rayo vallecano de madrid": "vallecano", "rayo vallecano": "vallecano", "deportivo alaves": "alaves", "celta fortuna": "celta b", "celta de vigo b": "celta b", "real sporting de gijon": "sp gijon", "sporting de gijon": "sp gijon", "real sociedad b": "sociedad b", "real sociedad de futbol b": "sociedad b", "hellas verona": "verona", "h verona": "verona"}
 
 
 def limpio(s: str) -> str:
@@ -72,17 +73,23 @@ def leer(texto: str, huso: str) -> pd.DataFrame:
     return pd.DataFrame(out, columns=["Fecha", "Hora", "Local", "Visitante"])
 
 
+def parecido(a: str, b: str) -> float:
+    """De 0 a 2: cuánto se parece un nombre de equipo de fuera (`a`) a uno nuestro (`b`)."""
+    x, y = limpio(a), limpio(b)
+    if x == y:
+        return 2.
+    px, py = x.split(), y.split()
+    dentro = bool(py) and all(any(p.startswith(q) or q.startswith(p) for p in px if min(len(p), len(q)) >= 3) for q in py)
+    return SequenceMatcher(None, x, y).ratio() + (.8 if dentro else 0)
+
+
+def emparejar_uno(suyo: str, nuestros: list[str]) -> tuple[str | None, float]:
+    s, n = max(((parecido(suyo, b), b) for b in nuestros), default=(0., None))
+    return (n, s) if s >= .75 else (None, 0.)
+
+
 def emparejar(suyos: list[str], nuestros: list[str]) -> dict[str, str]:
     """Empareja los nombres uno a uno. Si alguno no se parece a nada, se queda fuera: mejor no enseñarlo que confundirlo."""
-    from difflib import SequenceMatcher
-
-    def parecido(a, b):
-        x, y = limpio(a), limpio(b)
-        if x == y:
-            return 2.
-        px, py = x.split(), y.split()
-        dentro = bool(py) and all(any(p.startswith(q) or q.startswith(p) for p in px if min(len(p), len(q)) >= 3) for q in py)
-        return SequenceMatcher(None, x, y).ratio() + (.8 if dentro else 0)
     if not suyos or not nuestros:
         return {}
     s = np.array([[parecido(a, b) for b in nuestros] for a in suyos])
