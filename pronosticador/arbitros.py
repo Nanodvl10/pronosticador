@@ -12,6 +12,7 @@ import html
 import io
 import logging
 import re
+import time
 from pathlib import Path
 
 import numpy as np
@@ -27,13 +28,15 @@ LISTA = "/es/noticias/arbitros/designaciones"
 COLUMNAS = ["Div", "Fecha", "Local", "Visitante", "Arbitro"]
 _NOTICIA = re.compile(r"/es/noticias/designaciones-estos-son-los-arbitros[a-z0-9-]*")
 _ACTA = re.compile(r"(\d\d)-(\d\d)-(\d{4})\s+(\D.+?)\s+\d\d:\d\d.*?Árbitro:\s*(.+?)\s*4º")
-_DIA_IT = re.compile(r"(?:Luned|Marted|Mercoled|Gioved|Venerd|Sabato|Domenica)\S*\s+(\d\d?)/(\d\d?)", re.I)
+_DIA_IT = re.compile(r"(Luned|Marted|Mercoled|Gioved|Venerd|Sabato|Domenica)\S*\s+(\d\d?)/(\d\d?)", re.I)
+_SEMANA = ["luned", "marted", "mercoled", "gioved", "venerd", "sabato", "domenica"]
 
 
 def _pide(url: str) -> bytes | None:
     try:
         r = requests.get(url, timeout=30, headers={"User-Agent": "pronosticador/1.0"})
         r.raise_for_status()
+        time.sleep(.3)                                 # sin prisas: son webs ajenas
         return r.content
     except requests.RequestException as e:
         log.warning("Sin designaciones de %s: %s", url, e)
@@ -63,11 +66,14 @@ def leer_lega(pagina: str, hoy: pd.Timestamp) -> list[tuple[pd.Timestamp, str, s
         eq = x[:m.start()].strip(" (") or (q[i - 1] if i else "")
         if not re.search(r"\s[–-]\s", eq) or len(eq) > 60:
             continue
-        # el año no viene: es el que deja la fecha más cerca de hoy
-        f = min((pd.Timestamp(a, int(m[2]), int(m[1])) for a in (hoy.year - 1, hoy.year, hoy.year + 1)), key=lambda z: abs(z - hoy))
+        # el año no viene: lo dice el día de la semana, y así una página de otra temporada no se cuela
+        f = [pd.Timestamp(hoy.year + a, int(m[3]), int(m[2])) for a in (-1, 0, 1)]
+        f = [z for z in f if z.dayofweek == _SEMANA.index(m[1].lower()) and abs((z - hoy).days) <= 30]
+        if not f:
+            continue
         arb = re.split(r"[(,]", q[i + 1])[0].strip()
         if arb and arb == arb.upper() and " – " not in arb:
-            out.append((f, eq, arb))
+            out.append((f[0], eq, arb))
     return out
 
 
@@ -130,10 +136,10 @@ def _de_rfef(lista: str) -> list[tuple[str, list]]:
 
 
 def _de_lega(hoy: pd.Timestamp) -> list[tuple[str, list]]:
-    mapa = _pide(LEGA + "/sitemap-article.xml")
-    urls = re.findall(r"<loc>\s*([^<]*/serie-a/news/[^<]*designazioni-arbitrali[^<]*)</loc>(?:.*?<lastmod>([^<]*)</lastmod>)?", mapa.decode("utf-8", "replace"), re.S) if mapa else []
+    """El mapa de la web solo trae las noticias de los últimos días: como se mira a diario, no se escapa ninguna."""
+    mapa = (_pide(LEGA + "/sitemap-article.xml") or b"").decode("utf-8", "replace")
     out = []
-    for u, _ in sorted(urls, key=lambda x: x[1], reverse=True)[:2]:
+    for u in re.findall(r"<loc>\s*([^<\s]*/serie-a/news/[^<\s]*designazion[^<\s]*)", mapa)[:3]:
         p = _pide(html.unescape(u))
         out.append(("I1", leer_lega(p.decode("utf-8", "replace"), hoy) if p else []))
     return out

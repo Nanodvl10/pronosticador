@@ -223,6 +223,7 @@ Oficial Informador: Óliver De La Fuente | TV Observer Árbitro: Rubén Eiriz
 <p>COMO – UDINESE (Domenica 03/01 h. 12.30)</p><p>GALIPO’ (ZINGARELLI – MORO) IV: PAIRETTO</p>"""
     assert [x[1:] for x in A.leer_rfef(acta)] == [("Rayo Vallecano de Madrid Málaga CF", "Adrián Cordero"), ("RC Deportivo Real Madrid CF", "José María Sánchez")]
     assert A.leer_lega(lega, pd.Timestamp("2026-12-30")) == [(pd.Timestamp("2027-01-02"), "CAGLIARI – MILAN", "LA PENNA"), (pd.Timestamp("2027-01-03"), "COMO – UDINESE", "GALIPO’")]
+    assert A.leer_lega(lega, pd.Timestamp("2025-12-30")) == []          # el 2 de enero de 2026 fue viernes: es de otra temporada
     assert A.equipos("Real Sociedad de Fútbol Athletic Club", ["Real Madrid", "Sociedad", "Ath Bilbao", "Ath Madrid"]) == ("Sociedad", "Ath Bilbao")
     con = {"José María Sánchez Martínez": 80, "José María Sánchez Santos": 1, "Manuel Ángel Pérez Lima": 9, "Manuel Ángel Pérez Hernández": 9, "Alejandro José Hernández Hernández": 5}
     assert A.identificar("José María Sánchez", con) == "José María Sánchez Martínez" and A.identificar("Alejandro Hernández", con) == "Alejandro José Hernández Hernández"
