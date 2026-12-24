@@ -3,7 +3,9 @@ on:
   schedule:
     - cron: "17 6 * * *"      # 7:17 en invierno, 8:17 en verano (hora peninsular): además reentrena
     - cron: "12 8-19 * * *"   # cada hora mira si hay cuotas o resultados nuevos; si no los hay, no hace nada
-  workflow_dispatch:
+  workflow_dispatch:       # a mano, por si GitHub se salta las horas programadas (pasa en repositorios recién creados)
+    inputs:
+      solo_novedades: { description: "Solo si hay cuotas, resultados o árbitros nuevos", type: boolean, default: false }
   push:                    # cada mejora que se sube se prueba y se publica al momento
     branches: [main]
     paths-ignore: ["datos/**", "README.md"]
@@ -22,7 +24,7 @@ jobs:
       - id: f
         run: |
           echo "sigue=si" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event.schedule }}" = "12 8-19 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "12 8-19 * * *" ] || [ "${{ inputs.solo_novedades }}" = "true" ]; then
             t=$(( $(date +%-m) >= 7 ? $(date +%y) : $(date +%y) - 1 ))
             ahora=""
             for f in fixtures.csv new_league_fixtures.csv "mmz4281/$t$((t + 1))/E0.csv"; do
