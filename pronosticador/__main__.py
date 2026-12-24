@@ -18,9 +18,9 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import datos, registro, web
+from . import calendario, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import HASTA, PRUEBA, PRUEBA_DOBLES, con_ventaja, dobles
+from .oferta import FUERTE, HASTA, PRUEBA, PRUEBA_DOBLES, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -28,7 +28,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO = DATOS / "modelo.joblib", DATOS / "registro.csv"
-CADUCA_HORAS, VERSION = 20, 8
+CADUCA_HORAS, VERSION = 20, 9
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -73,10 +73,17 @@ def entrenar(hist: pd.DataFrame, temporadas_ciegas=8) -> dict:
     l = bt.predicciones_ciegas(x, fin - temporadas_ciegas, fin, avisar=lambda m: print("  prueba a ciegas,", m, flush=True), cache=DATOS / "ciegos")
     f = bt.ejecutar(x, l, fin - temporadas_ciegas + 3)
     paquete = {"version": VERSION, "fecha": datetime.now(MADRID), "motor": Motor().ajustar(x.loc[l.index], l),
-               "modelo": Modelo().entrenar(x[bt.temporada(x["Fecha"]) >= bt.DESDE]), "fiabilidad": fiabilidad(f), "partidos": len(x), "ultimo": f"{x['Fecha'].max():%Y-%m-%d}"}
+               "modelo": Modelo().entrenar(x[bt.temporada(x["Fecha"]) >= bt.DESDE]), "fiabilidad": fiabilidad(f), "previo": entrenar_previo(x, fin), "partidos": len(x), "ultimo": f"{x['Fecha'].max():%Y-%m-%d}"}
     MODELO.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(paquete, MODELO, compress=3)
     return paquete
+
+
+def entrenar_previo(x: pd.DataFrame, fin: int) -> dict:
+    """El modelo para los partidos que aún no tienen cuotas. Se calibra con las dos últimas temporadas, predichas sin verlas."""
+    t = bt.temporada(x["Fecha"])
+    antes, ult = x[(t < fin - 1) & (t >= bt.DESDE)], x[t >= fin - 1]
+    return {"motor": Motor().ajustar(ult, Modelo(mercado=False).entrenar(antes).predecir(ult)), "modelo": Modelo(mercado=False).entrenar(x[t >= bt.DESDE])}
 
 
 def modelo_vigente(hist: pd.DataFrame) -> dict:
@@ -106,6 +113,19 @@ def predecir(hist: pd.DataFrame, prox: pd.DataFrame, paquete: dict) -> tuple[pd.
     return candidatas(x, l, paquete["motor"], hist), contexto(x, l, paquete["motor"], hist)
 
 
+def predecir_todo(hist: pd.DataFrame, prox: pd.DataFrame, sin_cuotas: pd.DataFrame, paquete: dict) -> tuple[pd.DataFrame, dict]:
+    """Los que ya tienen cuotas y, detrás, los que aún no, cada grupo con su modelo."""
+    f, ctx = predecir(hist, prox, paquete)
+    f = f.assign(previo=False) if len(f) else f
+    if len(sin_cuotas):
+        g, cg = predecir(hist, sin_cuotas, paquete["previo"])
+        n = max(ctx, default=-1) + 1
+        ctx |= {i + n: {**c, "sc": 1} for i, c in cg.items()}
+        g = g.assign(i=g["i"] + n, previo=True) if len(g) else g
+        f = pd.concat([d for d in (f, g) if len(d)], ignore_index=True) if len(f) + len(g) else f
+    return f, ctx
+
+
 def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
@@ -120,12 +140,17 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
     info["mercados"], par = catalogo(f), dobles(f)
+    info["fuerte"] = FUERTE
     info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx), "doble": presentar_dobles(par[par["Fecha"] == d]),
                      **{o: presentar(t[t["Fecha"] == d], racha) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
     return info
 
 
 def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
+    if "previo" in f:                 # sin cuotas es provisional: se apunta cuando las haya
+        f = f[~f["previo"].astype(bool)]
+    if f.empty:
+        return f.assign(nivel="", ventaja=0.)
     b = bombazos(f)
     return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15)] + [lo_mejor(f, n) for n in NIVELES])
 
@@ -191,13 +216,14 @@ def main(argv=None) -> int:
         ahora = datetime.now(MADRID)
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
-        f, ctx = predecir(hist, prox, paquete)
+        f, ctx = predecir_todo(hist, prox, calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora)), paquete)
         if f.empty:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
             info = cabecera(paquete, registro.resumen(registro.leer(REGISTRO)), False)
         else:
             r = registro.apuntar(REGISTRO, a_apuntar(f), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
+        info |= {"cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv")}
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

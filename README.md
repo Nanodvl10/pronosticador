@@ -82,19 +82,27 @@ Solo cuentan las 7 ligas con la oferta y con datos. **Sueltas:** cuota hasta 4 y
 
 | Periodo | Sueltas | Dobles |
 |---|---|---|
-| 2012-2019 | 5.978: +3,4 % (±3,3) | 2.463: +8,0 % (±7,0) |
-| 2019-2024 | 2.976: -0,8 % (±4,9) | 946: +3,9 % (±11,0) |
-| 2024-2026 | 1.063: +1,3 % (±8,0) | 425: +10,6 % (±15,8) |
-| Todo | 10.017: +1,9 % (±2,6) | 3.834: **+7,3 % (±5,6)** |
-| Las mismas sin oferta ni aumento | -3,7 % | -1,6 % |
+| 2012-2019 | 6.876: +3,8 % (±3,1) | 2.880: +6,4 % (±6,4) |
+| 2019-2024 | 3.608: -0,2 % (±4,4) | 1.240: +2,8 % (±9,4) |
+| 2024-2026 | 1.385: +3,6 % (±7,0) | 570: +9,8 % (±13,7) |
+| Todo, según lo que pagaron | 11.869: +2,5 % (±2,4) | 4.690: **+5,9 % (±5,0)** |
+| Todo, según el precio final del mercado | +3,3 % (±0,2) | **+6,0 % (±0,3)** |
+| Las mismas sin oferta ni aumento | -3,5 % | -3,8 % |
 
-- El cálculo promete un 4,4 % a las dobles, y midiendo contra el precio final sale parecido: lo prudente es contar con eso y no con el 7,3 %. La regla se eligió entre varias, y eso siempre infla un poco el resultado.
-- El pago anticipado está calculado, no observado, porque el histórico no trae el minuto de los goles. En 4.160 partidos que sí lo traen pasó un 2,35 % de las veces y el cálculo decía un 2,0 %.
-- Con 25 dobles al mes y un 5 % de ventaja se acaba en positivo un 53 % de los meses, un 68 % de los años y un 80 % de los periodos de 3 años.
+- **Medir contra el precio final** (Pinnacle o intercambio al cierre) quita casi todo el azar. Por periodos, las dobles valían un +6,5 %, un +5,5 % y un +5,0 %. Supone que ese precio es justo y que el pago anticipado está bien calculado.
+- **Hay que apostar pronto.** Las mismas apuestas con la cuota de cierre de Bet365 valen un +0,1 % sueltas y un +1,9 % en dobles. Por eso el workflow mira cada hora si hay cuotas nuevas y la página dice de cuándo son.
+- **Las fuertes** (ventaja calculada del 5 % o más) valen un +8,3 %. Ponerles el doble sube el conjunto del 6,0 al 6,7 %.
+- El pago anticipado está calculado, no observado, porque el histórico no trae el minuto de los goles. Se corrige un 10 % al alza (`CORRECCION`): ir 2 arriba al descanso y no ganar pasó 1.406 veces en 111.000 partidos y el cálculo daba 1.230.
+- La regla se eligió entre varias, y eso siempre infla un poco el resultado. La mitad de los meses acaban en pérdidas.
 - La oferta está publicada hasta `HASTA` (`oferta.py`). Hay que cambiar la fecha cuando la renueven.
 - En el historial, un pago anticipado solo consta si ya iba 2 arriba al descanso; si fue en la 2ª parte cuenta como fallo.
 
-Probado y descartado: triples y más (rinden parecido por apuesta usada y las rachas son mucho más largas), exigir que el modelo esté de acuerdo (no mejora),
+Probado y descartado: un modelo que anticipa el precio final a partir de todas las cuotas (0,1-0,3 puntos más, y nada desde 2024), triples y más (rinden parecido por apuesta usada y las rachas son mucho más largas), exigir que el modelo esté de acuerdo (no mejora),
 cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la oferta (una al mes) y apuestas cubiertas entre casas (0,1 al mes).
+
+### Partidos sin cuotas todavía
+
+football-data.co.uk solo publica partidos con cuotas, los martes y los viernes. Hasta entonces, `calendario.py` saca los de los próximos 6 días de openfootball y los predice un segundo modelo entrenado sin cuotas.
+En 2025-26, sin haberla visto, acertó un 79,8 / 73,2 / 62,8 / 45,4 % a cuota 1,20 / 1,30 / 1,50 / 2,00 (con cuotas: 81,3 / 72,2 / 62,0 / 47,4 %). Son provisionales y no entran en el historial.
 
 El hándicap asiático de Bet365 también se probó: elegir las que compensan no mejora nada.

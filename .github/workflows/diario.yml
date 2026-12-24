@@ -1,9 +1,8 @@
 name: Ranking diario
 on:
   schedule:
-    - cron: "17 6 * * *"     # 7:17 en invierno, 8:17 en verano (hora peninsular): además reentrena
-    - cron: "17 12 * * *"    # estas dos solo refrescan partidos y cuotas
-    - cron: "17 16 * * *"
+    - cron: "17 6 * * *"      # 7:17 en invierno, 8:17 en verano (hora peninsular): además reentrena
+    - cron: "12 8-19 * * *"   # cada hora mira si hay cuotas o resultados nuevos; si no los hay, no hace nada
   workflow_dispatch:
   push:                    # cada mejora que se sube se prueba y se publica al momento
     branches: [main]
@@ -15,7 +14,28 @@ permissions:
 concurrency:
   group: ranking
 jobs:
+  mira:                     # la ventaja se pierde con las horas: hay que enterarse pronto de las cuotas nuevas
+    runs-on: ubuntu-latest
+    outputs:
+      sigue: ${{ steps.f.outputs.sigue }}
+    steps:
+      - id: f
+        run: |
+          echo "sigue=si" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event.schedule }}" = "12 8-19 * * *" ]; then
+            t=$(( $(date +%-m) >= 7 ? $(date +%y) : $(date +%y) - 1 ))
+            ahora=""
+            for f in fixtures.csv new_league_fixtures.csv "mmz4281/$t$((t + 1))/E0.csv"; do
+              ahora="$ahora|$(curl -sIL -m 30 "https://football-data.co.uk/$f" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: //p' | tail -1)"
+            done
+            antes="|$(curl -sL -m 30 "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/datos.json" | jq -r '.fuente // ""')"
+            echo "publicado: $antes"; echo "ahora:     $ahora"
+            if [ "$ahora" = "$antes" ]; then echo "sigue=no" >> "$GITHUB_OUTPUT"; fi
+          fi
+
   ranking:
+    needs: mira
+    if: needs.mira.outputs.sigue == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

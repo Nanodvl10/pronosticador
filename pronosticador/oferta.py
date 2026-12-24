@@ -19,15 +19,19 @@ from .cuotas import goles_implicitos, sin_margen
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
 HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
 VENTAJA, CUOTA_MAX, ERRATA = .01, 4., .15
-CUOTA_DOBLE, AUMENTO = 2.6, .025     # dobles: cuota máxima de cada una y lo que Bet365 añade a la ganancia ("combinadas aumentadas")
+CUOTA_DOBLE, AUMENTO, FUERTE = 2.6, .025, .05     # dobles: cuota máxima de cada una y lo que Bet365 añade a la ganancia ("combinadas aumentadas"). Desde FUERTE se le pone el doble
 # Reparto de goles por parte y cuánto cambia el ritmo (local, visitante) según la diferencia en el marcador.
 # Medido en 111.000 partidos comparando los goles de la 2ª parte con el marcador al descanso.
 PARTE = (.438, .556)
 RITMO = {-2: (1.107, 1.019), -1: (1.090, .972), 0: (.968, .974), 1: (.941, 1.096), 2: (.956, 1.100)}
-# Las mismas reglas de 2012 a 2026 con las cuotas de Bet365 de entonces, y las mismas apuestas sin contar la oferta
-PRUEBA = {"n": 10017, "desde": "2012-07-01", "dicho": .377, "real": .374, "cuota": 2.93,
-          "roi": {"casa": {"n": 10017, "roi": .019, "err": .026}, "sin": {"n": 10017, "roi": -.037, "err": .027}}}
-PRUEBA_DOBLES = {"n": 3834, "desde": "2012-07-01", "dicho": .269, "real": .277, "cuota": 4.16, "meses": .56, "roi": {"n": 3834, "roi": .073, "err": .056}}
+# Las mismas reglas de 2012 a 2026 con las cuotas de Bet365 de entonces. `roi` es lo que pagaron; `fina`, lo que valían según el
+# precio final del mercado, que quita casi todo el azar; `tarde`, lo mismo cogiendo la cuota de última hora; `sin`, sin contar la oferta
+PRUEBA = {"n": 11869, "desde": "2012-07-01", "dicho": .383, "real": .382, "cuota": 2.90, "fina": {"roi": .033, "err": .002},
+          "roi": {"casa": {"n": 11869, "roi": .025, "err": .024}, "sin": {"n": 11869, "roi": -.035, "err": .025}}}
+PRUEBA_DOBLES = {"n": 4690, "desde": "2012-07-01", "dicho": .271, "real": .275, "cuota": 4.13, "meses": .51, "roi": {"n": 4690, "roi": .059, "err": .050},
+                 "fina": {"roi": .060, "err": .003}, "fuertes": .083, "tarde": .019}
+# El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
+CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
 
 
@@ -72,7 +76,7 @@ def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
     if ok.any():
         q = np.clip(np.column_stack([lh, la])[ok], _EJE[0], _EJE[-1])
         for c, k, f in (("0", 0, _tabla()[0]), ("2", 2, _tabla()[1])):
-            out.loc[ok, "b" + c] = f(q)
+            out.loc[ok, "b" + c] = CORRECCION * f(q)
             out.loc[ok, "p" + c] = np.minimum(p[ok, k], fina[ok, k]) + out.loc[ok, "b" + c]
     return out
 

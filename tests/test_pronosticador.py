@@ -401,3 +401,43 @@ def test_dobles(tmp_path):
     registro.liquidar(ruta, datos.limpiar(pd.DataFrame([g("A", "V", 1, 0), g("B", "W", 2, 2, 2), g("C", "X", 0, 1)])))
     n = registro.resumen(registro.leer(ruta))["dobles"]
     assert (n["n"], n["aciertos"], n["pendientes"], n["saldo"]) == (2, 1, 0, round(4.1 - 1 - 1, 2))      # la B cobró por la oferta: sin aumento
+
+
+def test_calendario():
+    """Lee fechas, horas heredadas, cambio de año y aplazados; pasa la hora a la del Reino Unido y empareja nombres."""
+    from pronosticador import calendario
+    t = """= Spain Primera División 2026/27
+
+▪ Matchday 17
+  Sat Dec 19 2026
+    21:00  Sevilla FC              v Real Racing Club de Santander  2-1 (0-1)
+  Wed Dec 30
+    21:00  Athletic Club           v Club Atlético de Madrid
+           Real Betis Balompié     v FC Barcelona
+    18:30  Getafe CF               v Valencia CF  [postponed]
+  Sat Jan 2
+           Real Madrid CF          v Sevilla FC
+"""
+    p = calendario.leer(t, "Europe/Madrid")
+    assert p.values.tolist() == [[pd.Timestamp("2026-12-30"), "20:00", "Athletic Club", "Club Atlético de Madrid"], [pd.Timestamp("2026-12-30"), "20:00", "Real Betis Balompié", "FC Barcelona"],
+                                 [pd.Timestamp("2027-01-02"), "", "Real Madrid CF", "Sevilla FC"]]
+    n = calendario.emparejar(["Athletic Club", "Club Atlético de Madrid", "Real Betis Balompié", "FC Barcelona", "Real Madrid CF", "Un Equipo Nuevo"], ["Ath Bilbao", "Ath Madrid", "Barcelona", "Betis", "Real Madrid", "Zaragoza"])
+    assert n == {"Athletic Club": "Ath Bilbao", "Club Atlético de Madrid": "Ath Madrid", "Real Betis Balompié": "Betis", "FC Barcelona": "Barcelona", "Real Madrid CF": "Real Madrid"}
+
+
+def test_sin_cuotas_no_se_apunta(motor, liga):
+    """Los partidos sin cuotas llevan su propio modelo, no se mezclan con los otros y no entran en el historial."""
+    mod, mot, _, _ = motor
+    x = preparar(liga)
+    pre = Modelo(mercado=False).entrenar(x[x["Fecha"] < "2022-08-01"])
+    paquete = {"modelo": mod, "motor": mot, "previo": {"modelo": pre, "motor": mot}}
+    corte = liga["Fecha"].max()
+    hist, prox = liga[liga["Fecha"] < corte], liga[(liga["Fecha"] == corte) & (liga["Div"] == "SP1")].reset_index(drop=True)
+    con, sin = prox.iloc[:6], prox.iloc[6:].copy()
+    sin[datos.CUOTAS] = np.nan
+    f, ctx = app.predecir_todo(hist, con, sin, paquete)
+    assert f["i"].nunique() == len(prox) == len(ctx) and [bool(c.get("sc")) for _, c in sorted(ctx.items())] == [False] * 6 + [True] * 4
+    a = app.a_apuntar(f)
+    assert len(a) and set(a["Local"]) <= set(con["Local"])
+    f, ctx = app.predecir_todo(hist, con.iloc[:0], sin, paquete)
+    assert f["i"].nunique() == 4 and app.a_apuntar(f).empty and all(c["sc"] for c in ctx.values())

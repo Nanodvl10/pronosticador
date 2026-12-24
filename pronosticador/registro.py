@@ -152,6 +152,10 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
         if c in PAGA:           # aquí lo que cuenta es el dinero: una unidad a cada uno, a la cuota apuntada
             niv[c]["saldo"] = round(float((g["acierto"] * g[PAGA[c]] - 1).sum()), 2)
     ult = h.sort_values(["fecha", "prob"], ascending=False, kind="stable").head(recientes)
-    return {"n": int(len(h)), "dobles": par, **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
+    dias = []
+    for d, g in r[r["anulado"] == 0].groupby("fecha"):
+        s = g[g["acierto"].notna()]
+        dias.append({"f": d, "n": int(len(s)), "ok": int(s["acierto"].sum()), "dicho": round(float(s["prob"].sum()), 1), "pend": int(len(g) - len(s))})
+    return {"n": int(len(h)), "dobles": par, "dias": [d for d in dias if d["n"]][-10:][::-1], **pend, "aciertos": int(h["acierto"].sum()), "dicho": round(float(h["prob"].mean()), 4),
             "desde": h["fecha"].min(), "categorias": cats, "niveles": niv,
             "ultimos": _lista(ult)}

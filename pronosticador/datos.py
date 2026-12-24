@@ -9,7 +9,9 @@ import io
 import logging
 import time
 from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -158,8 +160,9 @@ def _leer_csv(contenido: bytes) -> pd.DataFrame:
     raise ValueError("CSV ilegible")
 
 
-def _bajar(url: str, destino: Path, caduca_h: float | None, intentos: int = 3) -> Path | None:
-    """Descarga con caché en disco. Si la web falla y hay copia previa, usa la copia y avisa."""
+def _bajar(url: str, destino: Path, caduca_h: float | None, intentos: int = 3, señal: bytes = b"Date") -> Path | None:
+    """Descarga con caché en disco. Si la web falla y hay copia previa, usa la copia y avisa.
+    Al lado deja apuntado cuándo lo publicó la fuente."""
     if destino.exists() and (caduca_h is None or time.time() - destino.stat().st_mtime < caduca_h * 3600):
         return destino
     for i in range(intentos):
@@ -168,12 +171,13 @@ def _bajar(url: str, destino: Path, caduca_h: float | None, intentos: int = 3) -
             if r.status_code == 404:
                 return None
             r.raise_for_status()
-            if b"Date" not in r.content[:400]:
+            if señal not in r.content[:400]:
                 raise ValueError("respuesta que no es un CSV de partidos")
             destino.parent.mkdir(parents=True, exist_ok=True)
             tmp = destino.with_suffix(".tmp")
             tmp.write_bytes(r.content)
             tmp.replace(destino)
+            destino.with_suffix(".fecha").write_text(r.headers.get("Last-Modified", ""), encoding="utf-8")
             time.sleep(.15)  # sin prisas: es una web gratuita
             return destino
         except (requests.RequestException, ValueError) as e:
@@ -202,7 +206,7 @@ def descargar(carpeta: str | Path, desde: int = 2012) -> pd.DataFrame:
     for t in range(desde, actual + 1):
         cod = f"{t % 100:02d}{(t + 1) % 100:02d}"
         for div in PRINCIPALES:
-            f = _bajar(f"{BASE}/mmz4281/{cod}/{div}.csv", carpeta / cod / f"{div}.csv", 6 if t == actual else _caduca_cerrada(carpeta / cod / f"{div}.csv", t))
+            f = _bajar(f"{BASE}/mmz4281/{cod}/{div}.csv", carpeta / cod / f"{div}.csv", .4 if t == actual else _caduca_cerrada(carpeta / cod / f"{div}.csv", t))
             if f:
                 trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), div))
     for div in EXTRA:
@@ -216,13 +220,32 @@ def descargar(carpeta: str | Path, desde: int = 2012) -> pd.DataFrame:
     return limpiar(d[d["GH"].notna() & d["GA"].notna() & (d["Fecha"] <= pd.Timestamp(date.today()) + pd.Timedelta(days=1))])
 
 
+def _publicado(f: Path) -> str:
+    f = f.with_suffix(".fecha")
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
+def fuente(carpeta: str | Path) -> str:
+    """Cuándo publicó la fuente los partidos y los resultados. Si no cambia, no hay nada nuevo (lo mira el workflow cada hora)."""
+    t = temporada_actual()
+    return "|".join(_publicado(Path(carpeta) / x) for x in ("fixtures.csv", "fixtures_extra.csv", f"{t % 100:02d}{(t + 1) % 100:02d}/E0.csv"))
+
+
+def fecha_cuotas(carpeta: str | Path) -> str | None:
+    """Hora española a la que se publicaron las cuotas de las ligas grandes."""
+    try:
+        return f"{parsedate_to_datetime(_publicado(Path(carpeta) / 'fixtures.csv')).astimezone(ZoneInfo('Europe/Madrid')):%Y-%m-%d %H:%M}"
+    except (TypeError, ValueError):
+        return None
+
+
 def proximos(carpeta: str | Path) -> pd.DataFrame:
     """Partidos próximos con sus cuotas."""
     carpeta, trozos = Path(carpeta), []
-    f = _bajar(f"{BASE}/fixtures.csv", carpeta / "fixtures.csv", 1)
+    f = _bajar(f"{BASE}/fixtures.csv", carpeta / "fixtures.csv", .4)
     if f:
         trozos.append(normalizar_fd(_leer_csv(f.read_bytes()), casas=True))
-    f = _bajar(f"{BASE}/new_league_fixtures.csv", carpeta / "fixtures_extra.csv", 1)
+    f = _bajar(f"{BASE}/new_league_fixtures.csv", carpeta / "fixtures_extra.csv", .4)
     if f:
         raw = _leer_csv(f.read_bytes())
         raw = raw.rename(columns=lambda c: str(c).replace("\ufeff", "").strip())
