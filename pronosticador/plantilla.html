@@ -232,10 +232,11 @@ if(D.prueba)S.dia=D.dias.reduce((a,d,i)=>d.partidos.length>D.dias[a].partidos.le
 else{const j=D.dias.findIndex(d=>d.partidos.some(m=>!empezo(d.fecha,m.hora)));if(j>0)S.dia=j}
 const cuo=d=>d.partidos.some(m=>!m.e.sc);
 if(D.dias[S.dia]&&D.dias[S.dia].ventaja.length+D.dias[S.dia].doble.length)S.niv='ventaja';
-const abreEn=()=>{if(EL.dias.some(d=>d.j.some(x=>!pasada(x))))S.v='elegidas'};
+const abreEn=()=>{if([...EL.dias,...EA.dias].some(d=>d.j.some(x=>!pasada(x))))S.v='elegidas'};
 
 /* ---------- elegidas: las que haría cada día. Se apuntan al salir las cuotas y no se cambian ---------- */
-const EL=D.elegidas||{n:0,dias:[]},DB=[];[...D.dias.map(d=>d.doble),...EL.dias.map(d=>d.j)].flat().forEach(x=>{x.id=DB.push(x)-1});
+// dos grupos con su cuenta: las probables (EL) y las de cuota alta (EA)
+const EL=D.elegidas||{n:0,dias:[]},EA=D.altas||{n:0,dias:[]},DB=[];[...D.dias.map(d=>d.doble),...EL.dias.map(d=>d.j),...EA.dias.map(d=>d.j)].flat().forEach(x=>{x.id=DB.push(x)-1});
 const cla=x=>x.p.map(p=>p.fecha+'|'+p.partido+'|'+p.k).join('+'),pasada=x=>x.p.some(p=>empezo(p.fecha,p.hora));
 const donde=p=>{const j=D.dias.findIndex(d=>d.fecha===p.fecha),i=j<0?undefined:D.dias[j].i.get(p.partido);return i===undefined?null:[j,i]};
 // lo que no estaba la última vez que abriste esta sección en este móvil
@@ -293,7 +294,7 @@ function tarjeta(x,uno,mia){
   const pas=pasada(x),si=x.p.every(p=>en(p.fecha,p.partido,p.k,p.s)),dos=x.p.length>1,pr=p=>pas?p.b365:p.a||p.b365,tot=x.p.reduce((a,p)=>a*pr(p),1),baja=!pas&&tot<x.cuota_min-1e-9,fv=(1+x.v)*tot/x.b365-1,otra=!pas&&Math.abs(tot-x.b365)>.011,fin=x.nula?'Anulada: se devuelve':x.ok===1?'<b class="si">Cobrada</b>':x.ok===0?'<b class="no">Fallada</b>':pas?'Ya ha empezado':'';
   return `<div class="dob${uno?' uno':''}${pas?' pas':''}">${uno?cancha:''}${x.p.map((p,n)=>{const w=donde(p),[l,v]=p.partido.split(' - '),m=w?D.dias[w[0]].partidos[w[1]]:p,t=w?'button':'div';
     return `${n?`<div class="une"><i>${ico('pl')}</i></div>`:''}<${t} class="le"${w?` data-pt="${w[1]}" data-j="${w[0]}" data-r="${esc(p.k)}|${p.s}"`:''}>${par(l,v)}<span><b class="q">${esc(p.apuesta)}${dos&&p.ok!==undefined?` <span class="${p.ok?'si':'no'}">${p.ok?'✓':'✗'}</span>`:''}</b><span class="me s"><span>${esc(p.partido)}</span></span><span class="me s">${meta(m,p)}</span></span><span class="cu3"><b class="x">${cu(pr(p))}</b>${dos?'':`mín. ${cu(p.cuota_min)}`}</span></${t}>`}).join('')}
-  <div class="to">${dos?`<b class="x">${cu(tot)}</b>`:''}<span${dos?'':' style="grid-column:1/3"'}>${fin||`${dos?`mín. ${cu(x.cuota_min)}<br>`:''}Se cobra el <b>${pc(x.prob)}</b>${dos?'<br>':', '}${baja?'<b class="no">ha bajado: ya no</b>':`<b class="si">+${pc(fv,1)}</b> a favor`}${mia&&otra?`<br>Elegida a ${cu(x.b365)}`:''}${!mia&&x.v>=D.fuerte?'<b class="fu">×2</b>':''}${mia&&mezcla&&NU.has(cla(x))?'<br><b class="fu" style="background:#fff;color:#10206b;margin:4px 0 0">Nueva</b>':''}`}</span>${fin?'':`<button class="mete" data-doble="${x.id}" aria-pressed="${si}">${si?'En tu boleto':'Al boleto'}</button>`}</div></div>`}
+  <div class="to">${dos?`<b class="x">${cu(tot)}</b>`:''}<span${dos?'':' style="grid-column:1/3"'}>${fin||`${dos?`mín. ${cu(x.cuota_min)}<br>`:''}Se cobra el <b>${pc(x.prob)}</b>${dos?'<br>':', '}${baja?'<b class="no">ha bajado: ya no</b>':`<b class="si">+${pc(fv,1)}</b> a favor`}${mia===2&&!baja?`<br>Con ${PON} € cobras <b>${cu(PON*tot)} €</b>`:''}${mia&&otra?`<br>Elegida a ${cu(x.b365)}`:''}${!mia&&x.v>=D.fuerte?'<b class="fu">×2</b>':''}${mia&&mezcla&&NU.has(cla(x))?'<br><b class="fu" style="background:#fff;color:#10206b;margin:4px 0 0">Nueva</b>':''}`}</span>${fin?'':`<button class="mete" data-doble="${x.id}" aria-pressed="${si}">${si?'En tu boleto':'Al boleto'}</button>`}</div></div>`}
 function tique(p,d){
   const i=d.i.get(p.partido),m=d.partidos[i],e=p.cuota*p.prob-1,dud=e>ERRATA,top=Math.max(...Object.values(p.casas))*1.04,pas=empezo(p.fecha,p.hora);
   return `<div class="tique${dud?' dud':''}${pas?' pas':''}"><button class="arr" data-pt="${i}" data-r="${esc(p.k)}|${p.s}"><span><span class="duo">${cam(m.l,38)}${cam(m.v,38)}</span><h3>${esc(p.apuesta)}</h3><span class="me"><span>${esc(p.partido)}</span></span><span class="me">${meta(m,p)}</span></span><b class="x cu">${cu(p.cuota)}</b>
@@ -346,31 +347,35 @@ function mejores(){
 /* ---------- elegidas ---------- */
 const busca2=()=>`<p class="nota" style="margin-top:12px"><b>Busca «2 goles de ventaja» en el partido.</b> No sale en todos. Si en Bet365 no lo pone, no hagas esa apuesta, y en una doble tiene que ponerlo en los dos.</p>`;
 const caducada=()=>`<p class="nota no">La oferta estaba publicada hasta el ${dm(D.oferta)}. Antes de apostar, mira en Bet365 que siga: sin ella estas apuestas pierden.</p>`;
-const PIDE=30;
+const PIDE=30,PON=20;
 // Lo primero que hay que saber: si ya se puede fiar uno de la lista o todavía no
 function semaforo(){
   const v=EL.valor,n=v?v.n:EL.n,lo=v?v.roi-v.err:0,hi=v?v.roi+v.err:0,[c,t]=v&&hi<0?['no',`No funciona. No las hagas.`]:n<PIDE||!v?['',`Sin dinero todavía`]:lo>0?['si','De momento se confirma']:['','No está claro: sin dinero'];
   const q=v&&hi<0||n>=PIDE&&v?`Medidas ${nu(n)} contra el precio final del mercado, valen un ${sig(v.roi)} (±${pc(v.err,1)}).${lo>0?' Si las haces, pon poco y lo mismo a cada una.':''}`:`Llevo ${nu(n)} de las ${PIDE} que hacen falta para saber si funciona. Hasta entonces, míralas sin apostar.`;
   return `<div class="sema"><h2 class="${c}">${t}</h2>${n<PIDE&&!(v&&hi<0)?`<span class="ba"><i style="width:${100*n/PIDE}%"></i></span>`:''}<p class="s">${q}</p></div>`}
 const elDia=f=>f===HOY()?'Hoy, '+fd(f,{weekday:'long',day:'numeric'}):may(fd(f,{weekday:'long',day:'numeric',month:'long'}));
+const comoFue=(E,ant)=>`${E.n?`<p class="s">${nu(E.cobradas)} de ${nu(E.n)} cobradas. Con ${PON} € a cada una: <b class="${E.saldo<0?'no':'si'}">${E.saldo>0?'+':''}${cu(PON*E.saldo)} €</b>.</p>`:''}<div class="lista">${ant.map(d=>`<div class="gp"><div class="eqs"><span style="flex:1">${may(fd(d.f,{weekday:'long',day:'numeric',month:'short'}))}</span></div><ul>${d.j.map(x=>`<li class="res"><i class="${x.ok===1?'si':x.ok===0?'no':''}">${ico(x.ok===1?'ck':x.ok===0?'eq':'hora')}</i><span>${x.p.map(p=>esc(p.apuesta)).join(' + ')}</span><b>${cu(x.b365)}</b></li>`).join('')}</ul></div>`).join('')}</div>`;
+const antes=E=>E.dias.filter(d=>d.f<HOY()).reverse().slice(0,8),orden=j=>[...(j||[])].sort((a,b)=>pasada(a)-pasada(b));
 function elegidas(){
-  const hoy=HOY(),F=D.fiabilidad.niveles.mia,por=new Map(EL.dias.map(d=>[d.f,d.j])),px=[...new Set([...D.dias.map(d=>d.fecha),...por.keys()])].filter(f=>f>=hoy).sort(),ant=EL.dias.filter(d=>d.f<hoy).reverse().slice(0,8);
-  let h=`<section class="sec" style="margin-top:20px"><h2>Las que haría yo</h2><p class="s">Pocas, todas de victoria y solo si Bet365 paga de más.</p></section>`+semaforo(),uno=true;const faltan=[];
-  if(px.some(f=>(por.get(f)||[]).some(x=>!pasada(x)))){const vs=EL.dias.flatMap(d=>d.j).filter(x=>!pasada(x)).flatMap(x=>x.p);h+=(D.casas&&vs.every(p=>p.a)?reloj(D.casas.f,1):reloj())+`<p class="reloj" style="margin-top:9px">${ico('ck')}<span>Mira que el partido ponga <b>«2 goles de ventaja»</b>. Si no lo pone, no la hagas.</span></p>`;if(px.some(f=>f>D.oferta&&por.get(f)))h+=caducada()}
+  const hoy=HOY(),F=D.fiabilidad.niveles.probable,A=D.fiabilidad.niveles.mia,por=new Map(EL.dias.map(d=>[d.f,d.j])),px=[...new Set([...D.dias.map(d=>d.fecha),...por.keys()])].filter(f=>f>=hoy).sort(),ant=antes(EL),alt=EA.dias.filter(d=>d.f>=hoy),anta=antes(EA);
+  let h=`<section class="sec" style="margin-top:20px"><h2>Las que haría yo</h2><p class="s">Victorias a cuota 2,20 como mucho, y solo si Bet365 paga de más.</p></section>`+semaforo(),uno=true;const faltan=[];
+  const vs=[...EL.dias,...EA.dias].flatMap(d=>d.j).filter(x=>!pasada(x)).flatMap(x=>x.p);
+  if(vs.length){h+=(D.casas&&vs.every(p=>p.a)?reloj(D.casas.f,1):reloj())+`<p class="reloj" style="margin-top:9px">${ico('ck')}<span>Mira que el partido ponga <b>«2 goles de ventaja»</b>. Si no lo pone, no la hagas.</span></p>`;if(vs.some(p=>p.fecha>D.oferta))h+=caducada()}
+  const nada=[];
   for(const f of px){
-    const d=D.dias.find(d=>d.fecha===f),js=[...(por.get(f)||[])].sort((a,b)=>pasada(a)-pasada(b));
-    if(!js.length&&d&&!cuo(d)){faltan.push(f);continue}
-    h+=`<section class="sec"><h2>${elDia(f)}</h2>`;
-    if(js.length)h+=js.map(x=>{const u=uno&&!pasada(x);if(u)uno=false;return tarjeta(x,u,1)}).join('');
-    else h+=`<p class="nota"><b>Ninguna.</b> Este día Bet365 no paga de más en ningún partido. No apostar también es acertar.</p>`;
-    h+='</section>'}
-  if(faltan.length)h+=`<section class="sec"><h2>${faltan.length===px.length?'Aún no lo sé':'Faltan las cuotas'}</h2><p class="nota">Del ${new Intl.ListFormat('es').format(faltan.map(f=>`<b>${fd(f,{weekday:'long',day:'numeric'})}</b>`))} aún no hay cuotas. Suelen salir unos días antes, y en cuanto estén pongo aquí las que haría.</p><button class="sec2" data-ir="mejores">Ver los pronósticos provisionales</button></section>`;
+    const d=D.dias.find(d=>d.fecha===f),js=orden(por.get(f));
+    if(!js.length){(d&&!cuo(d)?faltan:nada).push(f);continue}
+    h+=`<section class="sec"><h2>${elDia(f)}</h2>${js.map(x=>{const u=uno&&!pasada(x);if(u)uno=false;return tarjeta(x,u,2)}).join('')}</section>`}
+  const lista=fs=>new Intl.ListFormat('es').format(fs.map(f=>`<b>${fd(f,{weekday:'long',day:'numeric'})}</b>`));
+  if(nada.length)h+=`<section class="sec"><p class="nota">Ninguna para el ${lista(nada)}: de momento Bet365 no paga de más en ninguna victoria probable. No apostar también es acertar.</p></section>`;
+  if(faltan.length)h+=`<section class="sec"><h2>${faltan.length===px.length?'Aún no lo sé':'Faltan las cuotas'}</h2><p class="nota">Del ${lista(faltan)} aún no hay cuotas. Suelen salir unos días antes, y en cuanto estén pongo aquí las que haría.</p><button class="sec2" data-ir="mejores">Ver los pronósticos provisionales</button></section>`;
   if(!px.length)h+=`<div class="vac">${cancha}<h2>Hoy, ninguna</h2><p>No hay partidos próximos publicados. Las siguientes saldrán aquí solas.</p></div>`;
-  if(ant.length)h+=`<section class="sec"><h2>Cómo han ido</h2>${EL.n?`<p class="s">${nu(EL.cobradas)} de ${nu(EL.n)} cobradas. Con 1 € a cada una: <b class="${EL.saldo<0?'no':'si'}">${EL.saldo>0?'+':''}${cu(EL.saldo)} €</b>.</p>`:''}<div class="lista">${ant.map(d=>`<div class="gp"><div class="eqs"><span style="flex:1">${may(fd(d.f,{weekday:'long',day:'numeric',month:'short'}))}</span></div><ul>${d.j.map(x=>`<li class="res"><i class="${x.ok===1?'si':x.ok===0?'no':''}">${ico(x.ok===1?'ck':x.ok===0?'eq':'hora')}</i><span>${x.p.map(p=>esc(p.apuesta)).join(' + ')}</span><b>${cu(x.b365)}</b></li>`).join('')}</ul></div>`).join('')}</div></section>`;
-  if(F)h+=`<section class="sec"><h2>Cómo las elijo</h2><p class="nota"><b>Por el precio, no por la corazonada.</b> Cojo las victorias en las que Bet365 más paga de más, contando que cobras si tu equipo llega a ir 2 goles arriba: como mucho 2 dobles y 3 sueltas al día, sin repetir partido. </p>
-  <p class="nota"><b>Por qué ninguna de doble oportunidad.</b> Aciertan más, pero ahí no hay pago anticipado y Bet365 se queda un 6 %. En goles, ambos marcan o 1ª parte, entre un 6 y un 8 %: lo comparé con otras casas en 815 partidos y casi nunca pagaba de más. De córners y tarjetas no conozco su cuota.</p>
-  <p class="nota"><b>Se fallan 7 de cada 10.</b> Se gana por lo que pagan cuando salen, con una cuota media de ${cu(F.cuota)}. Con esta regla y cuotas reales desde ${fd(F.desde,{year:'numeric'})}, ${nu(F.n)} apuestas valían un <b>${sig(F.fina.roi)}</b> según el precio final. Cobraron ${sig(F.roi.roi)} (±${pc(F.roi.err,1)}), con parte de suerte.</p>
-  <p class="nota"><b>Las rachas malas son largas.</b> Hubo ${F.racha} fallos seguidos, y poniendo 1 € a cada una se llegó a perder ${F.peor} €. ${F.temporadas[0]} de ${F.temporadas[1]} temporadas acabaron en positivo. Es el pasado: no garantiza nada.</p></section>`;
+  if(ant.length)h+=`<section class="sec"><h2>Cómo han ido</h2>${comoFue(EL,ant)}</section>`;
+  if(F)h+=`<section class="sec"><h2>Cómo las elijo</h2><p class="nota"><b>Que sea probable y que esté bien pagada.</b> Como mucho 3 al día. Cuento también que cobras si tu equipo llega a ir 2 goles arriba. Los favoritos a cuota muy baja casi nunca entran: aciertan más, pero Bet365 los paga de menos.</p>
+  <p class="nota"><b>Se cobran 6 de cada 10.</b> Con esta regla y cuotas reales desde ${fd(F.desde,{year:'numeric'})}, ${nu(F.n)} apuestas a una cuota media de ${cu(F.cuota)} valían un <b>${sig(F.fina.roi)}</b> según el precio final. Con ${PON} € son unos ${Math.round(100*PON*F.fina.roi)} céntimos de media por apuesta: ganar es ir sumando muchas.</p>
+  <p class="nota"><b>También hay malas rachas.</b> Hubo ${F.racha} fallos seguidos, y con ${PON} € a cada una se llegó a perder ${nu(PON*F.peor)} €. ${F.temporadas[0]} de ${F.temporadas[1]} temporadas acabaron en positivo. Es el pasado: no garantiza nada.</p>
+  <p class="nota"><b>Por qué ninguna de doble oportunidad.</b> Aciertan más, pero ahí no hay pago anticipado y Bet365 se queda un 6 %. En goles, ambos marcan o 1ª parte, entre un 6 y un 8 %: lo comparé con otras casas en 815 partidos y casi nunca pagaba de más. De córners y tarjetas no conozco su cuota.</p></section>`;
+  if((alt.length||anta.length)&&A)h+=`<section class="sec" style="margin-top:34px"><h2>Aparte: de cuota alta</h2><p class="s">Se fallan 7 de cada 10, pero cuando salen pagan mucho. A la larga valían más que las de arriba, un ${sig(A.fina.roi)}, con rachas de hasta ${A.racha} fallos. Llevan su propia cuenta.</p></section>${alt.map(d=>`<section class="sec"><h2>${elDia(d.f)}</h2>${orden(d.j).map(x=>tarjeta(x,false,1)).join('')}</section>`).join('')}${anta.length?`<section class="sec"><h2>Cómo han ido las de cuota alta</h2>${comoFue(EA,anta)}</section>`:''}`;
   $('v-elegidas').innerHTML=h;setTimeout(()=>{if(S.v==='elegidas'&&!document.hidden)anotado()},600)}
 
 /* ---------- partidos ---------- */
@@ -390,7 +395,7 @@ function mercados(){
   $('fm').innerHTML=`<div class="sc" id="fcs" style="margin-top:12px">${cs.map(c=>`<button class="chip" data-fc="${esc(c)}" aria-pressed="${c===FC}">${esc(c)}</button>`).join('')}</div><div class="mk">${D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===FC&&p!=null&&p>.01&&p<.99).map(([k,p])=>k.n?op(k.t,p,k.k,1)+op(k.n,1-p,k.k,0):op(k.t,p,k.k,1,1)).join('')}</div>${co<0?`<p class="nota">En estas apuestas, Bet365 paga de media un <b>${pc(-co)}</b> menos de lo que valen.</p>`:''}`}
 function abre(i,r,j=S.dia){
   const d=D.dias[j],m=d.partidos[i];if(!m)return;const f=d.fecha,nom=m.l+' - '+m.v,R=res(m),t=Math.max(...R),e=m.e;FM={m,f};
-  const todos=[...(S.v==='elegidas'||S.niv==='ventaja'?[...(EL.dias.find(x=>x.f===f)?.j||[]).flatMap(x=>x.p),...d.ventaja,...d.doble.flatMap(x=>x.p)]:[]),...d.bombazo,...NC.flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
+  const todos=[...(S.v==='elegidas'||S.niv==='ventaja'?[...[...EL.dias,...EA.dias].filter(x=>x.f===f).flatMap(d=>d.j).flatMap(x=>x.p),...d.ventaja,...d.doble.flatMap(x=>x.p)]:[]),...d.bombazo,...NC.flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
   const F=x=>x?`<span class="fo" role="img" aria-label="Últimos resultados: ${[...x].map(c=>({G:'ganó',E:'empató',P:'perdió'})[c]).join(', ')}">${[...x].map(c=>`<i class="${c}">${c}</i>`).join('')}</span>`:'';
   hoja.innerHTML=`<div class="top" id="asa">${cancha}<button id="cierra" aria-label="Cerrar">${ico('eq')}</button><div class="duelo"><span>${cam(m.l,88)}<b>${esc(m.l)}</b></span><span class="hh"><span class="x" style="font-size:42px">${esc(hora(m.hora))||'vs'}</span>${esc(fd(f,{weekday:'short',day:'numeric',month:'short'}))}</span><span>${cam(m.v,88)}<b>${esc(m.v)}</b></span></div><p class="lig">${bandera(m.div)}${esc(m.liga)}</p></div>
   <div class="w">${q?`<div class="nota" style="background:var(--cob);color:#dfe6ff"><b>${esc(q.apuesta)}: ${pc(q.prob)}</b><br>${q.v!==undefined?'Cobras si gana o si llega a ir 2 goles arriba.':`En su liga pasa el ${pc(q.normal)} de las veces.`}${q.racha&&q.v===undefined?` En sus últimos partidos se cumplió ${q.racha[0]} de ${q.racha[1]} veces con ${esc(m.l)} y ${q.racha[2]} de ${q.racha[3]} con ${esc(m.v)}.`:''}</div>`:''}

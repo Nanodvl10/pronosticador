@@ -121,8 +121,14 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-De todas las que tienen ventaja, cada día se quedan como mucho 2 dobles (desde un 5 % a favor) y 3 sueltas (desde un 4 %), sin repetir partido (`oferta.DIA`). Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. Los días sin ninguna, la página lo dice.
-Con las cuotas de Bet365 de 2012 a 2026 salen 3.457 apuestas, unas 17 al mes: valían un +6,8 % (±0,3) según el precio final y cobraron un +12,9 % (±5,9), con parte de suerte. Se cobran 3 de cada 10, hubo 16 fallos seguidos y un bache de 38 € con 1 € a cada una. Se probaron ocho variantes de la regla y todas valían entre un 6 y un 7,5 %. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
+Van en dos grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. Los días sin ninguna, la página lo dice.
+
+| Grupo | Regla | Apuestas 2012-2026 | Se cobran | Valían según el precio final | Cobraron | Peor racha |
+|---|---|---|---|---|---|---|
+| Probables (`oferta.PROBABLE`, `mia`=2) | Hasta 3 victorias al día, cuota de 1,20 a 2,20, desde un 1 % a favor | 2.031 | 59 % | +2,8 % (±0,3); de 2022 a 2026, +2,2 % | +5,1 % (±3,9) | 11 fallos, 20 € |
+| De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,20 (desde un 4 %) | 3.455 | 30 % | +6,8 % (±0,3) | +13,0 % (±5,9) | 17 fallos, 37 € |
+
+Los euros son con 1 € a cada una. En ninguno se repite partido. Ir siempre al favorito de 1,30 a 1,50 valía un -1,2 % (±0,2) contando la oferta y un -3,1 % sin ella. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
 
 ### ¿Es fiable la ventaja? El medidor del historial
 

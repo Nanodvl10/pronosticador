@@ -8,7 +8,7 @@ import pandas as pd
 
 from .cuotas import sin_margen
 from .ligas import nombre
-from .oferta import AUMENTO, DIA, de_la_pareja
+from .oferta import AUMENTO, DIA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .ranking import cuota_minima, hora_espanola
 
@@ -33,7 +33,7 @@ def leer(ruta: Path) -> pd.DataFrame:
     for c in ("bono", "cierre"):       # lo que suma el pago anticipado y la probabilidad de cobrar según el precio final
         if c not in r:
             r[c] = np.nan
-    if "mia" not in r:                 # las elegidas del día
+    if "mia" not in r:                 # las elegidas del día: 2 las probables, 1 las de cuota alta
         r["mia"], r["hora"] = 0, ""
     r["mia"], r["hora"] = r["mia"].fillna(0).astype(int), r["hora"].fillna("").astype(str)
     return r
@@ -66,25 +66,34 @@ def _jugadas(r: pd.DataFrame) -> list[dict]:
 
 
 def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
-    """Marca las que haría cada día. Lo elegido no se quita: si salen más cuotas, solo se añade hasta llenar el cupo."""
-    ya, quedan = r[r["mia"] == 1], {}
+    """Marca las que haría cada día. Lo elegido no se quita: si salen más cuotas, solo se añade hasta llenar el cupo.
+
+    Son dos grupos con su cuenta aparte: las probables (2) y las de cuota alta (1). Un partido puede estar suelto en uno y en una doble en el otro."""
+    nuevas, (suelo, techo) = _jugadas(r[r["apuntado"] == ahora]), PROBABLE["cuota"]
+    probable = lambda j: j["nivel"] == "ventaja" and suelo <= j["o"] <= techo
+    r = _marcar(r, [j for j in nuevas if probable(j)], 2, PROBABLE)
+    return _marcar(r, [j for j in nuevas if j["nivel"] == "doble" or j["o"] > techo], 1, DIA)
+
+
+def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.DataFrame:
+    ya, quedan = r[r["mia"] == grupo], {}
     usados = set(zip(ya["fecha"], ya["local"]))
-    for j in _jugadas(r[r["apuntado"] == ahora]):
-        minimo, cupo = DIA["doble" if j["nivel"] == "doble" else "suelta"]
+    for j in nuevas:
+        minimo, cupo = regla["doble" if j["nivel"] == "doble" else "suelta"]
         k = (j["f"], j["nivel"])
         quedan.setdefault(k, cupo - ((ya["fecha"] == j["f"]) & (ya["nivel"] == j["nivel"])).sum() // len(j["g"]))
         partidos = {(j["f"], a) for a in j["g"]["local"]}
         if quedan[k] > 0 and j["v"] >= minimo and not partidos & usados:
-            r.loc[j["g"].index, "mia"] = 1
+            r.loc[j["g"].index, "mia"] = grupo
             quedan[k], usados = quedan[k] - 1, usados | partidos
     return r
 
 
-def elegidas(r: pd.DataFrame, dias=12, ahora: dict | None = None) -> dict:
-    """Las que haría cada día, con lo que pasó después, y el balance de todas. `ahora`: lo que paga hoy Bet365 a cada una."""
+def elegidas(r: pd.DataFrame, grupo: int, dias=12, ahora: dict | None = None) -> dict:
+    """Las que haría cada día, con lo que pasó después, y el balance del grupo. `ahora`: lo que paga hoy Bet365 a cada una."""
     val, por = [], {}
     tot = {"n": 0, "cobradas": 0, "saldo": 0., "pendientes": 0}
-    for j in _jugadas(r[r["mia"] == 1]) if len(r) else []:
+    for j in _jugadas(r[r["mia"] == grupo]) if len(r) else []:
         g, doble = j["g"], j["nivel"] == "doble"
         x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
                     "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob), "v": round(float(u.prob * u.cuota - 1), 4),

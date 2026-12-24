@@ -451,20 +451,34 @@ def test_elegidas(tmp_path):
                              "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
     apunta = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.dobles(g), oferta.con_ventaja(g)]), t)
     apunta(f(0, [2.59, 2.58, 2.57, 2.50, 2.41, 2.40]), "a")                 # dos dobles fuertes y ninguna suelta libre que llegue al 4 %
-    e = registro.elegidas(registro.leer(tmp_path / "r.csv"))
+    e = registro.elegidas(registro.leer(tmp_path / "r.csv"), 1)
     assert [[p["partido"][:2] for p in x["p"]] for x in e["dias"][0]["j"]] == [["L0", "L1"], ["L2", "L3"]] and e["pendientes"] == 2
     r = apunta(f(6, [2.60, 2.60, 2.80, 2.70, 2.75, 2.50, 2.50]), "b")           # ya hay dos dobles: solo entran sueltas, y tres
-    e = registro.elegidas(r)["dias"][0]["j"]
+    e = registro.elegidas(r, 1)["dias"][0]["j"]
     assert [len(x["p"]) for x in e] == [2, 2, 1, 1, 1] and [x["p"][0]["partido"][:2] for x in e[:2]] == ["L0", "L2"]
     assert e[2]["b365"] == 2.8 and e[2]["p"][0]["hora"] == "16:00" and e[2]["cuota_min"] == cuota_minima(.42)
     usados = [p["partido"] for x in e for p in x["p"]]
     assert len(usados) == len(set(usados))
     g = lambda j, gh, ga: {"Div": "SP1", "Fecha": dia, "Local": f"L{j}", "Visitante": f"V{j}", "GH": gh, "GA": ga, "H1H": 0, "H1A": 0, "Z1": 2.4, "ZX": 3.5, "Z2": 3.2}
     registro.liquidar(tmp_path / "r.csv", datos.limpiar(pd.DataFrame([g(0, 1, 0), g(1, 2, 0), g(2, 0, 1), g(8, 3, 0)])))
-    t = registro.elegidas(registro.leer(tmp_path / "r.csv"))
+    t = registro.elegidas(registro.leer(tmp_path / "r.csv"), 1)
     o = 2.59 * 2.58
     assert (t["n"], t["cobradas"], t["pendientes"]) == (3, 2, 2) and t["saldo"] == round(o + .025 * (o - 1) - 1 - 1 + 1.8, 2)
     assert [x.get("ok") for x in t["dias"][0]["j"]] == [1, 0, 1, None, None]
+
+
+def test_probables(tmp_path):
+    """Las victorias a cuota baja van en su grupo: hasta 3 al día, con su cuenta, y sin mezclarse con las de cuota alta."""
+    from pronosticador import oferta
+    n = 6
+    cuotas, p = [1.60, 1.90, 2.10, 1.50, 2.60, 1.15], [.65, .54, .50, .67, .42, .90]           # +4 %, +2,6 %, +5 %, +0,5 %, cuota alta y demasiado baja
+    g = pd.DataFrame({"i": range(n), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(n)], "Visitante": [f"V{j}" for j in range(n)], "categoria": "Resultado", "clave": "1X2:0",
+                      "cara": 1, "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    r = registro.apuntar(tmp_path / "r.csv", oferta.con_ventaja(g), "a")
+    prob, alta = registro.elegidas(r, 2), registro.elegidas(r, 1)
+    assert [x["p"][0]["partido"][:2] for x in prob["dias"][0]["j"]] == ["L2", "L0", "L1"] and [x["b365"] for x in alta["dias"][0]["j"]] == [2.6]
+    r = registro.apuntar(tmp_path / "r.csv", oferta.con_ventaja(g.assign(Local=g["Local"] + "b", Visitante=g["Visitante"] + "b")), "b")
+    assert registro.elegidas(r, 2)["pendientes"] == 3 and registro.elegidas(r, 1)["pendientes"] == 2          # las 3 del día ya estaban
 
 
 def test_calendario():
@@ -589,11 +603,11 @@ def test_dos_goles_en_la_segunda_parte(tmp_path):
     assert list(r["acierto"]) == [0, 0, 0, 0]
     r = registro.liquidar(f, h, dos)                                                      # los minutos pueden llegar otro día
     assert list(r["acierto"]) == [1, 0, 0, 0] and list(r["oferta"]) == [1, 0, 0, 0]
-    assert registro.elegidas(r)["cobradas"] == 1
+    assert registro.elegidas(r, 1)["cobradas"] == 1
 
 
 def test_precio_de_ahora():
     r = pd.DataFrame([{**dict.fromkeys(registro.COLS), "fecha": "2026-12-26", "div": "E0", "local": "A", "visitante": "B", "clave": "1X2:0", "cara": 1, "apuesta": "Gana A", "prob": .5, "bono": .02, "cuota": 2.1,
                        "acierto": np.nan, "cierre": np.nan, "anulado": 0, "nivel": "ventaja", "oferta": 0, "mia": 1, "hora": "16:00"}])
-    p = registro.elegidas(r, ahora={("E0", "A", "B", "1X2:0"): 1.95})["dias"][0]["j"][0]["p"][0]
-    assert p["a"] == 1.95 and p["b365"] == 2.1 and "a" not in registro.elegidas(r)["dias"][0]["j"][0]["p"][0]
+    p = registro.elegidas(r, 1, ahora={("E0", "A", "B", "1X2:0"): 1.95})["dias"][0]["j"][0]["p"][0]
+    assert p["a"] == 1.95 and p["b365"] == 2.1 and "a" not in registro.elegidas(r, 1)["dias"][0]["j"][0]["p"][0]

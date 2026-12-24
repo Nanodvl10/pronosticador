@@ -33,8 +33,13 @@ PRUEBA_DOBLES = {"n": 4690, "desde": "2012-07-01", "dicho": .271, "real": .275, 
 # Las elegidas del día: solo las que más de más se pagan, pocas y sin repetir partido. `temporadas`: acabadas en positivo; `racha`: fallos
 # seguidos; `peor`: lo más que se llegó a perder, con 1 € a cada una. Se probaron ocho variantes de la regla y todas valían entre un 6 y un 7,5 %
 DIA = {"doble": (.05, 2), "suelta": (.04, 3)}                    # ventaja mínima y cuántas al día
-PRUEBA_DIA = {"n": 3457, "desde": "2012-07-01", "cobra": .296, "cuota": 3.99, "mes": 17, "temporadas": [13, 15], "racha": 16, "peor": 38,
-              "roi": {"roi": .129, "err": .059}, "fina": {"roi": .068, "err": .003}}
+PRUEBA_DIA = {"n": 3455, "desde": "2012-07-01", "cobra": .296, "cuota": 4.00, "temporadas": [13, 15], "racha": 17, "peor": 37,
+              "roi": {"roi": .130, "err": .059}, "fina": {"roi": .068, "err": .003}}
+# Las probables: victorias a cuota baja que Bet365 paga algo de más. Valen menos que las otras, pero se cobran el doble de veces.
+# De 2022 a 2026 valían un 2,2 %. Las sueltas de `DIA` empiezan donde acaban estas, para que ninguna esté en los dos grupos
+PROBABLE = {"cuota": (1.2, 2.2), "suelta": (.01, 3)}
+PRUEBA_PROBABLE = {"n": 2031, "desde": "2012-07-01", "cobra": .590, "cuota": 1.82, "temporadas": [11, 15], "racha": 11, "peor": 20,
+                   "roi": {"roi": .051, "err": .039}, "fina": {"roi": .028, "err": .003}}
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
