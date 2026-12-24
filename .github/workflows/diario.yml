@@ -48,6 +48,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }   # lo último, aunque haya esperado turno detrás de otra ejecución
       - uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip }
       - run: pip install -r requirements.txt pytest
@@ -68,7 +69,7 @@ jobs:
           git config user.email "ranking-bot@users.noreply.github.com"
           if [ -f datos/registro.csv ]; then
             git add datos/registro.csv datos/arbitros.csv
-            git diff --cached --quiet || (git commit -m "Registro del $(date +%F)" && git pull --rebase && git push)
+            git diff --cached --quiet || (git commit -m "Registro del $(date +%F)" && git pull --rebase -X theirs && git push)
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
