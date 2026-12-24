@@ -340,3 +340,39 @@ def test_pagina(tmp_path):
         assert (tmp_path / (f[0] or f[1])).exists(), f
     kits = json.loads(web.EQUIPACIONES.read_text(encoding="utf-8"))
     assert all(re.fullmatch(r"[svhmbcdegq] ([0-9a-f]{3}|[0-9a-f]{6}) ([0-9a-f]{3}|[0-9a-f]{6})", v) for v in kits.values())
+
+
+def test_dos_arriba():
+    """El pago anticipado coincide con una simulación partido a partido y nunca es negativo."""
+    from pronosticador import oferta
+    rng, n = np.random.default_rng(3), 60000
+    a, b = np.zeros(n, int), np.zeros(n, int)
+    fa, fb = np.zeros(n, bool), np.zeros(n, bool)
+    m = np.array([oferta.RITMO[k] for k in range(-2, 3)])
+    for t in range(90):
+        r, d, u = oferta.PARTE[t >= 45] / 45, np.clip(a - b, -2, 2) + 2, rng.random(n)
+        p, q = 1.7 * r * m[d, 0], 1.3 * r * m[d, 1]
+        a, b = a + (u < p), b + ((u >= p) & (u < p + q))
+        fa, fb = fa | (a - b >= 2), fb | (b - a >= 2)
+    x, y = oferta.dos_arriba(1.7, 1.3)
+    assert abs(x[0] - (fa & (a <= b)).mean()) < .0025 and abs(y[0] - (fb & (b <= a)).mean()) < .0025
+
+
+def test_con_ventaja(tmp_path):
+    """Solo ligas con la oferta, cuotas hasta 4 y al menos un 1 % a favor. Si iba 2 arriba al descanso, se cobra."""
+    from pronosticador import oferta
+    x = pd.DataFrame({"Div": ["SP1", "NOR", "E0"], "P1": [1.9, 1.9, np.nan], "PX": 3.5, "P2": 4.2, "PO25": 1.9, "PU25": 1.9})
+    c = oferta.con_oferta(x)
+    assert c.loc[0, "p0"] > c.loc[0, "b0"] > .005 and c.loc[1:].isna().all().all()
+    p = c.loc[0, "p0"]
+    f = pd.DataFrame({"i": [0, 0, 1, 2], "Fecha": pd.Timestamp("2026-12-26"), "Div": "SP1", "Local": list("AABC"), "Visitante": list("EEFG"), "categoria": "Resultado",
+                      "clave": ["1X2:0", "1X2:2", "1X2:0", "1X2:0"], "cara": 1, "plantilla": "Gana {L}", "p": .5, "ok": np.nan, "p2g": [p, .2, p, .5], "bono": .015,
+                      "cuota": [1.03 / p, 5.2, .99 / p, 4.5], "cuota_max": 9., "casa": ""})
+    g = oferta.con_ventaja(f)
+    assert list(g["i"]) == [0] and abs(g["ventaja"].iloc[0] - .03) < 1e-9 and g["p"].iloc[0] == p
+    registro.apuntar(tmp_path / "r.csv", g, "x")
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": "A", "Visitante": "E", "GH": 2, "GA": 2, "H1H": 2, "H1A": 0}]))
+    assert registro.liquidar(tmp_path / "r.csv", h)["acierto"].tolist() == [1.]
+    h["H1H"] = 1.
+    registro.apuntar(tmp_path / "s.csv", g, "x")
+    assert registro.liquidar(tmp_path / "s.csv", h)["acierto"].tolist() == [0.]

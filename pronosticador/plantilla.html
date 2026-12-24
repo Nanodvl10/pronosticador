@@ -45,12 +45,12 @@ header .w{position:relative;padding-top:calc(12px + env(safe-area-inset-top));pa
 #dias [aria-pressed=true]{background:#fff;color:#10206b}
 
 /* selector de cuota */
-.niv{position:relative;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-radius:16px;padding:4px;margin:14px 0}
-.niv::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:12px;background:var(--cob);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--ir),background .3s}
-.niv.f::before{background:var(--fuego)}
+.niv{position:relative;display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border-radius:16px;padding:4px;margin:14px 0}
+.niv::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/6);border-radius:12px;background:var(--cob);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--ir),background .3s}
+.niv.f::before{background:var(--fuego)}.niv.v::before{background:var(--ok)}
 .niv button{position:relative;min-height:58px;color:var(--soft);transition:color .2s;display:grid;place-content:center;justify-items:center;gap:4px}
-.niv b{font:800 27px/.85 var(--xc)}.niv span{font-size:13px;font-weight:550}
-.niv [aria-pressed=true]{color:#fff}.niv.f [aria-pressed=true]{color:var(--brasa)}
+.niv b{font:800 27px/.85 var(--xc)}.niv span{font-size:13px;font-weight:550;white-space:nowrap}.niv .vt{fill:none;stroke:var(--ok);stroke-width:2.8}.niv [aria-pressed=true] .vt{stroke:#04311f}
+.niv [aria-pressed=true]{color:#fff}.niv.f [aria-pressed=true]{color:var(--brasa)}.niv.v [aria-pressed=true]{color:#04311f}
 .niv .llama{width:22px;height:22px;fill:var(--fuego)}.niv [aria-pressed=true] .llama{fill:var(--brasa)}
 .niv em{position:absolute;top:5px;right:7px;min-width:19px;height:19px;border-radius:10px;background:var(--fuego);color:var(--brasa);font:800 14px/19px Sofia;text-align:center}.niv [aria-pressed=true] em{background:var(--brasa);color:#fff}
 
@@ -147,7 +147,7 @@ nav{position:fixed;inset:auto 0 0;z-index:4;background:#111b43;box-shadow:0 -1px
 nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:8px}nav button{position:relative;height:60px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:13px;color:var(--soft);transition:color .2s}nav [aria-pressed=true]{color:#fff}nav .i{transition:transform .3s var(--ir)}nav [aria-pressed=true] .i{transform:translateY(-1px) scale(1.1);stroke:var(--ac);stroke-width:2.4}
 #nb{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:var(--ok);color:#04311f;font:800 14px/20px Sofia}#nb:empty{display:none}#nb.bota{animation:bo .4s var(--ir)}@keyframes bo{40%{transform:scale(1.5)}}
 #aviso{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#10206b;font-weight:650;padding:12px 18px;border-radius:14px;z-index:9;transition:.3s var(--ir);white-space:nowrap}#aviso.in{opacity:1;transform:translate(-50%,0)}
-@media(max-width:374px){.niv b{font-size:23px}.pr .x{font-size:31px}.tique .cu{font-size:70px}.dice .x{font-size:60px}}
+@media(max-width:389px){.niv span i{display:none}}@media(max-width:374px){.niv b{font-size:23px}.pr .x{font-size:31px}.tique .cu{font-size:70px}.dice .x{font-size:60px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="kc"><path d="M12 3 5 6.4 0.8 15l6 3.2 1.7-2.4V37h23V15.8l1.7 2.4 6-3.2L35 6.4 28 3c-1.2 3.4-4.2 4.6-8 4.6S13.2 6.4 12 3z"/></clipPath>
@@ -156,7 +156,7 @@ nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:8px}nav b
 <symbol id="partidos" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 9.500h2.500v5H3M21 9.500h-2.500v5H21"/><circle cx="12" cy="12" r="2.500"/></symbol>
 <symbol id="boleto" viewBox="0 0 24 24"><path d="M4 4h16v5.500a2.500 2.500 0 0 0 0 5V20H4v-5.500a2.500 2.500 0 0 0 0-5zM9 9h6M9 15h6"/></symbol>
 <symbol id="historial" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></symbol>
-<symbol id="pl" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="ck" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol><symbol id="eq" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="sube" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></symbol><symbol id="pl" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="ck" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol><symbol id="eq" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="re" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.7 4.500M20 4v7h-7"/></symbol><symbol id="lu" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20.500 20.500-5-5"/></symbol>
 <symbol id="cancha" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"><path d="M180-50v300M-20 38h62v124h-62M380 38h-62v124h62M42 76a34 34 0 0 1 0 48M318 76a34 34 0 0 0 0 48"/><circle cx="180" cy="100" r="58"/></symbol>
 </defs></svg>
@@ -208,11 +208,12 @@ const bandera=d=>{const k=PA[d]||PA[d.replace(/\d/,'')]||d;return `<i class="bd"
 const EMPUJE=.05,ERRATA=.25;
 const ix=Object.fromEntries(D.mercados.map((m,i)=>[m.k,i])),res=m=>[0,1,2].map(c=>m.p[ix['1X2:'+c]]);
 for(const d of D.dias){d.i=new Map(d.partidos.map((m,i)=>[m.l+' - '+m.v,i]));d.fuego=new Set(d.bombazo.filter(p=>p.cuota*p.prob-1<=ERRATA).map(p=>p.partido))}
-const S={dia:0,cat:'',niv:'c150',v:'mejores'},NK=['c120','c130','c150','c200','bombazo'],CUO={c120:'1,20',c130:'1,30',c150:'1,50',c200:'2,00'};
-const NOM={compensa:'Compensan en Bet365',c120:'Cuota 1,20',c130:'Cuota 1,30',c150:'Cuota 1,50',c200:'Cuota 2,00',bombazo:'Cuotones',media:'Primer día (65-80%)'};
+const S={dia:0,cat:'',niv:'c150',v:'mejores'},NC=['c120','c130','c150','c200'],NK=['ventaja','c120','c130','c150','c200','bombazo'],CUO={c120:'1,20',c130:'1,30',c150:'1,50',c200:'2,00'};
+const NOM={ventaja:'Con ventaja',compensa:'Compensan en Bet365',c120:'Cuota 1,20',c130:'Cuota 1,30',c150:'Cuota 1,50',c200:'Cuota 2,00',bombazo:'Cuotones',media:'Primer día (65-80%)'};
 const obs=new Set((D.registro?.categorias||[]).filter(c=>c.observar).map(c=>c.c));
 if(D.prueba)S.dia=D.dias.reduce((a,d,i)=>d.partidos.length>D.dias[a].partidos.length?i:a,0);
 else{const j=D.dias.findIndex(d=>d.partidos.some(m=>!empezo(d.fecha,m.hora)));if(j>0)S.dia=j}
+if(D.dias.some(d=>d.ventaja.length))S.niv='ventaja';
 
 /* ---------- boleto: vive en este móvil. Uno por partido, porque dentro del mismo partido no son independientes ---------- */
 let B=[];try{B=JSON.parse(localStorage.getItem('boleto')||'[]').filter(b=>b&&b.f&&b.m&&b.a&&b.p>0&&b.p<1&&(D.prueba||b.f>=HOY()))}catch{}
@@ -230,11 +231,13 @@ const at=(p,q)=>{const si=en(p.fecha,p.partido,p.k,p.s);return `data-f="${p.fech
 const mete=(p,q)=>`<button class="mete" ${at(p,q)}>${en(p.fecha,p.partido,p.k,p.s)?'En tu boleto':'Al boleto'}</button>`;
 
 /* ---------- mejores ---------- */
-const selector=()=>`<div class="niv${S.niv==='bombazo'?' f':''}" style="--i:${NK.indexOf(S.niv)}">${NK.map(k=>{const b=k==='bombazo',n=b&&S.v==='mejores'&&D.dias[S.dia]?.fuego.size;return `<button data-niv="${k}" aria-pressed="${k===S.niv}">${b?ico('llama','llama'):`<b>${CUO[k]}</b>`}<span>${b?'Cuotón':'sale '+pc(D.fiabilidad.niveles[k].real)}</span>${n?`<em>${n}</em>`:''}</button>`}).join('')}</div>`;
+const tono=k=>k==='bombazo'?' f':k==='ventaja'?' v':'';
+const selector=()=>`<div class="niv${tono(S.niv)}" style="--i:${NK.indexOf(S.niv)}">${NK.map(k=>{if(k==='ventaja')return `<button data-niv="ventaja" aria-pressed="${k===S.niv}">${ico('sube','i vt')}<span>Ventaja</span></button>`;const b=k==='bombazo',n=b&&S.v==='mejores'&&D.dias[S.dia]?.fuego.size;return `<button data-niv="${k}" aria-pressed="${k===S.niv}">${b?ico('llama','llama'):`<b>${CUO[k]}</b>`}<span>${b?'Cuotón':'<i style="font-style:normal">sale </i>'+pc(D.fiabilidad.niveles[k].real)}</span>${n?`<em>${n}</em>`:''}</button>`}).join('')}</div>`;
 const estado=p=>p.acierto!==undefined?`<span class="${p.acierto?'si':'no'}">${p.acierto?'Acertado':'Fallado'}</span>`:'';
 const meta=(m,p)=>`${bandera(m.div)}<span>${esc(p.liga)}</span>${p.hora?`<span style="flex:none">${esc(hora(p.hora))}</span>`:''}`;
 function precio(p){
   if(!p.b365)return `<span>Compensa desde <b style="color:#fff">${cu(p.cuota_min)}</b></span>`;
+  if(p.v!==undefined)return `<span>Bet365 <b style="color:#fff">${cu(p.b365)}</b> <b class="si">+${pc(p.v,1)}</b></span><span>mín. ${cu(p.cuota_min)}</span>`;
   const e=p.b365*p.prob-1,ok=p.b365>=p.cuota_min;return `<span>Bet365 <b style="color:#fff">${cu(p.b365)}</b> <b class="${ok?'si':'no'}">${ok?'compensa':'no compensa'}</b></span>${ok?'':`<span>mín. ${cu(p.cuota_min)}</span>`}`}
 function fila(p,d){
   const i=d.i.get(p.partido),m=d.partidos[i],pas=empezo(p.fecha,p.hora);
@@ -244,7 +247,7 @@ function fila(p,d){
 function heroe(p,d){
   const i=d.i.get(p.partido),m=d.partidos[i];
   return `<div class="dia">${cancha}<button data-pt="${i}" data-r="${esc(p.k)}|${p.s}" style="width:100%;text-align:inherit;font-weight:400"><span class="duelo"><span>${cam(m.l,76)}<b>${esc(m.l)}</b></span><span class="hh"><span class="x">${esc(hora(p.hora))||'vs'}</span>${esc(p.liga)}</span><span>${cam(m.v,76)}<b>${esc(m.v)}</b></span></span>
-  <span class="dice"><span><h2>${esc(p.apuesta)}</h2><p>${p.normal<p.prob?`En su liga pasa el ${pc(p.normal)}`:'La mejor de esta cuota'}</p></span><b class="x">${pc(p.prob)}</b></span></button>
+  <span class="dice"><span><h2>${esc(p.apuesta)}</h2><p>${p.v!==undefined?'Cobras si gana o si llega a ir 2 goles arriba':p.normal<p.prob?`En su liga pasa el ${pc(p.normal)}`:'La mejor de esta cuota'}</p></span><b class="x">${pc(p.prob)}</b></span></button>
   <div class="pie">${precio(p).replace('<span>mín.','<span style="flex:none">mín.')}${mete(p,p.b365)}</div></div>`}
 function tique(p,d){
   const i=d.i.get(p.partido),m=d.partidos[i],e=p.cuota*p.prob-1,dud=e>ERRATA,top=Math.max(...Object.values(p.casas))*1.04,pas=empezo(p.fecha,p.hora);
@@ -264,6 +267,14 @@ function mejores(){
     const F=D.fiabilidad.niveles.bombazo,ps=vivo(d.bombazo).sort((a,b)=>(a.cuota*a.prob-1>ERRATA)-(b.cuota*b.prob-1>ERRATA));
     h+=ps.length?ps.map(p=>tique(p,d)).join(''):`<div class="vac">${cancha}<h2>Hoy no hay cuotón</h2><p>${F?`En las ligas grandes solo aparecen el ${pc(F.dias)} de los días.`:''} Si ves una cuota rara en Bet365, escríbela en el boleto y te digo si lo es.</p></div>`;
     if(F)h+=`<p class="nota"><b>Se fallan 2 de cada 3.</b> Se gana porque pagan de más, y en las pruebas solo salió bien en la casa que más paga: ${sig(F.roi.mejor.roi)} (±${pc(F.roi.mejor.err)}). En Bet365, ${sig(F.roi.casa.roi)}.</p>`;
+    V.innerHTML=h;return}
+  if(S.niv==='ventaja'){
+    const F=D.fiabilidad.niveles.ventaja,ps=vivo(d.ventaja),g=ps.filter(p=>!empezo(p.fecha,p.hora)),r=ps.filter(p=>empezo(p.fecha,p.hora)),L=x=>`<div class="lista">${x.map(p=>fila(p,d)).join('')}</div>`;
+    if(d.fecha>D.oferta)h+=`<p class="nota no">La oferta estaba publicada hasta el ${dm(D.oferta)}. Antes de apostar, mira en Bet365 que siga: sin ella estas apuestas pierden.</p>`;
+    h+=g.length?heroe(g[0],d)+(g.length>1?`<section class="sec"><h2>${g.length-1===1?'Otra':'Otras '+(g.length-1)} con ventaja</h2><p class="s">Siempre sueltas, nunca juntas.</p>${L(g.slice(1))}</section>`:''):`<div class="vac">${cancha}<h2>Hoy no hay ninguna</h2><p>Solo salen en las ligas donde Bet365 paga con 2 goles de ventaja: Primera, Segunda, Premier, Championship, Serie A, Bundesliga y Ligue 1.</p></div>`;
+    if(r.length)h+=`<section class="sec"><h2>Ya han empezado</h2>${L(r)}</section>`;
+    h+=`<p class="nota"><b>Por qué hay ventaja.</b> Bet365 paga tu apuesta al ganador en cuanto tu equipo va 2 goles arriba, aunque luego no gane. En el partido tiene que poner «2 goles de ventaja», y la cuota no puede bajar de la mínima.</p>
+    <p class="nota"><b>Es pequeña y no segura.</b> Con ${nu(F.n)} apuestas desde ${fd(F.desde,{year:'numeric'})} habría dejado un ${sig(F.roi.casa.roi)} (±${pc(F.roi.casa.err,1)}). Sin la oferta, ${sig(F.roi.sin.roi)}. La mitad de los meses acaban en pérdidas.</p>`;
     V.innerHTML=h;return}
   const n=D.fiabilidad.niveles[S.niv],a0=d[S.niv+'-365'],b0=d[S.niv+'-top'],por=p=>!empezo(p.fecha,p.hora),a=a0.filter(por),b=b0.filter(por),ya=[...a0,...b0].filter(p=>!por(p)),c=vivo(d[S.niv]);
   const hay=D.categorias.filter(k=>c.some(p=>p.categoria===k));if(!hay.includes(S.cat))S.cat='';
@@ -298,10 +309,10 @@ function mercados(){
   $('fm').innerHTML=`<div class="sc" id="fcs" style="margin-top:12px">${cs.map(c=>`<button class="chip" data-fc="${esc(c)}" aria-pressed="${c===FC}">${esc(c)}</button>`).join('')}</div><div class="mk">${D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===FC&&p!=null&&p>.01&&p<.99).map(([k,p])=>k.n?op(k.t,p,k.k,1)+op(k.n,1-p,k.k,0):op(k.t,p,k.k,1,1)).join('')}</div>`}
 function abre(i,r){
   const d=D.dias[S.dia],m=d.partidos[i];if(!m)return;const f=d.fecha,nom=m.l+' - '+m.v,R=res(m),t=Math.max(...R),e=m.e;FM={m,f};
-  const todos=[...d.bombazo,...NK.slice(0,4).flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
+  const todos=[...(S.niv==='ventaja'?d.ventaja:[]),...d.bombazo,...NC.flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
   const F=x=>x?`<span class="fo" role="img" aria-label="Últimos resultados: ${[...x].map(c=>({G:'ganó',E:'empató',P:'perdió'})[c]).join(', ')}">${[...x].map(c=>`<i class="${c}">${c}</i>`).join('')}</span>`:'';
   hoja.innerHTML=`<div class="top" id="asa">${cancha}<button id="cierra" aria-label="Cerrar">${ico('eq')}</button><div class="duelo"><span>${cam(m.l,88)}<b>${esc(m.l)}</b></span><span class="hh"><span class="x" style="font-size:42px">${esc(hora(m.hora))||'vs'}</span>${esc(fd(f,{weekday:'short',day:'numeric',month:'short'}))}</span><span>${cam(m.v,88)}<b>${esc(m.v)}</b></span></div><p class="lig">${bandera(m.div)}${esc(m.liga)}</p></div>
-  <div class="w">${q?`<div class="nota" style="background:var(--cob);color:#dfe6ff"><b>${esc(q.apuesta)}: ${pc(q.prob)}</b><br>En su liga pasa el ${pc(q.normal)} de las veces.${q.racha?` En sus últimos partidos se cumplió ${q.racha[0]} de ${q.racha[1]} veces con ${esc(m.l)} y ${q.racha[2]} de ${q.racha[3]} con ${esc(m.v)}.`:''}</div>`:''}
+  <div class="w">${q?`<div class="nota" style="background:var(--cob);color:#dfe6ff"><b>${esc(q.apuesta)}: ${pc(q.prob)}</b><br>${q.v!==undefined?'Cobras si gana o si llega a ir 2 goles arriba.':`En su liga pasa el ${pc(q.normal)} de las veces.`}${q.racha&&q.v===undefined?` En sus últimos partidos se cumplió ${q.racha[0]} de ${q.racha[1]} veces con ${esc(m.l)} y ${q.racha[2]} de ${q.racha[3]} con ${esc(m.v)}.`:''}</div>`:''}
   <div class="tres">${['Gana '+m.l,'Empate','Gana '+m.v].map((a,c)=>`<button style="--f:${Math.max(R[c],.2)}" class="${R[c]===t?'m':''}${en(f,nom,'1X2:'+c,1)?' el':''}" ${at({fecha:f,partido:nom,k:'1X2:'+c,s:1,apuesta:a,prob:R[c]},m.q[c])} aria-label="${esc(a)}, ${pc(R[c])}">${'1X2'[c]}<b class="x">${pc(R[c])}</b>${m.q[c]?'Bet365 '+cu(m.q[c]):'mín. '+cu(minima(R[c]))}</button>`).join('')}</div>
   ${e.f&&(e.f[0]||e.f[1])?`<section class="sec"><h2>Cómo llegan</h2><div class="lista">${[[m.l,e.f[0]],[m.v,e.f[1]]].map(([a,x])=>`<div class="fl">${cam(a,26)}<span>${esc(a)}</span>${F(x)}</div>`).join('')}</div></section>`:''}
   <section class="sec"><h2>Lo que se espera</h2><div class="lista">${[['g','goles'],['T','tiros a puerta'],['C','córners'],['K','tarjetas']].filter(([k])=>e[k]).map(([k,n])=>`<div class="es"><b class="x">${n1(e[k][0])}</b><span>${n}</span><b class="x" style="text-align:right">${n1(e[k][1])}</b><div><i style="--f:${e[k][0]}"></i><i style="--f:${e[k][1]}"></i></div></div>`).join('')}</div>
@@ -332,21 +343,21 @@ function juzga(){
 
 /* ---------- historial ---------- */
 function historial(){
-  const F=D.fiabilidad,G=D.registro,M=D.modelo,N=F.niveles[S.niv],bo=S.niv==='bombazo',C=2*Math.PI*56;
-  const R=bo?[[N.roi.casa,'en Bet365'],[N.roi.mejor,'en la casa que más paga']]:[[N.todas,'en Bet365, a todas las de esta cuota'],[N.compensan,'en Bet365, solo a las que compensan']];
+  const F=D.fiabilidad,G=D.registro,M=D.modelo,N=F.niveles[S.niv],bo=S.niv==='bombazo',ve=S.niv==='ventaja',C=2*Math.PI*56;
+  const R=ve?[[N.roi.casa,'en Bet365, contando la oferta de 2 goles'],[N.roi.sin,'las mismas apuestas, sin la oferta']]:bo?[[N.roi.casa,'en Bet365'],[N.roi.mejor,'en la casa que más paga']]:[[N.todas,'en Bet365, a todas las de esta cuota'],[N.compensan,'en Bet365, solo a las que compensan']];
   let h='';
   if(G?.n){const r=G.aciertos/G.n,nv=Object.keys(NOM).filter(k=>G.niveles[k]).map(k=>({c:NOM[k],dicho:G.niveles[k].dicho,real:G.niveles[k].aciertos/G.niveles[k].n}));
     h+=`<div class="anillo"><div><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56"/><circle cx="66" cy="66" r="56" stroke-dasharray="${C*r} ${C}"/></svg><b class="x">${pc(r)}</b></div><div><h2 class="h2">${nu(G.aciertos)} de ${nu(G.n)} acertados</h2><p class="s" style="margin-top:6px">Prometía un ${pc(G.dicho,1)}, desde el ${dm(G.desde)}.${G.n<300?' Aún son pocos para fiarse.':''}</p></div></div>
     <div class="cu2" role="img" aria-label="Últimos resultados">${G.ultimos.slice(0,60).reverse().map(u=>`<i class="${u.ok?'ok':''}"></i>`).join('')}</div>
-    ${['compensa','bombazo'].some(k=>G.niveles[k])?`<div class="dos">${['compensa','bombazo'].filter(k=>G.niveles[k]).map(k=>`<div><b class="x ${G.niveles[k].saldo<0?'no':'si'}">${G.niveles[k].saldo>0?'+':''}${cu(G.niveles[k].saldo)} €</b><span class="s">${NOM[k]}, con 1 € a cada uno de los ${nu(G.niveles[k].n)}</span></div>`).join('')}</div>`:''}
+    ${['ventaja','compensa','bombazo'].some(k=>G.niveles[k])?`<div class="dos">${['ventaja','compensa','bombazo'].filter(k=>G.niveles[k]).map(k=>`<div><b class="x ${G.niveles[k].saldo<0?'no':'si'}">${G.niveles[k].saldo>0?'+':''}${cu(G.niveles[k].saldo)} €</b><span class="s">${NOM[k]}, con 1 € a cada uno de los ${nu(G.niveles[k].n)}${k==='ventaja'?'. Es lo mínimo: si fue 2 arriba solo en la 2ª parte, aquí no consta':''}</span></div>`).join('')}</div>`:''}
     ${barras(nv)}<details><summary>Por tipo de apuesta</summary>${barras(D.categorias.map(c=>G.categorias.find(x=>x.c===c)).filter(Boolean)).replace('class="lista"','class="lista" style="margin:0;border-radius:0"')}</details>
     <details><summary>Últimos resultados</summary>${G.ultimos.map(u=>`<div class="fi"><span><b>${esc(u.a)}</b><br><span class="s">${esc(u.m)}, ${dm(u.f)}</span></span><b class="${u.ok?'si':'no'}">${u.ok?'Acertado':'Fallado'}</b></div>`).join('')}</details>`}
   else h+=`<div class="vac">${cancha}<h2>El marcador empieza a cero</h2><p>${G?.pendientes?nu(G.pendientes)+' pronósticos esperan resultado. ':''}Cada uno se apunta antes del partido y no se cambia después.</p></div>`;
   if(G?.espera?.length)h+=`<details><summary>Esperando resultado: ${nu(G.pendientes)}</summary>${G.espera.map(u=>`<div class="fi"><span><b>${esc(u.a)}</b><br><span class="s">${esc(u.m)}, ${dm(u.f)}</span></span><b class="x">${pc(u.p)}</b></div>`).join('')}</details>`;
-  h+=`<section class="sec"><h2>Prueba a ciegas</h2><p class="s">De ${fd(F.desde,{month:'long',year:'numeric'})} a ${fd(F.hasta,{month:'long',year:'numeric'})}. Cada temporada se predijo sin haberla visto.</p>${selector()}
+  h+=`<section class="sec"><h2>Prueba a ciegas</h2><p class="s">De ${fd(ve?N.desde:F.desde,{month:'long',year:'numeric'})} a ${fd(F.hasta,{month:'long',year:'numeric'})}. ${ve?'Con las cuotas de Bet365 de entonces.':'Cada temporada se predijo sin haberla visto.'}</p>${selector()}
   <p>${nu(N.n)} pronósticos: prometía un ${pc(N.dicho,1)} y acertó un <b>${pc(N.real,1)}</b>.${N.peor?` Cuota media de ${cu(N.cuota)}. En la peor racha, con 1 € cada vez, habrías ido ${cu(N.peor)} € por debajo de tu mejor momento.`:''}</p>
   <div class="dos">${R.map(([v,t])=>`<div><b class="x">${sig(v.roi)}</b><span class="s">${t}. Margen de error de ±${pc(v.err,1)}</span></div>`).join('')}</div>
-  <p class="nota">${bo?'<b>Buenos indicios, no una garantía.</b> Solo salió bien en la casa que más pagaba.':'<b>No está demostrado que se gane dinero.</b> Elegir las que compensan quita casi todo lo que se queda la casa.'} Calculado con resultado y 2,5 goles, los únicos con cuotas antiguas.</p>${N.categorias?`<details><summary>Por tipo de apuesta</summary>${barras(N.categorias).replace('class="lista"','class="lista" style="margin:0;border-radius:0"')}</details>`:''}</section>
+  <p class="nota">${ve?'<b>Buenos indicios, no una garantía.</b> El margen de error todavía incluye perder. El pago anticipado está calculado a partir de los goles esperados, y se comprobó con 4.160 partidos minuto a minuto: en ellos pagó algo más de lo calculado.</p>':(bo?'<b>Buenos indicios, no una garantía.</b> Solo salió bien en la casa que más pagaba.':'<b>No está demostrado que se gane dinero.</b> Elegir las que compensan quita casi todo lo que se queda la casa.')+' Calculado con resultado y 2,5 goles, los únicos con cuotas antiguas.</p>'}${N.categorias?`<details><summary>Por tipo de apuesta</summary>${barras(N.categorias).replace('class="lista"','class="lista" style="margin:0;border-radius:0"')}</details>`:''}</section>
   <section class="sec"><h2>Cómo aprende</h2><p class="s">Con cada resultado nuevo corrige la fuerza de los equipos y vuelve a entrenar sus dos modelos. La última vez, el ${dm(M.fecha)}, con ${nu(M.partidos)} partidos hasta el ${dm(M.ultimo)}. Lo que falle más de lo que explica la mala suerte queda en observación.</p></section>
   <p class="s" style="margin-top:28px">Son probabilidades, no certezas. Solo mayores de 18. No apuestes dinero que necesites. Si deja de ser un juego, FEJAR atiende en el 900 200 225. Datos de football-data.co.uk. Proyecto personal, sin relación con ninguna casa de apuestas ni con los clubes.</p>`;
   $('v-historial').innerHTML=h}
@@ -360,7 +371,7 @@ function ir(v){if(v===S.v){scrollTo({top:0,behavior:'smooth'});return}alto[S.v]=
 let ta;const avisa=t=>{const a=$('aviso');a.textContent=t;a.classList.add('in');clearTimeout(ta);ta=setTimeout(()=>a.classList.remove('in'),2200)};
 // Primero se desliza la pastilla y luego cambia lo de debajo. El selector es el mismo de antes, para no cortar la animación
 const nivel=k=>{const v=S.v,n=document.querySelector(`#v-${v} .niv`);S.niv=k;S.cat='';if(!n){V[v]();return}
-  n.style.setProperty('--i',NK.indexOf(k));n.classList.toggle('f',k==='bombazo');n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.niv===k));
+  n.style.setProperty('--i',NK.indexOf(k));n.classList.toggle('f',k==='bombazo');n.classList.toggle('v',k==='ventaja');n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.niv===k));
   setTimeout(()=>{if(S.v!==v)return;const y=scrollY;V[v]();document.querySelector(`#v-${v} .niv`)?.replaceWith(n);scrollTo(0,y)},90)};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=b.dataset;

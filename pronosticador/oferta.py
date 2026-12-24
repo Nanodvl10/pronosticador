@@ -1,0 +1,81 @@
+"""Pago anticipado de Bet365: si tu equipo se pone 2 goles arriba, la apuesta al ganador se paga aunque luego no gane.
+
+La cuota es la misma que sin oferta, así que cada apuesta vale un poco más de lo que dice el mercado. Aquí se calcula
+cuánto: la probabilidad de ir 2 arriba en algún momento y no ganar, minuto a minuto, a partir de los goles que espera el mercado.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+from scipy.interpolate import RegularGridInterpolator
+
+from .cuotas import goles_implicitos, sin_margen
+
+LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
+HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
+VENTAJA, CUOTA_MAX, ERRATA = .01, 4., .15
+# Reparto de goles por parte y cuánto cambia el ritmo (local, visitante) según la diferencia en el marcador.
+# Medido en 111.000 partidos comparando los goles de la 2ª parte con el marcador al descanso.
+PARTE = (.438, .556)
+RITMO = {-2: (1.107, 1.019), -1: (1.090, .972), 0: (.968, .974), 1: (.941, 1.096), 2: (.956, 1.100)}
+# La misma regla de 2012 a 2026 con las cuotas de Bet365 de entonces, y las mismas apuestas sin contar la oferta
+PRUEBA = {"n": 12900, "desde": "2012-07-01", "dicho": .373, "real": .368, "cuota": 2.98, "meses": .5,
+          "roi": {"casa": {"n": 12900, "roi": .0144, "err": .024}, "sin": {"n": 12900, "roi": -.0401, "err": .024}}}
+_G, _EJE = 9, np.arange(.2, 4.61, .2)
+
+
+def dos_arriba(lh, la) -> tuple[np.ndarray, np.ndarray]:
+    """P(el local va ganando de 2 en algún momento y no gana) y lo mismo para el visitante."""
+    lh, la = np.atleast_1d(np.asarray(lh, float)), np.atleast_1d(np.asarray(la, float))
+    h, a = np.mgrid[:_G, :_G]
+    dif = np.clip(h - a, -2, 2)
+    mh, ma = (np.vectorize(lambda k: RITMO[k][j], otypes=[float])(dif)[None, ..., None] for j in (0, 1))
+    s = np.zeros((len(lh), _G, _G, 4))                            # último eje: +1 si el local ha ido 2 arriba, +2 si el visitante
+    s[:, 0, 0, 0] = 1
+    loc, vis = h - a >= 2, a - h >= 2
+    for t in range(90):
+        r = PARTE[t >= 45] / 45
+        u, v = s * (lh[:, None, None, None] * r * mh), s * (la[:, None, None, None] * r * ma)
+        s = s - u - v
+        s[:, 1:] += u[:, :-1]
+        s[:, -1] += u[:, -1]
+        s[:, :, 1:] += v[:, :, :-1]
+        s[:, :, -1] += v[:, :, -1]
+        for w, bit in ((loc, 1), (vis, 2)):
+            for k in (0, 3 - bit):
+                s[:, w, k + bit] += s[:, w, k]
+                s[:, w, k] = 0
+    return s[:, h <= a][:, :, [1, 3]].sum((1, 2)), s[:, a <= h][:, :, [2, 3]].sum((1, 2))
+
+
+@lru_cache(1)
+def _tabla():
+    a, b = np.meshgrid(_EJE, _EJE, indexing="ij")
+    return [RegularGridInterpolator((_EJE, _EJE), z.reshape(a.shape)) for z in dos_arriba(a.ravel(), b.ravel())]
+
+
+def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
+    """Probabilidad de cobrar cada equipo con la oferta: la del mercado (media de casas, sin margen) más el pago anticipado."""
+    p = sin_margen(x["P1"], x["PX"], x["P2"])
+    p[~x["Div"].isin(LIGAS_OFERTA).to_numpy()] = np.nan
+    po = sin_margen(x["PO25"], x["PU25"])[:, 0]
+    lh, la = goles_implicitos(p[:, 0], p[:, 2], po, np.full(len(x), 2.65))
+    ok = ~(np.isnan(lh) | np.isnan(la))
+    out = pd.DataFrame(np.nan, index=range(len(x)), columns=["p0", "p2", "b0", "b2"])
+    if ok.any():
+        q = np.clip(np.column_stack([lh, la])[ok], _EJE[0], _EJE[-1])
+        for c, k, f in (("0", 0, _tabla()[0]), ("2", 2, _tabla()[1])):
+            out.loc[ok, "b" + c] = f(q)
+            out.loc[ok, "p" + c] = p[ok, k] + out.loc[ok, "b" + c]
+    return out
+
+
+def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
+    """Victorias que Bet365 paga por encima de lo que valen contando la oferta. Una por partido."""
+    g = f[f["p2g"].notna() & f["cuota"].between(1.1, CUOTA_MAX)].copy()
+    g = g[(g["p2g"] - g["bono"]) * g["cuota"] - 1 < ERRATA]
+    g["p"], g["ventaja"], g["nivel"] = g["p2g"], g["p2g"] * g["cuota"] - 1, "ventaja"
+    g = g[g["ventaja"] >= VENTAJA].sort_values(["ventaja", "i"], ascending=[False, True], kind="stable")
+    return g.drop_duplicates("i").groupby("Fecha", sort=False).head(n).copy()

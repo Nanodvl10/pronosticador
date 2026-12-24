@@ -72,4 +72,23 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | 1,45-1,80 | -3,5 % (±0,9) | +4,0 % (±5,6) |
 | 1,80-2,30 | -5,7 % (±0,8) | -2,4 % (±6,3) |
 
+### Lista «Ventaja»: el pago anticipado de Bet365
+
+Bet365 paga la apuesta al ganador cuando tu equipo se pone 2 goles arriba, aunque luego no gane, y no baja la cuota por ello.
+`oferta.py` calcula cuánto vale eso en cada partido y elige las victorias (cuota hasta 4) que compensan un 1 % o más contando la oferta, en las 7 ligas en las que se aplica y de las que hay datos.
+
+| Periodo | Apuestas | Con la oferta | Las mismas, sin la oferta |
+|---|---|---|---|
+| 2012-2019 | 7.336 | +2,4 % (±3,2) | -2,6 % |
+| 2019-2024 | 3.737 | -0,8 % (±4,5) | -6,8 % |
+| 2024-2026 | 1.827 | +2,3 % (±6,2) | -4,0 % |
+| Todo | 12.900 | +1,4 % (±2,4) | -4,0 % |
+
+- El pago anticipado está calculado, no observado, porque el histórico no trae el minuto de los goles. En 4.160 partidos que sí lo traen pasó un 2,35 % de las veces y el cálculo decía un 2,0 %.
+- El margen de error incluye perder. La mitad de los meses acaban en negativo.
+- La oferta está publicada hasta `HASTA` (`oferta.py`). Hay que cambiar la fecha cuando la renueven.
+- En el historial, un pago anticipado solo consta si ya iba 2 arriba al descanso; si fue en la 2ª parte cuenta como fallo.
+
+También se probó buscar cuotas de Bet365 por encima de las de Pinnacle o de la media, sin contar la oferta: valían un +0,3-0,7 % de 2012 a 2024 y nada en 2025-2026.
+
 El hándicap asiático de Bet365 también se probó: elegir las que compensan no mejora nada.

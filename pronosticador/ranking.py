@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .ligas import LIGAS, nombre, pais
+from .oferta import con_oferta
 from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
 # Un nivel por cuota buscada: probabilidad mínima, máxima (la que da justo esa cuota) y tramo de cuotas de Bet365
@@ -70,6 +71,12 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
             f["casa"] = x[cu[3]].to_numpy()[k] if cu else ""
             filas.append(f)
     f = pd.concat(filas, ignore_index=True)
+    # con el pago anticipado, ganar no es la única forma de cobrar
+    of, gana = con_oferta(x), f["cara"].eq(1) & f["clave"].isin(["1X2:0", "1X2:2"])
+    f["p2g"], f["bono"] = np.nan, np.nan
+    for c in "02":
+        k = gana & f["clave"].eq("1X2:" + c)
+        f.loc[k, "p2g"], f.loc[k, "bono"] = of["p" + c].to_numpy()[f.loc[k, "i"]], of["b" + c].to_numpy()[f.loc[k, "i"]]
     f["Fecha"], f["Hora"] = x["Fecha"].to_numpy()[f["i"]], x["Hora"].to_numpy()[f["i"]]
     f["Div"], f["Local"], f["Visitante"] = div[f["i"]], loc[f["i"]], vis[f["i"]]
     return f
@@ -200,6 +207,8 @@ def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
         if r.cuota_max == r.cuota_max:
             d["cuota"] = round(float(r.cuota_max), 2)
             d["casas"] = {k: round(float(v), 2) for k, v in ((r.casa or "otra casa", r.cuota_max), ("Bet365", r.cuota), ("Bwin", r.bwin)) if v == v}
+        if getattr(r, "nivel", "") == "ventaja":
+            d["v"] = round(float(r.ventaja), 4)
         if racha and (v := racha.get((r.i, r.clave, r.cara))) and min(v[1], v[3]) >= 5:
             d["racha"] = v
         if r.ok == r.ok:

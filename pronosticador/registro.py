@@ -10,8 +10,8 @@ from .mercados import Mercado, acierto, resultados
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"compensa": 15, "bombazo": 12}
-PAGA = {"compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
+CUPO = {"ventaja": 40, "compensa": 15, "bombazo": 12}
+PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
 
@@ -60,13 +60,16 @@ def liquidar(ruta: Path, hist: pd.DataFrame) -> pd.DataFrame:
         for salto in (0, 1, -1):
             pos.setdefault((f"{d + pd.Timedelta(days=salto):%Y-%m-%d}", *k), i)
     limite = f"{hist['Fecha'].max() - pd.Timedelta(days=ESPERA):%Y-%m-%d}"
-    res = resultados(h)
+    res, desc = resultados(h), (h["H1H"] - h["H1A"]).to_numpy()
     for i in r.index[pend]:
         f = r.loc[i]
         j = pos.get((f["fecha"], f["div"], f["local"], f["visitante"]))
         y = np.nan if j is None else acierto(Mercado(f["clave"], f["categoria"], ""), *res)[j]
         if not np.isnan(y):
-            r.loc[i, "acierto"] = y if f["cara"] == 1 else 1 - y
+            y = y if f["cara"] == 1 else 1 - y
+            if f["nivel"] == "ventaja" and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
+                y = 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte no hay forma de saberlo y cuenta como fallo
+            r.loc[i, "acierto"] = y
         elif f["fecha"] < limite:     # aplazado, suspendido o sin ese dato: ni acierto ni fallo
             r.loc[i, "anulado"] = 1
     guardar(ruta, r)
