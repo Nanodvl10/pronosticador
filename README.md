@@ -63,6 +63,7 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Árbitro en Alemania y Francia | Tarjetas | Ninguna | Fuera |
 | Goles esperados (xG), posesión, centros, tiros bloqueados y fueras de juego de 22.000 partidos | Todos | Ninguna | Fuera |
 | Partido europeo entre semana, antes o después | Todos | Ninguna | Fuera |
+| Bajas y alineaciones de 25.000 partidos (las cinco grandes ligas), aun sabiendo el once exacto | Todos | Entre 0,0 y 0,3 %; acertar quién gana pasa del 67,3 al 67,5 % | Fuera, por ahora |
 | Enfrentamientos directos | Todos | Ninguna que se note | Fuera |
 | Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
