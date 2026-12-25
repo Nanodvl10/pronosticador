@@ -22,10 +22,12 @@ CATEGORIA = "Combis"
 # donde Bet365 suele tener tiros, remates, córners y tarjetas: las del pago anticipado y otras primeras divisiones
 LIGAS = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
 # nivel: cuota que se busca, probabilidad (de menos a más), cuántas partes y cuánto tiene que salir cada una por sí sola
-OBJETIVOS = {"combi": (2, (.46, .60), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
+OBJETIVOS = {"combi15": (1.5, (.66, .76), (2,), (.72, .97)), "combi": (2, (.46, .60), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
+DIARIAS = {"combi15": 2, "combi": 3}          # cuántas se eligen cada día de cada cuota
 PRUDENCIA = .98                              # al quedarse con las que mejor pintan, uno se pasa un poco de optimista: en las pruebas, un 2 %
 # A ciegas, de julio de 2022 a diciembre de 2026, con la mejor de cada partido en estas ligas. `mia`: las que se habrían elegido cada día
-PRUEBA = {"combi": {"n": 19680, "desde": "2022-07-01", "dicho": .5199, "real": .5265, "mia": {"n": 2691, "dicho": .5271, "real": .5165}},
+PRUEBA = {"combi15": {"n": 19680, "desde": "2022-07-01", "dicho": .6919, "real": .7021, "mia": {"n": 1935, "dicho": .6921, "real": .6930}},
+          "combi": {"n": 19680, "desde": "2022-07-01", "dicho": .5199, "real": .5265, "mia": {"n": 2691, "dicho": .5271, "real": .5165}},
           "combi3": {"n": 19680, "desde": "2022-07-01", "dicho": .3430, "real": .3436},
           "combi5": {"n": 19679, "desde": "2022-07-01", "dicho": .2186, "real": .2200}}
 PEOR = -.07                                  # fuera las partes que Bet365 paga peor, cuando se conoce su cuota
@@ -43,6 +45,8 @@ def familia(k: str) -> tuple[str, str]:
         m, c = k.split(":")
         if m == "DO":
             return {"0": ("D", "a"), "1": ("E", ""), "2": ("D", "h")}[c]
+        if m == "EN":                 # el empate no cuenta: no se puede juntar con otras del partido
+            return "N", "h" if c == "0" else "a"
         q = {"1X2": ("W", "X"), "H1X2": ("HW", "HX"), "C1X2": ("CW", "CX")}[m]
         return (q[1], "") if c == "1" else (q[0], "h" if c == "0" else "a")
     if k == "BTTS":
@@ -214,7 +218,7 @@ def mejores(f: pd.DataFrame, por: dict[str, int] | int = 1, al_dia: int | None =
     j = j.merge(g, on="i")
     txt = f.drop_duplicates(["clave", "cara"]).set_index(["clave", "cara"])["plantilla"].to_dict()
     j["categoria"], j["cara"], j["casa"] = CATEGORIA, 1, ""
-    j["plantilla"], j["apta"] = [" + ".join(txt[k] for k in _parte(c)) for c in j["clave"]], j["Div"].isin(LIGAS_OFERTA) & (j["nivel"] == "combi")
+    j["plantilla"], j["apta"] = [" + ".join(txt[k] for k in _parte(c)) for c in j["clave"]], j["Div"].isin(LIGAS_OFERTA) & j["nivel"].isin(DIARIAS)
     j[["cuota", "cuota_max", "bwin", "p2g", "bono", "ok"]] = np.nan
     if len(j) and f["ok"].notna().any():                # en las pruebas ya se sabe lo que pasó
         y = f.set_index(["i", "clave", "cara"])["ok"].to_dict()

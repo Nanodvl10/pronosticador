@@ -61,6 +61,10 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Combinar dos modelos distintos | 1ª parte, córners, tarjetas y tiros | 0,08-0,21 % (z de 6 a 15) | Dentro |
 | Remates totales, un mercado nuevo | Remates | Predecía 11,87 por equipo y hubo 11,87; se equivoca un 23 % menos que decir siempre la media de la liga | Dentro |
 | Faltas, otro mercado nuevo | Faltas | 12,43 y hubo 12,41; un 14 % menos de error que la media | Fuera: Bet365 solo las tiene por jugador |
+| Empate devuelve, mercado nuevo | 1X2 | 43.156 a ciegas: en las del 75 al 80 % prometía 77,4 % y salió 78,1 % sin contar empates (de cada 100: 59 ganadas, 24 devueltas y 17 perdidas) | Dentro |
+| El mejor precio entre doble oportunidad y hándicap asiático +0,5, que son la misma apuesta | Precio | 1.848 comparaciones con cuotas de Bet365: el hándicap paga más en el 72 %, igual en el 17 % y menos en el 11 %; un 1,7 % más de media. Entre «empate, apuesta no válida» y hándicap 0, más en el 60 % (+0,9 %) | Dentro |
+| Apostar al hándicap asiático cuando el 1X2 dice que está mal pagado | Precio | Según el precio final valían un +1,5 %, pero 7.282 apuestas desde 2019 cobraron un -2,1 % (±2,0), como cualquier otra | Fuera |
+| Las de mucho acierto (75-95 %) que Bet365 pague de más | Precio | En 304 de doble oportunidad y 163 de empate devuelve, casi ninguna: pierden entre un 1 y un 4 % aun con el mejor precio | No las hay: se enseñan, no se eligen |
 | Árbitro en España e Italia (`arbitros.py`) | Tarjetas | España 0,5 y 1,0 %; Italia 0,0 y 1,6 % (z = 1,9 / 4,0 / 0,1 / 6,7) | Dentro |
 | Árbitro en Alemania y Francia | Tarjetas | Ninguna | Fuera |
 | Goles esperados (xG), posesión, centros, tiros bloqueados y fueras de juego de 22.000 partidos | Todos | Ninguna | Fuera |
@@ -87,9 +91,9 @@ Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier merca
 | 4 | 292.313 | 33,4 % | 33,3 % | 31,2 % |
 | 5 | 133.096 | 26,3 % | 25,9 % | 23,7 % |
 
-- **Cuál se elige.** Para cada partido se prueban todas y se queda la que tiene todas sus partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Hay tres cuotas buscadas: 2 (dos partes), 3 (dos o tres) y 5 (tres o cuatro). Se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
+- **Cuál se elige.** Para cada partido se prueban todas y se queda la que tiene todas sus partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Hay cuatro cuotas buscadas: 1,50 (dos partes de las que más salen), 2 (dos partes), 3 (dos o tres) y 5 (tres o cuatro). Se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
 - **Prudencia.** Al quedarse con las que mejor pintan, salían un 2 % menos de lo prometido en las ligas principales, así que a toda combinación se le quita ese 2 %.
-- **Prueba a ciegas** de la mejor de cada partido (19.680): a cuota 2 prometían un 52,0 % y salió un 52,7 %; a cuota 3, 34,3 y 34,4 %; a cuota 5, 21,9 y 22,0 %. Las elegidas, hasta 3 al día y de tipos distintos (`mia`=3): 2.691 prometían un 52,7 % y salió un 51,7 % (±1,9).
+- **Prueba a ciegas** de la mejor de cada partido (19.680): a cuota 1,50 prometían un 69,2 % y salió un 70,2 %; a cuota 2, un 52,0 % y salió un 52,7 %; a cuota 3, 34,3 y 34,4 %; a cuota 5, 21,9 y 22,0 %. Las elegidas (`mia`=3) son hasta 2 al día a 1,50 y 3 a cuota 2, de tipos distintos y sin repetir partido: 1.935 seguras prometían un 69,2 % y salió un 69,3 % (±2,1); 2.691 a cuota 2, 52,7 y 51,7 % (±1,9).
 - **Lo que no se sabe.** Nadie publica lo que paga Bet365 en estas apuestas, así que solo se da la cuota mínima y no cuentan para el saldo. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio iba del 20 al 35 % según la casa, con Bet365 entre las más bajas, y crece con cada parte que se añade. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
 - **En el móvil.** La ficha de cada partido y el boleto hacen las mismas cuentas en JavaScript para las que monte uno mismo (2.288 combinaciones comparadas con Python: iguales). «Mis apuestas» guarda en el propio móvil la cuota que pagó Bet365, resuelve cada una con `jugados` (los resultados de los últimos 14 días que lleva la página) y dice cuánto se queda la casa de media en tus combis.
 

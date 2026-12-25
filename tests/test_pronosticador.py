@@ -140,7 +140,8 @@ def test_registro(tmp_path, motor, liga):
     r = registro.leer(ruta)
     assert n == len(r) and r["prob"].max() < .95 and registro.resumen(r)["n"] == 0
     r = registro.liquidar(ruta, liga)
-    assert r["acierto"].isin([0, 1]).all()
+    assert (r["acierto"].isin([0, 1]) | r["clave"].str.startswith("EN") & (r["anulado"] == 1)).all()          # los empates que devuelven no cuentan
+    r = r[r["anulado"] == 0]
     n = 0
     for uno in r[r["clave"].isin(["1X2:0", "DO:0", "G2.5"])].itertuples():
         q = prox[(prox["Local"] == uno.local) & (prox["Div"] == uno.div)].iloc[0]
@@ -269,7 +270,8 @@ def test_partido_movido_un_dia(tmp_path, motor, liga):
     corte, ruta = liga["Fecha"].max(), tmp_path / "r.csv"
     registro.apuntar(ruta, app.a_apuntar(predecir(liga[liga["Fecha"] < corte], liga[liga["Fecha"] == corte], {"modelo": mod, "motor": mt})[0]), "1")
     movido = liga.assign(Fecha=liga["Fecha"].where(liga["Fecha"] < corte, corte + pd.Timedelta(days=1)))
-    assert registro.liquidar(ruta, movido)["acierto"].notna().all()
+    r = registro.liquidar(ruta, movido)
+    assert (r["acierto"].notna() | (r["anulado"] == 1) & r["clave"].str.startswith("EN")).all()
 
 
 def test_historial_antiguo_sin_columna_anulado(tmp_path):
@@ -506,7 +508,7 @@ def test_combis(motor, liga):
         assert r.p >= max(0, sum(v) - len(v) + 1) * combis.PRUDENCIA - .02 and 0 < r.normal < 1
     m = combis.mejores(f)
     assert not m[["i", "nivel"]].duplicated().any() and m["ok"].notna().all() and m.groupby(["Fecha", "nivel"]).size().max() <= 15
-    assert m["plantilla"].str.count(r" \+ ").eq(m["clave"].str.count(r"\+")).all() and set(m.loc[m["apta"], "nivel"]) == {"combi"}
+    assert m["plantilla"].str.count(r" \+ ").eq(m["clave"].str.count(r"\+")).all() and set(m.loc[m["apta"], "nivel"]) == set(combis.DIARIAS)
     v = combis.mejores(f, por=4, al_dia=None)
     assert not pd.DataFrame({"i": v["i"], "n": v["nivel"], "t": v["clave"].map(combis.tipo)}).duplicated().any()
     d = combis.del_dia(m, 3)
@@ -562,10 +564,32 @@ def test_combis_elegidas(tmp_path):
     c = registro.combis(registro.liquidar(f, h))
     assert (c["n"], c["ok"], c["pendientes"]) == (3, 2, 0) and [x["ok"] for x in c["dias"][0]["j"]] == [1, 1, 0]
     assert registro.combis(registro.leer(tmp_path / "no.csv"))["n"] == 0
+    # de las seguras, 2 al día, y sin repetir partido con las otras
+    dos = pd.concat([g.assign(apta=True), g.assign(apta=True, nivel="combi15", p=.66)])
+    d = registro.combis(registro.apuntar(tmp_path / "t.csv", dos, "a"))["dias"][0]["j"]
+    assert sorted(x["o"] for x in d) == [1.5, 2, 2, 2] and len({x["partido"] for x in d}) == 4 or sorted(x["o"] for x in d) == [1.5, 1.5, 2, 2, 2] and len({x["partido"] for x in d}) == 5
     # si ese día ya está elegida la victoria del rival, la combinación contraria no entra; y del mismo tipo, solo una
     rival = g.iloc[2:3].assign(categoria="Resultado", clave="1X2:2", nivel="ventaja", p=.3, cuota=3.8, bono=.02, apta=np.nan)
     c = registro.combis(registro.apuntar(tmp_path / "s.csv", pd.concat([rival, g.assign(clave=["1X2:0+Th3.5"] * 3 + ["DO:0+T7.5", "C8.5+K3.5", "Gh0.5+Ch3.5"], apta=True).iloc[2:]]), "a"))
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
+
+
+def test_empate_devuelve(tmp_path, motor, liga):
+    """No cuenta los empates: ni en la probabilidad ni al liquidar."""
+    from pronosticador.mercados import Mercado, acierto, resultados
+    h = pd.DataFrame({"GH": [2., 1, 0], "GA": [0., 1, 1], "H1H": 0., "H1A": 0., **{c + q: 1. for c in ("S", "T", "C", "Y", "R") for q in "HA"}})
+    y = acierto(Mercado("EN:0", "", ""), *resultados(h))
+    assert y[0] == 1 and np.isnan(y[1]) and y[2] == 0
+    mod, mot, x, l = motor
+    f = candidatas(x.tail(20), l.tail(20), mot, liga)
+    p = f[f["cara"] == 1].pivot(index="i", columns="clave", values="p")
+    assert (p["EN:0"] - p["1X2:0"] / (p["1X2:0"] + p["1X2:2"])).abs().max() < 1e-9 and (p["EN:0"] + p["EN:2"] - 1).abs().max() < 1e-9
+    assert not combis.mejores(f, por=3, al_dia=None)["clave"].str.contains("EN").any()
+    g = f[f["clave"].eq("EN:0")].head(1).assign(nivel="c150", ventaja=.1, Fecha=pd.Timestamp("2026-12-26"), Div="SP1", Local="A", Visitante="B")
+    registro.apuntar(tmp_path / "r.csv", g, "a")
+    j = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": "A", "Visitante": "B", "GH": 1, "GA": 1}]))
+    r = registro.liquidar(tmp_path / "r.csv", j).iloc[0]
+    assert np.isnan(r["acierto"]) and r["anulado"] == 1
 
 
 def test_calendario():
@@ -623,7 +647,8 @@ def _cuotas_om(casas=("bet365", "A", "B", "C", "D", "E"), rotas=()):
         for mk, parte, linea, sel, o in (("home_draw_away", "full_time", None, "home", 2.0), ("home_draw_away", "full_time", None, "draw", 3.6), ("home_draw_away", "full_time", None, "away", 4.0),
                                          ("double_chance", "full_time", None, "1X", 1.28), ("double_chance", "full_time", None, "X2", 1.9), ("double_chance", "full_time", None, "12", 1.33),
                                          ("over_under", "full_time", 2.5, "over", 1.9), ("over_under", "full_time", 2.5, "under", 2.0), ("over_under", "first_half", .5, "over", 1.4), ("over_under", "first_half", .5, "under", 3.0),
-                                         ("asian_handicap", "full_time", -1.5, "home", 3.5), ("asian_handicap", "full_time", 1.5, "away", 1.32), ("over_under", "second_half", 1.5, "over", 2.2), ("cosa_nueva", "full_time", 1., "rara", 2.)):
+                                         ("draw_no_bet", "full_time", None, "home", 1.45), ("draw_no_bet", "full_time", None, "away", 2.8), ("asian_handicap", "full_time", 0., "home", 1.45), ("asian_handicap", "full_time", 0., "away", 2.9),
+                                         ("asian_handicap", "full_time", .5, "home", 1.32), ("asian_handicap", "full_time", .5, "away", 1.8), ("asian_handicap", "full_time", -1.5, "home", 3.5), ("asian_handicap", "full_time", 1.5, "away", 1.32), ("over_under", "second_half", 1.5, "over", 2.2), ("cosa_nueva", "full_time", 1., "rara", 2.)):
             filas.append(("ESP_20260105T2000_e-uno_vs_e-dos", c, mk, parte, linea, sel, 9. if (c, mk) in rotas else round(o * k, 2)))
     return pd.DataFrame(filas, columns=["match_id", "bookmaker", "market", "scope", "line", "selection", "odds"])
 
@@ -634,7 +659,10 @@ def test_cuotas_de_mas_mercados():
     assert set(zip(t["Local"], t["Visitante"])) == {("E Uno", "E Dos")} and f"{t['hora'].iloc[0]:%d %H:%M}" == "05 20:00"
     assert q.at[("1X2:0", 1), "b365"] == 1.9 and q.at[("BTTS" if "BTTS" in t["clave"].values else "G2.5", 1), "b365"] == pytest.approx(1.8, abs=.01)
     assert q.loc[["1X2:0", "1X2:1", "1X2:2"], "justa"].sum() == pytest.approx(1)
-    assert q.at[("DO:2", 1), "justa"] == pytest.approx(1 - q.at[("1X2:2", 1), "justa"]) and q.at[("DO:2", 1), "b365"] == 1.22      # local o empate
+    assert q.at[("DO:2", 1), "justa"] == pytest.approx(1 - q.at[("1X2:2", 1), "justa"]) and (q.at[("DO:2", 1), "b365"], q.at[("DO:2", 1), "asia"]) == (1.25, True)      # local o empate: paga más en el hándicap +0,5
+    assert not q.at[("DO:0", 1), "asia"] and q.at[("DO:0", 1), "b365"] == pytest.approx(1.8, abs=.01) and not q.at[("1X2:0", 1), "asia"]
+    a = q.loc["1X2:0", "justa"].iloc[0]
+    assert q.at[("EN:0", 1), "justa"] == pytest.approx(a / (a + q.at[("1X2:2", 1), "justa"])) and not q.at[("EN:0", 1), "asia"] and q.at[("EN:2", 1), "asia"]      # a igual precio, su propio mercado
     assert q.at[("AHh1.5", 1), "b365"] == pytest.approx(3.32, abs=.01) and q.at[("AHh1.5", 0), "b365"] == 1.25                       # local -1,5 y visitante +1,5
     assert ("H0.5", 1) in q.index and not any(k.startswith("cosa") for k in t["clave"])
     # con pocas casas no se dice lo que vale, y una casa con cuotas absurdas no cuenta

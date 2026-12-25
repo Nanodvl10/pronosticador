@@ -58,15 +58,21 @@ def _apuesta(mercado: str, parte: str, linea: float, cara: str) -> tuple[str, in
         return None
     if mercado == "double_chance":
         return f"DO:{ {'X2': 0, '12': 1, '1X': 2}[cara]}", 1
+    if mercado == "draw_no_bet":
+        return f"EN:{r}", 1
     if mercado == "both_teams_to_score":
         return "BTTS", int(cara == "yes")
+    # la misma apuesta con otro nombre, y muchas veces mejor pagada: +0,5 es ganar o empatar; 0, que el empate devuelva
+    if mercado == "asian_handicap" and linea in (0, .5):
+        return f"EN:{r}" if linea == 0 else f"DO:{2 - r}", 1
     if mercado == "asian_handicap" and abs(linea) in (1.5, 2.5):      # la línea es la del equipo que se elige
         return f"AH{'h' if (r == 0) == (linea < 0) else 'a'}{abs(linea)}", int(linea < 0)
     return None
 
 
 def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
-    """Una fila por partido y apuesta: `b365` lo que paga, `justa` la probabilidad según las demás casas y `media` su cuota media."""
+    """Una fila por partido y apuesta: `b365` lo que paga, `justa` la probabilidad según las demás casas, `media` su cuota media
+    y `asia` si donde más paga es en el hándicap asiático."""
     d = d[d["odds"].between(1.001, 500)]
     tipos = d[["market", "scope", "line", "selection"]].drop_duplicates()
     ap = [_apuesta(*t) for t in tipos.itertuples(index=False)]
@@ -77,7 +83,7 @@ def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
     t = d.pivot_table(index=["match_id", "g", "bookmaker"], columns="c", values="odds", aggfunc="first").reindex(columns=[0, 1, 2])
     es3 = t.index.get_level_values("g").isin(["1X2", "H1X2"])
     trozos = []
-    for cols, k in (([0, 1, 2], es3), ([0, 1], ~es3 & ~t.index.get_level_values("g").str.startswith("DO"))):
+    for cols, k in (([0, 1, 2], es3), ([0, 1], ~es3 & ~t.index.get_level_values("g").str.startswith(("DO", "EN")))):
         u = t.loc[k, cols].dropna()
         u = u[(1 / u).sum(axis=1).between(*_MARGEN)]                    # si el margen es absurdo, alguna cuota está mal
         trozos.append(pd.concat({"o": u, "p": pd.DataFrame(sin_margen(*(u[c] for c in cols)), index=u.index, columns=cols)}, axis=1).stack(future_stack=True))
@@ -85,10 +91,14 @@ def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
     s.columns = ["match_id", "g", "casa", "c", "o", "p"]
     otras = s[s["casa"] != "bet365"].groupby(["match_id", "g", "c"]).agg(media=("o", "mean"), justa=("p", "mean"), n=("p", "size"))
     r = otras[otras["n"] >= MIN_CASAS].join(s[s["casa"] == "bet365"].set_index(["match_id", "g", "c"])["o"].rename("b365"), how="outer").reset_index()
-    # doble oportunidad: vale lo que el resultado contrario no vale
-    do = d[(d["bookmaker"] == "bet365") & d["g"].str.startswith("DO")].rename(columns={"odds": "b365"})[["match_id", "g", "b365"]].drop_duplicates(["match_id", "g"])
-    x = r[r["g"] == "1X2"].assign(g=lambda v: "DO:" + v["c"].astype(str), justa=lambda v: 1 - v["justa"])[["match_id", "g", "justa"]]
+    # doble oportunidad: vale lo que el resultado contrario no vale. Empate devuelve: lo que gana uno, sin contar los empates
+    do = d[(d["bookmaker"] == "bet365") & d["g"].str.startswith(("DO", "EN"))].rename(columns={"odds": "b365"})
+    do = do.assign(asia=do["market"].eq("asian_handicap")).sort_values(["b365", "asia"], ascending=[False, True], kind="stable")          # de sus dos precios, el mejor
+    do = do[["match_id", "g", "b365", "asia"]].drop_duplicates(["match_id", "g"])
+    w = r[r["g"] == "1X2"].pivot(index="match_id", columns="c", values="justa").reindex(columns=[0, 1, 2])
+    x = pd.concat({f"DO:{c}": 1 - w[c] for c in w} | {f"EN:{c}": w[c] / (w[0] + w[2]) for c in (0, 2)}, names=["g"]).rename("justa").reset_index()
     r = pd.concat([r, do.merge(x, how="left").assign(c=1)], ignore_index=True)
+    r["asia"] = r["asia"].eq(True)
     tres = r["g"].isin(["1X2", "H1X2"])
     r["clave"], r["cara"] = np.where(tres, r["g"] + ":" + r["c"].astype(str), r["g"]), np.where(tres, 1, r["c"])
     m = r["match_id"].str.extract(_ID)
@@ -97,7 +107,7 @@ def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
     nom = calendario.emparejar(sorted(set(r["Local"].dropna()) | set(r["Visitante"].dropna())), nuestros)
     r["Div"], r["Local"], r["Visitante"] = div, r["Local"].map(nom), r["Visitante"].map(nom)
     r = r.dropna(subset=["hora", "Local", "Visitante"])
-    return r.sort_values("hora")[[*APUESTA, "hora", "b365", "justa", "media"]].drop_duplicates(APUESTA).reset_index(drop=True)
+    return r.sort_values("hora")[[*APUESTA, "hora", "b365", "justa", "media", "asia"]].drop_duplicates(APUESTA).reset_index(drop=True)
 
 
 def cuotas(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp) -> pd.DataFrame:
@@ -114,7 +124,7 @@ def cuotas(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp) -> pd.D
         except Exception as e:              # es un añadido: pase lo que pase con estos ficheros, los pronósticos salen
             log.warning("Cuotas de %s sin leer: %s", div, e)
     trozos = [t for t in trozos if len(t)]
-    return pd.concat(trozos, ignore_index=True) if trozos else pd.DataFrame(columns=[*APUESTA, "hora", "b365", "justa", "media"])
+    return pd.concat(trozos, ignore_index=True) if trozos else pd.DataFrame(columns=[*APUESTA, "hora", "b365", "justa", "media", "asia"])
 
 
 def partidos(t: pd.DataFrame, prox: pd.DataFrame) -> pd.DataFrame:
@@ -139,8 +149,8 @@ def poner(f: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
     """Rellena la cuota de Bet365 donde no la había y añade lo que vale cada apuesta según las demás casas."""
     if f.empty:
         return f
-    j = f[APUESTA].merge(t[[*APUESTA, "b365", "justa"]], how="left", on=APUESTA)
-    return f.assign(cuota=f["cuota"].fillna(pd.Series(j["b365"].to_numpy(float), f.index)), justa=j["justa"].to_numpy(float))
+    j = f[APUESTA].merge(t.reindex(columns=[*APUESTA, "b365", "justa", "asia"]), how="left", on=APUESTA)
+    return f.assign(asia=j["asia"].eq(True).to_numpy(), cuota=f["cuota"].fillna(pd.Series(j["b365"].to_numpy(float), f.index)), justa=j["justa"].to_numpy(float))
 
 
 def coste(f: pd.DataFrame) -> dict:

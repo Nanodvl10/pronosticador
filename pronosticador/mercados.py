@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from .modelo import reales
 
 # Orden en el que se muestran
-CATEGORIAS = ["Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
+CATEGORIAS = ["Resultado", "Doble oportunidad", "Empate devuelve", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
               "1ª parte", "Tiros a puerta", "Tiros a puerta por equipo", "Remates", "Remates por equipo", "Córners", "Córners por equipo",
               "Tarjetas", "Tarjetas por equipo"]
 # remates son todos, vayan o no a puerta
@@ -239,6 +239,8 @@ class Motor:
             out[Mercado(f"1X2:{c}", "Resultado", txt)] = q[:, c]
         for c, txt in enumerate(("{V} o empate", "Sin empate (gana uno de los dos)", "{L} o empate")):
             out[Mercado(f"DO:{c}", "Doble oportunidad", txt)] = 1 - q[:, c]
+        for c, eq in ((0, "{L}"), (2, "{V}")):            # sin contar los empates: ahí Bet365 devuelve lo apostado
+            out[Mercado(f"EN:{c}", "Empate devuelve", f"Gana {eq}, empate devuelve")] = q[:, c] / (q[:, 0] + q[:, 2])
         for c, txt in enumerate(("{L} gana la 1ª parte", "Empate al descanso", "{V} gana la 1ª parte")):
             out[Mercado(f"H1X2:{c}", "1ª parte", txt)] = tres["H1X2"][:, c]
         for c, txt in ((0, "{L} saca más córners"), (2, "{V} saca más córners")):
@@ -283,6 +285,8 @@ def acierto(m: Mercado, res: dict, res3: dict) -> np.ndarray:
     if ":" not in m.clave:
         return res[m.clave]
     k, c = m.clave.split(":")
-    y = res3["1X2" if k == "DO" else k]
+    y = res3["1X2" if k in ("DO", "EN") else k]
+    if k == "EN":                     # si empatan no cuenta
+        y = np.where(y == 1, np.nan, y)
     v = (y != int(c)) if k == "DO" else (y == int(c))
     return np.where(np.isnan(y), np.nan, v.astype(float))

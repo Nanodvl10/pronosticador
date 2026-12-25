@@ -214,6 +214,8 @@ def presentar(f: pd.DataFrame, racha: dict | None = None) -> list[dict]:
              "categoria": r.categoria, "k": r.clave, "s": int(r.cara), "apuesta": txt.replace(".5", ",5"), "prob": round(float(r.p), 4), "normal": round(float(r.normal), 4), "cuota_min": cuota_minima(r.juez)}
         if r.cuota == r.cuota:
             d["b365"] = round(float(r.cuota), 2)
+            if getattr(r, "asia", False) is True or getattr(r, "asia", False) == 1:
+                d["asia"] = 1
         if r.cuota_max == r.cuota_max:
             d["cuota"] = round(float(r.cuota_max), 2)
             d["casas"] = {k: round(float(v), 2) for k, v in ((r.casa or "otra casa", r.cuota_max), ("Bet365", r.cuota), ("Bwin", r.bwin)) if v == v}
@@ -282,13 +284,14 @@ def fichas(f: pd.DataFrame, mercados: list[dict], ctx: dict | None = None) -> li
         paga.setdefault(i, {}).setdefault(k, [None, None])[1 - s] = round(float(q), 2)
         if v:
             bien.setdefault(i, []).append(f"{k}|{s}")
+    asia = o[o["asia"]].groupby("i")["clave"].apply(list).to_dict() if "asia" in o else {}         # las que paga mejor en el hándicap asiático
     for i, fila in sorted(p.iterrows(), key=lambda t: (n[inf.at[t[0], "Div"]], inf.at[t[0], "Hora"], inf.at[t[0], "Local"])):
         r = inf.loc[i]
         c = [cu[k].get(i, float("nan")) for k in "1X2"]
         out.append({"div": r["Div"], "liga": nombre(r["Div"]), "hora": hora_espanola(r["Hora"]), "l": r["Local"], "v": r["Visitante"],
                     "q": [None if v != v else round(float(v), 2) for v in c],
                     "p": [None if v != v else round(float(v), 3) for v in fila], "e": (ctx or {}).get(i, {}),
-                    **({"b": paga[i]} if i in paga else {}), **({"c": bien[i]} if i in bien else {})})
+                    **({"b": paga[i]} if i in paga else {}), **({"c": bien[i]} if i in bien else {}), **({"h": asia[i]} if i in asia else {})})
     return out
 
 

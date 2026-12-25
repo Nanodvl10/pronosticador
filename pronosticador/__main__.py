@@ -29,7 +29,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
-CADUCA_HORAS, VERSION = 20, 14
+CADUCA_HORAS, VERSION = 20, 15
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -152,7 +152,7 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
     info = cabecera(paquete, reg, prueba)
     info["mercados"], par = catalogo(f), dobles(f)
     info["fuerte"] = FUERTE
-    varias = combis.mejores(f, por={"combi": 4, "combi3": 3, "combi5": 3}, al_dia=None)
+    varias = combis.mejores(f, por={"combi15": 4, "combi": 4, "combi3": 3, "combi5": 3}, al_dia=None)
     for i, g in varias.groupby("i"):           # las de cada partido, de tipos distintos: o la cuota que se busca, n lo normal en su liga, v lo que se aparta
         ctx.setdefault(i, {})["co"] = [{"k": k, "o": combis.OBJETIVOS[o][0], "p": round(float(p), 3), "n": round(float(n), 3), "v": round(float(v), 3)}
                                        for k, o, p, n, v in zip(g["clave"], g["nivel"], g["p"], g["normal"], g["ventaja"])]

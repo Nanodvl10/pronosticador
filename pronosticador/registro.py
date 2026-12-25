@@ -8,7 +8,7 @@ import pandas as pd
 
 from .cuotas import sin_margen
 from .ligas import nombre
-from .combis import contraria, tipo
+from .combis import DIARIAS, OBJETIVOS, contraria, tipo
 from .oferta import AUMENTO, DIA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .modelo import reales
@@ -16,8 +16,7 @@ from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi": 15, "combi3": 10, "combi5": 10}
-COMBIS = 3  # cuántas combinaciones se eligen al día
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 10, "combi": 15, "combi3": 10, "combi5": 10}
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -80,14 +79,15 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
 
 def _elegir_combis(r: pd.DataFrame, aptas: pd.DataFrame) -> pd.DataFrame:
     """Las primeras de cada día, en el orden en el que vienen y de tipos distintos. No llevan cuota: no se sabe lo que paga Bet365."""
-    for f, g in aptas.groupby("fecha", sort=False):
+    for (nivel, f), g in aptas.groupby(["nivel", "fecha"], sort=False):
         ya = r[(r["mia"] == 3) & (r["fecha"] == f)]
-        usados, tipos, quedan = set(ya["local"]), {tipo(k) for k in ya["clave"]}, COMBIS - len(ya)
+        usados, ya = set(ya["local"]), ya[ya["nivel"] == nivel]           # un partido, una sola combinación
+        tipos, quedan = {tipo(k) for k in ya["clave"]}, DIARIAS[nivel] - len(ya)
         otras = r[r["mia"].isin([1, 2]) & (r["fecha"] == f)]
         for u in g.itertuples():
             if any(contraria(u.clave, v) for v in otras.loc[otras["local"] == u.local, "clave"]):
                 continue                # ya hay elegida una victoria del rival: las dos juntas no se entenderían
-            k = r.index[(r["fecha"] == f) & (r["nivel"] == "combi") & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
+            k = r.index[(r["fecha"] == f) & (r["nivel"] == nivel) & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
             if quedan > 0 and len(k) and u.local not in usados and tipo(u.clave) not in tipos:
                 r.loc[k[0], "mia"] = 3
                 usados.add(u.local)
@@ -100,7 +100,7 @@ def combis(r: pd.DataFrame, dias=12) -> dict:
     """Las combinaciones elegidas y cuántas han salido. Sin dinero: su cuota no se conoce."""
     c = r[(r["mia"] == 3) & (r["anulado"] == 0)] if len(r) else r
     y = c[c["acierto"].notna()]
-    ficha = lambda u: {"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": 1, "apuesta": str(u.apuesta).replace(".5", ",5"),
+    ficha = lambda u: {"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "o": OBJETIVOS[u.nivel][0], "k": u.clave, "s": 1, "apuesta": str(u.apuesta).replace(".5", ",5"),
                        "prob": round(float(u.prob), 4), "cuota_min": cuota_minima(u.prob), **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})}
     return {"n": int(len(y)), "ok": int(y["acierto"].sum()), "dicho": round(float(y["prob"].sum()), 1), "pendientes": int(len(c) - len(y)),
             "dias": [{"f": f, "j": [ficha(u) for u in g.itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
@@ -211,7 +211,7 @@ def liquidar(ruta: Path, hist: pd.DataFrame, dos=None) -> pd.DataFrame:
             r.loc[i, "acierto"] = y
             if f["nivel"] in ("ventaja", "doble"):
                 r.loc[i, "cierre"] = round(float(fin[j, 0 if f["clave"] == "1X2:0" else 2] + f["bono"]), 4)
-        elif f["fecha"] < limite:     # aplazado, suspendido o sin ese dato: ni acierto ni fallo
+        elif f["fecha"] < limite or (j is not None and f["clave"].startswith("EN:")):     # aplazado, suspendido, sin ese dato o empate que devuelve: ni acierto ni fallo
             r.loc[i, "anulado"] = 1
     _pagadas_antes(r, dos)
     guardar(ruta, r)
