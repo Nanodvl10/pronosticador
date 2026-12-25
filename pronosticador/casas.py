@@ -146,11 +146,15 @@ def partidos(t: pd.DataFrame, prox: pd.DataFrame) -> pd.DataFrame:
 
 
 def poner(f: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
-    """Rellena la cuota de Bet365 donde no la había y añade lo que vale cada apuesta según las demás casas."""
+    """Rellena la cuota de Bet365 donde no la había y añade lo que vale cada apuesta según las demás casas.
+
+    En las victorias suele haber dos precios de días distintos: se juzga con el más bajo, que es el que seguro se va a encontrar."""
     if f.empty:
         return f
     j = f[APUESTA].merge(t.reindex(columns=[*APUESTA, "b365", "justa", "asia"]), how="left", on=APUESTA)
-    return f.assign(asia=j["asia"].eq(True).to_numpy(), cuota=f["cuota"].fillna(pd.Series(j["b365"].to_numpy(float), f.index)), justa=j["justa"].to_numpy(float))
+    b = pd.Series(j["b365"].to_numpy(float), f.index)
+    b = f["cuota"].fillna(b).where(~f["clave"].str.startswith("1X2"), np.fmin(f["cuota"], b))
+    return f.assign(asia=j["asia"].eq(True).to_numpy(), cuota=b, justa=j["justa"].to_numpy(float))
 
 
 def coste(f: pd.DataFrame) -> dict:

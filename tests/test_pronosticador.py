@@ -475,7 +475,7 @@ def test_probables(tmp_path):
     """Las victorias a cuota baja van en su grupo: hasta 3 al día, con su cuenta, y sin mezclarse con las de cuota alta."""
     from pronosticador import oferta
     n = 6
-    cuotas, p = [1.60, 1.90, 2.10, 1.50, 2.60, 1.15], [.65, .54, .50, .67, .42, .90]           # +4 %, +2,6 %, +5 %, +0,5 %, cuota alta y demasiado baja
+    cuotas, p = [1.60, 1.90, 2.10, 1.50, 2.60, 1.40], [.65, .54, .50, .67, .42, .74]           # +4 %, +2,6 %, +5 %, +0,5 %, cuota alta y demasiado baja
     g = pd.DataFrame({"i": range(n), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(n)], "Visitante": [f"V{j}" for j in range(n)], "categoria": "Resultado", "clave": "1X2:0",
                       "cara": 1, "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
     r = registro.apuntar(tmp_path / "r.csv", oferta.con_ventaja(g), "a")
@@ -574,29 +574,28 @@ def test_combis_elegidas(tmp_path):
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
 
 
-def test_lista_corta(tmp_path, motor, liga):
-    """Hasta 5 al día, de hoy y mañana, probables, con cuota conocida y no muy mal pagadas; no cambian y llevan su cuenta."""
-    from pronosticador import corta
-    mod, mot, x, l = motor
-    f = candidatas(x.tail(60), l.tail(60), mot, liga)
-    f = f.assign(cuota=np.where(f["clave"].str.startswith("C"), np.nan, 1 / f["p"]))
-    ult = f["Fecha"].max()
-    g = corta.del_dia(f, ult)
-    assert len(g) and g.groupby("Fecha").size().max() <= 5 and not g[["Fecha", "i"]].duplicated().any() and g.groupby(["Fecha", "categoria"]).size().max() <= 2
-    assert g["p"].between(*corta.P).all() and (g["cuota"] >= corta.CUOTA).all() and not (g["categoria"] == "Córners").any()
-    assert corta.del_dia(f, f["Fecha"].min() - pd.Timedelta(days=1)).empty and corta.del_dia(f.assign(cuota=.9 / f["p"]), ult).empty
-    assert corta.del_dia(f.assign(justa=.7), ult).empty                      # si las demás casas no lo ven tan probable, fuera
-    # aunque se complete en varias veces, no se repite partido ni pasa de cinco
-    d = g[g["Fecha"] == g["Fecha"].iloc[0]]
-    r = tmp_path / "r.csv"
-    registro.apuntar(r, d.head(2), "a")
-    t = registro.apuntar(r, pd.concat([d.head(1).assign(clave="OTRA", categoria="Otra"), d]), "b")
-    assert len(t) == len(d) and "OTRA" not in set(t["clave"]) and t["cuota"].head(2).tolist() == d["cuota"].head(2).tolist()
-    y = registro.liquidar(r, liga)
-    c = registro.dia(y, {(y["fecha"].iloc[0], y["local"].iloc[0]): [5, 10, 6, 10]})
-    v = y[y["anulado"] == 0]
-    assert c["n"] == len(v) and c["ok"] == v["acierto"].sum() and c["saldo"] == pytest.approx((v["acierto"] * v["cuota"] - 1).sum(), abs=.01)
-    assert sum("racha" in p for p in c["dias"][0]["j"]) == 1 and registro.resumen(y)["n"] == 0 and registro.dia(registro.leer(tmp_path / "no.csv"))["dias"] == []
+def test_doble_del_dia(tmp_path):
+    """Una al día, a cuota 2-3, con favoritos que no estén ya sueltos; no cambia, y cuenta con las del día."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    def f(cuotas, p, desde=0):
+        n = len(cuotas)
+        return pd.DataFrame({"i": range(n), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{desde + j}" for j in range(n)], "Visitante": [f"V{desde + j}" for j in range(n)], "categoria": "Resultado", "clave": "1X2:0", "cara": 1,
+                             "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    g = f([1.60, 1.70, 1.80, 1.45, 1.50, 1.90, 1.40], [.65, .612, .572, .694, .669, .50, .718])          # tres sueltas; de las que sobran, se juntan las dos mejores
+    pon = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.patas(g, dia), oferta.con_ventaja(g)]), t)
+    e = registro.elegidas(pon(g, "a"), 2)["dias"][0]["j"]
+    d = [x for x in e if len(x["p"]) == 2]
+    assert len(e) == 4 and len(d) == 1 and {q["partido"][:2] for q in d[0]["p"]} == {"L3", "L6"}
+    assert 2 <= d[0]["b365"] <= 3 and d[0]["v"] > 0 and oferta.patas(g, dia - pd.Timedelta(days=1)).empty
+    r = pon(f([1.60, 1.55], [.66, .68], 10), "b")                       # ya hay doble y tres sueltas: no entra nada
+    assert len(registro.elegidas(r, 2)["dias"][0]["j"]) == 4 and (r["nivel"] == "pareja").sum() == 2 and registro.elegidas(r, 1)["pendientes"] == 0
+    par = [q["partido"].split(" - ")[0] for q in d[0]["p"]]
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": a.replace("L", "V"), "GH": 2, "GA": 0, "H1H": 0, "H1A": 0, "Z1": 1.5, "ZX": 4.5, "Z2": 7.} for a in par]))
+    registro.liquidar(tmp_path / "r.csv", h)
+    t = registro.elegidas(registro.leer(tmp_path / "r.csv"), 2)
+    assert (t["n"], t["cobradas"]) == (1, 1) and t["saldo"] == round(1.45 * 1.4 + .025 * (1.45 * 1.4 - 1) - 1, 2)
+    assert registro.resumen(registro.leer(tmp_path / "r.csv"))["n"] == 0                         # en el historial general no se repite
 
 
 def test_empate_devuelve(tmp_path, motor, liga):
@@ -727,6 +726,11 @@ def test_el_precio_se_juzga_con_lo_mas_prudente(motor, liga):
     assert con.loc[k, "cuota"].equals(f.loc[k, "cuota"]) and compensan(con[k]).empty and solo is not None      # pero las demás casas dicen que no
     m = fichas(con, catalogo(con))
     assert all("DO:2" in p["b"] and "DO:2|1" not in p.get("c", []) for p in m)
+    # en las victorias, con el precio más bajo de los dos que se conocen
+    w = f["clave"].eq("1X2:0") & f["cuota"].notna()
+    for q, sale in ((.9, .9), (1.2, 1.)):
+        v = casas.poner(f, f.loc[w, casas.APUESTA].assign(b365=f.loc[w, "cuota"] * q, justa=.5))
+        assert np.allclose(v.loc[w, "cuota"], f.loc[w, "cuota"] * sale) and w.any()
     c = con[k].assign(cuota=1.2)
     assert casas.poner(f.iloc[:0], t).empty and casas.coste(pd.concat([c, c]))["Doble oportunidad"] == pytest.approx((c["justa"] * 1.2 - 1).mean(), abs=1e-3)
 

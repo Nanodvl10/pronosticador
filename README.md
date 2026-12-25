@@ -76,15 +76,6 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
 
-### La lista del día (`corta.py`)
-
-Hasta 5 apuestas de las que casi siempre salen, para hoy y mañana, de entre todas las ligas y los mercados con cuota conocida de Bet365. Entran las que salen entre el 75 y el 82 % según nosotros y según las demás casas, a 1,20 o más y sin que Bet365 se quede más de un 3 %. Mandan las que más se apartan de lo normal en su liga; un partido, una apuesta; y como mucho dos del mismo mercado.
-
-- **A ciegas, 2018-2026:** 8.221 prometían un 78,6 % y salió un 78,1 %. De los días con cinco, en el 28 % salieron todas, en el 43 % falló una, en el 22 % dos y en el 8 % más.
-- **La racha de los últimos 10 partidos no añade nada** a la probabilidad del modelo, que ya la lleva dentro: probada en goles, resultado, tiros, córners y tarjetas, cambia el error menos de una diezmilésima. Se enseña, pero no decide.
-- **Ordenarlas por precio empeora:** las cinco mejor pagadas de cada día acertaron un 72 % cuando prometían un 80 % (113 casos). Por eso el precio solo sirve para descartar.
-- **No dan dinero:** Bet365 se queda de media un 2 %. La app lo dice en la propia sección y lleva su cuenta.
-
 ### Combis de un partido (`combis.py`)
 
 Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier mercado. No se pueden multiplicar sin más, porque unas cosas empujan a otras (ganar y tirar a puerta) y otras se estorban (ganar y sacar córners).
@@ -161,10 +152,16 @@ Van en dos grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al s
 
 | Grupo | Regla | Apuestas 2012-2026 | Se cobran | Valían según el precio final | Cobraron | Peor racha |
 |---|---|---|---|---|---|---|
-| Probables (`oferta.PROBABLE`, `mia`=2) | Hasta 3 victorias al día, cuota de 1,20 a 2,20, desde un 1 % a favor | 2.031 | 59 % | +2,8 % (±0,3); de 2022 a 2026, +2,2 % | +5,1 % (±3,9) | 11 fallos, 20 € |
-| De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,20 (desde un 4 %) | 3.455 | 30 % | +6,8 % (±0,3) | +13,0 % (±5,9) | 17 fallos, 37 € |
+| Las del día (`oferta.PROBABLE` y `PAREJA`, `mia`=2) | Hasta 3 victorias, cuota de 1,50 a 2,40, desde un 1 % a favor; y una doble a cuota 2-3 con dos favoritos (de 1,20 a 2,00) que no estén ya sueltos | 3.474 (2.858 sueltas y 616 dobles) | 50 % | +3,4 % (±0,2): +3,0 % las sueltas y +4,9 % las dobles; de 2022 a 2026, +2,7 % | +5,8 % (±3,5) | 14 fallos, 30 € |
+| De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | 3.451 | 30 % | +6,8 % (±0,3) | +13,1 % (±5,9) | 18 fallos, 36 € |
 
-Los euros son con 1 € a cada una. En ninguno se repite partido. Ir siempre al favorito de 1,30 a 1,50 valía un -1,2 % (±0,2) contando la oferta y un -3,1 % sin ella. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
+Los euros son con 1 € a cada una. En ninguno se repite partido. Las del día salen unas 24 al mes y en la mitad de las jornadas no hay ninguna; con 20 € a cada una valían unos 16 € al mes. De los 138 meses con 8 o más, el 62 % acabó ganando; el peor perdió 14,7 apuestas. En las 15 temporadas valían de más según el precio final, y en 11 acabaron ganando dinero.
+
+También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.
+
+El precio con el que se juzga una victoria es el más bajo de los dos que se conocen (football-data y open-matchday, que son de días distintos).
+
+ Ir siempre al favorito de 1,30 a 1,50 valía un -1,2 % (±0,2) contando la oferta y un -3,1 % sin ella. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
 
 ### ¿Es fiable la ventaja? El medidor del historial
 
