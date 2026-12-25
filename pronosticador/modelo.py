@@ -16,8 +16,8 @@ from . import ratings
 from .cuotas import goles_implicitos, sin_margen
 from .ligas import nivel
 
-OBJETIVOS = ["G", "H1", "T", "C", "K"]
-_COL = {"G": ("GH", "GA"), "H1": ("H1H", "H1A"), "T": ("TH", "TA"), "C": ("CH", "CA")}
+OBJETIVOS = ["G", "H1", "S", "T", "C", "K"]
+_COL = {"G": ("GH", "GA"), "H1": ("H1H", "H1A"), "S": ("SH", "SA"), "T": ("TH", "TA"), "C": ("CH", "CA")}
 
 
 def reales(df: pd.DataFrame, s: str) -> tuple[np.ndarray, np.ndarray]:

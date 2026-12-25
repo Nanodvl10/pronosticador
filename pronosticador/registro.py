@@ -11,11 +11,12 @@ from .ligas import nombre
 from .combis import contraria, tipo
 from .oferta import AUMENTO, DIA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
+from .modelo import reales
 from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi": 15}
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi": 15, "combi3": 10, "combi5": 10}
 COMBIS = 3  # cuántas combinaciones se eligen al día
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
@@ -223,6 +224,19 @@ def guardar(ruta: Path, r: pd.DataFrame) -> None:
     tmp = ruta.with_suffix(".tmp")
     r.to_csv(tmp, index=False)
     tmp.replace(ruta)
+
+
+def jugados(hist: pd.DataFrame, ahora: pd.Timestamp, dos=None, dias=14) -> dict:
+    """Lo que pasó en los últimos días, para que el móvil liquide las apuestas de uno: {"fecha|Local - Visitante": [goles, 1ª parte,
+    remates, tiros a puerta, córners y tarjetas, de cada equipo; y quién llegó a ir 2 goles arriba (1 el local, 2 el visitante, 3 los dos)]}."""
+    h = hist[hist["Fecha"] > ahora - pd.Timedelta(days=dias)].reset_index(drop=True)
+    v = np.column_stack([c for s in ("G", "H1", "S", "T", "C", "K") for c in reales(h, s)]) if len(h) else np.empty((0, 12))
+    out, dos = {}, dos or ()
+    for u, x in zip(h.itertuples(), v):
+        f, d = f"{u.Fecha:%Y-%m-%d}", x[2] - x[3]
+        dif = [((u.Div, f, u.Local, u.Visitante, k) in dos) or s * d >= 2 or s * (x[0] - x[1]) >= 2 for k, s in (("1X2:0", 1), ("1X2:2", -1))]
+        out[f"{f}|{u.Local} - {u.Visitante}"] = [None if q != q else int(q) for q in x] + [int(dif[0]) + 2 * int(dif[1])]
+    return out
 
 
 MIN_VIGILAR = 60

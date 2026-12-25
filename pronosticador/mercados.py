@@ -12,13 +12,14 @@ from .modelo import reales
 
 # Orden en el que se muestran
 CATEGORIAS = ["Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
-              "1ª parte", "Córners", "Córners por equipo", "Tarjetas", "Tarjetas por equipo",
-              "Tiros a puerta", "Tiros a puerta por equipo"]
-LINEAS_TOTAL = {"C": np.arange(6.5, 14), "K": np.arange(1.5, 8), "T": np.arange(5.5, 13)}
-LINEAS_EQUIPO = {"C": np.arange(2.5, 8), "K": np.arange(.5, 4), "T": np.arange(1.5, 8)}
-CAT_STAT = {"C": "Córners", "K": "Tarjetas", "T": "Tiros a puerta"}
-TXT_STAT = {"C": "córners", "K": "tarjetas", "T": "tiros a puerta"}
-NMAX = {"C": 40, "K": 25, "T": 45}
+              "1ª parte", "Tiros a puerta", "Tiros a puerta por equipo", "Remates", "Remates por equipo", "Córners", "Córners por equipo",
+              "Tarjetas", "Tarjetas por equipo"]
+# remates son todos, vayan o no a puerta
+LINEAS_TOTAL = {"C": np.arange(6.5, 14), "K": np.arange(1.5, 8), "T": np.arange(5.5, 13), "S": np.arange(19.5, 30)}
+LINEAS_EQUIPO = {"C": np.arange(2.5, 8), "K": np.arange(.5, 4), "T": np.arange(1.5, 8), "S": np.arange(7.5, 19)}
+CAT_STAT = {"C": "Córners", "K": "Tarjetas", "T": "Tiros a puerta", "S": "Remates"}
+TXT_STAT = {"C": "córners", "K": "tarjetas", "T": "tiros a puerta", "S": "remates"}
+NMAX = {"C": 40, "K": 25, "T": 45, "S": 80}
 
 
 @dataclass(frozen=True)
@@ -34,8 +35,9 @@ def juntas(p, q, r):
     """Probabilidad de que pasen las dos cosas cuando una empuja a la otra (cópula normal)."""
     a, b = ndtri(np.clip(p, 1e-4, 1 - 1e-4)), ndtri(np.clip(q, 1e-4, 1 - 1e-4))
     u, w = np.polynomial.legendre.leggauss(24)
-    s = 0.
-    for t, k in zip((u + 1) / 2 * r, w):
+    s, r = 0., np.asarray(r, float)
+    for t, k in zip((u + 1) / 2, w):
+        t = t * r
         s = s + k * np.exp(-(a * a - 2 * t * a * b + b * b) / (2 * (1 - t * t))) / np.sqrt(1 - t * t)
     return ndtr(a) * ndtr(b) + s * r / (4 * np.pi)
 
@@ -114,7 +116,7 @@ class Motor:
         t["H1X2"] = np.column_stack([s1(i > j), s1(i == j), s1(i < j)])
         for L in (.5, 1.5):
             b[Mercado(f"H{L}", "1ª parte", f"Más de {L} goles en la 1ª parte", f"Menos de {L} goles en la 1ª parte")] = s1(i + j > L)
-        for z in "CKT":
+        for z in CAT_STAT:
             a, c, N, w = l[f"L{z}h"].to_numpy(), l[f"L{z}a"].to_numpy(), NMAX[z], TXT_STAT[z]
             rt, re = self.disp.get(z, (np.inf, np.inf))
             acum = np.cumsum(_nb(a + c, rt, N), 1)
@@ -140,7 +142,7 @@ class Motor:
         self.rho = self._rho(lh, la, gh, ga)
         h1, a1 = reales(x, "H1")
         self.rho1 = self._rho(l["LH1h"].to_numpy(), l["LH1a"].to_numpy(), h1, a1)
-        for z in "CKT":
+        for z in CAT_STAT:
             h, a = reales(x, z)
             mh, ma = l[f"L{z}h"].to_numpy(), l[f"L{z}a"].to_numpy()
             self.disp[z] = (self._r(h + a, mh + ma), self._r(np.r_[h, a], np.r_[mh, ma]))
@@ -262,7 +264,7 @@ def resultados(x: pd.DataFrame) -> tuple[dict, dict]:
     for L in (.5, 1.5):
         r[f"H{L}"] = mas(h1 + a1, L)
     r3 = {"1X2": tres(gh, ga), "H1X2": tres(h1, a1)}
-    for z in "CKT":
+    for z in CAT_STAT:
         h, a = reales(x, z)
         for L in LINEAS_TOTAL[z]:
             r[f"{z}{L}"] = mas(h + a, L)

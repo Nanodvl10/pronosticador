@@ -1,11 +1,16 @@
-"""La mejor combinación de cada partido: dos apuestas de cualquier mercado en una sola («Crear apuesta» en Bet365).
+"""Combinar varias apuestas del mismo partido en una sola («Crear apuesta» en Bet365).
 
 Dos cosas del mismo partido no se multiplican sin más: se empujan (ganar y tirar a puerta) o se estorban (ganar y sacar córners).
-Cuánto, se midió por tipos con 2016-2021. De 2022 a 2026, sin haberlos visto, 5,1 millones de parejas prometían un 52,8 % y salió un 52,8 %.
+- Resultado y goles salen del marcador: se retoca la tabla de marcadores del partido hasta que da nuestras probabilidades finales.
+- Lo demás va de dos en dos, con lo que cada tipo de apuesta empuja a cada otro (`parejas.json`), medido con 2016-2021.
+De 2022 a 2026, sin haberlas visto, 1,4 millones de parejas al azar prometían un 55,2 % y salió un 55,2 %; 770.000 tríos, 42,4 y 42,5 %;
+292.000 de cuatro, 33,4 y 33,3 %. La app hace estas mismas cuentas en JavaScript para las que monte uno mismo.
 """
 from __future__ import annotations
 
+import json
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -14,141 +19,207 @@ from .mercados import juntas, matriz_goles
 from .oferta import LIGAS_OFERTA
 
 CATEGORIA = "Combis"
-# donde Bet365 suele tener tiros, córners y tarjetas: las del pago anticipado y otras primeras divisiones
+# donde Bet365 suele tener tiros, remates, córners y tarjetas: las del pago anticipado y otras primeras divisiones
 LIGAS = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
-PAREJA, PATA = (.46, .60), (.55, .92)       # la cuota justa queda entre 1,67 y 2,17; y cada parte tiene que ser probable por sí sola
+# nivel: cuota que se busca, probabilidad (de menos a más), cuántas partes y cuánto tiene que salir cada una por sí sola
+OBJETIVOS = {"combi": (2, (.46, .60), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
+PRUDENCIA = .98                              # al quedarse con las que mejor pintan, uno se pasa un poco de optimista: en las pruebas, un 2 %
+# A ciegas, de julio de 2022 a diciembre de 2026, con la mejor de cada partido en estas ligas. `mia`: las que se habrían elegido cada día
+PRUEBA = {"combi": {"n": 19680, "desde": "2022-07-01", "dicho": .5199, "real": .5265, "mia": {"n": 2691, "dicho": .5271, "real": .5165}},
+          "combi3": {"n": 19680, "desde": "2022-07-01", "dicho": .3430, "real": .3436},
+          "combi5": {"n": 19679, "desde": "2022-07-01", "dicho": .2186, "real": .2200}}
 PEOR = -.07                                  # fuera las partes que Bet365 paga peor, cuando se conoce su cuota
-# W gana, D gana o empata, G goles, B ambos marcan, T tiros a puerta, C córners, K tarjetas; con s, del equipo; Ko, del rival
-RHO = {
-    "W": {"Ts": .41, "T": .09, "Cs": -.17, "C": -.05, "Ks": -.08, "Ko": .00, "K": -.06},
-    "D": {"Ts": .29, "T": -.06, "Cs": -.15, "C": .02, "Ks": -.02, "Ko": .06, "K": .03},
-    "G": {"Ts": .36, "T": .53, "Cs": -.04, "C": -.04, "Ks": -.02, "Ko": -.01, "K": -.01},
-    "B": {"Ts": .29, "T": .40, "Cs": .02, "C": .01, "Ks": .08, "Ko": .09, "K": .12},
-    "Gs": {"Ts": .51, "T": .40, "Cs": -.10, "C": -.03, "Ks": -.03, "Ko": .05, "K": .00},
-    "Ts": {"Cs": .17, "C": .11, "Ks": -.06, "Ko": .05, "K": -.00},
-    "T": {"Cs": .09, "C": .14, "Ks": -.01, "Ko": -.02, "K": -.03},
-    "Cs": {"Ks": -.04, "Ko": .03, "K": -.01},
-    "C": {"Ks": -.00, "Ko": .00, "K": -.01},
-}
-# Victoria y goles dependen del marcador de cada partido: sale de él y se corrige con esta recta (en logit)
-MARCADOR = {("W", "G1.5"): (-.017, .981), ("W", "G2.5"): (-.027, .979), ("W", "G3.5"): (-.056, .996), ("W", "G4.5"): (.024, 1.033), ("W", "BTTS"): (-.031, .977),
-            ("D", "G1.5"): (.026, .996), ("D", "G2.5"): (.002, 1.015), ("D", "G3.5"): (.001, 1.011), ("D", "G4.5"): (.04, 1.037), ("D", "BTTS"): (.043, 1.043)}
-GRUPO = {"W": "Resultado", "D": "Resultado", "G": "Goles", "B": "Goles", "Gs": "Goles", "T": "Tiros", "Ts": "Tiros", "C": "Córners", "Cs": "Córners", "K": "Tarjetas", "Ks": "Tarjetas", "Ko": "Tarjetas"}
-VACIA = pd.DataFrame(columns=["i", "clave", "p", "normal", "sale"])
-_TXT = {"T": "tiros a puerta", "C": "córners", "K": "tarjetas", "G": "goles"}
+RHO = json.loads((Path(__file__).parent / "parejas.json").read_text(encoding="utf-8"))
+MARCADOR = {"W", "D", "E", "X", "B", "A", "G", "Gt"}                 # lo que se sabe con el marcador final
+GRUPO = {"W": "Resultado", "D": "Resultado", "G": "Goles", "Gt": "Goles", "B": "Goles", "H": "Goles", "T": "Tiros", "Tt": "Tiros", "S": "Tiros", "St": "Tiros",
+         "C": "Córners", "Ct": "Córners", "CW": "Córners", "K": "Tarjetas", "Kt": "Tarjetas"}
+_N = 9
+_h, _a = np.indices((_N, _N))
 
 
-def _patas(s: str) -> list[tuple[str, str, int]]:
-    """(familia, clave del mercado, cara) de lo que se puede juntar, visto desde un equipo: h el local, a el visitante."""
-    o = "a" if s == "h" else "h"
-    L = [("W", "1X2:0" if s == "h" else "1X2:2", 1), ("D", "DO:2" if s == "h" else "DO:0", 1), ("B", "BTTS", 1), ("B", "BTTS", 0)]
-    L += [("G", f"G{x}", c) for x in (1.5, 2.5, 3.5, 4.5) for c in (1, 0)] + [("Gs", f"G{s}{x}", 1) for x in (.5, 1.5)]
-    for k, total, equipo in (("T", np.arange(5.5, 13), np.arange(1.5, 8)), ("C", np.arange(6.5, 14), np.arange(2.5, 8)), ("K", np.arange(1.5, 8), np.arange(.5, 4))):
-        L += [(k, f"{k}{x}", c) for x in total for c in (1, 0)] + [(k + "s", f"{k}{s}{x}", 1) for x in equipo]
-    return L + [("Ko", f"K{o}{x}", 1) for x in np.arange(.5, 4)]
+def familia(k: str) -> tuple[str, str]:
+    """Tipo de apuesta y equipo (h el local, a el visitante, nada si es de los dos): «Ta4.5» es de tiros a puerta de un equipo, el visitante."""
+    if ":" in k:
+        m, c = k.split(":")
+        if m == "DO":
+            return {"0": ("D", "a"), "1": ("E", ""), "2": ("D", "h")}[c]
+        q = {"1X2": ("W", "X"), "H1X2": ("HW", "HX"), "C1X2": ("CW", "CX")}[m]
+        return (q[1], "") if c == "1" else (q[0], "h" if c == "0" else "a")
+    if k == "BTTS":
+        return "B", ""
+    if k.startswith("AH"):
+        return "A", k[2]
+    return (k[0] + "t", k[1]) if k[1] in "ha" else (k[0], "")
 
 
-def texto(clave: str) -> str:
-    """«1X2:2+Ta4.5» es «Gana {V} + {V} más de 4.5 tiros a puerta». Con ! al final, lo contrario."""
+def empuje(a: str, b: str) -> float:
+    """Cuánto empuja una apuesta a la otra, de -1 a 1."""
+    (f, s), (g, u) = familia(a), familia(b)
+    r = "" if not s or not u else " s" if s == u else " o"
+    return RHO.get(f"{f} {g}{r}", RHO.get(f"{g} {f}{r}", 0.))
+
+
+def en_el_marcador(k: str) -> np.ndarray:
+    """En qué marcadores se cumple."""
+    if ":" in k:
+        m, c = k.split(":")
+        s = np.where(_h > _a, 0, np.where(_h == _a, 1, 2))
+        return s != int(c) if m == "DO" else s == int(c)
+    if k == "BTTS":
+        return (_h > 0) & (_a > 0)
+    if k.startswith("AH"):
+        return (_h - _a if k[2] == "h" else _a - _h) > float(k[3:])
+    return (_h if k[1] == "h" else _a if k[1] == "a" else _h + _a) > float(k.lstrip("Gha"))
+
+
+def marcadores(P: dict[str, np.ndarray], lh, la, vueltas=15) -> np.ndarray:
+    """La probabilidad de cada marcador, retocada hasta que cada mercado de resultado y goles da lo que decimos en la app."""
+    M = matriz_goles(lh, la, -.05)[:, :_N, :_N]
+    M = M / M.sum((1, 2), keepdims=True)
+    E = [(P[k], en_el_marcador(k)) for k in sorted(P) if familia(k)[0] in MARCADOR - {"D", "E"}]
+    for _ in range(vueltas):
+        for p, e in E:
+            p, c = np.clip(p, 1e-3, 1 - 1e-3), np.clip(M[:, e].sum(1), 1e-6, 1 - 1e-6)
+            M = M * np.where(e[None], (p / c)[:, None, None], ((1 - p) / (1 - c))[:, None, None])
+        M = M / M.sum((1, 2), keepdims=True)
+    return M
+
+
+def _parte(clave: str) -> list[tuple[str, int]]:
+    """«Th3.5+K4.5!» → [("Th3.5", 1), ("K4.5", 0)]: con ! al final, lo contrario."""
+    return [(k.rstrip("!"), int(not k.endswith("!"))) for k in clave.split("+")]
+
+
+def de_dos_en_dos(ks: list[str], caras, p, M) -> np.ndarray:
+    """Tabla con la probabilidad de cada pareja de apuestas de un partido. `p`: la de cada una, ya con su cara. `M`: sus marcadores."""
+    n, caras, p = len(ks), np.asarray(caras), np.asarray(p, float)
+    i, j = np.triu_indices(n, 1)
+    r = np.array([empuje(ks[a], ks[b]) for a, b in zip(i, j)])
+    J = np.outer(p, p)
+    J[i, j] = J[j, i] = juntas(p[i], p[j], np.where(caras[i] == caras[j], r, -r))     # lo contrario empuja al revés
+    g = [z for z in range(n) if familia(ks[z])[0] in MARCADOR]
+    if len(g) > 1:
+        E = np.array([en_el_marcador(ks[z]).ravel() == caras[z] for z in g], float)
+        J[np.ix_(g, g)] = (E * M.ravel()) @ E.T
+    J = np.clip(J, np.maximum(0, p[:, None] + p - 1), np.minimum(p[:, None], p))
+    J[np.arange(n), np.arange(n)] = p
+    return J
+
+
+def todas(clave: str, P: dict[str, float], M) -> float:
+    """Probabilidad de que salgan todas las partes de una combinación, sean las que sean. `P`: la de cada mercado de ese partido."""
+    ks, caras = zip(*_parte(clave))
+    p = np.array([P[k] if c else 1 - P[k] for k, c in zip(ks, caras)])
+    J, g = de_dos_en_dos(ks, caras, p, M), [familia(k)[0] in MARCADOR for k in ks]
+    if sum(g) == 1:                       # con una sola del marcador no hace falta la tabla
+        g = [False] * len(g)
+    r = cota = 1.
+    if any(g):
+        r = cota = float(M[np.logical_and.reduce([en_el_marcador(k) == c for k, c, si in zip(ks, caras, g) if si])].sum())
+    for q, si in zip(p, g):
+        r *= 1 if si else q
+    for a, b in combinations(range(len(ks)), 2):
+        if not (g[a] and g[b]):
+            r, cota = r * max(J[a, b], 1e-4) / max(p[a] * p[b], 1e-4), min(cota, J[a, b])
+    return float(np.clip(r, 0, cota)) * (PRUDENCIA if len(ks) > 1 else 1)
+
+
+def _igual_de_ligadas(J, p, q):
+    """Las parejas de `J`, igual de ligadas (misma razón de momios), pero saliendo cada parte `q` en vez de `p`."""
+    a, b, c, d = p[:, None], p[None], q[:, None], q[None]
+    r = J * np.clip(1 - a - b + J, 1e-9, None) / np.clip((a - J) * (b - J), 1e-9, None)
+    s = 1 + (c + d) * (r - 1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = np.where(np.abs(r - 1) < 1e-6, c * d, (s - np.sqrt(np.maximum(s * s - 4 * r * (r - 1) * c * d, 0))) / (2 * (r - 1)))
+    return np.clip(x, np.maximum(0, c + d - 1), np.minimum(c, d))
+
+
+def _busca(ks, caras, p, n, M, por: dict[str, int]) -> list[tuple]:
+    """(nivel, partes, probabilidad, la normal en su liga, lo que sale de más la parte que menos) de las mejores de un partido."""
+    fam = [familia(k) for k in ks]
+    gr = np.array([GRUPO[f] for f, _ in fam])
+    J, sale = de_dos_en_dos(ks, caras, p, M), p - n
+    R, Q = J / np.outer(p, p), _igual_de_ligadas(J, p, n) / np.outer(n, n)
+    distinto, out, cota = gr[:, None] != gr[None], [], {}
+    for m in sorted({m for _, _, ms, _ in OBJETIVOS.values() for m in ms}):
+        c = np.array(list(combinations(range(len(ks)), m)), int).reshape(-1, m)
+        ij = list(combinations(range(m), 2))
+        c = c[np.logical_and.reduce([distinto[c[:, a], c[:, b]] for a, b in ij])] if len(c) else c
+        if not len(c):
+            continue
+        j, w = p[c].prod(1), n[c].prod(1)
+        for a, b in ij:
+            j, w = j * R[c[:, a], c[:, b]], w * Q[c[:, a], c[:, b]]
+        j, w = (np.minimum(v, np.min([T[c[:, a], c[:, b]] for a, b in ij], 0)) for v, T in ((j, J), (w, Q * np.outer(n, n))))
+        cota[m] = c, j * PRUDENCIA, w, sale[c].min(1), p[c].min(1), p[c].max(1)
+    for niv, (_, (lo, hi), ms, (pa, pb)) in OBJETIVOS.items():
+        t = [(s, tuple(c), j, w) for m in ms if m in cota for c, j, w, s, a, b in zip(*(v[(cota[m][1] >= lo) & (cota[m][1] <= hi) & (cota[m][4] >= pa) & (cota[m][5] <= pb)] for v in cota[m]))]
+        vistos = set()
+        for s, c, j, w in sorted(t, key=lambda v: (-v[0], v[1])):
+            tp = tuple(sorted(gr[list(c)]))
+            if len(vistos) < por[niv] and tp not in vistos:                    # de cada partido, de tipos distintos
+                vistos.add(tp)
+                out.append((niv, c, j, w, s))
+    return out
+
+
+ORDEN = ["W", "D", "G", "B", "Gt", "H", "T", "Tt", "S", "St", "C", "Ct", "CW", "K", "Kt"]
+VACIA = pd.DataFrame(columns=["i", "clave", "p", "normal", "ventaja", "nivel"])
+
+
+def combinaciones(f: pd.DataFrame, por: dict[str, int], lineas=2) -> pd.DataFrame:
+    """Las mejores de cada partido para cada cuota que se busca.
+
+    Buena es la que tiene TODAS sus partes más probables de lo normal en su liga: así ninguna va de relleno. `ventaja` es lo que
+    más se aparta de lo normal la parte que menos se aparta."""
+    f = f[f["Div"].isin(LIGAS)]
+    if f.empty:
+        return VACIA
+    juez = np.fmin(f["p"], f["justa"]) if "justa" in f else f["p"]
+    f = f.assign(_mal=f["cuota"] * f["p2g"].fillna(juez) - 1 < PEOR)
+    si = f[f["cara"] == 1]
+    P = si.pivot(index="i", columns="clave", values="p")
+    P = P.fillna(1 - f[f["cara"] == 0].pivot(index="i", columns="clave", values="p").reindex(index=P.index, columns=P.columns))
+    g = si.drop_duplicates("i").set_index("i").loc[P.index]
+    gol = {k: P[k].fillna(.5).to_numpy(float) for k in P if familia(k)[0] in MARCADOR}
+    M = dict(zip(P.index, marcadores(gol, g["lh"].to_numpy(float), g["la"].to_numpy(float))))
+    lo, hi = min(o[3][0] for o in OBJETIVOS.values()), max(o[3][1] for o in OBJETIVOS.values())
+    fam = {k: familia(k) for k in P}
+    c = f[f["p"].between(lo, hi) & (f["p"] > f["normal"]) & ~f["_mal"]]
+    c = c[[fam[k][0] in GRUPO and (s == 1 or not fam[k][1]) for k, s in zip(c["clave"], c["cara"])]]        # de un equipo, solo «más de»
+    c = c.assign(_f=[ORDEN.index(fam[k][0]) for k in c["clave"]], _e=[fam[k][1] for k in c["clave"]], _s=c["p"] - c["normal"])
+    c = c.sort_values(["i", "_s", "clave"], ascending=[True, False, True], kind="stable").groupby(["i", "_f", "_e", "cara"], sort=False).head(lineas)
     out = []
-    for k in clave.split("+"):
-        no, k = k.endswith("!"), k.rstrip("!")
-        if k[:3] in ("1X2", "DO:"):
-            out.append({"1X2:0": "Gana {L}", "1X2:2": "Gana {V}", "DO:0": "{V} o empate", "DO:2": "{L} o empate"}[k])
-        elif k == "BTTS":
-            out.append("No marcan los dos" if no else "Ambos marcan")
-        else:
-            eq = {"h": "{L} ", "a": "{V} "}.get(k[1], "")
-            que = "menos" if no else "más"
-            out.append(f"{eq or ''}{que if eq else que.capitalize()} de {k.lstrip('GTCKha')} {_TXT[k[0]]}")
-    return " + ".join(out)
+    for i, t in c.sort_values(["i", "_f", "clave"], kind="stable").groupby("i"):
+        ks, caras = t["clave"].tolist(), t["cara"].to_numpy()
+        for niv, z, p, w, s in _busca(ks, caras, t["p"].to_numpy(float), t["normal"].to_numpy(float), M[i], por):
+            out.append((i, "+".join(ks[y] + ("" if caras[y] else "!") for y in z), p, w, s, niv))
+    return pd.DataFrame(out, columns=VACIA.columns) if out else VACIA
 
 
-def tipo(clave: str) -> tuple[str, str]:
+def tipo(clave: str) -> tuple[str, ...]:
     """De qué va cada parte, para no elegir tres veces lo mismo el mismo día."""
-    return tuple(sorted("Resultado" if k[:3] in ("1X2", "DO:") else "Goles" if k == "BTTS!" else GRUPO[k[0]] for k in clave.split("+")))
+    return tuple(sorted(GRUPO.get(familia(k)[0], "") for k, _ in _parte(clave)))
 
 
 def contraria(clave: str, victoria: str) -> bool:
     """Si la combinación necesita que gane (o no pierda) el rival de una victoria ya elegida."""
-    return bool({"1X2:0": {"1X2:2", "DO:0"}, "1X2:2": {"1X2:0", "DO:2"}}.get(victoria, set()) & set(clave.split("+")))
+    return bool({"1X2:0": {"1X2:2", "DO:0"}, "1X2:2": {"1X2:0", "DO:2"}}.get(victoria, set()) & {k for k, c in _parte(clave) if c})
 
 
-def _del_marcador(M, u, v, p, q, recta):
-    """Las dos a la vez con nuestras probabilidades finales, pero tan ligadas como en el marcador (misma razón de momios)."""
-    a, b = np.indices(M.shape[1:])
-    A = {"1X2:0": a > b, "1X2:2": b > a, "DO:2": a >= b, "DO:0": b >= a}[u]
-    B = (a > 0) & (b > 0) if v == "BTTS" else a + b > float(v[1:])
-    j, p0, q0 = (M * (A & B)).sum((1, 2)), (M * A).sum((1, 2)), (M * B).sum((1, 2))
-    r = j * np.clip(1 - p0 - q0 + j, 1e-9, None) / np.clip((p0 - j) * (q0 - j), 1e-9, None)
-    s = 1 + (p + q) * (r - 1)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        j = np.where(np.abs(r - 1) < 1e-6, p * q, (s - np.sqrt(np.maximum(s * s - 4 * r * (r - 1) * p * q, 0))) / (2 * (r - 1)))
-    j = np.clip(j, 1e-4, 1 - 1e-4)
-    j = 1 / (1 + np.exp(-(recta[0] + recta[1] * np.log(j / (1 - j)))))
-    return np.clip(j, np.maximum(0, p + q - 1), np.minimum(p, q))
-
-
-def parejas(f: pd.DataFrame) -> pd.DataFrame:
-    """Todas las que cumplen, con su probabilidad. `sale` es lo que más se aparta de lo normal en su liga la parte que menos se aparta."""
-    f = f[f["Div"].isin(LIGAS)]
-    si = f[f["cara"] == 1]
-    P, N = (si.pivot(index="i", columns="clave", values=c) for c in ("p", "normal"))
-    if P.empty:
-        return VACIA
-    # lo que Bet365 paga de más o de menos por cada parte, donde se conoce
-    juez = np.fmin(f["p"], f["justa"]) if "justa" in f else f["p"]
-    vale = (f["cuota"] * f["p2g"].fillna(juez) - 1).groupby([f["i"], f["clave"], f["cara"]]).first().unstack("i").reindex(columns=P.index)
-    g = si.drop_duplicates("i").set_index("i").loc[P.index]
-    M, idx, out = matriz_goles(g["lh"].to_numpy(), g["la"].to_numpy(), -.05), P.index.to_numpy(), []
-    P, N = ({c: d[c].to_numpy(float) for c in d} for d in (P, N))
-    for s in "ha":
-        L = []
-        for fam, k, c in _patas(s):
-            if k in P:
-                p, n = (P[k], N[k]) if c else (1 - P[k], 1 - N[k])
-                v = vale.loc[(k, c)].to_numpy(float) if (k, c) in vale.index else np.full(len(p), np.nan)
-                L.append((fam, k, c, p, p - n, (p >= PATA[0]) & (p <= PATA[1]) & ~(v < PEOR)))
-        for (a, ka, ca, pa, ea, oa), (b, kb, cb, pb, eb, ob) in combinations(L, 2):
-            if GRUPO[a] == GRUPO[b] or a in "WD" and b == "Gs" or s == "a" and len(a + b) == 2 and a not in "WD":
-                continue                                             # lo mismo dos veces, o sin equipo y ya visto en la otra vuelta
-            if a not in RHO or b not in RHO[a] and (a, kb) not in MARCADOR:
-                a, ka, ca, pa, b, kb, cb, pb = b, kb, cb, pb, a, ka, ca, pa
-            z = np.flatnonzero(oa & ob)
-            if not len(z):
-                continue
-
-            def las_dos(D, z):
-                p, q = D[ka][z], D[kb][z]
-                j = _del_marcador(M[z], ka, kb, p, q, MARCADOR[a, kb]) if (a, kb) in MARCADOR else juntas(p, q, RHO[a][b])
-                return j if ca and cb else p - j if ca else q - j if cb else 1 - p - q + j
-            j = las_dos(P, z)
-            ok = (j >= PAREJA[0]) & (j <= PAREJA[1])
-            if ok.any():
-                out.append(pd.DataFrame({"i": idx[z[ok]], "clave": f"{ka}{'' if ca else '!'}+{kb}{'' if cb else '!'}", "p": j[ok], "normal": las_dos(N, z[ok]), "sale": np.minimum(ea, eb)[z[ok]]}))
-    return pd.concat(out, ignore_index=True) if out else VACIA
-
-
-def mejores(f: pd.DataFrame, por_partido=1, al_dia: int | None = 15) -> pd.DataFrame:
-    """Las mejores de cada partido, de tipos distintos, con las columnas de cualquier otro pronóstico.
-
-    Buena es la que tiene las dos partes más probables de lo normal: así ninguna va de relleno. `apta`: se puede elegir para el día."""
-    j = parejas(f).sort_values(["sale", "i", "clave"], ascending=[False, True, True], kind="stable")
-    j["_t"] = [tipo(k) for k in j["clave"]]
-    j = j.drop_duplicates(["i", "_t"]).groupby("i", sort=False).head(por_partido).drop(columns="_t")
+def mejores(f: pd.DataFrame, por: dict[str, int] | int = 1, al_dia: int | None = 15) -> pd.DataFrame:
+    """Las mejores de cada partido con las columnas de cualquier otro pronóstico. `apta`: se puede elegir para el día."""
+    j = combinaciones(f, por if isinstance(por, dict) else dict.fromkeys(OBJETIVOS, por)).sort_values(["ventaja", "i", "clave"], ascending=[False, True, True], kind="stable")
     g = f.drop_duplicates("i")[[c for c in ("i", "Fecha", "Hora", "Div", "Local", "Visitante", "previo", "temporada") if c in f]]
     j = j.merge(g, on="i")
-    j["categoria"], j["cara"], j["nivel"], j["ventaja"], j["casa"] = CATEGORIA, 1, "combi", j["sale"], ""
-    j["plantilla"], j["apta"] = [texto(k) for k in j["clave"]], j["Div"].isin(LIGAS_OFERTA)
+    txt = f.drop_duplicates(["clave", "cara"]).set_index(["clave", "cara"])["plantilla"].to_dict()
+    j["categoria"], j["cara"], j["casa"] = CATEGORIA, 1, ""
+    j["plantilla"], j["apta"] = [" + ".join(txt[k] for k in _parte(c)) for c in j["clave"]], j["Div"].isin(LIGAS_OFERTA) & (j["nivel"] == "combi")
     j[["cuota", "cuota_max", "bwin", "p2g", "bono", "ok"]] = np.nan
     if len(j) and f["ok"].notna().any():                # en las pruebas ya se sabe lo que pasó
-        y = f[f["cara"] == 1].set_index(["i", "clave"])["ok"]
-        for n in (0, 1):
-            k = j["clave"].str.split("+").str[n]
-            v = y.reindex(pd.MultiIndex.from_arrays([j["i"], k.str.rstrip("!")])).to_numpy(float)
-            v = np.where(k.str.endswith("!"), 1 - v, v)
-            j["ok"] = v if n == 0 else j["ok"] * v
-    return j.groupby("Fecha", sort=False).head(al_dia).reset_index(drop=True) if al_dia else j
+        y = f.set_index(["i", "clave", "cara"])["ok"].to_dict()
+        j["ok"] = [np.prod([y.get((i, *k), np.nan) for k in _parte(c)]) for i, c in zip(j["i"], j["clave"])]
+    return j.groupby(["Fecha", "nivel"], sort=False).head(al_dia).reset_index(drop=True) if al_dia else j
 
 
 def del_dia(c: pd.DataFrame, n: int) -> pd.DataFrame:

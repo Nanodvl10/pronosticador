@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -32,7 +34,7 @@ def liga():
                         g |= {"H1H": rng.binomial(g["GH"], .45), "H1A": rng.binomial(g["GA"], .45), "O25": 1.9, "U25": 1.9, "MO25": 1.95, "MU25": 1.95}
                         for s, h, v in (("T", 4.7, 3.9), ("C", 5.4, 4.5), ("Y", 1.9, 2.2), ("F", 11, 12)):
                             g[s + "H"], g[s + "A"] = rng.poisson(h), rng.poisson(v)
-                        g |= {"SH": g["TH"] + 8, "SA": g["TA"] + 6, "RH": 0, "RA": 0}
+                        g |= {"SH": 2 * g["TH"] + 3, "SA": 2 * g["TA"] + 3, "RH": 0, "RA": 0}
                     filas.append(g)
     return datos.limpiar(pd.DataFrame(filas))
 
@@ -482,48 +484,79 @@ def test_probables(tmp_path):
 
 
 def test_combis(motor, liga):
-    """Dos cosas del mismo partido, de cualquier mercado: se empujan o se estorban, pero nunca pasan más que la menos probable."""
+    """Varias cosas del mismo partido, de cualquier mercado: se empujan o se estorban, pero nunca pasan más que la menos probable."""
     from pronosticador.mercados import Mercado, acierto, juntas, resultados
     assert juntas(.6, .7, 0.) == pytest.approx(.42, abs=1e-6) and juntas(.6, .7, -.2) < .42 < juntas(.6, .7, .4) < .6
-    h = pd.DataFrame({"GH": [2., 2, 0, 1], "GA": [0., 0, 1, 0], "TH": [6., 3, 7, np.nan], "TA": [1., 1, 5, 2], "H1H": 0., "H1A": 0., "CH": 1., "CA": 1., "YH": 0., "YA": 0., "RH": 0., "RA": 0.})
+    assert list(juntas(np.array([.6, .6]), .7, np.array([0., .4]))) == pytest.approx([.42, juntas(.6, .7, .4)])
+    h = pd.DataFrame({"GH": [2., 2, 0, 1], "GA": [0., 0, 1, 0], "SH": 9., "SA": 9., "TH": [6., 3, 7, np.nan], "TA": [1., 1, 5, 2], "H1H": 0., "H1A": 0., "CH": 1., "CA": 1., "YH": 0., "YA": 0., "RH": 0., "RA": 0.})
     y = acierto(Mercado("1X2:0+Th4.5", "", ""), *resultados(h))
     assert list(y[:3]) == [1, 0, 0] and np.isnan(y[3]) and list(acierto(Mercado("G1.5!+DO:0", "", ""), *resultados(h))) == [0, 0, 1, 0]
-    assert combis.texto("1X2:2+Ta4.5") == "Gana {V} + {V} más de 4.5 tiros a puerta" and combis.texto("G3.5!+K4.5") == "Menos de 3.5 goles + Más de 4.5 tarjetas"
-    assert combis.texto("DO:2+BTTS!") == "{L} o empate + No marcan los dos" and combis.tipo("Gh0.5+Ks1.5") == combis.tipo("Kh1.5+BTTS!") == ("Goles", "Tarjetas")
+    assert combis.tipo("Gh0.5+Kh1.5") == combis.tipo("Kh1.5+BTTS!") == ("Goles", "Tarjetas") and combis.tipo("Sh9.5+1X2:0+Ca4.5") == ("Córners", "Resultado", "Tiros")
     assert combis.contraria("DO:0+G1.5", "1X2:0") and not combis.contraria("1X2:0+G1.5", "1X2:0") and not combis.contraria("G1.5+T7.5", "1X2:0")
+    assert combis.empuje("1X2:0", "Th4.5") > .2 > 0 > combis.empuje("1X2:0", "Ta4.5") and combis.empuje("Th4.5", "1X2:0") == combis.empuje("1X2:0", "Th4.5")
     mod, mot, x, l = motor
     f = candidatas(x.tail(60), l.tail(60), mot, liga, con_resultado=True)
-    j = combis.parejas(f)
+    j = combis.combinaciones(f, dict.fromkeys(combis.OBJETIVOS, 3))
     p = f.pivot(index="i", columns=["clave", "cara"], values="p")
-    assert len(j) and j["p"].between(*combis.PAREJA).all()
-    for r in j.sample(300, random_state=0).itertuples():
-        a, b = (p.at[r.i, (k.rstrip("!"), int(not k.endswith("!")))] for k in r.clave.split("+"))
-        assert max(0, a + b - 1) - 1e-9 <= r.p <= min(a, b) + 1e-9 and min(a, b) >= combis.PATA[0] - 1e-9
-    assert j["normal"].between(0, 1).all()
+    assert set(j["nivel"]) == set(combis.OBJETIVOS) and j.groupby(["i", "nivel"]).size().max() <= 3
+    for r in j.sample(200, random_state=0).itertuples():
+        _, (lo, hi), n, (a, b) = combis.OBJETIVOS[r.nivel]
+        v = [p.at[r.i, k] for k in combis._parte(r.clave)]
+        assert lo <= r.p <= hi and len(v) in n and a <= min(v) and max(v) <= b and r.p <= min(v) and len(set(combis.tipo(r.clave))) == len(v)
+        assert r.p >= max(0, sum(v) - len(v) + 1) * combis.PRUDENCIA - .02 and 0 < r.normal < 1
     m = combis.mejores(f)
-    assert m["i"].is_unique and m["ok"].notna().all() and m.groupby("Fecha").size().max() <= 15
-    v = combis.mejores(f, por_partido=5, al_dia=None)
-    assert v.groupby("i").size().max() > 1 and not pd.DataFrame({"i": v["i"], "t": v["clave"].map(combis.tipo)}).duplicated().any()
+    assert not m[["i", "nivel"]].duplicated().any() and m["ok"].notna().all() and m.groupby(["Fecha", "nivel"]).size().max() <= 15
+    assert m["plantilla"].str.count(r" \+ ").eq(m["clave"].str.count(r"\+")).all() and set(m.loc[m["apta"], "nivel"]) == {"combi"}
+    v = combis.mejores(f, por=4, al_dia=None)
+    assert not pd.DataFrame({"i": v["i"], "n": v["nivel"], "t": v["clave"].map(combis.tipo)}).duplicated().any()
     d = combis.del_dia(m, 3)
     assert d.groupby("Fecha").size().max() <= 3 and presentar(d)[0]["cuota_min"] == cuota_minima(d["p"].iloc[0])
     # una parte que Bet365 paga mucho peor de lo que vale no entra
     k = f["clave"].eq("G1.5") & f["cara"].eq(1)
     caro = f.assign(cuota=np.where(k, .85 / f["p"], np.nan))
-    assert j["clave"].str.contains(r"G1\.5(?!!)").any() and not combis.parejas(caro)["clave"].str.contains(r"(?:^|\+)G1\.5(?!!)").any()
+    assert v["clave"].str.contains(r"G1\.5(?!!)").any() and not combis.mejores(caro, por=4, al_dia=None)["clave"].str.contains(r"(?:^|\+)G1\.5(?!!)").any()
+
+
+def test_los_marcadores_dan_lo_que_decimos(motor, liga):
+    """La tabla de marcadores retocada suma nuestras probabilidades finales, y la cuenta suelta da lo mismo que la de la lista."""
+    mod, mot, x, l = motor
+    f = candidatas(x.tail(30), l.tail(30), mot, liga)
+    f = f[f["Div"] == "SP1"]
+    for i, g in list(f.groupby("i"))[:5]:
+        P = g[g["cara"] == 1].set_index("clave")["p"].to_dict()
+        r = g.iloc[0]
+        M = combis.marcadores({k: np.array([p]) for k, p in P.items()}, [r["lh"]], [r["la"]])[0]
+        assert M.sum() == pytest.approx(1)
+        for k in ("1X2:0", "G2.5", "BTTS", "Gh1.5", "DO:0"):
+            assert M[combis.en_el_marcador(k)].sum() == pytest.approx(P[k], abs=.05)          # en la liga inventada los mercados no cuadran tan bien entre sí como en las de verdad
+            assert combis.todas(k, P, M) == pytest.approx(P[k])
+        assert combis.todas("1X2:0+DO:0", P, M) < P["1X2:0"] * .2 + .3 and combis.todas("1X2:0+1X2:2", P, M) == 0
+        for c in combis.combinaciones(g, dict.fromkeys(combis.OBJETIVOS, 3)).itertuples():
+            assert combis.todas(c.clave, P, M) == pytest.approx(c.p, abs=.006)
+
+
+def test_lo_jugado_para_el_movil():
+    """Lo que necesita el móvil para resolver las apuestas de uno."""
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-20"), "Local": "A", "Visitante": "B", "GH": 2, "GA": 2, "H1H": 2, "H1A": 0, "SH": 11, "SA": 7, "TH": 5, "TA": 4, "CH": 6, "CA": 3, "YH": 2, "YA": 1, "RH": 1, "RA": 0},
+                                    {"Div": "NOR", "Fecha": pd.Timestamp("2026-12-21"), "Local": "C", "Visitante": "D", "GH": 1, "GA": 1}, {"Div": "SP1", "Fecha": pd.Timestamp("2026-11-01"), "Local": "A", "Visitante": "C", "GH": 1, "GA": 1}]))
+    j = registro.jugados(h, pd.Timestamp("2026-12-25"), {("NOR", "2026-12-21", "C", "D", "1X2:2")})
+    json.dumps(j)
+    assert j["2026-12-20|A - B"] == [2, 2, 2, 0, 11, 7, 5, 4, 6, 3, 3, 1, 1]
+    assert j["2026-12-21|C - D"][:3] == [1, 1, None] and j["2026-12-21|C - D"][-1] == 2 and len(j) == 2
 
 
 def test_combis_elegidas(tmp_path):
     """Hasta 3 al día, solo las aptas y de tipos distintos; no se cambian después, y se cuentan sin dinero."""
     claves = ["1X2:0+Th3.5", "G2.5+T7.5", "1X2:0+Th3.5", "1X2:0+G1.5", "C8.5+K3.5", "Gh0.5+Ch3.5"]
     g = pd.DataFrame({"i": range(6), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(6)], "Visitante": [f"V{j}" for j in range(6)], "categoria": "Combis",
-                      "clave": claves, "cara": 1, "plantilla": [combis.texto(k) for k in claves], "p": .52, "normal": np.nan, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
+                      "clave": claves, "cara": 1, "plantilla": claves, "p": .52, "normal": np.nan, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
                       "nivel": "combi", "ventaja": .01, "apta": [False, True, True, True, True, True]})
     f = tmp_path / "r.csv"
     otra = g.head(1).assign(categoria="Resultado", clave="1X2:0", nivel="c150", apta=np.nan)
     registro.apuntar(f, pd.concat([otra, g.head(2)]), "a")                # al principio solo hay una apta; luego salen más
     r = registro.apuntar(f, pd.concat([otra, g]), "b")
     c = registro.combis(r)
-    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.93 and ",5" in c["dias"][0]["j"][0]["apuesta"]
+    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.93 and c["dias"][0]["j"][0]["apuesta"] == "G2,5+T7,5"
     assert registro.elegidas(r, 1)["pendientes"] == registro.elegidas(r, 2)["pendientes"] == 0
     h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": f"L{j}", "Visitante": f"V{j}", "GH": 3 if j == 1 else 1, "GA": 0, "H1H": 0, "H1A": 0, "TH": 8 if j == 1 else 4, "TA": 1} for j in range(6)]))
     c = registro.combis(registro.liquidar(f, h))

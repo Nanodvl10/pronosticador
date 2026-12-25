@@ -22,7 +22,7 @@ Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Setti
 
 | Ligas | Mercados |
 |---|---|
-| España, Inglaterra, Italia, Alemania, Francia, Holanda, Portugal, Bélgica, Turquía, Grecia, Escocia (22 divisiones) | Resultado, doble oportunidad, goles, ambos marcan, goles por equipo, hándicap, 1ª parte, córners, tarjetas, tiros a puerta |
+| España, Inglaterra, Italia, Alemania, Francia, Holanda, Portugal, Bélgica, Turquía, Grecia, Escocia (22 divisiones) | Resultado, doble oportunidad, goles, ambos marcan, goles por equipo, hándicap, 1ª parte, tiros a puerta, remates, córners, tarjetas |
 | Noruega, Suecia, Dinamarca, Finlandia, Austria, Suiza, Polonia, Rumanía, Irlanda, Rusia, Argentina, Brasil, México, EE. UU., Japón, China | Los que dependen de los goles: la fuente no publica córners, tarjetas ni 1ª parte |
 
 La National League inglesa no tiene córners ni tiros.
@@ -34,7 +34,7 @@ La National League inglesa no tiene córners ni tiros.
 3. `modelo.py` combina eso con las cuotas y estima la media de cada equipo. Junta dos modelos: árboles (30 %) y regresión de Poisson (70 %).
 4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
 5. `ranking.py` elige según la cuota que se busca (1,20, 1,30, 1,50, 1,75 o 2,00). Cada nivel tiene una lista del día con todos los mercados, ordenada por cuánto se sale cada opción de lo normal en su liga, y las que compensan en Bet365. "Bombazos" son cuotas de 2 a 6 que pagan al menos un 5 % más de lo que toca.
-6. `registro.py` apunta antes del partido los 10 primeros por día y nivel, más los que compensan y los bombazos, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
+6. `registro.py` apunta antes del partido los 10 primeros por día y nivel, más las combis, los que compensan y los bombazos, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
 
 ### Cómo aprende
 
@@ -59,6 +59,8 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Severidad del árbitro (Inglaterra y Escocia) | Tarjetas | 1,15 % (z = 11) | Dentro |
 | Media de casas en vez de una sola | Resultado | 0,025 % (z = 2,8) | Dentro |
 | Combinar dos modelos distintos | 1ª parte, córners, tarjetas y tiros | 0,08-0,21 % (z de 6 a 15) | Dentro |
+| Remates totales, un mercado nuevo | Remates | Predecía 11,87 por equipo y hubo 11,87; se equivoca un 23 % menos que decir siempre la media de la liga | Dentro |
+| Faltas, otro mercado nuevo | Faltas | 12,43 y hubo 12,41; un 14 % menos de error que la media | Fuera: Bet365 solo las tiene por jugador |
 | Árbitro en España e Italia (`arbitros.py`) | Tarjetas | España 0,5 y 1,0 %; Italia 0,0 y 1,6 % (z = 1,9 / 4,0 / 0,1 / 6,7) | Dentro |
 | Árbitro en Alemania y Francia | Tarjetas | Ninguna | Fuera |
 | Goles esperados (xG), posesión, centros, tiros bloqueados y fueras de juego de 22.000 partidos | Todos | Ninguna | Fuera |
@@ -72,12 +74,24 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 
 ### Combis de un partido (`combis.py`)
 
-Dos apuestas del mismo partido en una («Crear apuesta»), de cualquier mercado: resultado, doble oportunidad, goles, ambos marcan, tiros a puerta, córners y tarjetas. No se pueden multiplicar sin más, porque unas cosas empujan a otras (ganar y tirar a puerta) y otras se estorban (ganar y sacar córners).
+Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier mercado. No se pueden multiplicar sin más, porque unas cosas empujan a otras (ganar y tirar a puerta) y otras se estorban (ganar y sacar córners).
 
-- **Cuánto van juntas.** Se midió por tipos con 2016-2021 (`RHO`). Las de victoria o doble oportunidad con goles salen del marcador previsto de cada partido (`MARCADOR`). A ciegas, 5,1 millones de parejas de 2022 a 2026 prometían un 52,8 % y salió un 52,8 %; por tipos, ninguna se desvió más de 2,1 puntos.
-- **Cuál se elige.** La que tiene las dos partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Tiene que salir entre el 46 y el 60 % de las veces (cuota justa de 1,67 a 2,17) y se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
-- **Prueba a ciegas.** La mejor de cada partido: 12.130 prometían un 53,0 % y salió un 53,1 %. Las elegidas, hasta 3 al día y de tipos distintos (`mia`=3): 3.237 prometían un 52,9 % y salió un 51,6 % (±1,7), algo menos pero dentro del margen.
-- **Lo que no se sabe.** Nadie publica lo que paga Bet365 en estas apuestas, así que solo se da la cuota mínima y no cuentan para el saldo. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
+- **Resultado y goles** salen del marcador: la tabla de marcadores del partido se retoca hasta que suma nuestras probabilidades finales en todos esos mercados.
+- **Lo demás** va de dos en dos con `parejas.json`: cuánto empuja cada tipo de apuesta a cada otro, si es del mismo equipo, del rival o de los dos. Son 162 números medidos con 2016-2021.
+- **Comprobado con 2022-2026, sin haberlo visto.** Combinaciones al azar de cualquier mercado:
+
+| Partes | Casos | Prometía | Salió | Multiplicando sin más |
+|---|---|---|---|---|
+| 2 | 1.421.474 | 55,2 % | 55,2 % | 54,5 % |
+| 3 | 770.583 | 42,4 % | 42,5 % | 40,9 % |
+| 4 | 292.313 | 33,4 % | 33,3 % | 31,2 % |
+| 5 | 133.096 | 26,3 % | 25,9 % | 23,7 % |
+
+- **Cuál se elige.** Para cada partido se prueban todas y se queda la que tiene todas sus partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Hay tres cuotas buscadas: 2 (dos partes), 3 (dos o tres) y 5 (tres o cuatro). Se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
+- **Prudencia.** Al quedarse con las que mejor pintan, salían un 2 % menos de lo prometido en las ligas principales, así que a toda combinación se le quita ese 2 %.
+- **Prueba a ciegas** de la mejor de cada partido (19.680): a cuota 2 prometían un 52,0 % y salió un 52,7 %; a cuota 3, 34,3 y 34,4 %; a cuota 5, 21,9 y 22,0 %. Las elegidas, hasta 3 al día y de tipos distintos (`mia`=3): 2.691 prometían un 52,7 % y salió un 51,7 % (±1,9).
+- **Lo que no se sabe.** Nadie publica lo que paga Bet365 en estas apuestas, así que solo se da la cuota mínima y no cuentan para el saldo. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio iba del 20 al 35 % según la casa, con Bet365 entre las más bajas, y crece con cada parte que se añade. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
+- **En el móvil.** La ficha de cada partido y el boleto hacen las mismas cuentas en JavaScript para las que monte uno mismo (2.288 combinaciones comparadas con Python: iguales). «Mis apuestas» guarda en el propio móvil la cuota que pagó Bet365, resuelve cada una con `jugados` (los resultados de los últimos 14 días que lleva la página) y dice cuánto se queda la casa de media en tus combis.
 
 ### Las cuotas de open-matchday (`casas.py`)
 

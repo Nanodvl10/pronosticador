@@ -29,7 +29,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
-CADUCA_HORAS, VERSION = 20, 13
+CADUCA_HORAS, VERSION = 20, 14
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -52,11 +52,6 @@ def fiabilidad(f: pd.DataFrame) -> dict:
             "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
                            for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
             "todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
-    k = pd.concat([combis.mejores(g) for _, g in f.groupby("temporada")]) if "temporada" in f else combis.mejores(f)
-    k = k[k["ok"].notna()]
-    if len(k):
-        nums = lambda d: {"n": int(len(d)), "dicho": round(float(d["p"].mean()), 4), "real": round(float(d["ok"].mean()), 4)}
-        out["niveles"]["combi"] = {**nums(k), "mia": nums(combis.del_dia(k, registro.COMBIS))}
     tramo = con[con["cuota"].between(1.15, 2.2999)]
     out["b365"] = {"todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
     # Solo ligas grandes: en las otras el histórico trae cuotas de cierre, que no son las que se ven al apostar
@@ -145,19 +140,22 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
-            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE}}}
+            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE, **combis.PRUEBA}},
+            "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA}}
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
-    listas = {"bombazo": bombazos(f), "ventaja": con_ventaja(f), "combi": combis.mejores(f)}
+    listas = {"bombazo": bombazos(f), "ventaja": con_ventaja(f)}
     for n in NIVELES:
         listas |= {n: elegir(f, n, por_cat), n + "-top": lo_mejor(f, n), n + "-365": compensan(f, n)}
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
     info = cabecera(paquete, reg, prueba)
     info["mercados"], par = catalogo(f), dobles(f)
-    info["fuerte"], varias = FUERTE, combis.mejores(f, por_partido=5, al_dia=None)
-    for i, g in varias.groupby("i"):           # en la ficha de cada partido salen varias, de tipos distintos
-        ctx.setdefault(i, {})["co"] = [{"k": k, "t": t.replace(".5", ",5"), "p": round(float(p), 3)} for k, t, p in zip(g["clave"], g["plantilla"], g["p"])]
+    info["fuerte"] = FUERTE
+    varias = combis.mejores(f, por={"combi": 4, "combi3": 3, "combi5": 3}, al_dia=None)
+    for i, g in varias.groupby("i"):           # las de cada partido, de tipos distintos: o la cuota que se busca, n lo normal en su liga, v lo que se aparta
+        ctx.setdefault(i, {})["co"] = [{"k": k, "o": combis.OBJETIVOS[o][0], "p": round(float(p), 3), "n": round(float(n), 3), "v": round(float(v), 3)}
+                                       for k, o, p, n, v in zip(g["clave"], g["nivel"], g["p"], g["normal"], g["ventaja"])]
     info["dias"] = [{"fecha": f"{d:%Y-%m-%d}", "partidos": fichas(g, info["mercados"], ctx), "doble": presentar_dobles(par[par["Fecha"] == d]),
                      **{o: presentar(t[t["Fecha"] == d], racha) for o, t in listas.items()}} for d, g in f.groupby("Fecha")]
     return info
@@ -236,7 +234,8 @@ def main(argv=None) -> int:
             return 0
         paquete = modelo_vigente(hist)
         ahora = datetime.now(MADRID)
-        registro.liquidar(REGISTRO, hist, casas.dos_goles(DATOS / "csv", hist, LIGAS_OFERTA))
+        dos = casas.dos_goles(DATOS / "csv", hist, LIGAS_OFERTA)
+        registro.liquidar(REGISTRO, hist, dos)
         t = casas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
@@ -257,6 +256,7 @@ def main(argv=None) -> int:
                 con = [(p["div"], p["l"], p["v"]) in nuevos for p in d["partidos"] if not p["e"].get("sc")]
                 if con and all(con):
                     d["om"] = 1
+        info["jugados"] = registro.jugados(hist, pd.Timestamp(ahora.date()), dos)
         info |= {"elegidas": registro.elegidas(r, 2, ahora=casas.precios(t)), "altas": registro.elegidas(r, 1, ahora=casas.precios(t)), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
     for d in info["dias"]:
         imprimir(d)

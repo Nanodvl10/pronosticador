@@ -22,7 +22,7 @@ NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
 BOMBAZO = {"ventaja": .05, "cuota": (2., 6.), "errata": .25}
 MIN_PARTIDOS = 10
 STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
-_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
+_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "Remates": "S", "1ª parte": "H1"}
 
 
 def cobertura(hist: pd.DataFrame) -> dict:
@@ -245,11 +245,12 @@ def contexto(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFrame)
         top = np.argsort(M[i], axis=None)[::-1][:3]
         r = {"g": [round(float(gh[i]), 1), round(float(ga[i]), 1)],
              "f": fo[i], "m": [[int(a), int(b), round(float(M[i, a, b]), 3)] for a, b in zip(*np.unravel_index(top, M[i].shape))]}
-        for z, c in (("C", "Córners"), ("K", "Tarjetas"), ("T", "Tiros a puerta")):
+        for z, c in (("C", "Córners"), ("K", "Tarjetas"), ("T", "Tiros a puerta"), ("S", "Remates")):
             if cob[c].get(d, False):
                 r[z] = [round(float(l[f"L{z}{q}"].iloc[i]), 1) for q in "ha"]
         if x["Arbitro"].iloc[i] and x["arb_n"].iloc[i] >= 5 and "K" in r:
             r["arb"] = [x["Arbitro"].iloc[i].title(), round(float(np.exp(x["arb"].iloc[i]) - 1), 3), int(x["arb_n"].iloc[i])]
+        r["l"] = [round(float(l[f"LG{q}"].iloc[i]), 3) for q in "ha"]          # para combinar en el móvil
         out[i] = r
     return out
 
