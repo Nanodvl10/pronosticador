@@ -19,7 +19,7 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import arbitros, calendario, casas, combis, datos, registro, web
+from . import arbitros, calendario, casas, combis, corta, datos, registro, web
 from .ligas import PRINCIPALES
 from .oferta import FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
@@ -140,7 +140,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
-            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE, **combis.PRUEBA}},
+            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE, **combis.PRUEBA, "dia": corta.PRUEBA}},
             "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA}}
 
 
@@ -161,13 +161,26 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
     return info
 
 
-def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
+def a_apuntar(f: pd.DataFrame, hoy: pd.Timestamp | None = None) -> pd.DataFrame:
     if "previo" in f:                 # sin cuotas es provisional: se apunta cuando las haya
         f = f[~f["previo"].astype(bool)]
     if f.empty:
         return f.assign(nivel="", ventaja=0.)
     b = bombazos(f)
-    return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis.mejores(f)] + [lo_mejor(f, n) for n in NIVELES])
+    lista = [corta.del_dia(f, hoy + pd.Timedelta(days=1))] if hoy is not None else []
+    return pd.concat(lista + [dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis.mejores(f)] + [lo_mejor(f, n) for n in NIVELES])
+
+
+def rachas_del_dia(r: pd.DataFrame, f: pd.DataFrame, hist: pd.DataFrame) -> dict:
+    """Las rachas de la lista corta que aún no se ha jugado."""
+    c = r[(r["nivel"] == corta.NIVEL) & r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
+    if not len(c) or f.empty:
+        return {}
+    k = set(zip(c["fecha"], c["local"], c["clave"], c["cara"]))
+    fe = f["Fecha"].dt.strftime("%Y-%m-%d")
+    t = f[[u in k for u in zip(fe, f["Local"], f["clave"], f["cara"])]]
+    todas = rachas(t, hist)
+    return {(f"{u.Fecha:%Y-%m-%d}", u.Local): v for u in t.itertuples() if (v := todas.get((u.i, u.clave, u.cara))) and min(v[1], v[3]) >= 5}
 
 
 def imprimir(dia: dict, n=5) -> None:
@@ -249,7 +262,7 @@ def main(argv=None) -> int:
             r = registro.leer(REGISTRO)
             info = cabecera(paquete, registro.resumen(r), False)
         else:
-            r = registro.apuntar(REGISTRO, a_apuntar(f), f"{ahora:%Y-%m-%d %H:%M}")
+            r = registro.apuntar(REGISTRO, a_apuntar(f, pd.Timestamp(ahora.date())), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
             info["coste"], nuevos = casas.coste(f), set(mas[casas.PARTIDO].itertuples(index=False, name=None))
             for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra
@@ -257,7 +270,7 @@ def main(argv=None) -> int:
                 if con and all(con):
                     d["om"] = 1
         info["jugados"] = registro.jugados(hist, pd.Timestamp(ahora.date()), dos)
-        info |= {"elegidas": registro.elegidas(r, 2, ahora=casas.precios(t)), "altas": registro.elegidas(r, 1, ahora=casas.precios(t)), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
+        info |= {"elegidas": registro.elegidas(r, 2, ahora=casas.precios(t)), "altas": registro.elegidas(r, 1, ahora=casas.precios(t)), "combis": registro.combis(r), "dia": registro.dia(r, rachas_del_dia(r, f, hist)), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

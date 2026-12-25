@@ -76,6 +76,15 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
 
+### La lista del día (`corta.py`)
+
+Hasta 5 apuestas de las que casi siempre salen, para hoy y mañana, de entre todas las ligas y los mercados con cuota conocida de Bet365. Entran las que salen entre el 75 y el 82 % según nosotros y según las demás casas, a 1,20 o más y sin que Bet365 se quede más de un 3 %. Mandan las que más se apartan de lo normal en su liga; un partido, una apuesta; y como mucho dos del mismo mercado.
+
+- **A ciegas, 2018-2026:** 8.221 prometían un 78,6 % y salió un 78,1 %. De los días con cinco, en el 28 % salieron todas, en el 43 % falló una, en el 22 % dos y en el 8 % más.
+- **La racha de los últimos 10 partidos no añade nada** a la probabilidad del modelo, que ya la lleva dentro: probada en goles, resultado, tiros, córners y tarjetas, cambia el error menos de una diezmilésima. Se enseña, pero no decide.
+- **Ordenarlas por precio empeora:** las cinco mejor pagadas de cada día acertaron un 72 % cuando prometían un 80 % (113 casos). Por eso el precio solo sirve para descartar.
+- **No dan dinero:** Bet365 se queda de media un 2 %. La app lo dice en la propia sección y lleva su cuenta.
+
 ### Combis de un partido (`combis.py`)
 
 Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier mercado. No se pueden multiplicar sin más, porque unas cosas empujan a otras (ganar y tirar a puerta) y otras se estorban (ganar y sacar córners).

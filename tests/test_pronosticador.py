@@ -574,6 +574,31 @@ def test_combis_elegidas(tmp_path):
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
 
 
+def test_lista_corta(tmp_path, motor, liga):
+    """Hasta 5 al día, de hoy y mañana, probables, con cuota conocida y no muy mal pagadas; no cambian y llevan su cuenta."""
+    from pronosticador import corta
+    mod, mot, x, l = motor
+    f = candidatas(x.tail(60), l.tail(60), mot, liga)
+    f = f.assign(cuota=np.where(f["clave"].str.startswith("C"), np.nan, 1 / f["p"]))
+    ult = f["Fecha"].max()
+    g = corta.del_dia(f, ult)
+    assert len(g) and g.groupby("Fecha").size().max() <= 5 and not g[["Fecha", "i"]].duplicated().any() and g.groupby(["Fecha", "categoria"]).size().max() <= 2
+    assert g["p"].between(*corta.P).all() and (g["cuota"] >= corta.CUOTA).all() and not (g["categoria"] == "Córners").any()
+    assert corta.del_dia(f, f["Fecha"].min() - pd.Timedelta(days=1)).empty and corta.del_dia(f.assign(cuota=.9 / f["p"]), ult).empty
+    assert corta.del_dia(f.assign(justa=.7), ult).empty                      # si las demás casas no lo ven tan probable, fuera
+    # aunque se complete en varias veces, no se repite partido ni pasa de cinco
+    d = g[g["Fecha"] == g["Fecha"].iloc[0]]
+    r = tmp_path / "r.csv"
+    registro.apuntar(r, d.head(2), "a")
+    t = registro.apuntar(r, pd.concat([d.head(1).assign(clave="OTRA", categoria="Otra"), d]), "b")
+    assert len(t) == len(d) and "OTRA" not in set(t["clave"]) and t["cuota"].head(2).tolist() == d["cuota"].head(2).tolist()
+    y = registro.liquidar(r, liga)
+    c = registro.dia(y, {(y["fecha"].iloc[0], y["local"].iloc[0]): [5, 10, 6, 10]})
+    v = y[y["anulado"] == 0]
+    assert c["n"] == len(v) and c["ok"] == v["acierto"].sum() and c["saldo"] == pytest.approx((v["acierto"] * v["cuota"] - 1).sum(), abs=.01)
+    assert sum("racha" in p for p in c["dias"][0]["j"]) == 1 and registro.resumen(y)["n"] == 0 and registro.dia(registro.leer(tmp_path / "no.csv"))["dias"] == []
+
+
 def test_empate_devuelve(tmp_path, motor, liga):
     """No cuenta los empates: ni en la probabilidad ni al liquidar."""
     from pronosticador.mercados import Mercado, acierto, resultados

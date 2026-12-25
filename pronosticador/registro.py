@@ -8,15 +8,16 @@ import pandas as pd
 
 from .cuotas import sin_margen
 from .ligas import nombre
+from .corta import AL_DIA, reparto
 from .combis import DIARIAS, OBJETIVOS, contraria, tipo
-from .oferta import AUMENTO, DIA, PROBABLE, de_la_pareja
+from .oferta import AUMENTO, DIA, HASTA, LIGAS_OFERTA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .modelo import reales
 from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 10, "combi": 15, "combi3": 10, "combi5": 10}
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 10, "combi": 15, "combi3": 10, "combi5": 10, "dia": AL_DIA}
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -106,6 +107,21 @@ def combis(r: pd.DataFrame, dias=12) -> dict:
             "dias": [{"f": f, "j": [ficha(u) for u in g.itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
 
 
+def dia(r: pd.DataFrame, racha: dict | None = None, dias=12) -> dict:
+    """La lista corta de cada día y cómo ha ido. `racha`: {(fecha, local): cuántas veces se cumplió en los últimos partidos de cada uno}."""
+    c = r[r["nivel"] == "dia"] if len(r) else r
+    y = c[c["acierto"].notna() & (c["anulado"] == 0)]
+
+    def ficha(u):
+        d = {"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta).replace(".5", ",5"),
+             "prob": round(float(u.prob), 4), "cuota_min": cuota_minima(u.prob), "b365": round(float(u.cuota), 2)}
+        if (u.fecha, u.local) in (racha or {}):
+            d["racha"] = racha[(u.fecha, u.local)]
+        return d | ({"nula": 1} if u.anulado else {} if np.isnan(u.acierto) else {"ok": int(u.acierto)})
+    return {"n": int(len(y)), "ok": int(y["acierto"].sum()), "dicho": round(float(y["prob"].sum()), 1), "saldo": round(float((y["acierto"] * y["cuota"] - 1).sum()), 2),
+            "dias": [{"f": f, "j": [ficha(u) for u in g.sort_values("prob", ascending=False, kind="stable").itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
+
+
 def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.DataFrame:
     ya, quedan = r[r["mia"] == grupo], {}
     usados = set(zip(ya["fecha"], ya["local"]))
@@ -163,6 +179,9 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     n = _dobles_nuevas(r, n)
     r = n if r.empty else pd.concat([r, n], ignore_index=True)
     r = r.drop_duplicates(ID, keep="first")
+    d = r[r["nivel"] == "dia"]          # la lista corta: un partido, una sola vez, y no más de dos del mismo mercado aunque se complete en varias veces
+    d = d.drop_duplicates(["fecha", "local"])
+    r = r[(r["nivel"] != "dia") | r.index.isin(reparto(d, ["fecha"], "categoria").index)]
     viejos = r["apuntado"] != ahora
     puesto = r.groupby(["fecha", "nivel"]).cumcount()
     r = r[viejos | (puesto < r["nivel"].map(CUPO).fillna(cupo))].reset_index(drop=True)
@@ -173,9 +192,14 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     return r
 
 
+def _paga_antes(f: pd.Series) -> bool:
+    """Si a una victoria de la lista corta le toca el pago anticipado. Las de los grupos de victorias siempre lo llevan."""
+    return f["nivel"] == "dia" and f["clave"] in ("1X2:0", "1X2:2") and f["div"] in LIGAS_OFERTA and f["fecha"] <= HASTA
+
+
 def _pagadas_antes(r: pd.DataFrame, dos) -> None:
     """Corrige las que salían como falladas y Bet365 pagó, porque el equipo fue 2 arriba en la 2ª parte."""
-    for i in r.index[r["nivel"].isin(["ventaja", "doble"]) & (r["acierto"] == 0)] if len(r) and dos else ():
+    for i in r.index[r["nivel"].isin(["ventaja", "doble", "dia"]) & r["clave"].isin(["1X2:0", "1X2:2"]) & (r["acierto"] == 0)] if len(r) and dos else ():
         f = r.loc[i]
         if any((f["div"], f"{pd.Timestamp(f['fecha']) + pd.Timedelta(days=s):%Y-%m-%d}", f["local"], f["visitante"], f["clave"]) in dos for s in (0, 1, -1)):
             r.loc[i, "oferta"], r.loc[i, "acierto"] = 1, 1.
@@ -206,7 +230,7 @@ def liquidar(ruta: Path, hist: pd.DataFrame, dos=None) -> pd.DataFrame:
         y = np.nan if j is None else acierto(Mercado(f["clave"], f["categoria"], ""), *res)[j]
         if not np.isnan(y):
             y = y if f["cara"] == 1 else 1 - y
-            if f["nivel"] in ("ventaja", "doble") and y == 0 and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
+            if (f["nivel"] in ("ventaja", "doble") or _paga_antes(f)) and y == 0 and (desc[j] if f["clave"] == "1X2:0" else -desc[j]) >= 2:
                 r.loc[i, "oferta"], y = 1, 1.     # ya iba 2 arriba al descanso: Bet365 pagó. Si fue en la 2ª parte lo dice `dos`, si trae ese partido; si no, cuenta como fallo
             r.loc[i, "acierto"] = y
             if f["nivel"] in ("ventaja", "doble"):
@@ -279,7 +303,7 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
     """Aciertos reales frente a lo prometido. Una categoría pasa a "observación" si falla
     más de lo que la mala suerte puede explicar (2,5 desviaciones típicas)."""
     par = _dobles(r[r["nivel"] == "doble"] if len(r) else r)
-    r = r[r["nivel"] != "doble"] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
+    r = r[~r["nivel"].isin(["doble", "dia"])] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
     h = r[r["acierto"].notna()] if len(r) else r
     esp = r[r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
     pend = {"pendientes": int(len(esp)), "espera": _lista(esp.sort_values(["fecha", "prob"], ascending=[True, False], kind="stable").head(recientes * 2))}
