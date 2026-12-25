@@ -22,6 +22,8 @@ NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
 BOMBAZO = {"ventaja": .05, "cuota": (2., 6.), "errata": .25}
 MIN_PARTIDOS = 10
 STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
+# donde Bet365 suele tener tiros a puerta por equipo: las del pago anticipado y otras primeras divisiones
+LIGAS_COMBI = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
 _STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", COMBI: "T", "1ª parte": "H1"}
 
 
@@ -105,13 +107,18 @@ def lo_mejor(f: pd.DataFrame, nivel: str, n=10) -> pd.DataFrame:
     return _del_nivel(f[f["categoria"] != COMBI], nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
 
 
-def combis(f: pd.DataFrame, n=10) -> pd.DataFrame:
+def combis(f: pd.DataFrame, n=15) -> pd.DataFrame:
     """Gana y tira a puerta: en cada partido, la línea más alta que se siga dando más de la mitad de las veces.
 
-    Solo en las ligas del pago anticipado, que además cuenta para la parte de la victoria. Nadie publica lo que paga Bet365."""
-    g = f[(f["categoria"] == COMBI) & (f["p"] >= .5) & f["Div"].isin(LIGAS_OFERTA)].sort_values(["p", "i"], kind="stable").drop_duplicates("i").copy()
-    g["ventaja"], g["nivel"] = g["p"] - g["normal"], "combi"
-    return g.sort_values(["ventaja", "i"], ascending=[False, True], kind="stable").groupby("Fecha", sort=False).head(n).copy()
+    Si ni la más baja llega, se coge esa mientras pase del 42 %, así que la cuota justa queda siempre cerca de 2,00. Nadie publica
+    lo que paga Bet365, pero sí cuánto paga la victoria: van primero, y se eligen (`apta`), aquellas en las que esa parte está mejor pagada."""
+    g = f[(f["categoria"] == COMBI) & (f["p"] >= .42) & f["Div"].isin(LIGAS_COMBI)]
+    g = g.assign(_o=np.where(g["p"] >= .5, g["p"], 2 - g["p"])).sort_values(["_o", "i"], kind="stable").drop_duplicates("i").drop(columns="_o")
+    v = f[f["clave"].isin(["1X2:0", "1X2:2"])]
+    v = pd.Series((v["cuota"] * (v["p2g"].fillna(v["p"]) if "p2g" in v else v["p"]) - 1).to_numpy(float), pd.MultiIndex.from_arrays([v["i"], v["clave"]]))
+    g["ventaja"], g["nivel"] = v.reindex(pd.MultiIndex.from_arrays([g["i"], g["clave"].str.split("+").str[0]])).to_numpy(float), "combi"
+    g["apta"] = g["Div"].isin(LIGAS_OFERTA) & (g["ventaja"] >= -.03)
+    return g.sort_values(["apta", "ventaja", "i"], ascending=[False, False, True], kind="stable").groupby("Fecha", sort=False).head(n).copy()
 
 
 def prudente(f: pd.DataFrame) -> pd.Series:

@@ -14,7 +14,8 @@ from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12}
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi": 15}
+COMBIS = 3  # cuántas combinaciones de «gana y tira a puerta» se eligen al día
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -33,7 +34,7 @@ def leer(ruta: Path) -> pd.DataFrame:
     for c in ("bono", "cierre"):       # lo que suma el pago anticipado y la probabilidad de cobrar según el precio final
         if c not in r:
             r[c] = np.nan
-    if "mia" not in r:                 # las elegidas del día: 2 las probables, 1 las de cuota alta
+    if "mia" not in r:                 # las elegidas del día: 2 las probables, 1 las de cuota alta, 3 las combis
         r["mia"], r["hora"] = 0, ""
     r["mia"], r["hora"] = r["mia"].fillna(0).astype(int), r["hora"].fillna("").astype(str)
     return r
@@ -73,6 +74,33 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
     probable = lambda j: j["nivel"] == "ventaja" and suelo <= j["o"] <= techo
     r = _marcar(r, [j for j in nuevas if probable(j)], 2, PROBABLE)
     return _marcar(r, [j for j in nuevas if j["nivel"] == "doble" or j["o"] > techo], 1, DIA)
+
+
+def _elegir_combis(r: pd.DataFrame, aptas: pd.DataFrame) -> pd.DataFrame:
+    """Las primeras de cada día, en el orden en el que vienen. No llevan cuota: no se sabe lo que paga Bet365."""
+    for f, g in aptas.groupby("fecha", sort=False):
+        ya = r[(r["mia"] == 3) & (r["fecha"] == f)]
+        usados, quedan = set(ya["local"]), COMBIS - len(ya)
+        otras = r[r["mia"].isin([1, 2]) & (r["fecha"] == f)]
+        for u in g.itertuples():
+            if (otras.loc[otras["local"] == u.local, "clave"] != u.clave.split("+")[0]).any():
+                continue                # ya hay elegida una victoria del rival: las dos juntas no se entenderían
+            k = r.index[(r["fecha"] == f) & (r["nivel"] == "combi") & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
+            if quedan > 0 and len(k) and u.local not in usados:
+                r.loc[k[0], "mia"] = 3
+                usados.add(u.local)
+                quedan -= 1
+    return r
+
+
+def combis(r: pd.DataFrame, dias=12) -> dict:
+    """Las combinaciones elegidas y cuántas han salido. Sin dinero: su cuota no se conoce."""
+    c = r[(r["mia"] == 3) & (r["anulado"] == 0)] if len(r) else r
+    y = c[c["acierto"].notna()]
+    ficha = lambda u: {"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": 1, "apuesta": str(u.apuesta).replace(".5", ",5"),
+                       "prob": round(float(u.prob), 4), "cuota_min": cuota_minima(u.prob), **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})}
+    return {"n": int(len(y)), "ok": int(y["acierto"].sum()), "dicho": round(float(y["prob"].sum()), 1), "pendientes": int(len(c) - len(y)),
+            "dias": [{"f": f, "j": [ficha(u) for u in g.itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
 
 
 def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.DataFrame:
@@ -136,6 +164,8 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     puesto = r.groupby(["fecha", "nivel"]).cumcount()
     r = r[viejos | (puesto < r["nivel"].map(CUPO).fillna(cupo))].reset_index(drop=True)
     r = _elegir(r, ahora)
+    if "apta" in picks:
+        r = _elegir_combis(r, n[(picks["apta"] == True).to_numpy()[n.index]])          # noqa: E712  (en los demás niveles es NaN)
     guardar(ruta, r)
     return r
 

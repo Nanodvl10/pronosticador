@@ -16,7 +16,7 @@ Con Docker:
     docker build -t pronosticador .
     docker run --rm -v ./datos:/app/datos -v ./web:/app/web pronosticador
 
-Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Settings > Pages > Source: GitHub Actions** y lanza "Ranking diario" desde la pestaña Actions. Se ejecuta tres veces al día. En el iPhone, abre la web en Safari y elige Compartir > Añadir a pantalla de inicio. En un repositorio público la web también es pública.
+Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Settings > Pages > Source: GitHub Actions** y lanza "Ranking diario" desde la pestaña Actions. Está programado para ejecutarse cada mañana y mirar varias veces cada hora si hay algo nuevo, pero GitHub se salta muchas: las que no lanza a tiempo las suple una tarea programada aparte. En el iPhone, abre la web en Safari y elige Compartir > Añadir a pantalla de inicio. En un repositorio público la web también es pública.
 
 ## Qué analiza
 
@@ -74,7 +74,7 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 
 Dos cosas del mismo partido no se pueden multiplicar: el equipo que gana suele haber tirado más. En los favoritos de 1,30 a 2,20 desde 2022, ganar y pasar de 4,5 tiros a puerta salió el 37,0 % de las veces; multiplicando sale un 31,0 % y con `juntas`, un 37,0 %. El parámetro (0,39) se ajustó con partidos anteriores a 2022.
 
-La lista coge en cada partido la línea más alta que se siga dando más de la mitad de las veces. A ciegas, 4.754 prometían un 53,9 % y salió un 54,4 %. Nadie publica lo que paga Bet365 en «Crear apuesta», así que solo se da la cuota mínima. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio de estas apuestas iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
+La lista coge en cada partido la línea más alta que se siga dando más de la mitad de las veces y, si ninguna llega, la más baja mientras pase del 42 %. A ciegas, 9.531 prometían un 51,4 % y salió un 51,8 %. En Elegidas salen hasta 3 al día (`mia`=3): de las ligas con pago anticipado, las que tienen mejor pagada la parte de la victoria (2.608 en las pruebas: prometían un 51,0 % y salió un 51,9 %). No entra una combinación si ese día ya está elegida la victoria del rival. Nadie publica lo que paga Bet365 en «Crear apuesta», así que solo se da la cuota mínima. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio de estas apuestas iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
 
 ### Las cuotas de open-matchday (`casas.py`)
 

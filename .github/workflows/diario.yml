@@ -2,7 +2,7 @@ name: Ranking diario
 on:
   schedule:
     - cron: "17 6 * * *"      # 7:17 en invierno, 8:17 en verano (hora peninsular): además reentrena
-    - cron: "12 8-19 * * *"   # cada hora mira si hay cuotas o resultados nuevos; si no los hay, no hace nada
+    - cron: "7,29,51 7-20 * * *"   # GitHub se salta muchas, así que se pide tres veces cada hora. Mira si hay cuotas o resultados nuevos; si no los hay, no hace nada
   workflow_dispatch:       # a mano, por si GitHub se salta las horas programadas (pasa en repositorios recién creados)
     inputs:
       solo_novedades: { description: "Solo si hay cuotas, resultados o árbitros nuevos", type: boolean, default: false }
@@ -30,7 +30,7 @@ jobs:
           # última versión de open-matchday (cuotas de más mercados): código y fecha
           casas=$(gh api "repos/oladeeayo/open-matchday/commits?per_page=1" --jq '.[0] | .sha + " " + .commit.committer.date' 2>/dev/null | grep -E '^[0-9a-f]{40} [0-9TZ:-]+$' || true)
           echo "casas=$casas" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event.schedule }}" = "12 8-19 * * *" ] || [ "${{ inputs.solo_novedades }}" = "true" ]; then
+          if [ "${{ github.event.schedule }}" = "7,29,51 7-20 * * *" ] || [ "${{ inputs.solo_novedades }}" = "true" ]; then
             t=$(( $(date +%-m) >= 7 ? $(date +%y) : $(date +%y) - 1 ))
             ahora=""
             for f in fixtures.csv new_league_fixtures.csv "mmz4281/$t$((t + 1))/E0.csv"; do

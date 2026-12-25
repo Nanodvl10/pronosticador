@@ -495,11 +495,37 @@ def test_gana_y_tira(motor, liga):
     for r in g.itertuples():
         a, b = r.clave.split("+")
         assert p.at[r.i, a] >= .4 and r.p <= min(p.at[r.i, a], p.at[r.i, b]) + 1e-9
+    f.loc[f["clave"] == "1X2:0", "cuota"] = 1.01 / f.loc[f["clave"] == "1X2:0", "p"]                # la victoria local está bien pagada; la visitante, mal
+    f.loc[f["clave"] == "1X2:2", "cuota"] = .8 / f.loc[f["clave"] == "1X2:2", "p"]
     k = ranking.combis(f)
-    assert len(k) and (k["p"] >= .5).all() and k["i"].is_unique and not lo_mejor(f, "c175")["categoria"].eq(COMBI).any()
-    for r in k.itertuples():                      # la línea siguiente ya baja de la mitad
+    assert len(k) and (k["p"] >= .42).all() and k["i"].is_unique and not lo_mejor(f, "c175")["categoria"].eq(COMBI).any()
+    assert k.loc[k["apta"], "clave"].str.startswith("1X2:0").all() and k["apta"].any()
+    for r in k.itertuples():
         s = r.clave[:-3] + str(float(r.clave[-3:]) + 1)
-        assert s not in p or not p.at[r.i, s] >= .5
+        assert s not in p or not p.at[r.i, s] >= .5                       # la línea siguiente ya baja de la mitad
+        assert r.p >= .5 or r.clave.endswith("2.5")                       # y si no llega a la mitad, es la más baja
+
+
+def test_combis_elegidas(tmp_path):
+    """Hasta 3 al día, solo las aptas; no se cambian después, y se cuentan sin dinero."""
+    g = pd.DataFrame({"i": range(6), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(6)], "Visitante": [f"V{j}" for j in range(6)], "categoria": "Victoria y tiros",
+                      "clave": "1X2:0+Th3.5", "cara": 1, "plantilla": "Gana {L} y tira más de 3.5 a puerta", "p": .52, "normal": .2, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
+                      "nivel": "combi", "ventaja": .01, "apta": [False, True, True, True, True, True]})
+    f = tmp_path / "r.csv"
+    otra = g.head(1).assign(categoria="Resultado", clave="1X2:0", nivel="c150", apta=np.nan)
+    registro.apuntar(f, pd.concat([otra, g.head(3)]), "a")                # al principio solo hay dos aptas; luego salen más
+    r = registro.apuntar(f, pd.concat([otra, g]), "b")
+    c = registro.combis(r)
+    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.93 and ",5" in c["dias"][0]["j"][0]["apuesta"]
+    assert registro.elegidas(r, 1)["pendientes"] == registro.elegidas(r, 2)["pendientes"] == 0
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": f"L{j}", "Visitante": f"V{j}", "GH": 1, "GA": 0, "H1H": 0, "H1A": 0, "TH": 4 if j < 3 else 3, "TA": 1} for j in range(6)]))
+    c = registro.combis(registro.liquidar(f, h))
+    assert (c["n"], c["ok"], c["pendientes"]) == (3, 2, 0) and [x["ok"] for x in c["dias"][0]["j"]] == [1, 1, 0]
+    assert registro.combis(registro.leer(tmp_path / "no.csv"))["n"] == 0
+    # si ese día ya está elegida la victoria del rival, la combinación contraria no entra
+    rival = g.iloc[1:2].assign(categoria="Resultado", clave="1X2:2", nivel="ventaja", p=.3, cuota=3.8, bono=.02, apta=np.nan)
+    c = registro.combis(registro.apuntar(tmp_path / "s.csv", pd.concat([rival, g]), "a"))
+    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L2", "L3", "L4"]
 
 
 def test_calendario():
