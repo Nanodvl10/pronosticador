@@ -91,9 +91,10 @@ Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier merca
 | 4 | 292.313 | 33,4 % | 33,3 % | 31,2 % |
 | 5 | 133.096 | 26,3 % | 25,9 % | 23,7 % |
 
-- **Cuál se elige.** Para cada partido se prueban todas y se queda la que tiene todas sus partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Hay cuatro cuotas buscadas: 1,50 (dos partes de las que más salen), 2 (dos partes), 3 (dos o tres) y 5 (tres o cuatro). Se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
+- **Cuál se elige.** Para cada partido se prueban todas y se queda la que tiene todas sus partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Hay cuatro cuotas buscadas: 1,60 (dos partes, para que la mínima quede entre 1,50 y 1,70), 2 (dos partes), 3 (dos o tres) y 5 (tres o cuatro). Se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
 - **Prudencia.** Al quedarse con las que mejor pintan, salían un 2 % menos de lo prometido en las ligas principales, así que a toda combinación se le quita ese 2 %.
-- **Prueba a ciegas** de la mejor de cada partido (19.680): a cuota 1,50 prometían un 69,2 % y salió un 70,2 %; a cuota 2, un 52,0 % y salió un 52,7 %; a cuota 3, 34,3 y 34,4 %; a cuota 5, 21,9 y 22,0 %. Las elegidas (`mia`=3) son hasta 2 al día a 1,50 y 3 a cuota 2, de tipos distintos y sin repetir partido: 1.935 seguras prometían un 69,2 % y salió un 69,3 % (±2,1); 2.691 a cuota 2, 52,7 y 51,7 % (±1,9).
+- **Prueba a ciegas** de la mejor de cada partido (19.680): de 1,50 a 1,70 prometían un 61,9 % y salió un 63,0 %; a cuota 2, un 52,0 % y salió un 52,7 %; a cuota 3, 34,3 y 34,4 %; a cuota 5, 21,9 y 22,0 %. Las elegidas (`mia`=3) son 3 al día de 1,50 a 1,70 y 2 a cuota 2, de tipos y partidos distintos: 2.988 de las primeras prometían un 62,2 % y salió un 63,3 %; 2.089 a cuota 2, 53,4 y 54,0 %. Si ese día hay pocos partidos se repite tipo, y si aun así faltan, partido.
+- **Otras ligas europeas.** Fuera de las 13 con datos de tiros, córners y tarjetas solo se combinan resultado y goles. A ciegas (2022-26): 7.906 de 1,50 a 1,70 prometían un 62,5 % y salió un 63,3 % (±1,1); 11.713 a cuota 2, 52,5 y 53,0 % (±0,9). Las ligas de fuera de Europa no entran en las elegidas.
 - **Lo que no se sabe.** Nadie publica lo que paga Bet365 en estas apuestas, así que solo se da la cuota mínima y no cuentan para el saldo. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio iba del 20 al 35 % según la casa, con Bet365 entre las más bajas, y crece con cada parte que se añade. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
 - **En el móvil.** La ficha de cada partido y el boleto hacen las mismas cuentas en JavaScript para las que monte uno mismo (2.288 combinaciones comparadas con Python: iguales). «Mis apuestas» guarda en el propio móvil la cuota que pagó Bet365, resuelve cada una con `jugados` (los resultados de los últimos 14 días que lleva la página) y dice cuánto se queda la casa de media en tus combis.
 
@@ -148,14 +149,15 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-Van en dos grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. Los días sin ninguna, la página lo dice.
+Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. «Del día» enseña todos los días con partidos: primero las que Bet365 paga de más, luego las que salen a la par y, al final, tres combinaciones de 1,50 a 1,70.
 
 | Grupo | Regla | Apuestas 2012-2026 | Se cobran | Valían según el precio final | Cobraron | Peor racha |
 |---|---|---|---|---|---|---|
 | Las del día (`oferta.PROBABLE` y `PAREJA`, `mia`=2) | Hasta 3 victorias, cuota de 1,50 a 2,40, desde un 1 % a favor; y una doble a cuota 2-3 con dos favoritos (de 1,20 a 2,00) que no estén ya sueltos | 3.474 (2.858 sueltas y 616 dobles) | 50 % | +3,4 % (±0,2): +3,0 % las sueltas y +4,9 % las dobles; de 2022 a 2026, +2,7 % | +5,8 % (±3,5) | 14 fallos, 30 € |
+| A la par (`oferta.PAR`, `mia`=4) | Victorias de 1,45 a 1,75, hasta un 2 % en contra, para completar dos al día. No cuentan para el medidor | 3.785 (las dos mejores de cada día) | 63 % | -0,1 % (±0,1); de 2022 a 2026, -0,6 % | +1,7 % (±2,5) | |
 | De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | 3.451 | 30 % | +6,8 % (±0,3) | +13,1 % (±5,9) | 18 fallos, 36 € |
 
-Los euros son con 1 € a cada una. En ninguno se repite partido. Las del día salen unas 24 al mes y en la mitad de las jornadas no hay ninguna; con 20 € a cada una valían unos 16 € al mes. De los 138 meses con 8 o más, el 62 % acabó ganando; el peor perdió 14,7 apuestas. En las 15 temporadas valían de más según el precio final, y en 11 acabaron ganando dinero.
+Los euros son con 1 € a cada una. En ninguno se repite partido. Las que pagan de más salen unas 24 al mes y en la mitad de las jornadas no hay ninguna; con 20 € a cada una valían unos 16 € al mes. De los 138 meses con 8 o más, el 62 % acabó ganando; el peor perdió 14,7 apuestas. En las 15 temporadas valían de más según el precio final, y en 11 acabaron ganando dinero.
 
 También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.
 

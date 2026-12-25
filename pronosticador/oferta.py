@@ -43,6 +43,10 @@ PAREJA = {"cuota": (1.2, 2.), "total": (2., 3.), "dias": 3}       # hasta tres d
 # en cuántos se ganó y lo que se perdió en el peor, con 1 € a cada una
 PRUEBA_PROBABLE = {"n": 3474, "desde": "2012-07-01", "cobra": .503, "cuota": 2.15, "temporadas": [11, 15], "racha": 14, "peor": 30, "al_mes": 24, "mes": [.62, 14.7],
                    "roi": {"roi": .058, "err": .035}, "fina": {"roi": .034, "err": .002}}
+# A la par: para que haya algo a 1,50-1,70 cada día aunque Bet365 no pague nada de más. Se completa hasta `al_dia` victorias con cuota conocida
+# contando las del día. Las dos mejores de cada día, 2012-2026: ni ganan ni pierden
+PAR = {"cuota": (1.45, 1.75), "peor": -.02, "al_dia": 2, "dias": 3}
+PRUEBA_PAR = {"n": 3785, "desde": "2012-07-01", "cobra": .627, "cuota": 1.63, "roi": {"roi": .017, "err": .025}, "fina": {"roi": -.001, "err": .001}}
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
@@ -116,6 +120,12 @@ def patas(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
     """Los favoritos con los que se puede hacer la doble del día. Cuál se hace se decide al apuntarla, con lo que ya haya elegido."""
     g = _compensan(f[f["Fecha"] <= hasta], 0., PAREJA["cuota"][1])
     return g[g["cuota"] >= PAREJA["cuota"][0]].assign(nivel="pareja")
+
+
+def a_la_par(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
+    """Victorias a 1,45-1,75 que Bet365 paga más o menos por lo que valen. Al apuntarlas se cogen las que hagan falta."""
+    g = _compensan(f[f["Fecha"] <= hasta], PAR["peor"], PAR["cuota"][1])
+    return g[g["cuota"] >= PAR["cuota"][0]].assign(nivel="par")
 
 
 def dobles(f: pd.DataFrame, n=12) -> pd.DataFrame:

@@ -9,15 +9,16 @@ import pandas as pd
 from .cuotas import sin_margen
 from .ligas import nombre
 from .combis import DIARIAS, OBJETIVOS, contraria, tipo
-from .oferta import AUMENTO, DIA, PAREJA, PROBABLE, de_la_pareja
+from .oferta import AUMENTO, DIA, PAR, PAREJA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .modelo import reales
 from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 10, "combi": 15, "combi3": 10, "combi5": 10, "pareja": 99}
-OFERTA = ["ventaja", "doble", "pareja"]     # las que cuentan con el pago anticipado: sueltas, dobles y la doble del día
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 30, "combi": 15, "combi3": 10, "combi5": 10, "pareja": 99, "par": 99}
+OFERTA = ["ventaja", "par", "doble", "pareja"]     # las que cuentan con el pago anticipado: sueltas, a la par, dobles y la doble del día
+SUELTAS = ["ventaja", "par"]
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -36,7 +37,7 @@ def leer(ruta: Path) -> pd.DataFrame:
     for c in ("bono", "cierre"):       # lo que suma el pago anticipado y la probabilidad de cobrar según el precio final
         if c not in r:
             r[c] = np.nan
-    if "mia" not in r:                 # las elegidas: 2 las del día, 1 las de cuota alta, 3 las combis
+    if "mia" not in r:                 # las elegidas: 2 las del día, 4 las que salen a la par, 1 las de cuota alta, 3 las combis
         r["mia"], r["hora"] = 0, ""
     r["mia"], r["hora"] = r["mia"].fillna(0).astype(int), r["hora"].fillna("").astype(str)
     return r
@@ -59,11 +60,11 @@ def _dobles_nuevas(r: pd.DataFrame, n: pd.DataFrame) -> pd.DataFrame:
 def _jugadas(r: pd.DataFrame) -> list[dict]:
     """Cada apuesta que se puede hacer (una suelta o las dos filas de una doble), con sus números de cuando se apuntó."""
     out = []
-    for (f, niv, _), g in r[r["nivel"].isin(OFERTA)].assign(_g=lambda d: d["grupo"].where(d["nivel"] != "ventaja", d.index)).groupby(["fecha", "nivel", "_g"]):
-        if len(g) != (1 if niv == "ventaja" else 2):
+    for (f, niv, _), g in r[r["nivel"].isin(OFERTA)].assign(_g=lambda d: d["grupo"].where(~d["nivel"].isin(SUELTAS), d.index)).groupby(["fecha", "nivel", "_g"]):
+        if len(g) != (1 if niv in SUELTAS else 2):
             continue
         p, o, gana = g["prob"].prod(), g["cuota"].prod(), (g["prob"] - g["bono"]).prod()
-        v, minimo = (p * o - 1, 1 / p) if niv == "ventaja" else de_la_pareja(p, o, gana)
+        v, minimo = (p * o - 1, 1 / p) if niv in SUELTAS else de_la_pareja(p, o, gana)
         out.append({"f": f, "nivel": niv, "g": g, "p": p, "o": o, "v": v, "min": minimo})
     return sorted(out, key=lambda j: (j["f"], j["nivel"] != "doble", -j["v"]))
 
@@ -76,7 +77,17 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
     probable = lambda j: j["nivel"] == "ventaja" and suelo <= j["o"] <= techo
     r = _marcar(r, [j for j in nuevas if probable(j)], 2, PROBABLE)
     r = _marcar(r, [j for j in nuevas if j["nivel"] == "doble" or j["o"] > techo], 1, DIA)
-    return _doble_del_dia(r)
+    return _a_la_par(_doble_del_dia(r))
+
+
+def _a_la_par(r: pd.DataFrame) -> pd.DataFrame:
+    """Completa cada día hasta que haya dos victorias con cuota conocida. Las que no hacen falta no quedan apuntadas."""
+    for f, g in r[(r["nivel"] == "par") & (r["mia"] == 0)].groupby("fecha"):
+        ya = r[r["mia"].isin([2, 4]) & (r["fecha"] == f)]
+        faltan = PAR["al_dia"] - ya["nivel"].isin(SUELTAS).sum() - (ya["nivel"] == "pareja").any()
+        g = g[~g["local"].isin(ya["local"])]
+        r.loc[g.index[(g["prob"] * g["cuota"]).argsort(kind="stable")[::-1]][:max(faltan, 0)], "mia"] = 4
+    return r[(r["nivel"] != "par") | (r["mia"] == 4)].reset_index(drop=True)
 
 
 def _doble_del_dia(r: pd.DataFrame) -> pd.DataFrame:
@@ -95,21 +106,26 @@ def _doble_del_dia(r: pd.DataFrame) -> pd.DataFrame:
     return r[(r["nivel"] != "pareja") | r["grupo"].notna()].reset_index(drop=True)
 
 def _elegir_combis(r: pd.DataFrame, aptas: pd.DataFrame) -> pd.DataFrame:
-    """Las primeras de cada día, en el orden en el que vienen y de tipos distintos. No llevan cuota: no se sabe lo que paga Bet365."""
-    for (nivel, f), g in aptas.groupby(["nivel", "fecha"], sort=False):
-        ya = r[(r["mia"] == 3) & (r["fecha"] == f)]
-        usados, ya = set(ya["local"]), ya[ya["nivel"] == nivel]           # un partido, una sola combinación
-        tipos, quedan = {tipo(k) for k in ya["clave"]}, DIARIAS[nivel] - len(ya)
-        otras = r[r["mia"].isin([1, 2]) & (r["fecha"] == f)]
-        for u in g.itertuples():
-            if any(contraria(u.clave, v) for v in otras.loc[otras["local"] == u.local, "clave"]):
-                continue                # ya hay elegida una victoria del rival: las dos juntas no se entenderían
-            k = r.index[(r["fecha"] == f) & (r["nivel"] == nivel) & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
-            if quedan > 0 and len(k) and u.local not in usados and tipo(u.clave) not in tipos:
-                r.loc[k[0], "mia"] = 3
-                usados.add(u.local)
-                tipos.add(tipo(u.clave))
-                quedan -= 1
+    """Las primeras de cada día, en el orden en el que vienen. No llevan cuota: no se sabe lo que paga Bet365.
+
+    Primero de tipos distintos y de partidos que no tengan ya otra elegida. Si ese día no hay tantos, se repite tipo; y si faltan partidos, se repite partido."""
+    for nivel, cupo in DIARIAS.items():
+        for f, g in aptas[aptas["nivel"] == nivel].groupby("fecha", sort=False):
+            otras = r[r["mia"].isin([1, 2, 4]) & (r["fecha"] == f)]
+            for repite in ((), ("tipo",), ("partido",)):
+                for u in g.itertuples():
+                    ya = r[(r["mia"] == 3) & (r["fecha"] == f)]
+                    suyas = ya[ya["nivel"] == nivel]
+                    if len(suyas) >= cupo:
+                        break
+                    mismo = suyas["local"] == u.local
+                    if ("partido" not in repite and u.local in {*ya["local"], *otras["local"]}) or ("tipo" not in repite and tipo(u.clave) in {tipo(k) for k in suyas.loc[mismo | ("partido" not in repite), "clave"]}):
+                        continue
+                    if any(contraria(u.clave, v) for v in otras.loc[otras["local"] == u.local, "clave"]):
+                        continue                # ya hay elegida una victoria del rival: las dos juntas no se entenderían
+                    k = r.index[(r["fecha"] == f) & (r["nivel"] == nivel) & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
+                    if len(k):
+                        r.loc[k[0], "mia"] = 3
     return r
 
 
@@ -142,12 +158,12 @@ def elegidas(r: pd.DataFrame, grupo: int, dias=12, ahora: dict | None = None) ->
     val, por = [], {}
     tot = {"n": 0, "cobradas": 0, "saldo": 0., "pendientes": 0}
     for j in _jugadas(r[r["mia"] == grupo]) if len(r) else []:
-        g, doble = j["g"], j["nivel"] != "ventaja"
+        g, doble = j["g"], j["nivel"] not in SUELTAS
         x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
-                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob), "v": round(float(u.prob * u.cuota - 1), 4),
+                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob / (1 + PAR["peor"]) if u.nivel == "par" else u.prob), "v": round(float(u.prob * u.cuota - 1), 4),
                     **({"a": round(q, 2)} if (q := (ahora or {}).get((u.div, u.local, u.visitante, u.clave))) and np.isnan(u.acierto) else {}),
                     **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in g.itertuples()],
-             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"]), "v": round(float(j["v"]), 4)}
+             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"] / (1 + PAR["peor"] if j["nivel"] == "par" else 1)), "v": round(float(j["v"]), 4)}
         por.setdefault(j["f"], []).append(x)
         if g["anulado"].any():
             x["nula"] = 1
@@ -296,7 +312,7 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
     """Aciertos reales frente a lo prometido. Una categoría pasa a "observación" si falla
     más de lo que la mala suerte puede explicar (2,5 desviaciones típicas)."""
     par = _dobles(r[r["nivel"] == "doble"] if len(r) else r)
-    r = r[~r["nivel"].isin(["doble", "pareja"])] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
+    r = r[~r["nivel"].isin(["doble", "pareja", "par"])] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
     h = r[r["acierto"].notna()] if len(r) else r
     esp = r[r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
     pend = {"pendientes": int(len(esp)), "espera": _lista(esp.sort_values(["fecha", "prob"], ascending=[True, False], kind="stable").head(recientes * 2))}

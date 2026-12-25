@@ -552,7 +552,7 @@ def test_combis_elegidas(tmp_path):
     claves = ["1X2:0+Th3.5", "G2.5+T7.5", "1X2:0+Th3.5", "1X2:0+G1.5", "C8.5+K3.5", "Gh0.5+Ch3.5"]
     g = pd.DataFrame({"i": range(6), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(6)], "Visitante": [f"V{j}" for j in range(6)], "categoria": "Combis",
                       "clave": claves, "cara": 1, "plantilla": claves, "p": .52, "normal": np.nan, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
-                      "nivel": "combi", "ventaja": .01, "apta": [False, True, True, True, True, True]})
+                      "nivel": "combi15", "ventaja": .01, "apta": [False, True, True, True, True, True]})
     f = tmp_path / "r.csv"
     otra = g.head(1).assign(categoria="Resultado", clave="1X2:0", nivel="c150", apta=np.nan)
     registro.apuntar(f, pd.concat([otra, g.head(2)]), "a")                # al principio solo hay una apta; luego salen más
@@ -564,14 +564,36 @@ def test_combis_elegidas(tmp_path):
     c = registro.combis(registro.liquidar(f, h))
     assert (c["n"], c["ok"], c["pendientes"]) == (3, 2, 0) and [x["ok"] for x in c["dias"][0]["j"]] == [1, 1, 0]
     assert registro.combis(registro.leer(tmp_path / "no.csv"))["n"] == 0
-    # de las seguras, 2 al día, y sin repetir partido con las otras
-    dos = pd.concat([g.assign(apta=True), g.assign(apta=True, nivel="combi15", p=.66)])
+    # de 1,50 a 1,70, 3 al día; a cuota 2, 2 al día; sin repetir partido entre ellas
+    dos = pd.concat([g.assign(apta=True, nivel="combi", p=.5), g.assign(apta=True, p=.62)])
     d = registro.combis(registro.apuntar(tmp_path / "t.csv", dos, "a"))["dias"][0]["j"]
-    assert sorted(x["o"] for x in d) == [1.5, 2, 2, 2] and len({x["partido"] for x in d}) == 4 or sorted(x["o"] for x in d) == [1.5, 1.5, 2, 2, 2] and len({x["partido"] for x in d}) == 5
+    assert sorted(x["o"] for x in d) == [1.6, 1.6, 1.6, 2, 2] and len({x["partido"] for x in d}) == 5
+    # si hay pocos partidos, se llega a 3 repitiendo tipo o, si no queda otra, partido
+    uno = g.iloc[[1, 1, 1]].assign(clave=["G2.5+T7.5", "1X2:0+T7.5", "DO:0+Kh1.5"])
+    d = registro.combis(registro.apuntar(tmp_path / "u.csv", uno, "a"))["dias"][0]["j"]
+    assert len(d) == 3 and {x["partido"] for x in d} == {"L1 - V1"}
+    d = registro.combis(registro.apuntar(tmp_path / "v.csv", g.iloc[[0, 1, 2]].assign(clave="1X2:0+Th3.5", apta=True), "a"))["dias"][0]["j"]
+    assert len(d) == 3
     # si ese día ya está elegida la victoria del rival, la combinación contraria no entra; y del mismo tipo, solo una
     rival = g.iloc[2:3].assign(categoria="Resultado", clave="1X2:2", nivel="ventaja", p=.3, cuota=3.8, bono=.02, apta=np.nan)
     c = registro.combis(registro.apuntar(tmp_path / "s.csv", pd.concat([rival, g.assign(clave=["1X2:0+Th3.5"] * 3 + ["DO:0+T7.5", "C8.5+K3.5", "Gh0.5+Ch3.5"], apta=True).iloc[2:]]), "a"))
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
+
+
+def test_a_la_par(tmp_path):
+    """Si no hay dos victorias pagadas de más, se completa con las que salen a la par; van en su cuenta y no cambian."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    f = lambda cuotas, p, d=0: pd.DataFrame({"i": range(len(p)), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{d + j}" for j in range(len(p))], "Visitante": [f"V{d + j}" for j in range(len(p))], "categoria": "Resultado",
+                                             "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    g = f([1.90, 1.60, 1.70, 1.65, 1.40], [.54, .62, .585, .58, .72])                       # +2,6 %; -0,8 %, -0,55 %, -4,3 %; y una de cuota baja
+    pon = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.a_la_par(g, dia), oferta.con_ventaja(g)]), t)
+    r = pon(g, "a")
+    a, b = registro.elegidas(r, 2)["dias"][0]["j"], registro.elegidas(r, 4)["dias"][0]["j"]
+    assert [x["b365"] for x in a] == [1.9] and [x["b365"] for x in b] == [1.7] and (r["nivel"] == "par").sum() == 1
+    assert b[0]["v"] < 0 and b[0]["cuota_min"] <= 1.7 and b[0]["p"][0]["cuota_min"] == b[0]["cuota_min"]
+    r = pon(f([1.60], [.624], 10), "b")
+    assert len(registro.elegidas(r, 4)["dias"][0]["j"]) == 1 and registro.resumen(r)["n"] == 0 and oferta.a_la_par(g, dia - pd.Timedelta(days=1)).empty
 
 
 def test_doble_del_dia(tmp_path):

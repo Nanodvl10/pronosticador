@@ -21,13 +21,15 @@ from .oferta import LIGAS_OFERTA
 CATEGORIA = "Combis"
 # donde Bet365 suele tener tiros, remates, córners y tarjetas: las del pago anticipado y otras primeras divisiones
 LIGAS = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
+BASICO = {"Resultado", "Goles"}               # en las demás, solo lo que hay en cualquier partido
+LEJOS = {"ARG", "BRA", "MEX", "USA", "JPN", "CHN"}          # para las de cada día, solo Europa
 # nivel: cuota que se busca, probabilidad (de menos a más), cuántas partes y cuánto tiene que salir cada una por sí sola
-OBJETIVOS = {"combi15": (1.5, (.66, .76), (2,), (.72, .97)), "combi": (2, (.46, .60), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
-DIARIAS = {"combi15": 2, "combi": 3}          # cuántas se eligen cada día de cada cuota
+OBJETIVOS = {"combi15": (1.6, (.585, .67), (2,), (.66, .96)), "combi": (2, (.46, .585), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
+DIARIAS = {"combi15": 3, "combi": 2}          # cuántas se eligen cada día de cada cuota
 PRUDENCIA = .98                              # al quedarse con las que mejor pintan, uno se pasa un poco de optimista: en las pruebas, un 2 %
 # A ciegas, de julio de 2022 a diciembre de 2026, con la mejor de cada partido en estas ligas. `mia`: las que se habrían elegido cada día
-PRUEBA = {"combi15": {"n": 19680, "desde": "2022-07-01", "dicho": .6919, "real": .7021, "mia": {"n": 1935, "dicho": .6921, "real": .6930}},
-          "combi": {"n": 19680, "desde": "2022-07-01", "dicho": .5199, "real": .5265, "mia": {"n": 2691, "dicho": .5271, "real": .5165}},
+PRUEBA = {"combi15": {"n": 19680, "desde": "2022-07-01", "dicho": .6186, "real": .6305, "mia": {"n": 2988, "dicho": .6219, "real": .6325}},
+          "combi": {"n": 19680, "desde": "2022-07-01", "dicho": .5164, "real": .5235, "mia": {"n": 2089, "dicho": .5337, "real": .5395}},
           "combi3": {"n": 19680, "desde": "2022-07-01", "dicho": .3430, "real": .3436},
           "combi5": {"n": 19679, "desde": "2022-07-01", "dicho": .2186, "real": .2200}}
 PEOR = -.07                                  # fuera las partes que Bet365 paga peor, cuando se conoce su cuota
@@ -176,7 +178,6 @@ def combinaciones(f: pd.DataFrame, por: dict[str, int], lineas=2) -> pd.DataFram
 
     Buena es la que tiene TODAS sus partes más probables de lo normal en su liga: así ninguna va de relleno. `ventaja` es lo que
     más se aparta de lo normal la parte que menos se aparta."""
-    f = f[f["Div"].isin(LIGAS)]
     if f.empty:
         return VACIA
     juez = np.fmin(f["p"], f["justa"]) if "justa" in f else f["p"]
@@ -191,6 +192,7 @@ def combinaciones(f: pd.DataFrame, por: dict[str, int], lineas=2) -> pd.DataFram
     fam = {k: familia(k) for k in P}
     c = f[f["p"].between(lo, hi) & (f["p"] > f["normal"]) & ~f["_mal"]]
     c = c[[fam[k][0] in GRUPO and (s == 1 or not fam[k][1]) for k, s in zip(c["clave"], c["cara"])]]        # de un equipo, solo «más de»
+    c = c[c["Div"].isin(LIGAS) | c["clave"].map({k: GRUPO.get(v[0]) in BASICO for k, v in fam.items()})]
     c = c.assign(_f=[ORDEN.index(fam[k][0]) for k in c["clave"]], _e=[fam[k][1] for k in c["clave"]], _s=c["p"] - c["normal"])
     c = c.sort_values(["i", "_s", "clave"], ascending=[True, False, True], kind="stable").groupby(["i", "_f", "_e", "cara"], sort=False).head(lineas)
     out = []
@@ -216,9 +218,10 @@ def mejores(f: pd.DataFrame, por: dict[str, int] | int = 1, al_dia: int | None =
     j = combinaciones(f, por if isinstance(por, dict) else dict.fromkeys(OBJETIVOS, por)).sort_values(["ventaja", "i", "clave"], ascending=[False, True, True], kind="stable")
     g = f.drop_duplicates("i")[[c for c in ("i", "Fecha", "Hora", "Div", "Local", "Visitante", "previo", "temporada") if c in f]]
     j = j.merge(g, on="i")
+    j = j.iloc[np.argsort(~j["Div"].isin(LIGAS), kind="stable")]              # primero, las ligas que tienen de todo
     txt = f.drop_duplicates(["clave", "cara"]).set_index(["clave", "cara"])["plantilla"].to_dict()
     j["categoria"], j["cara"], j["casa"] = CATEGORIA, 1, ""
-    j["plantilla"], j["apta"] = [" + ".join(txt[k] for k in _parte(c)) for c in j["clave"]], j["Div"].isin(LIGAS_OFERTA) & j["nivel"].isin(DIARIAS)
+    j["plantilla"], j["apta"] = [" + ".join(txt[k] for k in _parte(c)) for c in j["clave"]], ~j["Div"].isin(LEJOS) & j["nivel"].isin(DIARIAS)
     j[["cuota", "cuota_max", "bwin", "p2g", "bono", "ok"]] = np.nan
     if len(j) and f["ok"].notna().any():                # en las pruebas ya se sabe lo que pasó
         y = f.set_index(["i", "clave", "cara"])["ok"].to_dict()
