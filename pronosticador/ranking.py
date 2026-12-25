@@ -8,20 +8,21 @@ import numpy as np
 import pandas as pd
 
 from .ligas import LIGAS, nombre, pais
-from .oferta import con_oferta
-from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
+from .oferta import LIGAS_OFERTA, con_oferta
+from .mercados import CATEGORIAS, COMBI, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
 # Un nivel por cuota buscada: probabilidad mínima, máxima (la que da justo esa cuota) y tramo de cuotas de Bet365
 NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
            "c130": (.70, 1 / 1.3, (1.25, 1.45)),
-           "c150": (.58, 1 / 1.5, (1.45, 1.80)),
-           "c200": (.45, 1 / 2.0, (1.80, 2.30))}
+           "c150": (.58, 1 / 1.5, (1.45, 1.65)),
+           "c175": (.505, 1 / 1.75, (1.65, 1.90)),
+           "c200": (.45, 1 / 2.0, (1.90, 2.30))}
 # Bombazo: a 2,00 o más y pagada un 5 % (o más) por encima de lo que toca. Por encima de 6 el error del modelo pesa demasiado
 # y si pagan más de un 25 % de más, casi siempre es una errata: se enseña con aviso, pero no cuenta
 BOMBAZO = {"ventaja": .05, "cuota": (2., 6.), "errata": .25}
 MIN_PARTIDOS = 10
 STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
-_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
+_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", COMBI: "T", "1ª parte": "H1"}
 
 
 def cobertura(hist: pd.DataFrame) -> dict:
@@ -101,7 +102,16 @@ def elegir(f: pd.DataFrame, nivel: str, n=5) -> pd.DataFrame:
 
 def lo_mejor(f: pd.DataFrame, nivel: str, n=10) -> pd.DataFrame:
     """La lista del día valorando todos los mercados a la vez. Una por partido: así un mal partido no arrastra varias."""
-    return _del_nivel(f, nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
+    return _del_nivel(f[f["categoria"] != COMBI], nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
+
+
+def combis(f: pd.DataFrame, n=10) -> pd.DataFrame:
+    """Gana y tira a puerta: en cada partido, la línea más alta que se siga dando más de la mitad de las veces.
+
+    Solo en las ligas del pago anticipado, que además cuenta para la parte de la victoria. Nadie publica lo que paga Bet365."""
+    g = f[(f["categoria"] == COMBI) & (f["p"] >= .5) & f["Div"].isin(LIGAS_OFERTA)].sort_values(["p", "i"], kind="stable").drop_duplicates("i").copy()
+    g["ventaja"], g["nivel"] = g["p"] - g["normal"], "combi"
+    return g.sort_values(["ventaja", "i"], ascending=[False, True], kind="stable").groupby("Fecha", sort=False).head(n).copy()
 
 
 def prudente(f: pd.DataFrame) -> pd.Series:

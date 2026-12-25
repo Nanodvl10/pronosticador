@@ -24,12 +24,12 @@ from .ligas import PRINCIPALES
 from .oferta import FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
+from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, combis, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
-CADUCA_HORAS, VERSION = 20, 10
+CADUCA_HORAS, VERSION = 20, 11
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -52,6 +52,10 @@ def fiabilidad(f: pd.DataFrame) -> dict:
             "categorias": [{"c": c, "n": int(cats.at[c, "n"]), "dicho": round(float(cats.at[c, "dicho"]), 4), "real": round(float(cats.at[c, "real"]), 4)}
                            for c in CATEGORIAS if c in cats.index and cats.at[c, "n"] >= 100],
             "todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
+    k = combis(f)
+    k = k[k["ok"].notna()]
+    if len(k):
+        out["niveles"]["combi"] = {"n": int(len(k)), "dicho": round(float(k["p"].mean()), 4), "real": round(float(k["ok"].mean()), 4)}
     tramo = con[con["cuota"].between(1.15, 2.2999)]
     out["b365"] = {"todas": _roi(bt.rentabilidad(tramo)), "compensan": _roi(bt.rentabilidad(tramo[tramo["cuota"] * tramo["p"] >= 1]))}
     # Solo ligas grandes: en las otras el histórico trae cuotas de cierre, que no son las que se ven al apostar
@@ -144,7 +148,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
-    listas = {"bombazo": bombazos(f), "ventaja": con_ventaja(f)}
+    listas = {"bombazo": bombazos(f), "ventaja": con_ventaja(f), "combi": combis(f)}
     for n in NIVELES:
         listas |= {n: elegir(f, n, por_cat), n + "-top": lo_mejor(f, n), n + "-365": compensan(f, n)}
     racha = rachas(pd.concat(listas.values()).drop_duplicates(["i", "clave", "cara"]), hist)
@@ -162,7 +166,7 @@ def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
     if f.empty:
         return f.assign(nivel="", ventaja=0.)
     b = bombazos(f)
-    return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15)] + [lo_mejor(f, n) for n in NIVELES])
+    return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis(f)] + [lo_mejor(f, n) for n in NIVELES])
 
 
 def imprimir(dia: dict, n=5) -> None:

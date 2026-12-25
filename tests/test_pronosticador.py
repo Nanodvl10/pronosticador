@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pronosticador import calendario, casas, datos, ratings, registro
+from pronosticador import calendario, casas, datos, ranking, ratings, registro
 from pronosticador import __main__ as app
 from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
@@ -479,6 +479,27 @@ def test_probables(tmp_path):
     assert [x["p"][0]["partido"][:2] for x in prob["dias"][0]["j"]] == ["L2", "L0", "L1"] and [x["b365"] for x in alta["dias"][0]["j"]] == [2.6]
     r = registro.apuntar(tmp_path / "r.csv", oferta.con_ventaja(g.assign(Local=g["Local"] + "b", Visitante=g["Visitante"] + "b")), "b")
     assert registro.elegidas(r, 2)["pendientes"] == 3 and registro.elegidas(r, 1)["pendientes"] == 2          # las 3 del día ya estaban
+
+
+def test_gana_y_tira(motor, liga):
+    """Dos cosas del mismo partido: van juntas, así que pasan más que multiplicadas y menos que cada una por su lado."""
+    from pronosticador.mercados import COMBI, Mercado, acierto, juntas, resultados
+    assert juntas(.6, .7, 0.) == pytest.approx(.42, abs=1e-6) and .42 < juntas(.6, .7) < .6 and juntas(np.array([.6]), np.array([.9999]))[0] == pytest.approx(.6, abs=.001)
+    h = pd.DataFrame({"GH": [2., 2, 0, 1], "GA": [0., 0, 1, 0], "TH": [6., 3, 7, np.nan], "TA": [1., 1, 5, 2], "H1H": 0., "H1A": 0., "CH": 1., "CA": 1., "YH": 0., "YA": 0., "RH": 0., "RA": 0.})
+    y = acierto(Mercado("1X2:0+Th4.5", COMBI, ""), *resultados(h))
+    assert list(y[:3]) == [1, 0, 0] and np.isnan(y[3])
+    mod, mot, x, l = motor
+    f = candidatas(x.tail(60), l.tail(60), mot, liga)
+    g = f[f["categoria"] == COMBI]
+    p = f[f["cara"] == 1].pivot(index="i", columns="clave", values="p")
+    for r in g.itertuples():
+        a, b = r.clave.split("+")
+        assert p.at[r.i, a] >= .4 and r.p <= min(p.at[r.i, a], p.at[r.i, b]) + 1e-9
+    k = ranking.combis(f)
+    assert len(k) and (k["p"] >= .5).all() and k["i"].is_unique and not lo_mejor(f, "c175")["categoria"].eq(COMBI).any()
+    for r in k.itertuples():                      # la línea siguiente ya baja de la mitad
+        s = r.clave[:-3] + str(float(r.clave[-3:]) + 1)
+        assert s not in p or not p.at[r.i, s] >= .5
 
 
 def test_calendario():

@@ -45,8 +45,8 @@ header .w{position:relative;padding-top:calc(12px + env(safe-area-inset-top));pa
 #dias [aria-pressed=true]{background:#fff;color:#10206b}
 
 /* selector de cuota */
-.niv{position:relative;display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border-radius:16px;padding:4px;margin:14px 0}
-.niv::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/6);border-radius:12px;background:var(--cob);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--ir),background .3s}
+.niv{position:relative;display:grid;grid-template-columns:repeat(7,1fr);background:var(--panel);border-radius:16px;padding:4px;margin:14px 0}
+.niv::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/7);border-radius:12px;background:var(--cob);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--ir),background .3s}
 .niv.f::before{background:var(--fuego)}.niv.v::before{background:var(--ok)}
 .niv button{position:relative;min-height:58px;color:var(--soft);transition:color .2s;display:grid;place-content:center;justify-items:center;gap:4px}
 .niv b{font:800 27px/.85 var(--xc)}.niv span{font-size:13px;font-weight:550;white-space:nowrap}.niv .vt{fill:none;stroke:var(--ok);stroke-width:2.8}.niv [aria-pressed=true] .vt{stroke:#04311f}
@@ -162,7 +162,7 @@ nav{position:fixed;inset:auto 0 0;z-index:4;background:#111b43;box-shadow:0 -1px
 nav .w{display:grid;grid-template-columns:repeat(5,1fr);padding-inline:6px}nav button{position:relative;height:60px;display:grid;place-content:center;justify-items:center;gap:3px;font-size:13px;color:var(--soft);transition:color .2s}nav [aria-pressed=true]{color:#fff}nav .i{transition:transform .3s var(--ir)}nav [aria-pressed=true] .i{transform:translateY(-1px) scale(1.1);stroke:var(--ac);stroke-width:2.4}
 .nb{position:absolute;top:6px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:var(--ok);color:#04311f;font:800 14px/20px Sofia}.nb:empty{display:none}#nb.bota{animation:bo .4s var(--ir)}@keyframes bo{40%{transform:scale(1.5)}}
 #aviso{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#10206b;font-weight:650;padding:12px 18px;border-radius:14px;z-index:9;transition:.3s var(--ir);white-space:nowrap}#aviso.in{opacity:1;transform:translate(-50%,0)}
-@media(max-width:389px){.niv span i{display:none}}@media(max-width:374px){.niv b{font-size:23px}.pr .x{font-size:31px}.tique .cu{font-size:70px}.dice .x{font-size:60px}}
+@media(max-width:480px){.niv span i{display:none}.niv span{font-size:12.5px}}@media(max-width:374px){.niv b{font-size:23px}.pr .x{font-size:31px}.tique .cu{font-size:70px}.dice .x{font-size:60px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="kc"><path d="M12 3 5 6.4 0.8 15l6 3.2 1.7-2.4V37h23V15.8l1.7 2.4 6-3.2L35 6.4 28 3c-1.2 3.4-4.2 4.6-8 4.6S13.2 6.4 12 3z"/></clipPath>
@@ -225,8 +225,8 @@ const bandera=d=>{const k=PA[d]||PA[d.replace(/\d/,'')]||d;return `<i class="bd"
 const EMPUJE=.05,ERRATA=.25;
 const ix=Object.fromEntries(D.mercados.map((m,i)=>[m.k,i])),res=m=>[0,1,2].map(c=>m.p[ix['1X2:'+c]]);
 for(const d of D.dias){d.i=new Map(d.partidos.map((m,i)=>[m.l+' - '+m.v,i]));d.fuego=new Set(d.bombazo.filter(p=>p.cuota*p.prob-1<=ERRATA).map(p=>p.partido))}
-const S={dia:0,cat:'',niv:'c150',v:'mejores'},NC=['c120','c130','c150','c200'],NK=['ventaja','c120','c130','c150','c200','bombazo'],CUO={c120:'1,20',c130:'1,30',c150:'1,50',c200:'2,00'};
-const NOM={doble:'Dobles',ventaja:'Con ventaja',compensa:'Compensan en Bet365',c120:'Cuota 1,20',c130:'Cuota 1,30',c150:'Cuota 1,50',c200:'Cuota 2,00',bombazo:'Cuotones',media:'Primer día (65-80%)'};
+const S={dia:0,cat:'',niv:'c150',v:'mejores'},NC=['c120','c130','c150','c175','c200'],NK=['ventaja','c120','c130','c150','c175','c200','bombazo'],CUO={c120:'1,20',c130:'1,30',c150:'1,50',c175:'1,75',c200:'2,00'};
+const NOM={doble:'Dobles',ventaja:'Con ventaja',compensa:'Compensan en Bet365',c120:'Cuota 1,20',c130:'Cuota 1,30',c150:'Cuota 1,50',c175:'Cuota 1,75',combi:'Gana y tira a puerta',c200:'Cuota 2,00',bombazo:'Cuotones',media:'Primer día (65-80%)'};
 const obs=new Set((D.registro?.categorias||[]).filter(c=>c.observar).map(c=>c.c));
 if(D.prueba)S.dia=D.dias.reduce((a,d,i)=>d.partidos.length>D.dias[a].partidos.length?i:a,0);
 else{const j=D.dias.findIndex(d=>d.partidos.some(m=>!empezo(d.fecha,m.hora)));if(j>0)S.dia=j}
@@ -340,6 +340,7 @@ function mejores(){
   if(!cuo(d))h+=`<p class="nota"><b>Pronóstico provisional.</b> Aún no hay cuotas de este día, así que uso un segundo modelo que solo mira a los equipos. En las pruebas acertó casi igual. Cambiará algo cuando se publiquen.</p>`;
   else h+=a.length?(a2.length?`<section class="sec"><h2>Compensan en Bet365</h2><p class="s">Paga lo que toca o algo más.</p>${lis(a2)}</section>`:''):`<p class="nota"><b>Ninguna compensa ahora en Bet365</b> a esta cuota, entre las que conozco. De córners, tarjetas y tiros no las conozco.</p>`;
   if(b2.length)h+=`<section class="sec"><h2>Lo mejor del día</h2><p class="s">Todos los mercados a la vez, uno por partido.</p>${lis(b2)}</section>`;
+  if(S.niv==='c175'&&d.combi.some(por)){const K=D.fiabilidad.niveles.combi;h+=`<section class="sec"><h2>Gana y tira a puerta</h2><p class="s">Dos cosas del mismo partido en una sola apuesta. En Bet365 se hace con «Crear apuesta».</p>${lis(d.combi.filter(por))}<p class="nota"><b>Mira bien lo que te paga.</b> No conozco esa cuota y en estas la casa suele quedarse más. Métela en el boleto, escribe lo que paga Bet365 y te digo si compensa.${K?` En las pruebas, ${nu(K.n)} prometían un ${pc(K.dicho,1)} y salió un <b>${pc(K.real,1)}</b>.`:''}</p></section>`}
   if(ya.length)h+=`<section class="sec"><h2>Ya han empezado</h2>${lis(ya)}</section>`;
   h+=`<p class="nota">En las pruebas esta lista prometía un ${pc(n.dicho,1)} y acertó un <b>${pc(n.real,1)}</b>. Si Bet365 paga menos que la cuota mínima, a la larga se pierde.</p>`;
   V.innerHTML=h}
@@ -392,10 +393,10 @@ function mercados(){
   const m=FM.m,f=FM.f,nom=m.l+' - '+m.v,t=s=>s.replace('{L}',m.l).replace('{V}',m.v);
   const op=(x,p,k,s,solo)=>{const q=(m.b?.[k]||[])[1-s],si=m.c?.includes(k+'|'+s);return `<button class="op${p>=.65?' m':''}${solo?' solo':''}${en(f,nom,k,s)?' el':''}" style="--p:${100*p}%" ${at({fecha:f,partido:nom,k,s,apuesta:t(x),prob:p},q||0)}><span>${esc(t(x))}</span><b class="x">${pc(p)}</b><small>${q?`Bet365 <b>${cu(q)}</b>${si?' <b class="si">compensa</b>':`<br>mín. ${cu(Math.max(minima(p),q+.01))}`}`:`mín. ${cu(minima(p))}`}</small></button>`};
   const cs=D.categorias.filter(c=>c!=='Resultado'&&D.mercados.some((k,i)=>k.c===c&&m.p[i]!=null));if(!cs.includes(FC))FC=cs[0];const co=m.b&&D.coste?.[FC];
-  $('fm').innerHTML=`<div class="sc" id="fcs" style="margin-top:12px">${cs.map(c=>`<button class="chip" data-fc="${esc(c)}" aria-pressed="${c===FC}">${esc(c)}</button>`).join('')}</div><div class="mk">${D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===FC&&p!=null&&p>.01&&p<.99).map(([k,p])=>k.n?op(k.t,p,k.k,1)+op(k.n,1-p,k.k,0):op(k.t,p,k.k,1,1)).join('')}</div>${co<0?`<p class="nota">En estas apuestas, Bet365 paga de media un <b>${pc(-co)}</b> menos de lo que valen.</p>`:''}`}
+  $('fm').innerHTML=`<div class="sc" id="fcs" style="margin-top:12px">${cs.map(c=>`<button class="chip" data-fc="${esc(c)}" aria-pressed="${c===FC}">${esc(c)}</button>`).join('')}</div><div class="mk">${D.mercados.map((k,i)=>[k,m.p[i]]).filter(([k,p])=>k.c===FC&&p!=null&&p>.01&&p<.99).map(([k,p])=>k.n?op(k.t,p,k.k,1)+op(k.n,1-p,k.k,0):op(k.t,p,k.k,1,1)).join('')}</div>${FC==='Victoria y tiros'?'<p class="nota">Con «Crear apuesta». La victoria cuenta también si va 2 goles arriba, así que la mínima real es algo más baja.</p>':''}${co<0?`<p class="nota">En estas apuestas, Bet365 paga de media un <b>${pc(-co)}</b> menos de lo que valen.</p>`:''}`}
 function abre(i,r,j=S.dia){
   const d=D.dias[j],m=d.partidos[i];if(!m)return;const f=d.fecha,nom=m.l+' - '+m.v,R=res(m),t=Math.max(...R),e=m.e;FM={m,f};
-  const todos=[...(S.v==='elegidas'||S.niv==='ventaja'?[...[...EL.dias,...EA.dias].filter(x=>x.f===f).flatMap(d=>d.j).flatMap(x=>x.p),...d.ventaja,...d.doble.flatMap(x=>x.p)]:[]),...d.bombazo,...NC.flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
+  const todos=[...(S.v==='elegidas'||S.niv==='ventaja'?[...[...EL.dias,...EA.dias].filter(x=>x.f===f).flatMap(d=>d.j).flatMap(x=>x.p),...d.ventaja,...d.doble.flatMap(x=>x.p)]:[]),...d.bombazo,...d.combi,...NC.flatMap(n=>[...d[n+'-365'],...d[n+'-top'],...d[n]])],q=r&&todos.find(p=>p.partido===nom&&p.k+'|'+p.s===r);if(q)FC=q.categoria;
   const F=x=>x?`<span class="fo" role="img" aria-label="Últimos resultados: ${[...x].map(c=>({G:'ganó',E:'empató',P:'perdió'})[c]).join(', ')}">${[...x].map(c=>`<i class="${c}">${c}</i>`).join('')}</span>`:'';
   hoja.innerHTML=`<div class="top" id="asa">${cancha}<button id="cierra" aria-label="Cerrar">${ico('eq')}</button><div class="duelo"><span>${cam(m.l,88)}<b>${esc(m.l)}</b></span><span class="hh"><span class="x" style="font-size:42px">${esc(hora(m.hora))||'vs'}</span>${esc(fd(f,{weekday:'short',day:'numeric',month:'short'}))}</span><span>${cam(m.v,88)}<b>${esc(m.v)}</b></span></div><p class="lig">${bandera(m.div)}${esc(m.liga)}</p></div>
   <div class="w">${q?`<div class="nota" style="background:var(--cob);color:#dfe6ff"><b>${esc(q.apuesta)}: ${pc(q.prob)}</b><br>${q.v!==undefined?'Cobras si gana o si llega a ir 2 goles arriba.':`En su liga pasa el ${pc(q.normal)} de las veces.`}${q.racha&&q.v===undefined?` En sus últimos partidos se cumplió ${q.racha[0]} de ${q.racha[1]} veces con ${esc(m.l)} y ${q.racha[2]} de ${q.racha[3]} con ${esc(m.v)}.`:''}</div>`:''}

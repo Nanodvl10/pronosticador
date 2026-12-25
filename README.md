@@ -33,7 +33,7 @@ La National League inglesa no tiene córners ni tiros.
 2. `ratings.py` da a cada equipo un ataque y una defensa en siete estadísticas, y los corrige tras cada partido.
 3. `modelo.py` combina eso con las cuotas y estima la media de cada equipo. Junta dos modelos: árboles (30 %) y regresión de Poisson (70 %).
 4. `mercados.py` pasa la media a probabilidades (Dixon-Coles para goles, binomial negativa para el resto) y las calibra.
-5. `ranking.py` elige según la cuota que se busca (1,20, 1,30, 1,50 o 2,00). Cada nivel tiene una lista del día con todos los mercados, ordenada por cuánto se sale cada opción de lo normal en su liga, y las que compensan en Bet365. "Bombazos" son cuotas de 2 a 6 que pagan al menos un 5 % más de lo que toca.
+5. `ranking.py` elige según la cuota que se busca (1,20, 1,30, 1,50, 1,75 o 2,00). Cada nivel tiene una lista del día con todos los mercados, ordenada por cuánto se sale cada opción de lo normal en su liga, y las que compensan en Bet365. "Bombazos" son cuotas de 2 a 6 que pagan al menos un 5 % más de lo que toca.
 6. `registro.py` apunta antes del partido los 10 primeros por día y nivel, más los que compensan y los bombazos, y los liquida después, en `datos/registro.csv`. Si un partido no se juega en 10 días, se anula.
 
 ### Cómo aprende
@@ -69,6 +69,12 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Corregir por liga con lo reciente | Todos | Empeora casi todos | Fuera |
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
+
+### Gana y tira a puerta (`mercados.juntas`, `ranking.combis`)
+
+Dos cosas del mismo partido no se pueden multiplicar: el equipo que gana suele haber tirado más. En los favoritos de 1,30 a 2,20 desde 2022, ganar y pasar de 4,5 tiros a puerta salió el 37,0 % de las veces; multiplicando sale un 31,0 % y con `juntas`, un 37,0 %. El parámetro (0,39) se ajustó con partidos anteriores a 2022.
+
+La lista coge en cada partido la línea más alta que se siga dando más de la mitad de las veces. A ciegas, 4.754 prometían un 53,9 % y salió un 54,4 %. Nadie publica lo que paga Bet365 en «Crear apuesta», así que solo se da la cuota mínima. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio de estas apuestas iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
 
 ### Las cuotas de open-matchday (`casas.py`)
 
