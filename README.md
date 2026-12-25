@@ -70,11 +70,14 @@ Una idea se queda solo si acierta más en la prueba a ciegas de 2021-2023 y tamb
 | Línea del hándicap asiático | Todos | Ninguna | Fuera |
 | Árboles más grandes | 1ª parte, córners, tarjetas y tiros | Ninguna | Fuera |
 
-### Gana y tira a puerta (`mercados.juntas`, `ranking.combis`)
+### Combis de un partido (`combis.py`)
 
-Dos cosas del mismo partido no se pueden multiplicar: el equipo que gana suele haber tirado más. En los favoritos de 1,30 a 2,20 desde 2022, ganar y pasar de 4,5 tiros a puerta salió el 37,0 % de las veces; multiplicando sale un 31,0 % y con `juntas`, un 37,0 %. El parámetro (0,39) se ajustó con partidos anteriores a 2022.
+Dos apuestas del mismo partido en una («Crear apuesta»), de cualquier mercado: resultado, doble oportunidad, goles, ambos marcan, tiros a puerta, córners y tarjetas. No se pueden multiplicar sin más, porque unas cosas empujan a otras (ganar y tirar a puerta) y otras se estorban (ganar y sacar córners).
 
-La lista coge en cada partido la línea más alta que se siga dando más de la mitad de las veces y, si ninguna llega, la más baja mientras pase del 42 %. A ciegas, 9.531 prometían un 51,4 % y salió un 51,8 %. En Elegidas salen hasta 3 al día (`mia`=3): de las ligas con pago anticipado, las que tienen mejor pagada la parte de la victoria (2.608 en las pruebas: prometían un 51,0 % y salió un 51,9 %). No entra una combinación si ese día ya está elegida la victoria del rival. Nadie publica lo que paga Bet365 en «Crear apuesta», así que solo se da la cuota mínima. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio de estas apuestas iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
+- **Cuánto van juntas.** Se midió por tipos con 2016-2021 (`RHO`). Las de victoria o doble oportunidad con goles salen del marcador previsto de cada partido (`MARCADOR`). A ciegas, 5,1 millones de parejas de 2022 a 2026 prometían un 52,8 % y salió un 52,8 %; por tipos, ninguna se desvió más de 2,1 puntos.
+- **Cuál se elige.** La que tiene las dos partes más probables de lo normal en su liga: manda la que menos se sale, así ninguna va de relleno. Tiene que salir entre el 46 y el 60 % de las veces (cuota justa de 1,67 a 2,17) y se descartan las partes que Bet365 paga más de un 7 % por debajo de lo que valen, cuando se conoce su cuota.
+- **Prueba a ciegas.** La mejor de cada partido: 12.130 prometían un 53,0 % y salió un 53,1 %. Las elegidas, hasta 3 al día y de tipos distintos (`mia`=3): 3.237 prometían un 52,9 % y salió un 51,6 % (±1,7), algo menos pero dentro del margen.
+- **Lo que no se sabe.** Nadie publica lo que paga Bet365 en estas apuestas, así que solo se da la cuota mínima y no cuentan para el saldo. En una comparación de casas británicas de enero de 2024 (SBC News), el margen medio iba del 20 al 35 % según la casa, con Bet365 entre las más bajas. La mínima no cuenta el pago anticipado, que aquí también se aplica a la parte de la victoria.
 
 ### Las cuotas de open-matchday (`casas.py`)
 

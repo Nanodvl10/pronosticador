@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 
 from .ligas import LIGAS, nombre, pais
-from .oferta import LIGAS_OFERTA, con_oferta
-from .mercados import CATEGORIAS, COMBI, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
+from .oferta import con_oferta
+from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
 # Un nivel por cuota buscada: probabilidad mínima, máxima (la que da justo esa cuota) y tramo de cuotas de Bet365
 NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
@@ -22,9 +22,7 @@ NIVELES = {"c120": (.78, 1 / 1.2, (1.15, 1.25)),
 BOMBAZO = {"ventaja": .05, "cuota": (2., 6.), "errata": .25}
 MIN_PARTIDOS = 10
 STATS_BASE = ["G", "H1", "S", "T", "C", "F", "Y", "R"]
-# donde Bet365 suele tener tiros a puerta por equipo: las del pago anticipado y otras primeras divisiones
-LIGAS_COMBI = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
-_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", COMBI: "T", "1ª parte": "H1"}
+_STAT = {"Córners": "C", "Tarjetas": "Y", "Tiros a puerta": "T", "1ª parte": "H1"}
 
 
 def cobertura(hist: pd.DataFrame) -> dict:
@@ -82,6 +80,7 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
         f.loc[k, "p2g"], f.loc[k, "bono"] = of["p" + c].to_numpy()[f.loc[k, "i"]], of["b" + c].to_numpy()[f.loc[k, "i"]]
     f["Fecha"], f["Hora"] = x["Fecha"].to_numpy()[f["i"]], x["Hora"].to_numpy()[f["i"]]
     f["Div"], f["Local"], f["Visitante"] = div[f["i"]], loc[f["i"]], vis[f["i"]]
+    f["lh"], f["la"] = l["LGh"].to_numpy()[f["i"]], l["LGa"].to_numpy()[f["i"]]          # goles esperados, para las combis
     return f
 
 
@@ -104,21 +103,7 @@ def elegir(f: pd.DataFrame, nivel: str, n=5) -> pd.DataFrame:
 
 def lo_mejor(f: pd.DataFrame, nivel: str, n=10) -> pd.DataFrame:
     """La lista del día valorando todos los mercados a la vez. Una por partido: así un mal partido no arrastra varias."""
-    return _del_nivel(f[f["categoria"] != COMBI], nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
-
-
-def combis(f: pd.DataFrame, n=15) -> pd.DataFrame:
-    """Gana y tira a puerta: en cada partido, la línea más alta que se siga dando más de la mitad de las veces.
-
-    Si ni la más baja llega, se coge esa mientras pase del 42 %, así que la cuota justa queda siempre cerca de 2,00. Nadie publica
-    lo que paga Bet365, pero sí cuánto paga la victoria: van primero, y se eligen (`apta`), aquellas en las que esa parte está mejor pagada."""
-    g = f[(f["categoria"] == COMBI) & (f["p"] >= .42) & f["Div"].isin(LIGAS_COMBI)]
-    g = g.assign(_o=np.where(g["p"] >= .5, g["p"], 2 - g["p"])).sort_values(["_o", "i"], kind="stable").drop_duplicates("i").drop(columns="_o")
-    v = f[f["clave"].isin(["1X2:0", "1X2:2"])]
-    v = pd.Series((v["cuota"] * (v["p2g"].fillna(v["p"]) if "p2g" in v else v["p"]) - 1).to_numpy(float), pd.MultiIndex.from_arrays([v["i"], v["clave"]]))
-    g["ventaja"], g["nivel"] = v.reindex(pd.MultiIndex.from_arrays([g["i"], g["clave"].str.split("+").str[0]])).to_numpy(float), "combi"
-    g["apta"] = g["Div"].isin(LIGAS_OFERTA) & (g["ventaja"] >= -.03)
-    return g.sort_values(["apta", "ventaja", "i"], ascending=[False, False, True], kind="stable").groupby("Fecha", sort=False).head(n).copy()
+    return _del_nivel(f, nivel).drop_duplicates(["Fecha", "i"]).groupby("Fecha", sort=False).head(n).copy()
 
 
 def prudente(f: pd.DataFrame) -> pd.Series:

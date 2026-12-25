@@ -8,6 +8,7 @@ import pandas as pd
 
 from .cuotas import sin_margen
 from .ligas import nombre
+from .combis import contraria, tipo
 from .oferta import AUMENTO, DIA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .ranking import cuota_minima, hora_espanola
@@ -15,7 +16,7 @@ from .ranking import cuota_minima, hora_espanola
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
 CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi": 15}
-COMBIS = 3  # cuántas combinaciones de «gana y tira a puerta» se eligen al día
+COMBIS = 3  # cuántas combinaciones se eligen al día
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -77,18 +78,19 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
 
 
 def _elegir_combis(r: pd.DataFrame, aptas: pd.DataFrame) -> pd.DataFrame:
-    """Las primeras de cada día, en el orden en el que vienen. No llevan cuota: no se sabe lo que paga Bet365."""
+    """Las primeras de cada día, en el orden en el que vienen y de tipos distintos. No llevan cuota: no se sabe lo que paga Bet365."""
     for f, g in aptas.groupby("fecha", sort=False):
         ya = r[(r["mia"] == 3) & (r["fecha"] == f)]
-        usados, quedan = set(ya["local"]), COMBIS - len(ya)
+        usados, tipos, quedan = set(ya["local"]), {tipo(k) for k in ya["clave"]}, COMBIS - len(ya)
         otras = r[r["mia"].isin([1, 2]) & (r["fecha"] == f)]
         for u in g.itertuples():
-            if (otras.loc[otras["local"] == u.local, "clave"] != u.clave.split("+")[0]).any():
+            if any(contraria(u.clave, v) for v in otras.loc[otras["local"] == u.local, "clave"]):
                 continue                # ya hay elegida una victoria del rival: las dos juntas no se entenderían
             k = r.index[(r["fecha"] == f) & (r["nivel"] == "combi") & (r["local"] == u.local) & (r["clave"] == u.clave) & (r["mia"] == 0) & r["acierto"].isna()]
-            if quedan > 0 and len(k) and u.local not in usados:
+            if quedan > 0 and len(k) and u.local not in usados and tipo(u.clave) not in tipos:
                 r.loc[k[0], "mia"] = 3
                 usados.add(u.local)
+                tipos.add(tipo(u.clave))
                 quedan -= 1
     return r
 

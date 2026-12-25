@@ -11,8 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from .modelo import reales
 
 # Orden en el que se muestran
-COMBI = "Victoria y tiros"
-CATEGORIAS = ["Resultado", COMBI, "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
+CATEGORIAS = ["Resultado", "Doble oportunidad", "Goles", "Ambos marcan", "Goles por equipo", "Hándicap",
               "1ª parte", "Córners", "Córners por equipo", "Tarjetas", "Tarjetas por equipo",
               "Tiros a puerta", "Tiros a puerta por equipo"]
 LINEAS_TOTAL = {"C": np.arange(6.5, 14), "K": np.arange(1.5, 8), "T": np.arange(5.5, 13)}
@@ -20,9 +19,6 @@ LINEAS_EQUIPO = {"C": np.arange(2.5, 8), "K": np.arange(.5, 4), "T": np.arange(1
 CAT_STAT = {"C": "Córners", "K": "Tarjetas", "T": "Tiros a puerta"}
 TXT_STAT = {"C": "córners", "K": "tarjetas", "T": "tiros a puerta"}
 NMAX = {"C": 40, "K": 25, "T": 45}
-# Ganar y tirar mucho van juntos: multiplicar las dos probabilidades se queda corto (31 % en vez del 37 % que salió).
-# JUNTAS mide cuánto; se ajustó con 20.000 casos de 2014 a 2022. De 2022 a 2026, sin haberlos visto, 4.372 combinaciones prometían un 53,7 % y salió un 54,0 %
-JUNTAS, LINEAS_COMBI, FAVORITO = .39, np.arange(2.5, 8), .40
 
 
 @dataclass(frozen=True)
@@ -34,7 +30,7 @@ class Mercado:
     contra: str | None = None
 
 
-def juntas(p, q, r=JUNTAS):
+def juntas(p, q, r):
     """Probabilidad de que pasen las dos cosas cuando una empuja a la otra (cópula normal)."""
     a, b = ndtri(np.clip(p, 1e-4, 1 - 1e-4)), ndtri(np.clip(q, 1e-4, 1 - 1e-4))
     u, w = np.polynomial.legendre.leggauss(24)
@@ -245,11 +241,6 @@ class Motor:
             out[Mercado(f"H1X2:{c}", "1ª parte", txt)] = tres["H1X2"][:, c]
         for c, txt in ((0, "{L} saca más córners"), (2, "{V} saca más córners")):
             out[Mercado(f"C1X2:{c}", "Córners", txt)] = tres["C1X2"][:, c]
-        tiros = {m.clave: p for m, p in out.items() if m.clave[:2] in ("Th", "Ta")}
-        for c, lado, eq in ((0, "h", "{L}"), (2, "a", "{V}")):         # solo del equipo que puede ganar: del otro no interesa
-            for L in LINEAS_COMBI:
-                p = np.where(q[:, c] >= FAVORITO, juntas(q[:, c], tiros[f"T{lado}{L}"]), np.nan)
-                out[Mercado(f"1X2:{c}+T{lado}{L}", COMBI, f"Gana {eq} y tira más de {L} a puerta")] = p
         return out
 
 
@@ -284,8 +275,9 @@ def resultados(x: pd.DataFrame) -> tuple[dict, dict]:
 
 def acierto(m: Mercado, res: dict, res3: dict) -> np.ndarray:
     """1/0/NaN de la cara principal de un mercado."""
-    if "+" in m.clave:                # dos cosas a la vez
-        return np.prod([acierto(Mercado(k, m.categoria, ""), res, res3) for k in m.clave.split("+")], axis=0)
+    if "+" in m.clave:                # dos cosas a la vez; con ! al final, lo contrario
+        y = [(acierto(Mercado(k.rstrip("!"), "", ""), res, res3), k.endswith("!")) for k in m.clave.split("+")]
+        return np.prod([1 - v if no else v for v, no in y], axis=0)
     if ":" not in m.clave:
         return res[m.clave]
     k, c = m.clave.split(":")

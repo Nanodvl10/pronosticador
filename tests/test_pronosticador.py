@@ -2,13 +2,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pronosticador import calendario, casas, datos, ranking, ratings, registro
+from pronosticador import calendario, casas, combis, datos, ratings, registro
 from pronosticador import __main__ as app
 from pronosticador.__main__ import predecir
 from pronosticador.cuotas import goles_implicitos, poisson, sin_margen
 from pronosticador.mercados import Motor, _nb, matriz_goles
 from pronosticador.modelo import Lineal, Modelo, preparar
-from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, cuota_minima, elegir, fichas, forma, hora_espanola, lo_mejor, presentar_dobles, rachas
+from pronosticador.ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, cuota_minima, elegir, fichas, forma, hora_espanola, lo_mejor, presentar, presentar_dobles, rachas
 
 
 @pytest.fixture(scope="module")
@@ -481,51 +481,58 @@ def test_probables(tmp_path):
     assert registro.elegidas(r, 2)["pendientes"] == 3 and registro.elegidas(r, 1)["pendientes"] == 2          # las 3 del día ya estaban
 
 
-def test_gana_y_tira(motor, liga):
-    """Dos cosas del mismo partido: van juntas, así que pasan más que multiplicadas y menos que cada una por su lado."""
-    from pronosticador.mercados import COMBI, Mercado, acierto, juntas, resultados
-    assert juntas(.6, .7, 0.) == pytest.approx(.42, abs=1e-6) and .42 < juntas(.6, .7) < .6 and juntas(np.array([.6]), np.array([.9999]))[0] == pytest.approx(.6, abs=.001)
+def test_combis(motor, liga):
+    """Dos cosas del mismo partido, de cualquier mercado: se empujan o se estorban, pero nunca pasan más que la menos probable."""
+    from pronosticador.mercados import Mercado, acierto, juntas, resultados
+    assert juntas(.6, .7, 0.) == pytest.approx(.42, abs=1e-6) and juntas(.6, .7, -.2) < .42 < juntas(.6, .7, .4) < .6
     h = pd.DataFrame({"GH": [2., 2, 0, 1], "GA": [0., 0, 1, 0], "TH": [6., 3, 7, np.nan], "TA": [1., 1, 5, 2], "H1H": 0., "H1A": 0., "CH": 1., "CA": 1., "YH": 0., "YA": 0., "RH": 0., "RA": 0.})
-    y = acierto(Mercado("1X2:0+Th4.5", COMBI, ""), *resultados(h))
-    assert list(y[:3]) == [1, 0, 0] and np.isnan(y[3])
+    y = acierto(Mercado("1X2:0+Th4.5", "", ""), *resultados(h))
+    assert list(y[:3]) == [1, 0, 0] and np.isnan(y[3]) and list(acierto(Mercado("G1.5!+DO:0", "", ""), *resultados(h))) == [0, 0, 1, 0]
+    assert combis.texto("1X2:2+Ta4.5") == "Gana {V} + {V} más de 4.5 tiros a puerta" and combis.texto("G3.5!+K4.5") == "Menos de 3.5 goles + Más de 4.5 tarjetas"
+    assert combis.texto("DO:2+BTTS!") == "{L} o empate + No marcan los dos" and combis.tipo("Gh0.5+Ks1.5") == combis.tipo("Kh1.5+BTTS!") == ("Goles", "Tarjetas")
+    assert combis.contraria("DO:0+G1.5", "1X2:0") and not combis.contraria("1X2:0+G1.5", "1X2:0") and not combis.contraria("G1.5+T7.5", "1X2:0")
     mod, mot, x, l = motor
-    f = candidatas(x.tail(60), l.tail(60), mot, liga)
-    g = f[f["categoria"] == COMBI]
-    p = f[f["cara"] == 1].pivot(index="i", columns="clave", values="p")
-    for r in g.itertuples():
-        a, b = r.clave.split("+")
-        assert p.at[r.i, a] >= .4 and r.p <= min(p.at[r.i, a], p.at[r.i, b]) + 1e-9
-    f.loc[f["clave"] == "1X2:0", "cuota"] = 1.01 / f.loc[f["clave"] == "1X2:0", "p"]                # la victoria local está bien pagada; la visitante, mal
-    f.loc[f["clave"] == "1X2:2", "cuota"] = .8 / f.loc[f["clave"] == "1X2:2", "p"]
-    k = ranking.combis(f)
-    assert len(k) and (k["p"] >= .42).all() and k["i"].is_unique and not lo_mejor(f, "c175")["categoria"].eq(COMBI).any()
-    assert k.loc[k["apta"], "clave"].str.startswith("1X2:0").all() and k["apta"].any()
-    for r in k.itertuples():
-        s = r.clave[:-3] + str(float(r.clave[-3:]) + 1)
-        assert s not in p or not p.at[r.i, s] >= .5                       # la línea siguiente ya baja de la mitad
-        assert r.p >= .5 or r.clave.endswith("2.5")                       # y si no llega a la mitad, es la más baja
+    f = candidatas(x.tail(60), l.tail(60), mot, liga, con_resultado=True)
+    j = combis.parejas(f)
+    p = f.pivot(index="i", columns=["clave", "cara"], values="p")
+    assert len(j) and j["p"].between(*combis.PAREJA).all()
+    for r in j.sample(300, random_state=0).itertuples():
+        a, b = (p.at[r.i, (k.rstrip("!"), int(not k.endswith("!")))] for k in r.clave.split("+"))
+        assert max(0, a + b - 1) - 1e-9 <= r.p <= min(a, b) + 1e-9 and min(a, b) >= combis.PATA[0] - 1e-9
+    assert j["normal"].between(0, 1).all()
+    m = combis.mejores(f)
+    assert m["i"].is_unique and m["ok"].notna().all() and m.groupby("Fecha").size().max() <= 15
+    v = combis.mejores(f, por_partido=5, al_dia=None)
+    assert v.groupby("i").size().max() > 1 and not pd.DataFrame({"i": v["i"], "t": v["clave"].map(combis.tipo)}).duplicated().any()
+    d = combis.del_dia(m, 3)
+    assert d.groupby("Fecha").size().max() <= 3 and presentar(d)[0]["cuota_min"] == cuota_minima(d["p"].iloc[0])
+    # una parte que Bet365 paga mucho peor de lo que vale no entra
+    k = f["clave"].eq("G1.5") & f["cara"].eq(1)
+    caro = f.assign(cuota=np.where(k, .85 / f["p"], np.nan))
+    assert j["clave"].str.contains(r"G1\.5(?!!)").any() and not combis.parejas(caro)["clave"].str.contains(r"(?:^|\+)G1\.5(?!!)").any()
 
 
 def test_combis_elegidas(tmp_path):
-    """Hasta 3 al día, solo las aptas; no se cambian después, y se cuentan sin dinero."""
-    g = pd.DataFrame({"i": range(6), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(6)], "Visitante": [f"V{j}" for j in range(6)], "categoria": "Victoria y tiros",
-                      "clave": "1X2:0+Th3.5", "cara": 1, "plantilla": "Gana {L} y tira más de 3.5 a puerta", "p": .52, "normal": .2, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
+    """Hasta 3 al día, solo las aptas y de tipos distintos; no se cambian después, y se cuentan sin dinero."""
+    claves = ["1X2:0+Th3.5", "G2.5+T7.5", "1X2:0+Th3.5", "1X2:0+G1.5", "C8.5+K3.5", "Gh0.5+Ch3.5"]
+    g = pd.DataFrame({"i": range(6), "Fecha": pd.Timestamp("2026-12-26"), "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(6)], "Visitante": [f"V{j}" for j in range(6)], "categoria": "Combis",
+                      "clave": claves, "cara": 1, "plantilla": [combis.texto(k) for k in claves], "p": .52, "normal": np.nan, "ok": np.nan, "bono": np.nan, "cuota": np.nan, "cuota_max": np.nan, "bwin": np.nan, "casa": "",
                       "nivel": "combi", "ventaja": .01, "apta": [False, True, True, True, True, True]})
     f = tmp_path / "r.csv"
     otra = g.head(1).assign(categoria="Resultado", clave="1X2:0", nivel="c150", apta=np.nan)
-    registro.apuntar(f, pd.concat([otra, g.head(3)]), "a")                # al principio solo hay dos aptas; luego salen más
+    registro.apuntar(f, pd.concat([otra, g.head(2)]), "a")                # al principio solo hay una apta; luego salen más
     r = registro.apuntar(f, pd.concat([otra, g]), "b")
     c = registro.combis(r)
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.93 and ",5" in c["dias"][0]["j"][0]["apuesta"]
     assert registro.elegidas(r, 1)["pendientes"] == registro.elegidas(r, 2)["pendientes"] == 0
-    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": f"L{j}", "Visitante": f"V{j}", "GH": 1, "GA": 0, "H1H": 0, "H1A": 0, "TH": 4 if j < 3 else 3, "TA": 1} for j in range(6)]))
+    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": f"L{j}", "Visitante": f"V{j}", "GH": 3 if j == 1 else 1, "GA": 0, "H1H": 0, "H1A": 0, "TH": 8 if j == 1 else 4, "TA": 1} for j in range(6)]))
     c = registro.combis(registro.liquidar(f, h))
     assert (c["n"], c["ok"], c["pendientes"]) == (3, 2, 0) and [x["ok"] for x in c["dias"][0]["j"]] == [1, 1, 0]
     assert registro.combis(registro.leer(tmp_path / "no.csv"))["n"] == 0
-    # si ese día ya está elegida la victoria del rival, la combinación contraria no entra
-    rival = g.iloc[1:2].assign(categoria="Resultado", clave="1X2:2", nivel="ventaja", p=.3, cuota=3.8, bono=.02, apta=np.nan)
-    c = registro.combis(registro.apuntar(tmp_path / "s.csv", pd.concat([rival, g]), "a"))
-    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L2", "L3", "L4"]
+    # si ese día ya está elegida la victoria del rival, la combinación contraria no entra; y del mismo tipo, solo una
+    rival = g.iloc[2:3].assign(categoria="Resultado", clave="1X2:2", nivel="ventaja", p=.3, cuota=3.8, bono=.02, apta=np.nan)
+    c = registro.combis(registro.apuntar(tmp_path / "s.csv", pd.concat([rival, g.assign(clave=["1X2:0+Th3.5"] * 3 + ["DO:0+T7.5", "C8.5+K3.5", "Gh0.5+Ch3.5"], apta=True).iloc[2:]]), "a"))
+    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
 
 
 def test_calendario():
