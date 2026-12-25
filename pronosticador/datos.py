@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from .ligas import ALIAS, EXTRA, LIGAS, PRINCIPALES
+from .ligas import ALIAS, EXTRA, PRINCIPALES, TODAS
 
 log = logging.getLogger(__name__)
 BASE = "https://football-data.co.uk"  # sin www: la otra solo redirige aquí
@@ -90,7 +90,7 @@ def limpiar(df: pd.DataFrame) -> pd.DataFrame:
     df = df.reindex(columns=COLUMNAS).copy()
     df = df.dropna(subset=["Div", "Fecha", "Local", "Visitante"])
     df["Div"] = df["Div"].astype(str).str.strip().replace(ALIAS)
-    df = df[df["Div"].isin(LIGAS)]
+    df = df[df["Div"].isin(TODAS)]
     for c in ("Local", "Visitante"):
         df[c] = df[c].astype(str).str.strip()
     for c in STATS + CUOTAS:

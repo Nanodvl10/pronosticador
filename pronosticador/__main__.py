@@ -19,9 +19,9 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import arbitros, calendario, casas, combis, datos, registro, web
+from . import arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PAR, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
+from .oferta import COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PAR, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -141,7 +141,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
             "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE, "par": PRUEBA_PAR, **combis.PRUEBA}},
-            "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA}}
+            "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA + COPAS_OFERTA}}
 
 
 def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: dict | None, prueba: bool, por_cat=12) -> dict:
@@ -236,14 +236,26 @@ def main(argv=None) -> int:
         paquete = modelo_vigente(hist)
         ahora = datetime.now(MADRID)
         dos = casas.dos_goles(DATOS / "csv", hist, LIGAS_OFERTA)
-        registro.liquidar(REGISTRO, hist, dos)
+        r0 = registro.leer(REGISTRO)       # de las copas, los resultados de las que tengan algo apuntado hace poco
+        vistas = set(r0.loc[r0["fecha"] >= f"{ahora - pd.Timedelta(days=20):%Y-%m-%d}", "div"]) & set(copas.CARPETA) if len(r0) else set()
+        jugadas = copas.resultados(DATOS / "csv", hist, vistas)
+        dos |= copas.dos_goles(DATOS / "csv", hist, jugadas, set(COPAS_OFERTA) & vistas)
+        con_copas = pd.concat([hist, jugadas], ignore_index=True) if len(jugadas) else hist
+        registro.liquidar(REGISTRO, con_copas, dos)
         t = casas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
+        tc = copas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
         prox = datos.proximos(DATOS / "csv")
         prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
         mas = casas.partidos(t, prox)
         prox = pd.concat([prox, mas], ignore_index=True) if len(mas) else prox
         sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
         f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
+        fc, cc = copas.predecir(tc, hist, paquete["motor"])
+        if len(fc):
+            n = max(ctx, default=-1) + 1
+            ctx |= {i + n: {**c, "cp": 1} for i, c in cc.items()}
+            fc = fc.assign(i=fc["i"] + n, previo=False)
+            f, t = pd.concat([f, fc], ignore_index=True) if len(f) else fc, pd.concat([t, tc], ignore_index=True)
         f = casas.poner(f, t)
         if f.empty:
             print("No hay partidos próximos publicados. La web se actualiza igualmente.")
@@ -252,12 +264,12 @@ def main(argv=None) -> int:
         else:
             r = registro.apuntar(REGISTRO, a_apuntar(f, pd.Timestamp(ahora.date())), f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
-            info["coste"], nuevos = casas.coste(f), set(mas[casas.PARTIDO].itertuples(index=False, name=None))
+            info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
             for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra
                 con = [(p["div"], p["l"], p["v"]) in nuevos for p in d["partidos"] if not p["e"].get("sc")]
                 if con and all(con):
                     d["om"] = 1
-        info["jugados"] = registro.jugados(hist, pd.Timestamp(ahora.date()), dos)
+        info["jugados"] = registro.jugados(con_copas, pd.Timestamp(ahora.date()), dos)
         info |= {"elegidas": registro.elegidas(r, 2, ahora=casas.precios(t)), "altas": registro.elegidas(r, 1, ahora=casas.precios(t)), "par": registro.elegidas(r, 4, ahora=casas.precios(t)), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
     for d in info["dias"]:
         imprimir(d)

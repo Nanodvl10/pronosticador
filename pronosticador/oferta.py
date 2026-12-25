@@ -17,6 +17,7 @@ from scipy.interpolate import RegularGridInterpolator
 from .cuotas import goles_implicitos, sin_margen
 
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
+COPAS_OFERTA = ("UCL", "UEL", "UEC", "CDR")
 HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
 VENTAJA, CUOTA_MAX, ERRATA = .01, 4., .15
 CUOTA_DOBLE, AUMENTO, FUERTE = 2.6, .025, .05     # dobles: cuota máxima de cada una y lo que Bet365 añade a la ganancia ("combinadas aumentadas"). Desde FUERTE se le pone el doble
@@ -85,7 +86,7 @@ def _tabla():
 def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
     """Probabilidad de cobrar cada equipo con la oferta: la del mercado sin margen más el pago anticipado."""
     p, fina = sin_margen(x["P1"], x["PX"], x["P2"]), sin_margen(x["N1"], x["NX"], x["N2"])
-    p[~x["Div"].isin(LIGAS_OFERTA).to_numpy()] = np.nan
+    p[~x["Div"].isin(LIGAS_OFERTA + COPAS_OFERTA).to_numpy()] = np.nan
     po = sin_margen(x["PO25"], x["PU25"])[:, 0]
     lh, la = goles_implicitos(p[:, 0], p[:, 2], po, np.full(len(x), 2.65))
     ok = ~(np.isnan(lh) | np.isnan(la))

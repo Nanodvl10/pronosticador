@@ -24,6 +24,7 @@ Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Setti
 |---|---|
 | España, Inglaterra, Italia, Alemania, Francia, Holanda, Portugal, Bélgica, Turquía, Grecia, Escocia (22 divisiones) | Resultado, doble oportunidad, goles, ambos marcan, goles por equipo, hándicap, 1ª parte, tiros a puerta, remates, córners, tarjetas |
 | Noruega, Suecia, Dinamarca, Finlandia, Austria, Suiza, Polonia, Rumanía, Irlanda, Rusia, Argentina, Brasil, México, EE. UU., Japón, China | Los que dependen de los goles: la fuente no publica córners, tarjetas ni 1ª parte |
+| Champions, Europa League, Conference, Copa del Rey y las copas de otros siete países | Resultado y goles, con lo que dicen las casas |
 
 La National League inglesa no tiene córners ni tiros.
 
@@ -108,6 +109,16 @@ Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier merca
 - Trae los minutos de los goles, así que se sabe si un equipo fue 2 arriba en la 2ª parte. Le faltan goles en 4 de cada 10 partidos de las ligas grandes: en esos solo cuenta el descanso.
 
 Lo mantiene una persona y puede desaparecer. Si falla, la app sigue sin ello.
+
+### Copas y competiciones europeas (`copas.py`)
+
+Los martes, miércoles y jueves muchas veces no hay liga. Con las cuotas de open-matchday entran Champions, Europa League, Conference, Copa del Rey y las copas de Inglaterra, Italia, Alemania, Francia, Países Bajos, Portugal y Escocia.
+
+- **Quién pronostica.** Las casas, no el modelo: los dos equipos no comparten liga y no hay con qué compararlos. Se usa lo que valen según 5 casas o más, sin su margen, y la misma calibración. Solo hay resultado y goles.
+- **Prueba.** Es corta, porque de antes de noviembre no hay cuotas: 171 partidos del 1 al 20 de diciembre de 2026, con la última cuota antes de cada uno. Ganar: decía un 38,6 % y salió un 38,5 %. Combinaciones de 1,50 a 1,70: 63,2 y 61,3 % (106, ±9). A cuota 2: 52,9 y 46,5 % (142, ±8).
+- **A 90 minutos.** El marcador de la fuente incluye la prórroga. Se rehace con el minuto de cada gol; si no se puede saber, la apuesta se anula. No tienen prórroga la fase de liga europea ni, hasta las últimas rondas, las copas de Italia, Francia y la de la Liga inglesa.
+- **Pago anticipado.** La página de la oferta incluye las tres europeas y la Copa del Rey (`COPAS_OFERTA`).
+- **Nombres.** Solo se toma por equipo nuestro el que se llama exactamente igual que en su liga; el resto sale con el nombre de la competición.
 
 ### Qué habría pasado en Bet365 (2021 a diciembre de 2026, resultado y 2,5 goles)
 

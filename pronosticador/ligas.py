@@ -22,6 +22,15 @@ LIGAS = {
     "MEX": ("MEX", "Liga MX", 0), "USA": ("USA", "MLS", 0),
     "JPN": ("JAP", "J1 League (Japón)", 0), "CHN": ("CHN", "Super Liga (China)", 0),
 }
+# Copas y competiciones europeas: solo con lo que dicen las casas (`copas.py`)
+COPAS = {
+    "UCL": ("EUR", "Champions League", 0), "UEL": ("EUR", "Europa League", 0), "UEC": ("EUR", "Conference League", 0),
+    "CDR": ("ESP", "Copa del Rey", 0), "FAC": ("ENG", "FA Cup", 0), "EFL": ("ENG", "Copa de la Liga inglesa", 0),
+    "CIT": ("ITA", "Copa de Italia", 0), "SCI": ("ITA", "Supercopa de Italia", 0), "DFB": ("GER", "Copa de Alemania", 0), "CDF": ("FRA", "Copa de Francia", 0),
+    "KNV": ("NED", "Copa de Países Bajos", 0), "TAC": ("POR", "Copa de Portugal", 0), "SFA": ("SCO", "Copa de Escocia", 0), "SLC": ("SCO", "Copa de la Liga escocesa", 0),
+}
+# En el orden en que se enseñan: las europeas, delante
+TODAS = {**{k: v for k, v in COPAS.items() if v[0] == "EUR"}, **LIGAS, **{k: v for k, v in COPAS.items() if v[0] != "EUR"}}
 # El histórico público usa otros códigos para algunas ligas extra
 ALIAS = {"DEN": "DNK", "SUI": "SWZ", "ROM": "ROU", "JAP": "JPN"}
 PRINCIPALES = [k for k in LIGAS if k[-1].isdigit() or k == "EC"]
@@ -29,12 +38,12 @@ EXTRA = [k for k in LIGAS if k not in PRINCIPALES]
 
 
 def pais(div: str) -> str:
-    return LIGAS[div][0]
+    return TODAS[div][0]
 
 
 def nombre(div: str) -> str:
-    return LIGAS[div][1]
+    return TODAS[div][1]
 
 
 def nivel(div: str) -> int:
-    return LIGAS[div][2]
+    return TODAS[div][2]

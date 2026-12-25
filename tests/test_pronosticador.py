@@ -777,3 +777,34 @@ def test_precio_de_ahora():
                        "acierto": np.nan, "cierre": np.nan, "anulado": 0, "nivel": "ventaja", "oferta": 0, "mia": 1, "hora": "16:00"}])
     p = registro.elegidas(r, 1, ahora={("E0", "A", "B", "1X2:0"): 1.95})["dias"][0]["j"][0]["p"][0]
     assert p["a"] == 1.95 and p["b365"] == 2.1 and "a" not in registro.elegidas(r, 1)["dias"][0]["j"][0]["p"][0]
+
+
+def test_copas(tmp_path, monkeypatch):
+    """Copas: marcador a 90 minutos, nombres sin confusiones y pronóstico con lo que dicen las casas."""
+    from types import SimpleNamespace as N
+    from pronosticador import casas, copas
+    g = lambda *v: pd.DataFrame(v, columns=["minute", "score_home", "score_away"])
+    m = lambda a, b, *v, puede=True: copas._a_los_90(N(ft_home=a, ft_away=b), g(*v) if v else None, puede)
+    assert m(2, 1, (10, 1, 0), (80, 1, 1), (110, 2, 1)) == (1, 1)              # ganó en la prórroga: a los 90, empate
+    assert m(2, 1, (10, 1, 0), (50, 2, 0), (93, 2, 1)) == (2, 1) and m(3, 1, puede=False) == (3, 1) == m(3, 1)
+    assert np.isnan(m(1, 0, (95, 1, 0))[0]) and np.isnan(m(2, 1)[0]) and m(0, 0) == (0, 0)      # descuento o prórroga: no se sabe
+    # una liga con dos equipos y una copa con ellos y uno parecido que no es
+    hist = pd.DataFrame({"Div": "D1", "Fecha": pd.Timestamp("2026-12-01"), "Local": ["FC Koln", "Dortmund"], "Visitante": ["Dortmund", "FC Koln"]})
+    tablas = {("D1", "results"): pd.DataFrame({"home": ["1. FC Köln"], "away": ["Borussia Dortmund"]}),
+              ("DFB", "fixtures"): pd.DataFrame({"date": ["2026-12-08"] * 2, "home": ["Viktoria Köln", "Borussia Dortmund"], "away": ["Borussia Dortmund II", "FC Cologne"]}),
+              ("DFB", "results"): pd.DataFrame({"date": ["2026-12-02", "2026-12-02"], "home": ["Borussia Dortmund", "Viktoria Köln"], "away": ["FC Cologne", "Aue"], "ft_home": [3, 1], "ft_away": [1, 0]}),
+              ("DFB", "goals"): pd.DataFrame({"date": ["2026-12-02"] * 4, "home": ["Borussia Dortmund"] * 4, "away": ["FC Cologne"] * 4, "minute": [5, 9, 30, 70], "score_home": [1, 2, 2, 3], "score_away": [0, 0, 1, 1]})}
+    filas = []
+    for idp, o in (("DFB_20261208T1945_dortmund_vs_fc-koln", (1.5, 4.5, 6.2)), ("DFB_20261208T1700_viktoria-koln_vs_dortmund-ii", (2.4, 3.4, 2.9))):
+        for k in range(7):
+            casa = "bet365" if k == 0 else f"casa{k}"
+            filas += [(idp, casa, "home_draw_away", "full_time", np.nan, c, q) for c, q in zip(("home", "draw", "away"), o)]
+            filas += [(idp, casa, "over_under", "full_time", 2.5, c, 1.9) for c in ("over", "under")]
+    tablas[("DFB", "odds_markets")] = pd.DataFrame(filas, columns=["match_id", "bookmaker", "market", "scope", "line", "selection", "odds"])
+    monkeypatch.setattr(copas, "_leer", lambda c, div, cual, señal, de=None: tablas.get((div, cual), pd.DataFrame()).copy())
+    t = copas.cuotas(tmp_path, hist, pd.Timestamp("2026-12-07 10:00", tz="Europe/Madrid"))
+    assert set(t["Local"]) == {"Dortmund", "Viktoria Köln"} and set(t["Visitante"]) == {"FC Koln", "Borussia Dortmund II"}
+    r = copas.resultados(tmp_path, hist, {"DFB"})
+    assert r[["Local", "Visitante", "GH", "GA"]].values.tolist() == [["Dortmund", "FC Koln", 3, 1]]                 # el 1-0 sin minuto se queda fuera
+    assert copas.dos_goles(tmp_path, hist, r, {"DFB"}) == {("DFB", "2026-12-02", "Dortmund", "FC Koln", "1X2:0")}
+    assert set(casas.partidos(t, hist.iloc[:0])["Div"]) == {"DFB"}

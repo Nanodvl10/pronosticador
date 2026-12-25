@@ -41,10 +41,10 @@ def version() -> dict | None:
     return {"v": m[1], "f": f"{pd.Timestamp(m[2]).tz_convert('Europe/Madrid'):%Y-%m-%d %H:%M}"} if m else None
 
 
-def _bajar(carpeta: Path, div: str, cual: str, señal: bytes) -> Path | None:
+def _bajar(carpeta: Path, div: str, cual: str, señal: bytes, de=CARPETA) -> Path | None:
     t = datos.temporada_actual()
     f, v = f"{cual}_{t % 100:02d}{(t + 1) % 100:02d}.csv", (version() or {}).get("v", "master")
-    return datos._bajar(f"{REPO}/{v}/data/{CARPETA[div]}/{f}", Path(carpeta) / "casas" / f"{div}_{cual}.csv", .4, señal=señal)
+    return datos._bajar(f"{REPO}/{v}/data/{de[div]}/{f}", Path(carpeta) / "casas" / f"{div}_{cual}.csv", .4, señal=señal)
 
 
 def _apuesta(mercado: str, parte: str, linea: float, cara: str) -> tuple[str, int] | None:
@@ -70,7 +70,7 @@ def _apuesta(mercado: str, parte: str, linea: float, cara: str) -> tuple[str, in
     return None
 
 
-def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
+def leer(d: pd.DataFrame, div: str, nuestros: list[str] = (), nombres: dict | None = None) -> pd.DataFrame:
     """Una fila por partido y apuesta: `b365` lo que paga, `justa` la probabilidad según las demás casas, `media` su cuota media
     y `asia` si donde más paga es en el hándicap asiático."""
     d = d[d["odds"].between(1.001, 500)]
@@ -104,7 +104,7 @@ def leer(d: pd.DataFrame, div: str, nuestros: list[str]) -> pd.DataFrame:
     m = r["match_id"].str.extract(_ID)
     r["hora"] = pd.to_datetime(m[0], format="%Y%m%dT%H%M", utc=True, errors="coerce")
     r["Local"], r["Visitante"] = m[1].str.replace("-", " "), m[2].str.replace("-", " ")
-    nom = calendario.emparejar(sorted(set(r["Local"].dropna()) | set(r["Visitante"].dropna())), nuestros)
+    nom = nombres or calendario.emparejar(sorted(set(r["Local"].dropna()) | set(r["Visitante"].dropna())), nuestros)
     r["Div"], r["Local"], r["Visitante"] = div, r["Local"].map(nom), r["Visitante"].map(nom)
     r = r.dropna(subset=["hora", "Local", "Visitante"])
     return r.sort_values("hora")[[*APUESTA, "hora", "b365", "justa", "media", "asia"]].drop_duplicates(APUESTA).reset_index(drop=True)

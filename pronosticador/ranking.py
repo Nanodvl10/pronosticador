@@ -7,7 +7,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from .ligas import LIGAS, nombre, pais
+from .ligas import TODAS, nombre, pais
 from .oferta import con_oferta
 from .mercados import CATEGORIAS, Mercado, Motor, acierto, goles_finales, matriz_goles, resultados
 
@@ -276,7 +276,7 @@ def fichas(f: pd.DataFrame, mercados: list[dict], ctx: dict | None = None) -> li
     p = si.fillna(1 - no)
     inf = f.drop_duplicates("i").set_index("i")
     cu = {k: f[f["clave"] == f"1X2:{n}"].set_index("i")["cuota"] for n, k in enumerate("1X2")}
-    n = {d: j for j, d in enumerate(LIGAS)}
+    n = {d: j for j, d in enumerate(TODAS)}
     # la cuota de Bet365 de los demás mercados: {clave: [sí, no]}, y en cuáles compensa
     o = f[f["cuota"].notna() & ~f["clave"].str.startswith("1X2")]
     paga, bien = {}, {}
