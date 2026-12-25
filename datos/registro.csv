@@ -375,3 +375,46 @@ fecha,div,local,visitante,categoria,clave,cara,apuesta,prob,cuota,apuntado,acier
 2026-12-28,P1,Porto,Nacional,Remates,S28.5,1,Más de 28.5 remates,0.4904,,2026-12-25 15:01,,0,c200,,,,0,,,0,21:45
 2026-12-28,P1,Gil Vicente,Arouca,Remates por equipo,Sh15.5,1,Gil Vicente más de 15.5 remates,0.498,,2026-12-25 15:01,,0,c200,,,,0,,,0,19:45
 2026-12-29,E0,Tottenham,Brighton,Remates por equipo,Sa13.5,1,Brighton más de 13.5 remates,0.4617,,2026-12-25 15:01,,0,c200,,,,0,,,0,20:30
+2026-12-28,P1,Porto,Nacional,Combis,Gh2.5+Th5.5,1,Porto más de 2.5 goles + Porto más de 5.5 tiros a puerta,0.563,,2026-12-25 15:04,,0,combi,,,,0,,,0,21:45
+2026-12-26,SC0,Kilmarnock,Rangers,Combis,1X2:2+Ta5.5,1,Gana Rangers + Rangers más de 5.5 tiros a puerta,0.5732,,2026-12-25 15:04,,0,combi,,,,0,,,0,18:45
+2026-12-30,SC0,Rangers,Dundee,Combis,1X2:0+Gh2.5,1,Gana Rangers + Rangers más de 2.5 goles,0.5949,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-30,SC0,Dundee United,Celtic,Combis,Ta5.5+C1X2:2,1,Celtic más de 5.5 tiros a puerta + Celtic saca más córners,0.5468,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-27,E0,Crystal Palace,Arsenal,Combis,1X2:2+C1X2:2,1,Gana Arsenal + Arsenal saca más córners,0.5069,,2026-12-25 15:04,,0,combi,,,,0,,,3,20:00
+2026-12-26,SC0,Celtic,Motherwell,Combis,1X2:0+Gh2.5,1,Gana Celtic + Celtic más de 2.5 goles,0.5651,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-26,E0,Hull,Liverpool,Combis,Ta4.5+C1X2:2,1,Liverpool más de 4.5 tiros a puerta + Liverpool saca más córners,0.5537,,2026-12-25 15:04,,0,combi,,,,0,,,3,18:30
+2026-12-26,B1,Standard,St. Gilloise,Combis,1X2:2+Sa12.5,1,Gana St. Gilloise + St. Gilloise más de 12.5 remates,0.5186,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-30,SC0,St Johnstone,Hearts,Combis,1X2:2+Sa11.5,1,Gana Hearts + Hearts más de 11.5 remates,0.4721,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-26,B1,Club Brugge,Charleroi,Combis,Gh1.5+Sh15.5,1,Club Brugge más de 1.5 goles + Club Brugge más de 15.5 remates,0.5267,,2026-12-25 15:04,,0,combi,,,,0,,,0,13:30
+2026-12-29,E0,Everton,Man City,Combis,Sa12.5+C1X2:2,1,Man City más de 12.5 remates + Man City saca más córners,0.5484,,2026-12-25 15:04,,0,combi,,,,0,,,3,21:15
+2026-12-27,B1,Genk,Lommel SK,Combis,Gh1.5+Th5.5,1,Genk más de 1.5 goles + Genk más de 5.5 tiros a puerta,0.5818,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-27,E0,Coventry,Chelsea,Combis,Sa12.5+C1X2:2,1,Chelsea más de 12.5 remates + Chelsea saca más córners,0.5184,,2026-12-25 15:04,,0,combi,,,,0,,,3,15:00
+2026-12-29,E0,Hull,Leeds,Combis,Sa11.5+C1X2:2,1,Leeds más de 11.5 remates + Leeds saca más córners,0.523,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:30
+2026-12-26,E1,Lincoln,West Brom,Combis,Sa11.5+C1X2:2,1,West Brom más de 11.5 remates + West Brom saca más córners,0.4834,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-30,E0,Ipswich,Chelsea,Combis,Sa11.5+C1X2:2,1,Chelsea más de 11.5 remates + Chelsea saca más córners,0.514,,2026-12-25 15:04,,0,combi,,,,0,,,3,21:15
+2026-12-28,P1,Maritimo,Sp Braga,Combis,DO:0+Sa11.5,1,Sp Braga o empate + Sp Braga más de 11.5 remates,0.5673,,2026-12-25 15:04,,0,combi,,,,0,,,0,19:00
+2026-12-26,E1,Charlton,Southampton,Combis,Ta3.5+Kh1.5,1,Southampton más de 3.5 tiros a puerta + Charlton más de 1.5 tarjetas,0.5913,,2026-12-25 15:04,,0,combi,,,,0,,,3,16:00
+2026-12-30,E0,Crystal Palace,Bournemouth,Combis,Sa11.5+C1X2:2,1,Bournemouth más de 11.5 remates + Bournemouth saca más córners,0.522,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:30
+2026-12-30,E0,Fulham,Arsenal,Combis,DO:0+C1X2:2,1,Arsenal o empate + Arsenal saca más córners,0.5076,,2026-12-25 15:04,,0,combi,,,,0,,,3,20:30
+2026-12-26,E0,Ipswich,Brentford,Combis,DO:0+Sa11.5,1,Brentford o empate + Brentford más de 11.5 remates,0.5946,,2026-12-25 15:04,,0,combi,,,,0,,,3,16:00
+2026-12-26,E1,Wolves,Swansea,Combis,Gh1.5+Th4.5,1,Wolves más de 1.5 goles + Wolves más de 4.5 tiros a puerta,0.5077,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-26,E0,Fulham,Brighton,Combis,DO:0+Sa11.5,1,Brighton o empate + Brighton más de 11.5 remates,0.5715,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-30,E0,Coventry,Brentford,Combis,DO:0+S26.5,1,Brentford o empate + Más de 26.5 remates,0.5201,,2026-12-25 15:04,,0,combi,,,,0,,,3,20:30
+2026-12-26,E0,Newcastle,Man City,Combis,DO:0+Ta4.5,1,Man City o empate + Man City más de 4.5 tiros a puerta,0.5067,,2026-12-25 15:04,,0,combi,,,,0,,,0,21:00
+2026-12-30,E0,Man United,Sunderland,Combis,Th4.5+C1X2:0,1,Man United más de 4.5 tiros a puerta + Man United saca más córners,0.5322,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:30
+2026-12-26,E1,Blackburn,Birmingham,Combis,Ta3.5+Kh1.5,1,Birmingham más de 3.5 tiros a puerta + Blackburn más de 1.5 tarjetas,0.483,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-26,E1,Cardiff,Millwall,Combis,G2.5+T8.5,1,Más de 2.5 goles + Más de 8.5 tiros a puerta,0.5348,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-26,E1,West Ham,Norwich,Combis,Gh1.5+Th4.5,1,West Ham más de 1.5 goles + West Ham más de 4.5 tiros a puerta,0.4605,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:00
+2026-12-27,SC0,Hearts,Hibernian,Combis,1X2:0+Sh12.5,1,Gana Hearts + Hearts más de 12.5 remates,0.4882,,2026-12-25 15:04,,0,combi,,,,0,,,0,13:00
+2026-12-30,E0,Aston Villa,Liverpool,Combis,Ta3.5+Ca4.5,1,Liverpool más de 3.5 tiros a puerta + Liverpool más de 4.5 córners,0.4848,,2026-12-25 15:04,,0,combi,,,,0,,,0,21:15
+2026-12-26,E1,Sheffield United,Middlesbrough,Combis,Sa11.5+Kh1.5,1,Middlesbrough más de 11.5 remates + Sheffield United más de 1.5 tarjetas,0.4925,,2026-12-25 15:04,,0,combi,,,,0,,,0,13:30
+2026-12-30,SC0,Hibernian,St Mirren,Combis,1X2:0+Sh11.5,1,Gana Hibernian + Hibernian más de 11.5 remates,0.463,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-27,B1,Gent,Antwerp,Combis,Th4.5+Ka1.5,1,Gent más de 4.5 tiros a puerta + Antwerp más de 1.5 tarjetas,0.5294,,2026-12-25 15:04,,0,combi,,,,0,,,0,18:30
+2026-12-27,B1,Anderlecht,St Truiden,Combis,Gh1.5+Sh11.5,1,Anderlecht más de 1.5 goles + Anderlecht más de 11.5 remates,0.4836,,2026-12-25 15:04,,0,combi,,,,0,,,0,13:30
+2026-12-29,E0,Tottenham,Brighton,Combis,Sa10.5+K3.5,1,Brighton más de 10.5 remates + Más de 3.5 tarjetas,0.5005,,2026-12-25 15:04,,0,combi,,,,0,,,3,20:30
+2026-12-27,B1,Mechelen,Waregem,Combis,DO:0+Ta3.5,1,Waregem o empate + Waregem más de 3.5 tiros a puerta,0.4906,,2026-12-25 15:04,,0,combi,,,,0,,,0,19:15
+2026-12-28,P1,Gil Vicente,Arouca,Combis,Sh11.5+C1X2:0,1,Gil Vicente más de 11.5 remates + Gil Vicente saca más córners,0.5274,,2026-12-25 15:04,,0,combi,,,,0,,,0,19:45
+2026-12-27,P1,Santa Clara,Estrela,Combis,Sh11.5+K4.5,1,Santa Clara más de 11.5 remates + Más de 4.5 tarjetas,0.4697,,2026-12-25 15:04,,0,combi,,,,0,,,0,16:30
+2026-12-27,E0,Man United,Nott'm Forest,Combis,Th3.5+Ch4.5,1,Man United más de 3.5 tiros a puerta + Man United más de 4.5 córners,0.5261,,2026-12-25 15:04,,0,combi,,,,0,,,0,17:30
+2026-12-30,E0,Newcastle,Nott'm Forest,Combis,S25.5+K2.5,1,Más de 25.5 remates + Más de 2.5 tarjetas,0.5571,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:30
+2026-12-30,SC0,Kilmarnock,Falkirk,Combis,BTTS+T7.5,1,Ambos marcan: sí + Más de 7.5 tiros a puerta,0.4711,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
+2026-12-30,SC0,Aberdeen,Motherwell,Combis,BTTS+T7.5,1,Ambos marcan: sí + Más de 7.5 tiros a puerta,0.4613,,2026-12-25 15:04,,0,combi,,,,0,,,0,20:45
