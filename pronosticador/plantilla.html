@@ -158,7 +158,7 @@ dialog.in .hoja{transform:none}.hoja.tira{transition:none}
 .bl label{grid-column:2/5;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:550;flex-wrap:wrap;padding-right:12px}.bl input{width:86px;background:#e9edfc;color:#10206b;font-weight:700;min-height:44px;border-radius:12px}.bl input::placeholder{color:#5f6ca3}
 .papel .si{color:#0a7a4d}.papel .no{color:#c01d38}
 #tot{padding:14px 18px 0;border-top:2px dashed #c9d2f5;font-weight:700}#tot:empty{display:none}
-.hecha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px 18px 18px;border-top:2px dashed #c9d2f5}#tot:not(:empty)+.hecha{border:0}.hecha label{display:flex;align-items:center;gap:8px;font-weight:600}.hecha input{width:76px;background:#e9edfc;color:#10206b;font-weight:700;min-height:48px;border-radius:12px;text-align:right}.hecha button{min-height:48px;border-radius:14px;background:#10206b;color:#fff;font-weight:700;padding:0 12px}.hecha button:disabled{background:#dfe5fb;color:#5f6ca3}.hecha p{grid-column:1/3;font-size:14.5px;color:var(--s)}
+.hecha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px 18px 18px;border-top:2px dashed #c9d2f5}#tot:not(:empty)+.hecha{border:0}.hecha label{display:flex;align-items:center;gap:8px;font-weight:600}.hecha input{width:76px;background:#e9edfc;color:#10206b;font-weight:700;min-height:48px;border-radius:12px;text-align:right}.hecha button{min-height:48px;border-radius:14px;background:#10206b;color:#fff;font-weight:700;padding:0 12px}.hecha button:disabled{background:#dfe5fb;color:#5f6ca3}.hecha .dosb{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hecha .dosb button{min-height:52px;line-height:1.2}.hecha .dosb button+button{background:#e9edfc;color:#10206b}.hecha .dosb button:disabled{background:#dfe5fb;color:#5f6ca3}.hecha p{grid-column:1/3;font-size:14.5px;color:var(--s)}
 .mia{background:var(--panel);border-radius:18px;margin-top:12px;overflow:hidden}.mia .cu4{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--alto);font-size:15px}.mia .cu4 .x{font-size:30px}
 .mia .gp+.gp{box-shadow:inset 0 1px var(--raya)}.mia details{background:none;border-radius:0;margin:0}.mia summary{min-height:44px;font-size:15px;font-weight:500;color:var(--soft)}.mia .ac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 14px}.mia .ac button{min-height:44px;border-radius:11px;background:var(--alto);font-size:14.5px}
 .sec2{min-height:48px;border-radius:14px;background:var(--panel);padding:0 18px;margin-top:14px;width:100%}
@@ -537,15 +537,15 @@ function boleto(){
   const p=junta(),n=cuantas(),una=B.length===1;
   V.innerHTML=pes+`<div class="papel"><div class="cab"><b class="x">${pc(p,p<.1?1:0)}</b><p>${n===1?'de acertarlo.':una?`de que salgan las ${n}.`:`de acertar los ${n} a la vez.`}<br><b>Compensa desde ${cu(minima(p))}</b></p></div>
   ${B.map((b,i)=>{const[l,v]=b.m.split(' - '),co=b.l.length>1;const quita=(t,j)=>`<button class="q" data-quita="${i}"${j===undefined?'':` data-parte="${j}"`} aria-label="Quitar ${esc(t)}">${ico('eq')}</button>`,dia=esc(may(fd(b.f,{weekday:'long',day:'numeric',month:'long'})));return `<div class="bl${co?' co':''}">${par(l,v)}${co?`<div>${b.l.map((x,j)=>`<div class="una"><b class="pata">${esc(may(x.a))}</b>${quita(x.a,j)}</div>`).join('')}<span class="s">${esc(b.m)}${una?'':`, sale el <b style="display:inline">${pc(b.p)}</b>`}<br>${dia}</span></div>`:`<span><b>${esc(b.l[0].a)}</b><span class="s">${esc(b.m)}<br>${dia}</span></span><b class="x">${pc(b.p)}</b>${quita(b.l[0].a)}`}<label>${co?'«Crear apuesta» paga':'Bet365 paga'} <input id="q${i}" data-q="${i}" inputmode="decimal" autocomplete="off" placeholder="${cu(minima(b.p))}" value="${b.q?cu(b.q):''}"><span id="r${i}"></span></label></div>`}).join('')}<p id="tot"></p>
-  <div class="hecha"><label>Pongo <input id="pone" inputmode="decimal" autocomplete="off" value="${dinero(PONE)}"> €</label><button id="apunta"></button><p id="cobro"></p></div></div>
+  <div class="hecha"><label>Pongo <input id="pone" inputmode="decimal" autocomplete="off" value="${dinero(PONE)}"> €${una?'':' en cada una'}</label>${una?'<button data-apunta="1">Guardar apuesta</button>':`<div class="dosb"><button data-apunta="s">Guardar ${B.length} por separado</button><button data-apunta="1">Juntas en una sola</button></div>`}<p id="cobro"></p></div></div>
   ${B.some(b=>b.l.length>1)?'<p class="nota">En una combi, unas partes empujan a otras: si un equipo gana, suele tirar más. Por eso sale distinto que multiplicando los porcentajes.</p>':''}
   ${una?'':B.every(b=>b.q&&b.p*b.q>=1)?'<p class="nota">Todas compensan, así que juntas multiplican la ventaja. También las rachas malas: con más de dos partidos se hacen muy largas.</p>':'<p class="nota">Cada partido que añades baja la probabilidad, y la casa cobra su margen en todos. Por separado se suele perder menos.</p>'}<button class="sec2" id="vacia">Vaciar el boleto</button>`;juzga()}
 function juzga(){
   B.forEach((b,i)=>{const r=$('r'+i);if(!b.q){r.textContent='';return}const[c,t]=val(b.p,b.q);r.className=c;r.textContent=`${t} (${sig(b.p*b.q-1)})`});
-  const T=$('tot'),listo=B.every(b=>b.q),q=pagan(),bt=$('apunta');T.textContent='';
+  const T=$('tot'),listo=B.every(b=>b.q),q=pagan();T.textContent='';
   if(B.length>1&&listo){const au=aumento(),e=junta()*q-1,raro=B.some(b=>b.p*b.q-1>ERRATA),malo=B.some(b=>b.p*b.q<1);
     T.className=e<0||raro||malo?'no':'si';T.textContent=`Juntas pagan ${cu(q)}${au?`, con el ${pc(au,1)} que añade Bet365`:''}. ${raro?'Revisa antes la cuota demasiado buena.':e<0?`No compensa (${sig(e)}).`:malo?'Hay alguna que no compensa: mejor sin ella.':`Compensa (${sig(e)}).`}`}
-  bt.disabled=!listo;bt.textContent='Guardar apuesta';$('cobro').textContent=!listo?'Escribe lo que paga Bet365 para poder guardarla.':PONE?`Si sale, cobras ${cu(PONE*q)} €. Guardarla aquí no la hace en Bet365: solo lleva la cuenta.`:'Con 0 € la guardas solo para probar.'}
+  const n=B.length;document.querySelectorAll('[data-apunta]').forEach(b=>b.disabled=!listo);$('cobro').textContent=!listo?(n>1?'Escribe lo que paga Bet365 en cada una para poder guardarlas.':'Escribe lo que paga Bet365 para poder guardarla.'):!PONE?`Con 0 € ${n>1?'las':'la'} guardas solo para probar.`:n>1?`Por separado pones ${dinero(PONE*n)} € y cada una se cobra aparte. Juntas pones ${dinero(PONE)} € y tienen que salir todas para cobrar ${cu(PONE*q)} €.`:`Si sale, cobras ${cu(PONE*q)} €. Guardarla aquí no la hace en Bet365: solo lleva la cuenta.`}
 
 /* ---------- mis apuestas: solo en este móvil. Se resuelven solas con los resultados ---------- */
 // cada una: g partidos {f,m,l,p,q,o: con pago anticipado}, p y q del total, e euros, r 1 ganada, 0 perdida, -1 devuelta, null pendiente
@@ -557,11 +557,13 @@ function salio(g,x){
   return (x.s?y:!y)||!!(g.o&&x.s&&(x.k==='1X2:0'&&r[12]&1||x.k==='1X2:2'&&r[12]&2))}
 function resuelve(){
   let hay=false;for(const a of AP)if(a.r===null){const t=a.g.flatMap(g=>g.l.map(x=>x.r=salio(g,x)));if(t.includes(false))a.r=0;else if(!t.includes(null))a.r=1;hay||=a.r!==null}if(hay)guardaAP()}
-function apunta(){
+// Por separado, una apuesta por partido; si no, todos los partidos en una sola
+function apunta(sep){
   if(!B.length||!B.every(b=>b.q))return;
-  AP.unshift({id:Date.now(),g:B.map(b=>{const m=lugar(b.f,b.m);return{f:b.f,m:b.m,l:b.l.map(({k,s,a})=>({k,s,a})),p:b.p,q:b.q,o:!!m&&JU.ligas.includes(m.div)&&b.f<=D.oferta}}),p:junta(),q:pagan(),e:PONE,r:null});
-  if(!guardaAP()){AP.shift();avisa('Este móvil no deja guardar datos');return}
-  B=[];S.bo='a';guarda();suave(()=>{boleto();scrollTo(0,0)});avisa('Guardada')}
+  const antes=AP,id=Date.now(),una=(L,p,q,i)=>({id:id+i,g:L.map(b=>{const m=lugar(b.f,b.m);return{f:b.f,m:b.m,l:b.l.map(({k,s,a})=>({k,s,a})),p:b.p,q:b.q,o:!!m&&JU.ligas.includes(m.div)&&b.f<=D.oferta}}),p,q,e:PONE,r:null});
+  AP=[...(sep?B.map((b,i)=>una([b],b.p,b.q,i)):[una(B,junta(),pagan(),0)]),...AP];
+  if(!guardaAP()){AP=antes;avisa('Este móvil no deja guardar datos');return}
+  const n=sep?B.length:1;B=[];S.bo='a';guarda();suave(()=>{boleto();scrollTo(0,0)});avisa(n>1?`${n} apuestas guardadas`:'Guardada')}
 const saldo=a=>a.r===1?a.e*(a.q-1):a.r===0?-a.e:0,signo=(x,d=2)=>(x>0?'+':x<0?'−':'')+num(Math.abs(x),d);
 function apuestas(){
   if(!AP.length)return `<div class="vac">${cancha}<h2>Aún no has guardado ninguna</h2><p>Monta una en el boleto, escribe lo que paga Bet365 y guárdala. Se resuelve sola con el resultado y aquí verás si vas ganando.</p></div><p class="nota">Se quedan solo en este móvil: no se envían a ningún sitio. Si borras los datos del navegador, se pierden.</p>`;
@@ -635,7 +637,7 @@ document.addEventListener('click',e=>{
   else if(x.doble!==undefined)ponDoble(DB[+x.doble]);
   else if(x.k!==undefined)pon({f:x.f,m:x.m,k:x.k,s:+x.s,a:x.a,p:+x.p,q:+x.q||0});
   else if(x.quita!==undefined){const g=B[+x.quita],u=x.parte!==undefined&&g.l[+x.parte];if(u)pon({f:g.f,m:g.m,k:u.k,s:u.s,a:u.a,p:u.p,q:0});else{B.splice(+x.quita,1);guarda()}suave(boleto)}
-  else if(b.id==='apunta')apunta();
+  else if(x.apunta)apunta(x.apunta==='s');
   else if(b.id==='vacia'){B=[];guarda();suave(boleto)}
   else if(b.id==='cierra')atras();
   else if(b.id==='ref')refresca(true);
