@@ -15,6 +15,7 @@ import pandas as pd
 from scipy.interpolate import RegularGridInterpolator
 
 from .cuotas import goles_implicitos, sin_margen
+from .factores import corregir
 
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
 COPAS_OFERTA = ("UCL", "UEL", "UEC", "CDR")
@@ -38,19 +39,19 @@ PRUEBA_DIA = {"n": 3451, "desde": "2012-07-01", "cobra": .296, "cuota": 4.00, "t
               "roi": {"roi": .131, "err": .059}, "fina": {"roi": .068, "err": .003}}
 # Las del día: victorias de 1,50 a 2,40 que Bet365 paga algo de más y una doble de dos favoritos de los que sobran. `ventaja` mínima y
 # cuántas al día. Las sueltas de `DIA` empiezan donde acaban estas, para que ninguna esté en los dos grupos
-PROBABLE = {"cuota": (1.5, 2.4), "suelta": (.01, 3)}
+PROBABLE = {"cuota": (1.45, 2.4), "suelta": (.02, 3)}
+MARGEN = .02                     # lo que tiene que pagar de más una victoria para hacerla: con menos, el propio error se lo come
 PAREJA = {"cuota": (1.2, 2.), "total": (2., 3.), "dias": 3}       # hasta tres días antes: con más antelación faltan partidos por elegir
-# Las dos cosas juntas. Sueltas: 2.858, +3,0 % (±0,3). Dobles: 616, +4,9 % (±0,6). De 2022 a 2026, un 2,7 %. `mes`: de los meses con 8 o más,
-# en cuántos se ganó y lo que se perdió en el peor, con 1 € a cada una
-PRUEBA_PROBABLE = {"n": 3474, "desde": "2012-07-01", "cobra": .503, "cuota": 2.15, "temporadas": [11, 15], "racha": 14, "peor": 30, "al_mes": 24, "mes": [.62, 14.7],
-                   "roi": {"roi": .058, "err": .035}, "fina": {"roi": .034, "err": .002}}
+# Hasta 3 al día en las ligas de la oferta con un 2 % de valor o más. A la cuota publicada (2015-26) y a la FINAL de Bet365, la de justo antes de
+# empezar (2019-26), que es la que se encuentra quien apuesta ese día. `fina`: lo que valían según el precio final de todo el mercado
+PRUEBA_PROBABLE = {"n": 2720, "desde": "2015-07-01", "cobra": .527, "cuota": 2.00, "temporadas": [9, 12], "racha": 10, "peor": 28, "al_mes": 20, "mes": [.56, 10.9],
+                   "roi": {"roi": .037, "err": .038}, "fina": {"roi": .021, "err": .003},
+                   "final": {"n": 1577, "desde": "2019-07-26", "cobra": .525, "cuota": 1.97, "al_mes": 18, "temporadas": [5, 8], "peor": 38, "mes": [.52, 13.8], "roi": .016, "err": .049, "fina": .013}}
 # Lo que pasa con esas cuotas hasta el partido (19-nov a 24-dic de 2026, cuotas guardadas a diario): de las `n` que habría elegido, solo `siguen`
 # pagando la mínima unas 5 horas antes. Las que mejor pagan son las que Bet365 corrige: bajan un 3,5 % de media y 19 bajaron un 5 % o más
 BAJAN = {"n": 34, "siguen": 8, "dias": 35, "fina": -.017}
-# A la par: para que haya algo a 1,50-1,70 cada día aunque Bet365 no pague nada de más. Se completa hasta `al_dia` victorias con cuota conocida
-# contando las del día. Las dos mejores de cada día, 2012-2026: ni ganan ni pierden
-PAR = {"cuota": (1.45, 1.75), "peor": -.02, "al_dia": 2, "dias": 3}
-PRUEBA_PAR = {"n": 3785, "desde": "2012-07-01", "cobra": .627, "cuota": 1.63, "roi": {"roi": .017, "err": .025}, "fina": {"roi": -.001, "err": .001}}
+# Para completar el día: las que más cerca se quedan. La mínima es la misma, así que solo se hacen si Bet365 paga más de lo que se sabía
+PAR = {"cuota": (1.45, 2.4), "peor": -.03, "al_dia": 3, "dias": 3}
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
@@ -86,19 +87,22 @@ def _tabla():
     return [RegularGridInterpolator((_EJE, _EJE), z.reshape(a.shape)) for z in dos_arriba(a.ravel(), b.ravel())]
 
 
-def con_oferta(x: pd.DataFrame) -> pd.DataFrame:
-    """Probabilidad de cobrar cada equipo con la oferta: la del mercado sin margen más el pago anticipado."""
+def con_oferta(x: pd.DataFrame, hist: pd.DataFrame) -> pd.DataFrame:
+    """Probabilidad de cobrar cada equipo con la oferta: la del mercado sin margen, corregida con los remates, más el pago anticipado. En `a`, lo que han movido los remates."""
     p, fina = sin_margen(x["P1"], x["PX"], x["P2"]), sin_margen(x["N1"], x["NX"], x["N2"])
     p[~x["Div"].isin(LIGAS_OFERTA + COPAS_OFERTA).to_numpy()] = np.nan
     po = sin_margen(x["PO25"], x["PU25"])[:, 0]
     lh, la = goles_implicitos(p[:, 0], p[:, 2], po, np.full(len(x), 2.65))
     ok = ~(np.isnan(lh) | np.isnan(la))
-    out = pd.DataFrame(np.nan, index=range(len(x)), columns=["p0", "p2", "b0", "b2"])
+    out = pd.DataFrame(np.nan, index=range(len(x)), columns=["p0", "p2", "b0", "b2", "a0", "a2"])
+    pr = np.column_stack([np.minimum(p[:, k], fina[:, k]) for k in (0, 2)])
+    pc = corregir(pr, x.reset_index(drop=True), hist, LIGAS_OFERTA)
     if ok.any():
         q = np.clip(np.column_stack([lh, la])[ok], _EJE[0], _EJE[-1])
         for c, k, f in (("0", 0, _tabla()[0]), ("2", 2, _tabla()[1])):
             out.loc[ok, "b" + c] = CORRECCION * f(q)
-            out.loc[ok, "p" + c] = np.minimum(p[ok, k], fina[ok, k]) + out.loc[ok, "b" + c]
+            out.loc[ok, "p" + c] = pc[ok, k // 2] + out.loc[ok, "b" + c]
+            out.loc[ok, "a" + c] = (pc - pr)[ok, k // 2]
     return out
 
 
@@ -127,7 +131,7 @@ def patas(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
 
 
 def a_la_par(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
-    """Victorias a 1,45-1,75 que Bet365 paga más o menos por lo que valen. Al apuntarlas se cogen las que hagan falta."""
+    """Victorias que Bet365 pagaba casi por lo que valen. Al apuntarlas se cogen las que hagan falta."""
     g = _compensan(f[f["Fecha"] <= hasta], PAR["peor"], PAR["cuota"][1])
     return g[g["cuota"] >= PAR["cuota"][0]].assign(nivel="par")
 

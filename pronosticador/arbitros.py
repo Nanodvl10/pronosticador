@@ -151,6 +151,21 @@ def huella(lista: str) -> str:
     return hashlib.md5("".join(x + "\n" for x in t).encode()).hexdigest() if t else ""
 
 
+def de_noticias(tabla: pd.DataFrame, nn: dict, prox: pd.DataFrame, hist: pd.DataFrame) -> pd.DataFrame:
+    """Suma a la tabla los árbitros leídos en las previas. En Inglaterra y Escocia el histórico escribe «A Taylor»."""
+    nuevas = []
+    for x in prox[["Div", "Fecha", "Local", "Visitante"]].itertuples(index=False):
+        a = (nn.get((f"{x.Fecha:%Y-%m-%d}", f"{x.Local} - {x.Visitante}")) or {}).get("a")
+        if not isinstance(a, str) or not a.strip():
+            continue
+        h = hist[(hist["Div"].str[:1 if x.Div[0] == "E" else 2] == x.Div[:1 if x.Div[0] == "E" else 2]) & (hist["Fecha"] >= x.Fecha - pd.Timedelta(days=900)) & (hist["Arbitro"] != "")]
+        t = a.split()
+        quien = identificar(f"{t[0][0]} {t[-1]}" if x.Div[0] == "E" or x.Div[:2] == "SC" else a, h["Arbitro"].value_counts().to_dict())
+        if quien:
+            nuevas.append((*x, quien))
+    return pd.concat([tabla, pd.DataFrame(nuevas, columns=COLUMNAS)], ignore_index=True) if nuevas else tabla
+
+
 def leer(ruta: Path) -> pd.DataFrame:
     d = pd.read_csv(ruta, parse_dates=["Fecha"]) if ruta.exists() else pd.DataFrame(columns=COLUMNAS)
     return d.reindex(columns=COLUMNAS).astype({"Fecha": "datetime64[us]"})

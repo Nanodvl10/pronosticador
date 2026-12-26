@@ -21,7 +21,7 @@ import pandas as pd
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PAR, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
+from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -141,7 +141,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
-            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": {**PRUEBA_PROBABLE, "bajan": BAJAN}, "par": PRUEBA_PAR, **combis.PRUEBA}},
+            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": {**PRUEBA_PROBABLE, "bajan": BAJAN},  **combis.PRUEBA}},
             "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA + COPAS_OFERTA}}
 
 
@@ -262,6 +262,8 @@ def main(argv=None) -> int:
         mas = casas.partidos(t, prox)
         prox = pd.concat([prox, mas], ignore_index=True) if len(mas) else prox
         sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
+        nn = analisis.noticias(NOTICIAS)
+        tabla = arbitros.de_noticias(tabla, nn, prox, hist) if len(prox) else tabla
         f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
         fc, cc = copas.predecir(tc, hist, paquete["motor"])
         if len(fc):
@@ -275,13 +277,18 @@ def main(argv=None) -> int:
             r = registro.leer(REGISTRO)
             info = cabecera(paquete, registro.resumen(r), False)
         else:
-            nn, u = analisis.noticias(NOTICIAS), f.drop_duplicates("i").set_index("i")[["Fecha", "Div", "Local", "Visitante"]]
-            for i, an in zip(u.index, analisis.datos_de(u.reset_index(drop=True), hist).values()):
+            u = f.drop_duplicates("i").set_index("i")[["Fecha", "Div", "Local", "Visitante"]]
+            sube = f[f["sube"].notna()].pivot_table(index="i", columns="clave", values="sube")
+            for i, an in zip(u.index, analisis.datos_de(u.reset_index(drop=True), hist, copas.agenda(DATOS / "csv", hist, pd.Timestamp(ahora))).values()):
+                if i in sube.index:                # lo que mueven los remates la probabilidad de cada uno
+                    an["s"] = [round(float(sube.at[i, k]), 4) for k in ("1X2:0", "1X2:2")]
                 ctx[i] = {**ctx.get(i, {}), "an": an, **({"no": no} if (no := nn.get((f"{u.at[i, 'Fecha']:%Y-%m-%d}", f"{u.at[i, 'Local']} - {u.at[i, 'Visitante']}"))) else {})}
             suyo = {(f"{x.Fecha:%Y-%m-%d}", f"{x.Local} - {x.Visitante}"): (x.Div, x.Local, x.Visitante) for x in u.itertuples()}
-            fichas_ = {k: (d[0], ctx[i].get("an", {})) for i, (k, d) in zip(u.index, suyo.items())}
+            for (*k, c), (q, _) in (vistos := analisis.precios(nn, suyo)).items():      # la cuota vista esta mañana manda sobre la guardada: con ella se elige
+                f.loc[(f["Div"] == k[0]) & (f["Local"] == k[1]) & (f["Visitante"] == k[2]) & (f["clave"] == c) & (f["cara"] == 1), "cuota"] = q
+            fichas_ = {k: (d[0], ctx[i].get("an", {}), ctx[i].get("arb")) for i, (k, d) in zip(u.index, suyo.items())}
             registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f, pd.Timestamp(ahora.date())), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}")
-            r = registro.mirar(REGISTRO, ultimos_precios(t, prox, analisis.precios(nn, suyo)), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
+            r = registro.mirar(REGISTRO, ultimos_precios(t, prox, vistos), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
             info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
             for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra

@@ -160,15 +160,13 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas y no se cambian después. «Del día» enseña todos los días con partidos: primero las que Bet365 paga de más, luego las que salen a la par y, al final, tres combinaciones de 1,50 a 1,70.
+Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña todos los días con partidos: primero hasta tres victorias y una doble, y luego tres combinaciones de 1,50 a 1,70. La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
 
-| Grupo | Regla | Apuestas 2012-2026 | Se cobran | Valían según el precio final | Cobraron | Peor racha |
-|---|---|---|---|---|---|---|
-| Las del día (`oferta.PROBABLE` y `PAREJA`, `mia`=2) | Hasta 3 victorias, cuota de 1,50 a 2,40, desde un 1 % a favor; y una doble a cuota 2-3 con dos favoritos (de 1,20 a 2,00) que no estén ya sueltos | 3.474 (2.858 sueltas y 616 dobles) | 50 % | +3,4 % (±0,2): +3,0 % las sueltas y +4,9 % las dobles; de 2022 a 2026, +2,7 % | +5,8 % (±3,5) | 14 fallos, 30 € |
-| A la par (`oferta.PAR`, `mia`=4) | Victorias de 1,45 a 1,75, hasta un 2 % en contra, para completar dos al día. No cuentan para el medidor | 3.785 (las dos mejores de cada día) | 63 % | -0,1 % (±0,1); de 2022 a 2026, -0,6 % | +1,7 % (±2,5) | |
-| De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | 3.451 | 30 % | +6,8 % (±0,3) | +13,1 % (±5,9) | 18 fallos, 36 € |
-
-Los euros son con 1 € a cada una. En ninguno se repite partido. Las que pagan de más salen unas 24 al mes y en la mitad de las jornadas no hay ninguna; con 20 € a cada una valían unos 16 € al mes. De los 138 meses con 8 o más, el 62 % acabó ganando; el peor perdió 14,7 apuestas. En las 15 temporadas valían de más según el precio final, y en 11 acabaron ganando dinero.
+| Grupo | Regla | Prueba |
+|---|---|---|
+| Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. Si no hay tres, se completan con las que más cerca se quedan (`oferta.PAR`) | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 (2019-26): 1.577, 52,5 %, +1,6 % (±4,9), +1,3 %, 5 de 8 temporadas |
+| La doble del día (`oferta.PAREJA`, `mia`=2) | Dos favoritos de 1,20 a 2,00 que no estén ya sueltos, total de 2 a 3 | Antes de contar los remates y a la cuota publicada: 616, +4,9 % (±0,6) según el precio final |
+| De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | Antes de contar los remates y a la cuota publicada: 3.451, se cobra el 30 %, +6,8 % (±0,3), peor racha 18 fallos |
 
 También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.
 
@@ -176,12 +174,32 @@ El precio con el que se juzga una victoria es el más bajo de los dos que se con
 
  Ir siempre al favorito de 1,30 a 1,50 valía un -1,2 % (±0,2) contando la oferta y un -3,1 % sin ella. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
 
+### Los factores: qué gana al precio y qué no (`factores.py`)
+
+17 cosas de cada equipo antes de cada partido, en 350.388 apuestas a ganador de 22 divisiones (marzo de 2012 a diciembre de 2026). La pregunta no es si ayudan a acertar, sino si añaden algo **con la cuota de las casas ya puesta**. Lo que cambia la probabilidad al subir una desviación típica, y su z:
+
+| Factor (local menos visitante, 10 últimos) | Efecto | z | 2012-18 | 2019-26 |
+|---|---|---|---|---|
+| Remates a favor menos en contra | +0,89 % | +7,6 | +3,6 | +6,9 |
+| Tiros a puerta a favor menos en contra | +0,71 % | +6,1 | +3,1 | +5,4 |
+| Suerte: goles que no explican los tiros | -0,64 % | -5,8 | -3,9 | -4,2 |
+| Partidos sin ganar | +0,33 % | +4,2 | +4,3 | +1,6 |
+| Goles a favor | -0,32 % | -4,0 | -3,8 | -1,9 |
+| Forma (10 y 5 partidos) | -0,31 y -0,29 % | -3,8 y -3,7 | -4,0 | -1,5 |
+| Tabla y diferencia de goles de la temporada | -0,28 y -0,21 % | -3,1 y -2,3 | -3,6 | -0,8 |
+| Campo, goles en contra, enfrentamientos, descanso, calidad de los rivales, partidos sin perder | de -0,14 a +0,10 % | menos de 2 | | |
+
+La forma y la tabla salen con el signo al revés: la gente las paga de más. Contra el **precio final** los remates siguen valiendo (z = 4,1), los tiros a puerta también (3,2) y la suerte más (-4,5). Se usan solo esos tres, con pesos entrenados siempre con el pasado: el 1X2 mejora un 0,034 % (z = 3,6), más que la media de casas. El modelo propio de la app no mejoraba al precio en el 1X2 (z = -0,4). Con ventanas más largas o ajustando por rival no sale mejor.
+
+**En dinero** (ligas de la oferta, cuota 1,45-2,40, con el pago anticipado y a la cuota final de Bet365, 2019-26): el quinto con los remates más en contra pierde un 5,5 % (±3,6) y el que más a favor gana un 3,1 % (±3,5). La regla de hasta 3 al día con un 2 % de valor o más: 1.577 apuestas, 18 al mes, +1,6 % (±4,9), y +1,3 % según el precio final del mercado. Es una ventaja pequeña y todavía dentro del margen de error.
+
 ### El análisis de cada partido (`analisis.py`)
 
 Cada elegida lleva lo que tiene a favor y en contra: tabla, cómo van en casa y fuera, rachas, enfrentamientos, descanso, cuántas veces cumplieron la marca en los últimos 10 partidos y las bajas. En la ficha está entero.
 
 - **Bajas: `datos/noticias.json`.** Las escribe cada mañana una tarea de Claude, que lee las previas de los partidos de las elegidas. Formato: `{"2026-12-26": {"Fulham - Brighton": {"h": hora en que se leyó, "l": [bajas del local], "v": [bajas del visitante], "n": resumen, "c": {"1X2:2": [cuota de Bet365 vista, hora]}, "q": {"1X2:2": 1, 0 o -1}, "u": [enlaces]}}}`. Con `q` en -1 la apuesta sale de la lista y deja de contar; solo vale si se escribe antes de que empiece el partido.
-- **No cambia la probabilidad.** 28.799 victorias a cuota 1,45-2,40 de las ligas de la oferta (2012-26): con la forma, el campo, la tabla y los enfrentamientos a favor se gana el 53,7 % y con ellos en contra el 47,0 %, pero a cuota de Bet365 se pierde un 4,7 % y un 1,6 %. El precio ya lo lleva dentro, y de más. Entre combinaciones igual de probables sí van delante las que tienen más a favor.
+- **Además de las bajas**, la tarea apunta el árbitro (`a`), que sí entra en el pronóstico de tarjetas, y lo que ayuda o perjudica a cada apuesta (`f`): rotaciones, entrenador nuevo, lo que se juegan y el tiempo. Las copas de entre semana salen solas del calendario (`copas.agenda`).
+- **A la probabilidad solo van los remates y la suerte.** 28.799 victorias a cuota 1,45-2,40 de las ligas de la oferta (2012-26): con la forma, el campo, la tabla y los enfrentamientos a favor se gana el 53,7 % y con ellos en contra el 47,0 %, pero a cuota de Bet365 se pierde un 4,7 % y un 1,6 %. El precio ya lo lleva dentro, y de más. Entre combinaciones igual de probables sí van delante las que tienen más a favor.
 
 ### Las cuotas buenas bajan (`registro.mirar`)
 

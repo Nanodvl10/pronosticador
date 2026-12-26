@@ -73,11 +73,12 @@ def candidatas(x: pd.DataFrame, l: pd.DataFrame, motor: Motor, hist: pd.DataFram
             filas.append(f)
     f = pd.concat(filas, ignore_index=True)
     # con el pago anticipado, ganar no es la única forma de cobrar
-    of, gana = con_oferta(x), f["cara"].eq(1) & f["clave"].isin(["1X2:0", "1X2:2"])
-    f["p2g"], f["bono"] = np.nan, np.nan
+    of, gana = con_oferta(x, hist), f["cara"].eq(1) & f["clave"].isin(["1X2:0", "1X2:2"])
+    f["p2g"], f["bono"], f["sube"] = np.nan, np.nan, np.nan
     for c in "02":
         k = gana & f["clave"].eq("1X2:" + c)
         f.loc[k, "p2g"], f.loc[k, "bono"] = of["p" + c].to_numpy()[f.loc[k, "i"]], of["b" + c].to_numpy()[f.loc[k, "i"]]
+        f.loc[k, "sube"] = of["a" + c].to_numpy()[f.loc[k, "i"]]
     f["Fecha"], f["Hora"] = x["Fecha"].to_numpy()[f["i"]], x["Hora"].to_numpy()[f["i"]]
     f["Div"], f["Local"], f["Visitante"] = div[f["i"]], loc[f["i"]], vis[f["i"]]
     f["lh"], f["la"] = l["LGh"].to_numpy()[f["i"]], l["LGa"].to_numpy()[f["i"]]          # goles esperados, para las combis

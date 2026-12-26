@@ -26,6 +26,7 @@ CARPETA = {"UCL": "UEFA_1_champions-league", "UEL": "UEFA_1_europa-league", "UEC
            "KNV": "NED_CUP_knvb-beker", "TAC": "POR_CUP_taca-de-portugal", "SFA": "SCO_CUP_scottish-cup", "SLC": "SCO_CUP_league-cup"}
 # Empate a los 90, directamente a penaltis; menos en las últimas rondas, que se juegan de febrero a mayo. En Europa, la fase de liga acaba en enero
 SIN_PRORROGA = {"EFL", "CIT", "CDF", "UCL", "UEL", "UEC"}
+ARTICULO = {"UCL": "la Champions", "UEL": "la Europa League", "UEC": "la Conference", "EFL": "la Copa de la Liga", "FAC": "la FA Cup", "SCI": "la Supercopa", "SLC": "la Copa de la Liga"}
 # Los que la copa escribe de otra manera que su liga
 CLUB = {"atleti": "Ath Madrid", "atletico madrid": "Ath Madrid", "atl madrid": "Ath Madrid", "b dortmund": "Dortmund", "leipzig": "RB Leipzig", "paris": "Paris SG", "union sg": "St. Gilloise", "rb salzburg": "Salzburg",
         "f c kobenhavn": "FC Copenhagen", "mjallby aif": "Mjallby", "kups kuopio": "KuPS", "n e c": "Nijmegen", "nec nijmegen": "Nijmegen", "ajax amsterdam": "Ajax", "feyenoord rotterdam": "Feyenoord", "g a eagles": "Go Ahead Eagles",
@@ -71,6 +72,26 @@ def _carteles(ids: pd.Series, j: pd.DataFrame) -> dict[str, str]:
                     out |= dict(zip(suyos[i], (c["home"].iloc[k], c["away"].iloc[k])))
         for n in (n for par in suyos for n in par):
             out.setdefault(n, n.title())
+    return out
+
+
+def agenda(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp, dias=12) -> dict[tuple[str, str], list]:
+    """{(país, equipo): [(fecha, competición)]} de lo que juega cada uno fuera de su liga, para saber quién puede rotar."""
+    out, hoy = {}, ahora.tz_localize(None).normalize()
+    for div in CARPETA:
+        try:
+            j = pd.concat([_leer(carpeta, div, c, b"home") for c in ("fixtures", "results")]).reindex(columns=["date", "home", "away"]).dropna()
+            j = j[(pd.to_datetime(j["date"]) - hoy).abs() <= pd.Timedelta(days=dias)].drop_duplicates()
+            if j.empty:
+                continue
+            dic, de = _nuestros(carpeta, div, hist), hist[hist["Fecha"] >= hist["Fecha"].max() - pd.Timedelta(days=200)]
+            donde = {} if pais(div) != "EUR" else {e: pais(d) for c in ("Local", "Visitante") for e, d in zip(de[c], de["Div"]) if nivel(d) == 0}
+            for u in j.itertuples():
+                for e in (u.home, u.away):
+                    if e := dic.get(calendario.limpio(e)):
+                        out.setdefault((donde.get(e, pais(div)), e), []).append((pd.Timestamp(u.date), ARTICULO.get(div, "la copa")))
+        except Exception as e:
+            log.warning("Agenda de %s sin leer: %s", div, e)
     return out
 
 

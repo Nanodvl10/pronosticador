@@ -9,7 +9,7 @@ import pandas as pd
 from .cuotas import sin_margen
 from .ligas import nombre
 from .combis import DIARIAS, OBJETIVOS, contraria, tipo
-from .oferta import AUMENTO, DIA, PAR, PAREJA, PROBABLE, de_la_pareja
+from .oferta import AUMENTO, DIA, MARGEN, PAR, PAREJA, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .modelo import reales
 from .ranking import cuota_minima, hora_espanola
@@ -90,8 +90,8 @@ def _a_la_par(r: pd.DataFrame) -> pd.DataFrame:
         ya = r[r["mia"].isin([2, 4]) & (r["fecha"] == f)]
         g, ya = g[~g["local"].isin(ya["local"])], ya[~_caidas(ya)]
         faltan = PAR["al_dia"] - ya["nivel"].isin(SUELTAS).sum() - (ya["nivel"] == "pareja").any()
-        r.loc[g.index[(g["prob"] * g["cuota"]).argsort(kind="stable")[::-1]][:max(faltan, 0)], "mia"] = 4
-    return r[(r["nivel"] != "par") | (r["mia"] == 4)].reset_index(drop=True)
+        r.loc[g.index[(g["prob"] * g["cuota"]).argsort(kind="stable")[::-1]][:max(faltan, 0)], "mia"] = 2
+    return r[(r["nivel"] != "par") | (r["mia"] > 0)].reset_index(drop=True)
 
 
 def _doble_del_dia(r: pd.DataFrame) -> pd.DataFrame:
@@ -159,7 +159,7 @@ def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.
 
 def _suelo(r: pd.DataFrame) -> pd.Series:
     """La cuota desde la que compensa cada victoria."""
-    return (1 / r["prob"].where(r["nivel"] != "par", r["prob"] / (1 + PAR["peor"]))).round(4)
+    return ((1 + MARGEN) / r["prob"]).round(4)
 
 
 def _caidas(r: pd.DataFrame) -> pd.Series:
@@ -200,10 +200,10 @@ def elegidas(r: pd.DataFrame, grupo: int, dias=12) -> dict:
     for j in _jugadas(r[r["mia"] == grupo]) if len(r) else []:
         g, doble = j["g"], j["nivel"] not in SUELTAS
         x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
-                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob / (1 + PAR["peor"]) if u.nivel == "par" else u.prob), "v": round(float(u.prob * u.cuota - 1), 4),
+                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob / (1 + MARGEN)), "v": round(float(u.prob * u.cuota - 1), 4),
                     **({"a": round(float(u.vista), 2), "ah": u.vista_h} if u.vista == u.vista else {}),
                     **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in g.itertuples()],
-             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"] / (1 + PAR["peor"] if j["nivel"] == "par" else 1)), "v": round(float(j["v"]), 4)}
+             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"] / (1 + MARGEN)), "v": round(float(j["v"]), 4)}
         por.setdefault(j["f"], []).append(x)
         if g["juicio"].notna().any():
             x["ju"] = int(g["juicio"].min())
