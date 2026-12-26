@@ -307,39 +307,69 @@
    }
   },
   "Newcastle - Man City": {
-   "h": "2026-12-26 09:13",
+   "h": "2026-12-26 20:17",
    "l": [
-    "Livramento",
     "Wissa (sancionado)",
-    "Jaouen",
-    "Burn (duda)",
-    "Dedic (duda)"
+    "Livramento",
+    "Jaouen"
    ],
    "v": [
     "Kovacic"
    ],
    "a": "Stuart Attwell",
-   "n": "A Newcastle le falta Wissa por sanción, y Burn, su capitán, es duda. City solo pierde a Kovacic, pero Maresca dice que hay que pensar en dar descanso a Haaland.",
+   "n": "Onces oficiales: Haaland es titular y no hay descanso para él. Cherki y Foden empiezan en el banquillo. En Newcastle, Burn juega y Wissa falta por sanción.",
    "q": {
     "1X2:2": 0
    },
    "u": [
-    "https://thefalse9.com/2026/12/newcastle-vs-man-city-lineups-team-news-burn-kovacic-26-december.html",
-    "https://www.si.com/soccer/newcastle-vs-man-city-predicted-lineups-premier-league-12-26-26"
+    "https://thefalse9.com/2026/12/newcastle-vs-man-city-confirmed-lineups-26-december.html",
+    "https://www.whoscored.com/news/tfJcieTfPEaSCBzW_HhJKA/show/cng112-20261226-newcastle-vs-manchester-city-confirmed-lineup-1798311324"
    ],
    "c": {
     "1X2:2": [
-     1.91,
-     "2026-12-26 18:19"
+     1.95,
+     "2026-12-26 20:16"
     ]
    },
    "f": {
     "1X2:2": {
+     "si": [
+      "Haaland sale de titular: no hay descanso para él"
+     ],
      "no": [
-      "Maresca quiere dar descanso a Haaland, titular en toda la liga"
+      "Cherki y Foden empiezan en el banquillo"
      ]
     }
-   }
+   },
+   "t": [
+    [
+     "Hornicek",
+     "Miley",
+     "Thiaw",
+     "Burn",
+     "Hall",
+     "González",
+     "Ramsey",
+     "Murphy",
+     "Joelinton",
+     "Barnes",
+     "Fernández-Pardo"
+    ],
+    [
+     "Donnarumma",
+     "Khusanov",
+     "Dias",
+     "Guéhi",
+     "Gvardiol",
+     "Bouaddi",
+     "Anderson",
+     "Fernández",
+     "Semenyo",
+     "Haaland",
+     "Doku"
+    ]
+   ],
+   "m": "City sale con lo fuerte arriba: Haaland, con Doku y Semenyo por fuera. Mete a Bouaddi de tercer centrocampista para frenar a Joelinton y Ramsey, así que espero que mande con el balón. Newcastle recupera a Burn atrás, pero sin Wissa la referencia es Fernández-Pardo. Si aprieta de salida en su campo, puede torcerlo."
   },
   "Wolves - Swansea": {
    "h": "2026-12-26 09:13",
@@ -382,28 +412,37 @@
    }
   },
   "Standard - St. Gilloise": {
-   "h": "2026-12-26 18:18",
+   "h": "2026-12-26 20:17",
    "l": [
-    "Eckert",
     "Zeqiri",
-    "Fossey",
+    "Eckert",
+    "Karamoko",
+    "Trouillet",
+    "Ayensa",
     "Homawoo",
-    "Karamoko (duda)"
+    "Fossey"
    ],
    "v": [
     "Mac Allister",
-    "Biondic",
-    "Chambaere (duda)"
+    "Biondic"
    ],
    "a": "Nicolas Laforge",
-   "n": "Standard pierde a sus delanteros Eckert y Zeqiri, y Karamoko es duda por la rodilla. A Union le faltan Mac Allister y Biondic.",
+   "n": "Standard pierde a última hora a Trouillet (gastroenteritis) y Karamoko (rodilla), y sigue sin Zeqiri ni Eckert. A Union solo le faltan Mac Allister y Biondic, bajas largas.",
    "q": {
-    "1X2:2+Sa12.5": 0
+    "1X2:2+Sa12.5": 1
    },
    "u": [
-    "https://www.walfoot.be/news/2026-12-26/les-compositions-probables-de-standard-union",
-    "https://voetbalfocus.be/scheidsrechters-kerstvoetbal-visser-laforge/"
-   ]
+    "https://www.lavenir.net/sports/football/d1a/2026/12/26/standard-union-les-rouches-veulent-sortir-de-la-crise-face-au-leader-direct-a-20h45-EMMFLTGPHJGQLA2RZXSFHFOUTQ/",
+    "https://www.standarddeliege.be/deux-titulaires-du-standard-forfaits-contre-lunion-les-explications/"
+   ],
+   "m": "Union, líder e invicto, llega casi entero y aprieta arriba, así que espero que lleve el partido. Standard cambia a tres titulares y juega con Nguene en punta, sin Zeqiri ni Eckert. Lo veo esperando atrás y buscando ser práctico. Puede torcerlo que Standard aguante bien los balones por alto y acierte en la suya.",
+   "f": {
+    "1X2:2+Sa12.5": {
+     "si": [
+      "Standard cambia a tres titulares y pierde uno esta misma mañana"
+     ]
+    }
+   }
   },
   "Lincoln - West Brom": {
    "h": "2026-12-26 09:13",
@@ -434,6 +473,22 @@
    "u": [
     "https://thehardtackle.com/round-up/2026/12/26/lincoln-city-vs-west-brom-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
     "https://hayters.com/morrison-reveals-possible-west-brom-injury-boost-for-lincoln-clash/"
+   ]
+  },
+  "RAAL La Louviere - Beveren": {
+   "h": "2026-12-26 20:17",
+   "l": [
+    "Ito",
+    "Belkheir (duda)"
+   ],
+   "v": [
+    "Najim (duda)",
+    "Kuavita (duda)"
+   ],
+   "a": "Massimiliano Ledda",
+   "n": "La Louvière no tiene a Ito, lesionado en el tendón de Aquiles, y Belkheir es duda por la rodilla. En Beveren son duda Najim y Kuavita.",
+   "u": [
+    "https://www.fotmob.com/matches/sk-beveren-vs-raal-la-louviere/9m2dbut9"
    ]
   }
  }
