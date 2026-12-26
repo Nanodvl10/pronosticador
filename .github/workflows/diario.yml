@@ -8,7 +8,7 @@ on:
       solo_novedades: { description: "Solo si hay cuotas, resultados o árbitros nuevos", type: boolean, default: false }
   push:                    # cada mejora que se sube se prueba y se publica al momento
     branches: [main]
-    paths-ignore: ["datos/**", "README.md"]
+    paths: ["**", "!datos/**", "!README.md", "datos/noticias.json"]     # las bajas de la mañana también se publican al momento
 permissions:
   contents: write
   pages: write
