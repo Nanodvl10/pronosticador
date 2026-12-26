@@ -164,7 +164,7 @@ def _suelo(r: pd.DataFrame) -> pd.Series:
 
 def _caidas(r: pd.DataFrame) -> pd.Series:
     """Las que ya no se pueden hacer: Bet365 paga menos de la mínima o el análisis las descarta."""
-    return (r["vista"] < _suelo(r) - .006) | (r["juicio"] == -1)
+    return ((r["vista"] < _suelo(r) - .006) & (r["vista"] < r["cuota"] - .006)) | (r["juicio"] == -1)          # las de relleno ya entran por debajo: solo caen si bajan más
 
 
 def mirar(ruta: Path, precios: dict, juicios: dict, ahora: str) -> pd.DataFrame:

@@ -840,7 +840,10 @@ def test_se_repone_la_que_baja(tmp_path):
                       "p": .58, "normal": .45, "ok": np.nan, "p2g": [.6, .598, .596, .594], "bono": .015, "cuota": 1.65, "cuota_max": 9., "bwin": np.nan, "casa": ""})
     par = lambda r: list(r.loc[(r["nivel"] == "par") & (r["mia"] == 2), "local"])
     assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "a")) == ["L0", "L1", "L2"]
-    _ve(tmp_path / "r.csv", L0=1.5, L1=1.8, L2=1.8)
+    _ve(tmp_path / "r.csv")                                                    # siguen igual, por debajo de la mínima: se quedan
+    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "b")) == ["L0", "L1", "L2"]
+    r = registro.leer(tmp_path / "r.csv")
+    registro.mirar(tmp_path / "r.csv", {("SP1", "L0", "V0", "1X2:0"): (1.5, "2026-12-26 10:00")}, {}, "2026-12-26 10:05")
     assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "b")) == ["L0", "L1", "L2", "L3"]
 
 
