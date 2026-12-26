@@ -41,7 +41,6 @@ PRUEBA_DIA = {"n": 3451, "desde": "2012-07-01", "cobra": .296, "cuota": 4.00, "t
 # cuántas al día. Las sueltas de `DIA` empiezan donde acaban estas, para que ninguna esté en los dos grupos
 PROBABLE = {"cuota": (1.45, 2.4), "suelta": (.02, 3)}
 MARGEN = .02                     # lo que tiene que pagar de más una victoria para hacerla: con menos, el propio error se lo come
-PAREJA = {"cuota": (1.2, 2.), "total": (2., 3.), "dias": 3}       # hasta tres días antes: con más antelación faltan partidos por elegir
 # Hasta 3 al día en las ligas de la oferta con un 2 % de valor o más. A la cuota publicada (2015-26) y a la FINAL de Bet365, la de justo antes de
 # empezar (2019-26), que es la que se encuentra quien apuesta ese día. `fina`: lo que valían según el precio final de todo el mercado
 PRUEBA_PROBABLE = {"n": 2720, "desde": "2015-07-01", "cobra": .527, "cuota": 2.00, "temporadas": [9, 12], "racha": 10, "peor": 28, "al_mes": 20, "mes": [.56, 10.9],
@@ -122,12 +121,6 @@ def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
 def de_la_pareja(p, o, gana):
     """Ventaja y cuota mínima de una doble. `gana`: que ganen las dos sin pago anticipado, que es cuando hay aumento."""
     return p * o + AUMENTO * (o - 1) * gana - 1, (1 + AUMENTO * gana) / (p + AUMENTO * gana)
-
-
-def patas(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
-    """Los favoritos con los que se puede hacer la doble del día. Cuál se hace se decide al apuntarla, con lo que ya haya elegido."""
-    g = _compensan(f[f["Fecha"] <= hasta], 0., PAREJA["cuota"][1])
-    return g[g["cuota"] >= PAREJA["cuota"][0]].assign(nivel="pareja")
 
 
 def a_la_par(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:

@@ -21,7 +21,7 @@ import pandas as pd
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
+from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -168,7 +168,7 @@ def a_apuntar(f: pd.DataFrame, hoy: pd.Timestamp | None = None) -> pd.DataFrame:
     if f.empty:
         return f.assign(nivel="", ventaja=0.)
     b = bombazos(f)
-    par = [patas(f, hoy + pd.Timedelta(days=PAREJA["dias"])), a_la_par(f, hoy + pd.Timedelta(days=PAR["dias"]))] if hoy is not None else []
+    par = [a_la_par(f, hoy + pd.Timedelta(days=PAR["dias"]))] if hoy is not None else []
     return pd.concat(par + [dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis.mejores(f, por={**dict.fromkeys(combis.OBJETIVOS, 1), "combi15": 3}, al_dia=30)] + [lo_mejor(f, n) for n in NIVELES])
 
 

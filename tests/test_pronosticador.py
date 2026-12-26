@@ -636,31 +636,6 @@ def test_mas_razones():
     assert t["Arbitro"].tolist() == ["A Taylor"] and arbitros.de_noticias(t, {}, prox, h) is t
 
 
-def test_doble_del_dia(tmp_path):
-    """Una al día, a cuota 2-3, con favoritos que no estén ya sueltos; no cambia, y cuenta con las del día."""
-    from pronosticador import oferta
-    dia = pd.Timestamp("2026-12-26")
-    def f(cuotas, p, desde=0):
-        n = len(cuotas)
-        return pd.DataFrame({"i": range(n), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{desde + j}" for j in range(n)], "Visitante": [f"V{desde + j}" for j in range(n)], "categoria": "Resultado", "clave": "1X2:0", "cara": 1,
-                             "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
-    g = f([1.60, 1.70, 1.80, 1.45, 1.50, 1.90, 1.40], [.65, .612, .572, .694, .669, .50, .718])          # tres sueltas; de las que sobran, se juntan las dos mejores
-    pon = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.patas(g, dia), oferta.con_ventaja(g)]), t)
-    e = registro.elegidas(pon(g, "a"), 2)["dias"][0]["j"]
-    d = [x for x in e if len(x["p"]) == 2]
-    assert len(e) == 4 and len(d) == 1 and {q["partido"][:2] for q in d[0]["p"]} == {"L3", "L6"}
-    assert 2 <= d[0]["b365"] <= 3 and d[0]["v"] > 0 and oferta.patas(g, dia - pd.Timedelta(days=1)).empty
-    r = pon(f([1.60, 1.55], [.66, .68], 10), "b")                       # ya hay doble y tres sueltas: no entra nada
-    assert len(registro.elegidas(r, 2)["dias"][0]["j"]) == 4 and (r["nivel"] == "pareja").sum() == 2 and registro.elegidas(r, 1)["pendientes"] == 0
-    par = [q["partido"].split(" - ")[0] for q in d[0]["p"]]
-    h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": a.replace("L", "V"), "GH": 2, "GA": 0, "H1H": 0, "H1A": 0, "Z1": 1.5, "ZX": 4.5, "Z2": 7.} for a in par]))
-    _ve(tmp_path / "r.csv")
-    registro.liquidar(tmp_path / "r.csv", h)
-    t = registro.elegidas(registro.leer(tmp_path / "r.csv"), 2)
-    assert (t["n"], t["cobradas"]) == (1, 1) and t["saldo"] == round(1.45 * 1.4 + .025 * (1.45 * 1.4 - 1) - 1, 2)
-    assert registro.resumen(registro.leer(tmp_path / "r.csv"))["n"] == 0                         # en el historial general no se repite
-
-
 def test_empate_devuelve(tmp_path, motor, liga):
     """No cuenta los empates: ni en la probabilidad ni al liquidar."""
     from pronosticador.mercados import Mercado, acierto, resultados

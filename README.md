@@ -160,13 +160,22 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña todos los días con partidos: primero hasta tres victorias y una doble, y luego tres combinaciones de 1,50 a 1,70. La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
+Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña todos los días con partidos: arriba, la lista de lo que hay que apostar (hasta tres victorias sueltas); debajo, por qué, y aparte tres combinaciones de 1,50 a 1,70. La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
 
 | Grupo | Regla | Prueba |
 |---|---|---|
 | Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. Si no hay tres, se completan con las que más cerca se quedan (`oferta.PAR`) | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 (2019-26): 1.577, 52,5 %, +1,6 % (±4,9), +1,3 %, 5 de 8 temporadas |
-| La doble del día (`oferta.PAREJA`, `mia`=2) | Dos favoritos de 1,20 a 2,00 que no estén ya sueltos, total de 2 a 3 | Antes de contar los remates y a la cuota publicada: 616, +4,9 % (±0,6) según el precio final |
 | De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | Antes de contar los remates y a la cuota publicada: 3.451, se cobra el 30 %, +6,8 % (±0,3), peor racha 18 fallos |
+
+**Sueltas y no juntas.** Con las victorias del día a la cuota final de Bet365 (2019-26), 1 unidad a cada una:
+
+| Qué se apuesta | Puesto al mes | Ganado al mes | Según el precio final | Temporadas ganando |
+|---|---|---|---|---|
+| Solo sueltas | 17,8 | +0,28 | +0,23 | 5 de 8 |
+| Sueltas y la mejor pareja de ellas (cuota 2 a 3,35) | 19,9 | +0,22 | +0,32 | 5 de 8 |
+| Sueltas y una doble con las que sobran | 22,9 | +0,03 | +0,33 | 4 de 8 |
+
+La doble falla 6 o 7 de cada 10 y no cambia lo que queda al mes, así que ya no se propone. Los remates tampoco mejoran los pronósticos de goles, ambos marcan ni goles por equipo (32.923 partidos a ciegas, como mucho un 0,04 %): ahí el modelo ya los lleva dentro.
 
 También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.
 
