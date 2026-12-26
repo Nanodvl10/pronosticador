@@ -27,26 +27,29 @@
    ]
   },
   "Cardiff - Millwall": {
-   "h": "2026-12-26 07:45",
+   "h": "2026-12-26 09:13",
    "l": [
     "Lawlor",
     "Osho",
     "Chambers",
     "Ng",
-    "Fish"
+    "Fish",
+    "Colwill (duda)"
    ],
    "v": [
     "Coburn",
     "Luongo",
-    "Kelly"
+    "Kelly",
+    "Marschall",
+    "Sturge (duda)"
    ],
-   "n": "Cardiff juega sin cinco defensas, aunque ya venía así: ha ganado los dos últimos marcando cuatro goles en cada uno. Colwill es duda.",
+   "n": "Cardiff sigue sin cinco defensas y Colwill, que juega atrás, no se ha entrenado en parte de la semana, aunque su entrenador confía en él. A Millwall le falta el delantero Coburn.",
    "q": {
     "1X2:0": 0
    },
    "u": [
     "https://dave.sport/news/cardiff-city-injury-news-millwall-boxing-day/",
-    "https://www.millwallfc.co.uk/news/2026/december/24/preview---cardiff-city-v-millwall/"
+    "https://www.whoscored.com/articles/z_ZfDTrQuUytWaE6ylFUFQ/show/cng111-20261226-cardiff-city-vs-millwall-prediction-1798269733"
    ],
    "c": {
     "1X2:0": [
@@ -96,7 +99,7 @@
    }
   },
   "Hull - Liverpool": {
-   "h": "2026-12-26 07:45",
+   "h": "2026-12-26 09:13",
    "l": [
     "McBurnie",
     "Coyle",
@@ -108,25 +111,27 @@
    ],
    "v": [
     "Araújo (sancionado)",
+    "Van Dijk (duda)",
     "Gravenberch",
     "Ekitike",
     "Bradley",
     "Leoni"
    ],
-   "n": "A Hull le falta su máximo goleador, pero en casa no ha perdido en toda la liga. Liverpool está corto de centrales: Van Dijk es duda.",
+   "n": "A Hull le falta McBurnie, su referencia en ataque. Liverpool llega corto de centrales: Araújo está sancionado y Van Dijk tiene pocas opciones de jugar.",
    "q": {
     "1X2:2": 0
    },
    "u": [
-    "https://thefootballfaithful.com/hull-city-vs-liverpool-predicted-lineup-and-team-news/",
-    "https://www.tntsports.co.uk/betting/tips/hull-city-vs-liverpool-prediction-tips-and-odds-premier-league-26-12-26/"
+    "https://littlebigreddot.com/hull-city-liverpool-boxing-day-preview-team-news-mkm-stadium/",
+    "https://thefootballfaithful.com/hull-city-vs-liverpool-predicted-lineup-and-team-news/"
    ],
    "c": {
     "1X2:2": [
      1.48,
      "2026-12-26 08:40"
     ]
-   }
+   },
+   "a": "Darren England"
   },
   "Blackburn - Birmingham": {
    "h": "2026-12-26 07:45",
@@ -151,7 +156,7 @@
    ]
   },
   "Kilmarnock - Rangers": {
-   "h": "2026-12-26 07:45",
+   "h": "2026-12-26 09:13",
    "l": [
     "Stryjek",
     "Hugill (duda)",
@@ -159,26 +164,32 @@
    ],
    "v": [
     "Neil",
-    "Chermiti"
+    "Chermiti",
+    "Yokota",
+    "Souttar (duda)"
    ],
-   "n": "Rangers no tiene bajas nuevas y recupera a Penrice. Kilmarnock es el último.",
+   "n": "Rangers recupera a Penrice, que estaba sancionado, y no pierde a nadie nuevo. Kilmarnock tiene entrenador nuevo, David Gray.",
    "q": {
-    "1X2:2+Ta4.5": 1
+    "1X2:2+Ta4.5": 0
    },
    "u": [
-    "https://dave.sport/news/rangers-injury-update-nedeljkovic/",
-    "https://readrangers.com/2026/12/24/how-to-watch-kilmarnock-vs-rangers-tv-channel-kickoff-time-and-team-news"
+    "https://thefalse9.com/2026/12/rangers-news-today-26-december-2026.html",
+    "https://www.inkl.com/news/sfa-confirm-rangers-boxing-day-referee-and-var-appointments-for-kilmarnock-clash"
    ],
    "f": {
     "1X2:2+Ta4.5": {
+     "si": [
+      "Rangers se juega el liderato, con Celtic a dos puntos"
+     ],
      "no": [
-      "Kilmarnock cambió de entrenador este mes y ha mejorado"
+      "Kilmarnock tiene entrenador nuevo, David Gray"
      ]
     }
-   }
+   },
+   "a": "David Dickinson"
   },
   "Celtic - Motherwell": {
-   "h": "2026-12-26 07:45",
+   "h": "2026-12-26 09:13",
    "l": [
     "Baur",
     "Johnston",
@@ -193,27 +204,44 @@
     "Connelly",
     "Hodge (duda)"
    ],
-   "n": "La duda de Celtic es McGregor, su capitán. A Motherwell le faltan cinco.",
+   "n": "McGregor, capitán de Celtic, sigue siendo duda por la rodilla; ya faltó en el último partido, que Celtic ganó. A Motherwell le faltan cinco jugadores.",
    "u": [
-    "https://sports.yahoo.com/soccer/articles/celtic-v-motherwell-team-news-221600077.html",
-    "https://sportskeeda.com/football/celtic-vs-motherwell-prediction-betting-tips-december-26th-2026"
-   ]
+    "https://thefalse9.com/2026/12/celtic-news-today-26-december-2026.html",
+    "https://sports.yahoo.com/soccer/articles/celtic-v-motherwell-team-news-221600077.html"
+   ],
+   "a": "Kevin Clancy",
+   "q": {
+    "Gh1.5+Th6.5": 0
+   },
+   "f": {
+    "Gh1.5+Th6.5": {
+     "si": [
+      "Celtic se juega el liderato, a dos puntos de Rangers"
+     ]
+    }
+   }
   },
   "Club Brugge - Charleroi": {
-   "h": "2026-12-26 07:45",
+   "h": "2026-12-26 09:13",
    "l": [
-    "Ordóñez"
+    "Ordóñez",
+    "Diakhon"
    ],
    "v": [
     "Nzita"
    ],
-   "n": "Los dos llegan casi completos: solo falta un defensa en cada equipo.",
+   "n": "Brugge deja fuera de la lista al extremo Diakhon, que ya no contaba mucho para su entrenador. Por lo demás, los dos llegan casi completos.",
    "u": [
-    "https://www.lokaalnieuws.online/2026/12/25/club-brugge-charleroi-voorbeschouwing-tweede-kerstdag/"
-   ]
+    "https://www.voetbalkrant.com/nieuws/2026-12-25/details-lekken-uit-daarom-geen-diakhon-in-selectie-van-leko",
+    "https://voetbalfocus.be/scheidsrechters-kerstvoetbal-visser-laforge/"
+   ],
+   "a": "Lawrence Visser",
+   "q": {
+    "1X2:0+Gh1.5": 0
+   }
   },
   "Newcastle - Man City": {
-   "h": "2026-12-26 08:15",
+   "h": "2026-12-26 09:13",
    "l": [
     "Livramento",
     "Wissa (sancionado)",
@@ -225,23 +253,30 @@
     "Kovacic"
    ],
    "a": "Stuart Attwell",
-   "n": "A Newcastle le falta Wissa y su capitán, Burn, es seria duda. City llega casi entero; la única pregunta es si Haaland descansa.",
+   "n": "A Newcastle le falta Wissa por sanción, y Burn, su capitán, es duda. City solo pierde a Kovacic, pero Maresca dice que hay que pensar en dar descanso a Haaland.",
    "q": {
-    "1X2:2": 1
+    "1X2:2": 0
    },
    "u": [
-    "https://thefootballfaithful.com/newcastle-united-vs-manchester-city/",
-    "https://thefootballfaithful.com/manchester-city-xi-vs-newcastle/"
+    "https://thefalse9.com/2026/12/newcastle-vs-man-city-lineups-team-news-burn-kovacic-26-december.html",
+    "https://www.si.com/soccer/newcastle-vs-man-city-predicted-lineups-premier-league-12-26-26"
    ],
    "c": {
     "1X2:2": [
      1.91,
      "2026-12-26 08:40"
     ]
+   },
+   "f": {
+    "1X2:2": {
+     "no": [
+      "Maresca quiere dar descanso a Haaland, titular en toda la liga"
+     ]
+    }
    }
   },
   "Wolves - Swansea": {
-   "h": "2026-12-26 08:15",
+   "h": "2026-12-26 09:13",
    "l": [
     "Djiga",
     "Jiménez",
@@ -252,15 +287,78 @@
     "Stamenic",
     "Franco",
     "Fulton",
-    "Burgess"
+    "Burgess",
+    "Idah",
+    "Yeo",
+    "Parente"
    ],
-   "n": "Wolves pierde a un central, Djiga. A Swansea le faltan varios centrocampistas.",
+   "n": "Wolves pierde al central Djiga para varias semanas, pero recupera a Toti Gomes. Swansea llega con siete bajas y un entrenador que lleva solo cuatro partidos de liga.",
    "q": {
     "1X2:0": 0
    },
    "u": [
-    "https://www.wolves.co.uk/news/features/20261221-the-preview-wolves-vs-swansea/",
+    "https://premierleaguenewsnow.com/2026/12/24/wolves-vs-swansea-boxing-day-preview-team-news/",
     "https://thehardtackle.com/round-up/2026/12/26/wolves-vs-swansea-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ],
+   "f": {
+    "1X2:0": {
+     "si": [
+      "Swansea tiene entrenador nuevo, con solo cuatro partidos de liga",
+      "Wolves pelea por el ascenso directo"
+     ]
+    }
+   }
+  },
+  "Standard - St. Gilloise": {
+   "h": "2026-12-26 09:13",
+   "l": [
+    "Eckert",
+    "Fossey",
+    "Homawoo"
+   ],
+   "v": [
+    "Mac Allister",
+    "Chambaere (duda)"
+   ],
+   "a": "Nicolas Laforge",
+   "n": "Standard juega sin Eckert, Fossey y Homawoo. A Union solo le falta seguro Mac Allister, que tiene una lesión larga.",
+   "q": {
+    "1X2:2+Sa12.5": 0
+   },
+   "u": [
+    "https://mediapronos.com/pronostic-standard-liege-royale-union-saint-gillo-compo-probable-26-12/",
+    "https://voetbalfocus.be/scheidsrechters-kerstvoetbal-visser-laforge/"
+   ]
+  },
+  "Lincoln - West Brom": {
+   "h": "2026-12-26 09:13",
+   "l": [
+    "Elerewe",
+    "Darikwa",
+    "McGrandles"
+   ],
+   "v": [
+    "Townsend",
+    "Pereira",
+    "Galves",
+    "Collyer",
+    "Diakite",
+    "Price (duda)"
+   ],
+   "n": "West Brom sigue con cinco bajas, dos de ellas en el centro del campo, y Price está al 50 %. Lincoln tiene tres ausencias y cambió de entrenador en noviembre.",
+   "q": {
+    "Sa11.5+C1X2:2": 0
+   },
+   "f": {
+    "Sa11.5+C1X2:2": {
+     "si": [
+      "West Brom pelea por el ascenso directo"
+     ]
+    }
+   },
+   "u": [
+    "https://thehardtackle.com/round-up/2026/12/26/lincoln-city-vs-west-brom-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
+    "https://hayters.com/morrison-reveals-possible-west-brom-injury-boost-for-lincoln-clash/"
    ]
   }
  }
