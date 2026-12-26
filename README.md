@@ -185,15 +185,17 @@ Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir
 
 La doble falla 6 o 7 de cada 10 y no cambia lo que queda al mes, así que ya no se propone. Los remates tampoco mejoran los pronósticos de goles, ambos marcan ni goles por equipo (32.923 partidos a ciegas, como mucho un 0,04 %): ahí el modelo ya los lleva dentro.
 
-**Jugadores** (`jugadores.py`). Remates, tiros a puerta, goles, asistencias y faltas de los titulares probables de 13 ligas, con los datos de cada partido de open-matchday. Ritmo por 90 minutos encogido hacia el de su puesto, corregido por el rival, el equipo, el campo y los minutos. Entrenado hasta el 15 de noviembre y probado con 15.550 titulares hasta el 23 de diciembre:
+**Jugadores** (`jugadores.py`). Remates, tiros a puerta, goles, asistencias y faltas de los titulares probables de 13 ligas, con los datos de cada partido de open-matchday. Ritmo por 90 minutos encogido hacia el de su puesto, corregido por el rival, el equipo, el campo, los minutos y lo que hacen él y su equipo de cara a gol. Entrenado hasta el 15 de noviembre y probado con 15.550 titulares hasta el 23 de diciembre:
 
 | Decía | Salió | Casos |
 |---|---|---|
-| 50-60 % (55,1) | 55,1 % | 15.885 |
-| 60-70 % (64,8) | 65,8 % | 14.281 |
-| 70-80 % (74,4) | 76,4 % | 8.221 |
+| 50-60 % (55,1) | 55,1 % | 15.949 |
+| 60-70 % (64,8) | 66,6 % | 14.027 |
+| 70-80 % (74,4) | 75,4 % | 8.382 |
 
-Las dos de cada partido que van a la portada: 1.246, decía 62,6 % y salió 66,7 % (±2,6). Mirar solo la racha es peor (tirar a puerta: error 0,585 frente a 0,526): quien lo hizo en 9 o 10 de sus 10 últimos lo repite el 76 % de las veces. Valen solo si el jugador es titular y no se conoce la cuota de Bet365. Se apuntan y se liquidan en `datos/jugadores.csv`.
+Las dos de cada partido que van a la portada: 1.246, decía 62,3 % y salió 66,1 % (±2,6). Mirar solo la racha es peor (tirar a puerta: error 0,585 frente a 0,525): quien lo hizo en 9 o 10 de sus 10 últimos lo repite el 76 % de las veces. Con las grandes estrellas se queda corto: al 1 % que más remata le daba un 79 % de hacer 2 o más y salió el 87 % (156 casos), porque solo conoce esta temporada. Valen solo si el jugador es titular. Se apuntan y se liquidan en `datos/jugadores.csv`.
+
+**Lo que paga de verdad «Crear apuesta»** (Bet365 España, 26-12-2026, visto por el usuario): City o empate + City más de 3,5 tiros a puerta, 1,50 con mínima 1,66; West Ham o empate + West Ham más de 3,5, 1,44 con mínima 1,55. Es decir, a la larga se pierde entre un 5 y un 8 %. Haaland, 2 o más remates: 1,083.
 
 **Fallos de Bet365.** Buscar cuotas suyas por encima de lo que piensan las demás casas no da dinero en resultado y 2,5 goles: pagó un 3 % o más de la cuenta en 360 de 748.923 cuotas (2012-26), que valían un +0,5 % (±1,6) según el precio final y cobraron un -5,3 % (±15). En el hándicap asiático hay indicios con cuotas de más de un día antes (+4,4 % ±5,6, solo 15 partidos): falta muestra.
 

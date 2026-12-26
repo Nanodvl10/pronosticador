@@ -2,9 +2,11 @@
 
 Los datos de cada jugador en cada partido salen de open-matchday (`players`). De cada uno se saca su ritmo por 90 minutos en esta
 temporada, encogido hacia el de los de su puesto cuando ha jugado poco, y se corrige por lo que concede el rival, lo que genera su
-equipo, el campo y los minutos que suele jugar. Los pesos están en `jugadores.json`.
+equipo, el campo, los minutos que suele jugar y lo que hacen él y su equipo de cara a gol. Los pesos están en `jugadores.json`.
 
-A ciegas (entrenado hasta el 15-11-2026, probado con 15.550 titulares hasta el 23-12): donde dice 55 % sale 55, donde 65, 66 y donde 74, 76.
+A ciegas (entrenado hasta el 15-11-2026, probado con 15.550 titulares hasta el 23-12): donde dice 55 % sale 55, donde 65, 67 y donde 74, 75.
+Con las grandes estrellas se queda corto (al 1 % que más remata le daba 79 % de hacer 2 o más, y salió el 87): solo conoce esta temporada.
+El 26-12 Bet365 pagaba 1,083 por 2 o más remates de Haaland, un 90 % largo, y la primera versión le daba un 71.
 Mirar solo la racha engaña: los que tiraron a puerta en 9 o 10 de sus 10 últimos partidos lo repitieron el 76 % de las veces.
 Todo vale solo si el jugador es titular, y no se conoce lo que paga Bet365."""
 from __future__ import annotations
@@ -28,7 +30,7 @@ PREVIO = dict(zip(COSAS, (6., 8., 14., 6., 6., 14., 12.)))      # partidos del p
 LINEAS = {"sot": (1, 2), "shots": (1, 2, 3, 4), "goals": (1,), "ga": (1,), "fouls_suffered": (1, 2), "fouls_committed": (1, 2)}
 LIGAS = ("E0", "SP1", "I1", "D1", "F1", "E1", "SP2", "SC0", "N1", "P1", "B1", "T1", "G1")      # donde Bet365 suele tener jugadores
 OLVIDO, MARGEN, DIAS, POR_PARTIDO, APUNTA = .985, .02, 3, 12, 2
-PRUEBA = {"n": 1246, "dicho": .626, "real": .667, "racha": .757}      # las dos mejores de cada partido, a ciegas; y lo que repite quien lo hizo en 9 o 10 de 10
+PRUEBA = {"n": 1246, "dicho": .623, "real": .661, "racha": .757}      # las dos mejores de cada partido, a ciegas; y lo que repite quien lo hizo en 9 o 10 de 10
 COLS = ["fecha", "div", "local", "visitante", "jugador", "id", "cosa", "linea", "prob", "apuntado", "ok"]
 _PESOS = json.loads((Path(__file__).parent / "jugadores.json").read_text())
 
@@ -117,21 +119,29 @@ class Memoria:
         e, r = self.eq[div, eq], self.eq[div, riv]
         ataca, concede = (e[0] + 4 * lm) / (e[2] + 4) / np.maximum(lm, 1e-9), (r[1] + 4 * lm) / (r[2] + 4) / np.maximum(lm, 1e-9)
         minutos = (j["mt"] + 240) / (j["tit"] + 3)
+        g, t, ga = (COSAS.index(c) for c in ("goals", "sot", "ga"))
+        gol = [_ln(suyo[g], .02), _ln(suyo[t], .02), _ln(suyo[ga], .02), _ln(ataca[g], .2), _ln(ataca[t], .2), _ln(concede[g], .2), _ln(concede[t], .2)]
         out = {}
         for n, c in enumerate(COSAS):
-            w = _PESOS[c]["w"]
-            x = (1., np.log(max(suyo[n], 1e-3)), np.log(max(concede[n], .2)), np.log(max(ataca[n], .2)), float(casa), np.log(minutos / 90))
-            out[c] = float(np.exp(np.clip(np.dot(w[:-1], x), -8, 3)))
+            if c not in _PESOS:
+                continue
+            w, K = _PESOS[c]["w"], _PESOS[c]["K"]
+            x = (1., _ln((j["x"][n] + K * ritmo[n]) / (j["m"] + K), 1e-3), _ln(concede[n], .2), _ln(ataca[n], .2), float(casa), np.log(minutos / 90))
+            out[c] = float(np.exp(np.clip(np.dot(w, x) + np.dot(_PESOS[c]["x"], gol), -8, 3)))
         return out
 
 
 def al_menos(cosa: str, media: float, k: int) -> float:
     """Probabilidad de llegar a `k`, ya calibrada."""
-    a = np.exp(_PESOS[cosa]["w"][-1])
+    a = np.exp(np.clip(_PESOS[cosa]["a"][0] + _PESOS[cosa]["a"][1] * np.log(media), -7, 1.5))          # cuanto más remata, más regular es
     y = np.arange(k)
     p = 1 - np.exp(gammaln(y + 1 / a) - gammaln(1 / a) - gammaln(y + 1) - np.log1p(a * media) / a + y * np.log(a * media / (1 + a * media))).sum()
     p, (u, v) = np.clip(p, 1e-3, 1 - 1e-3), _PESOS[cosa]["k"][str(k)]
     return float(1 / (1 + np.exp(-(u + v * np.log(p / (1 - p))))))
+
+
+def _ln(x: float, suelo: float) -> float:
+    return float(np.log(max(x, suelo)))
 
 
 def _llano(s: str) -> str:
