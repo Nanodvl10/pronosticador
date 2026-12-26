@@ -185,6 +185,18 @@ Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir
 
 La doble falla 6 o 7 de cada 10 y no cambia lo que queda al mes, así que ya no se propone. Los remates tampoco mejoran los pronósticos de goles, ambos marcan ni goles por equipo (32.923 partidos a ciegas, como mucho un 0,04 %): ahí el modelo ya los lleva dentro.
 
+**Jugadores** (`jugadores.py`). Remates, tiros a puerta, goles, asistencias y faltas de los titulares probables de 13 ligas, con los datos de cada partido de open-matchday. Ritmo por 90 minutos encogido hacia el de su puesto, corregido por el rival, el equipo, el campo y los minutos. Entrenado hasta el 15 de noviembre y probado con 15.550 titulares hasta el 23 de diciembre:
+
+| Decía | Salió | Casos |
+|---|---|---|
+| 50-60 % (55,1) | 55,1 % | 15.885 |
+| 60-70 % (64,8) | 65,8 % | 14.281 |
+| 70-80 % (74,4) | 76,4 % | 8.221 |
+
+Las dos de cada partido que van a la portada: 1.246, decía 62,6 % y salió 66,7 % (±2,6). Mirar solo la racha es peor (tirar a puerta: error 0,585 frente a 0,526): quien lo hizo en 9 o 10 de sus 10 últimos lo repite el 76 % de las veces. Valen solo si el jugador es titular y no se conoce la cuota de Bet365. Se apuntan y se liquidan en `datos/jugadores.csv`.
+
+**Fallos de Bet365.** Buscar cuotas suyas por encima de lo que piensan las demás casas no da dinero en resultado y 2,5 goles: pagó un 3 % o más de la cuenta en 360 de 748.923 cuotas (2012-26), que valían un +0,5 % (±1,6) según el precio final y cobraron un -5,3 % (±15). En el hándicap asiático hay indicios con cuotas de más de un día antes (+4,4 % ±5,6, solo 15 partidos): falta muestra.
+
 También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.
 
 El precio con el que se juzga una victoria es el más bajo de los dos que se conocen (football-data y open-matchday, que son de días distintos).

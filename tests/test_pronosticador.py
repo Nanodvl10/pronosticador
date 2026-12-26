@@ -889,3 +889,31 @@ def test_cuota_de_aqui():
     from pronosticador.oferta import aqui
     assert [aqui("E1", q) for q in (2.0, 1.57, 2.25, 1.85)] == [1.96, 1.54, 2.2, 1.81]
     assert aqui("E1", 3.3) == 3.3 and aqui("E0", 1.91) == 1.91 and aqui("B1", 1.5) == 1.5
+
+
+def test_jugadores(tmp_path):
+    """El que más remata sale con más probabilidad, las bajas no salen, y solo cuentan los que fueron titulares."""
+    from pronosticador import jugadores as J
+    filas = []
+    for n in range(12):
+        for lado, eq in (("H", "A" if n % 2 else "B"), ("A", "B" if n % 2 else "A")):
+            for k in range(11):
+                pu = "G" if k == 0 else "F" if k == 1 else "CM" if k < 6 else "CD-L"
+                filas.append({"Div": "E0", "Fecha": pd.Timestamp("2026-09-01") + pd.Timedelta(days=7 * n), "Local": "A" if n % 2 else "B", "Visitante": "B" if n % 2 else "A", "side": lado, "player_id": k + (100 if eq == "B" else 0),
+                              "name": f"Nombre{'abcdefghijk'[k]} {'De' if k == 2 else ''} Apellido{'abcdefghijk'[k]}{eq}", "puesto": {"G": "P", "F": "F", "CM": "M"}.get(pu, "D"), "starter": 1, "minutes": 90, "shots": 4 if k == 1 else int(k == 3 and n % 2), "sot": 2 if k == 1 else 0,
+                              "goals": int(k == 1 and n % 3 == 0), "assists": 0, "ga": int(k == 1 and n % 3 == 0), "fouls_committed": 1, "fouls_suffered": 1, "yellow": 0})
+    p = pd.DataFrame(filas)
+    # la liga necesita más partidos para tener una media
+    m = J.Memoria(p)
+    assert len(m.once("E0", "A")) == 11
+    x, y = (m.medias(i, "E0", "A", "B", True) for i in (1, 7))
+    assert x["shots"] > 2 > y["shots"] and J.al_menos("shots", x["shots"], 1) > J.al_menos("shots", x["shots"], 2) > J.al_menos("shots", x["shots"], 3)
+    js = J.del_partido(m, "E0", "A", "B")
+    assert js and all(.3 <= j["p"] <= .82 and j["i"] % 100 != 0 for j in js) and {j["i"] for j in js if "fouls" not in j["c"]} <= {1, 101, 3, 103}
+    sin = J.del_partido(m, "E0", "A", "B", {"l": ["ApellidobA"], "v": ["ApellidobB (duda)"]})
+    assert 1 not in {j["i"] for j in sin} and all(j.get("d") == 1 for j in sin if j["i"] == 101) and all(not j.get("d") for j in J.elegir(sin))
+    r = pd.DataFrame([["2026-11-17", "E0", "A", "B", "x", i, "shots", 2, .6, "", np.nan] for i in (1, 7, 999)] + [["2026-12-25", "E0", "A", "B", "x", 1, "shots", 2, .6, "", np.nan]], columns=J.COLS)
+    assert (p["Fecha"] == "2026-11-17").any()
+    q = J.liquidar(r, p, pd.Timestamp("2026-12-26"))
+    assert q["ok"].tolist()[:3] == [1, 0, -1] and np.isnan(q["ok"].iloc[3]) and J._balance(q)["n"] == 2
+    assert J._falta("Erling Haaland", ["Haaland (duda)"]) == "d" and J._falta("Virgil van Dijk", ["Van Dijk"]) == "b" and J._falta("João Pedro", ["Neto"]) == ""

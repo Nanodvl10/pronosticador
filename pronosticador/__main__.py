@@ -19,7 +19,7 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
+from . import analisis, arbitros, calendario, casas, combis, copas, datos, jugadores, registro, web
 from .ligas import PRINCIPALES
 from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, aqui, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
@@ -299,6 +299,7 @@ def main(argv=None) -> int:
         info["jugados"] = registro.jugados(con_copas, pd.Timestamp(ahora.date()), dos)
         info |= {"elegidas": registro.elegidas(r, 2), "altas": registro.elegidas(r, 1), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
         if not f.empty:
+            info["jugadores"] = jugadores.poner(info["dias"], DATOS / "csv", hist, nn, pd.Timestamp(f"{ahora:%Y-%m-%d %H:%M}"), REGISTRO.with_name("jugadores.csv"))
             for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
     for d in info["dias"]:
