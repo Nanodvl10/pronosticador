@@ -176,6 +176,20 @@ El precio con el que se juzga una victoria es el más bajo de los dos que se con
 
  Ir siempre al favorito de 1,30 a 1,50 valía un -1,2 % (±0,2) contando la oferta y un -3,1 % sin ella. En Segunda y Championship el pago anticipado está calculado, porque no hay goles minuto a minuto.
 
+### El análisis de cada partido (`analisis.py`)
+
+Cada elegida lleva lo que tiene a favor y en contra: tabla, cómo van en casa y fuera, rachas, enfrentamientos, descanso, cuántas veces cumplieron la marca en los últimos 10 partidos y las bajas. En la ficha está entero.
+
+- **Bajas: `datos/noticias.json`.** Las escribe cada mañana una tarea de Claude, que lee las previas de los partidos de las elegidas. Formato: `{"2026-12-26": {"Fulham - Brighton": {"h": hora en que se leyó, "l": [bajas del local], "v": [bajas del visitante], "n": resumen, "c": {"1X2:2": [cuota de Bet365 vista, hora]}, "q": {"1X2:2": 1, 0 o -1}, "u": [enlaces]}}}`. Con `q` en -1 la apuesta sale de la lista y deja de contar; solo vale si se escribe antes de que empiece el partido.
+- **No cambia la probabilidad.** 28.799 victorias a cuota 1,45-2,40 de las ligas de la oferta (2012-26): con la forma, el campo, la tabla y los enfrentamientos a favor se gana el 53,7 % y con ellos en contra el 47,0 %, pero a cuota de Bet365 se pierde un 4,7 % y un 1,6 %. El precio ya lo lleva dentro, y de más. Entre combinaciones igual de probables sí van delante las que tienen más a favor.
+
+### Las cuotas buenas bajan (`registro.mirar`)
+
+Con las cuotas guardadas a diario del 19 de noviembre al 24 de diciembre de 2026: de 34 victorias que se habrían elegido (1 % o más a favor), 19 bajaron un 5 % o más y solo 8 seguían pagando la mínima unas 5 horas antes del partido. A la cuota que quedaba valían un -1,7 %. Por eso:
+
+- La página enseña la **cuota mínima**, no la guardada, y pide la que se ve en Bet365 para decir si compensa. Se queda en el móvil.
+- Una elegida **solo cuenta** en el medidor si se sabe, en las 24 horas de antes, que seguía pagando la mínima, y cuenta a ese precio (`vista`, `vista_h`). Las que bajan salen de la lista y entra otra.
+
 ### ¿Es fiable la ventaja? El medidor del historial
 
 Al liquidar cada apuesta con ventaja se guarda `cierre`: la probabilidad de cobrarla según el último precio del mercado de intercambio (o Pinnacle, o la media). Cuota por `cierre` menos 1 es lo que valía de verdad.

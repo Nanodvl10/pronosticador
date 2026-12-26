@@ -44,6 +44,9 @@ PAREJA = {"cuota": (1.2, 2.), "total": (2., 3.), "dias": 3}       # hasta tres d
 # en cuántos se ganó y lo que se perdió en el peor, con 1 € a cada una
 PRUEBA_PROBABLE = {"n": 3474, "desde": "2012-07-01", "cobra": .503, "cuota": 2.15, "temporadas": [11, 15], "racha": 14, "peor": 30, "al_mes": 24, "mes": [.62, 14.7],
                    "roi": {"roi": .058, "err": .035}, "fina": {"roi": .034, "err": .002}}
+# Lo que pasa con esas cuotas hasta el partido (19-nov a 24-dic de 2026, cuotas guardadas a diario): de las `n` que habría elegido, solo `siguen`
+# pagando la mínima unas 5 horas antes. Las que mejor pagan son las que Bet365 corrige: bajan un 3,5 % de media y 19 bajaron un 5 % o más
+BAJAN = {"n": 34, "siguen": 8, "dias": 35, "fina": -.017}
 # A la par: para que haya algo a 1,50-1,70 cada día aunque Bet365 no pague nada de más. Se completa hasta `al_dia` victorias con cuota conocida
 # contando las del día. Las dos mejores de cada día, 2012-2026: ni ganan ni pierden
 PAR = {"cuota": (1.45, 1.75), "peor": -.02, "al_dia": 2, "dias": 3}

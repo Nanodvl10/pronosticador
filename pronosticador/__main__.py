@@ -19,9 +19,9 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import arbitros, calendario, casas, combis, copas, datos, registro, web
+from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PAR, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
+from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PAREJA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PAR, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles, patas
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -29,6 +29,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
 MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
+NOTICIAS = DATOS / "noticias.json"           # las bajas del día, que se escriben cada mañana leyendo las previas
 CADUCA_HORAS, VERSION = 20, 16
 MADRID = ZoneInfo("Europe/Madrid")
 
@@ -140,7 +141,7 @@ def cabecera(paquete: dict, reg: dict | None, prueba: bool) -> dict:
     return {"generado": f"{datetime.now(MADRID):%Y-%m-%d %H:%M}", "prueba": prueba, "categorias": CATEGORIAS, "mercados": [], "dias": [],
             "modelo": {"fecha": f"{paquete['fecha']:%Y-%m-%d %H:%M}", "partidos": paquete["partidos"], "ultimo": paquete["ultimo"]},
             "oferta": HASTA, "registro": reg,
-            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": PRUEBA_PROBABLE, "par": PRUEBA_PAR, **combis.PRUEBA}},
+            "fiabilidad": {**paquete["fiabilidad"], "niveles": {**paquete["fiabilidad"]["niveles"], "ventaja": PRUEBA, "doble": PRUEBA_DOBLES, "mia": PRUEBA_DIA, "probable": {**PRUEBA_PROBABLE, "bajan": BAJAN}, "par": PRUEBA_PAR, **combis.PRUEBA}},
             "junta": {"rho": combis.RHO, "prudencia": combis.PRUDENCIA, "ligas": LIGAS_OFERTA + COPAS_OFERTA}}
 
 
@@ -184,6 +185,18 @@ def imprimir(dia: dict, n=5) -> None:
         for p in dia[niv + "-top"][:n]:
             fin = {1: "  ACIERTO", 0: "  FALLO"}.get(p.get("acierto"), "")
             print(f"  {p['prob']:.0%}  {p['apuesta']}  [{p['partido']}, {p['liga']}]  cuota mínima {p['cuota_min']:.2f}{fin}")
+
+
+def ultimos_precios(t: pd.DataFrame, prox: pd.DataFrame, vistos: dict) -> dict:
+    """{(liga, local, visitante, clave): (cuota, hora)} de cada victoria, con el precio más reciente de todos los que se conocen."""
+    out, v = {}, casas.version()
+    fd = datos.fecha_cuotas(DATOS / "csv")
+    if fd and len(prox) and {"O1", "O2"} <= set(prox):
+        for x in prox[["Div", "Local", "Visitante", "O1", "O2"]].itertuples(index=False, name=None):
+            out |= {(*x[:3], k): (float(q), fd) for k, q in (("1X2:0", x[3]), ("1X2:2", x[4])) if q == q}
+    for otros in ({k: (q, v["f"]) for k, q in casas.precios(t).items()} if v else {}, vistos):
+        out |= {k: x for k, x in otros.items() if x[1] >= out.get(k, (0, ""))[1]}
+    return out
 
 
 def main(argv=None) -> int:
@@ -262,7 +275,13 @@ def main(argv=None) -> int:
             r = registro.leer(REGISTRO)
             info = cabecera(paquete, registro.resumen(r), False)
         else:
-            r = registro.apuntar(REGISTRO, a_apuntar(f, pd.Timestamp(ahora.date())), f"{ahora:%Y-%m-%d %H:%M}")
+            nn, u = analisis.noticias(NOTICIAS), f.drop_duplicates("i").set_index("i")[["Fecha", "Div", "Local", "Visitante"]]
+            for i, an in zip(u.index, analisis.datos_de(u.reset_index(drop=True), hist).values()):
+                ctx[i] = {**ctx.get(i, {}), "an": an, **({"no": no} if (no := nn.get((f"{u.at[i, 'Fecha']:%Y-%m-%d}", f"{u.at[i, 'Local']} - {u.at[i, 'Visitante']}"))) else {})}
+            suyo = {(f"{x.Fecha:%Y-%m-%d}", f"{x.Local} - {x.Visitante}"): (x.Div, x.Local, x.Visitante) for x in u.itertuples()}
+            fichas_ = {k: (d[0], ctx[i].get("an", {})) for i, (k, d) in zip(u.index, suyo.items())}
+            registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f, pd.Timestamp(ahora.date())), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}")
+            r = registro.mirar(REGISTRO, ultimos_precios(t, prox, analisis.precios(nn, suyo)), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
             info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
             for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra
@@ -270,7 +289,10 @@ def main(argv=None) -> int:
                 if con and all(con):
                     d["om"] = 1
         info["jugados"] = registro.jugados(con_copas, pd.Timestamp(ahora.date()), dos)
-        info |= {"elegidas": registro.elegidas(r, 2, ahora=casas.precios(t)), "altas": registro.elegidas(r, 1, ahora=casas.precios(t)), "par": registro.elegidas(r, 4, ahora=casas.precios(t)), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
+        info |= {"elegidas": registro.elegidas(r, 2), "altas": registro.elegidas(r, 1), "par": registro.elegidas(r, 4), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
+        if not f.empty:
+            for g in ("elegidas", "altas", "par", "combis"):
+                analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")

@@ -444,6 +444,12 @@ def test_dobles(tmp_path):
     assert (n["n"], n["aciertos"], n["pendientes"], n["saldo"]) == (2, 1, 0, round(4.1 - 1 - 1, 2))      # la B cobró por la oferta: sin aumento
 
 
+def _ve(ruta, dia="2026-12-26", **otras):
+    """El día del partido, Bet365 sigue pagando lo apuntado (salvo `otras`, por equipo local)."""
+    r = registro.leer(ruta)
+    return registro.mirar(ruta, {(u.div, u.local, u.visitante, u.clave): (otras.get(u.local, u.cuota), f"{dia} 09:00") for u in r.itertuples()}, {}, f"{dia} 09:05")
+
+
 def test_elegidas(tmp_path):
     """Como mucho 2 dobles y 3 sueltas al día, sin repetir partido, y lo elegido no cambia aunque salgan más cuotas."""
     from pronosticador import oferta
@@ -464,6 +470,7 @@ def test_elegidas(tmp_path):
     usados = [p["partido"] for x in e for p in x["p"]]
     assert len(usados) == len(set(usados))
     g = lambda j, gh, ga: {"Div": "SP1", "Fecha": dia, "Local": f"L{j}", "Visitante": f"V{j}", "GH": gh, "GA": ga, "H1H": 0, "H1A": 0, "Z1": 2.4, "ZX": 3.5, "Z2": 3.2}
+    _ve(tmp_path / "r.csv")
     registro.liquidar(tmp_path / "r.csv", datos.limpiar(pd.DataFrame([g(0, 1, 0), g(1, 2, 0), g(2, 0, 1), g(8, 3, 0)])))
     t = registro.elegidas(registro.leer(tmp_path / "r.csv"), 1)
     o = 2.59 * 2.58
@@ -614,6 +621,7 @@ def test_doble_del_dia(tmp_path):
     assert len(registro.elegidas(r, 2)["dias"][0]["j"]) == 4 and (r["nivel"] == "pareja").sum() == 2 and registro.elegidas(r, 1)["pendientes"] == 0
     par = [q["partido"].split(" - ")[0] for q in d[0]["p"]]
     h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": dia, "Local": a, "Visitante": a.replace("L", "V"), "GH": 2, "GA": 0, "H1H": 0, "H1A": 0, "Z1": 1.5, "ZX": 4.5, "Z2": 7.} for a in par]))
+    _ve(tmp_path / "r.csv")
     registro.liquidar(tmp_path / "r.csv", h)
     t = registro.elegidas(registro.leer(tmp_path / "r.csv"), 2)
     assert (t["n"], t["cobradas"]) == (1, 1) and t["saldo"] == round(1.45 * 1.4 + .025 * (1.45 * 1.4 - 1) - 1, 2)
@@ -763,7 +771,7 @@ def test_dos_goles_en_la_segunda_parte(tmp_path):
     dos = casas.llegaron_a_dos(g, h, "SP1")
     assert dos == {("SP1", "2026-12-26", "Betis", "Celta", "1X2:0")}                     # al otro le faltan goles: no se usa
     f = tmp_path / "r.csv"
-    base = {"fecha": "2026-12-26", "div": "SP1", "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "prob": .5, "cuota": 2.1, "apuntado": "x", "acierto": np.nan, "anulado": 0, "bono": .03, "mia": 1, "hora": "16:00", "casa": "", "mejor": 2.1}
+    base = {"fecha": "2026-12-26", "div": "SP1", "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "prob": .5, "cuota": 2.1, "apuntado": "x", "acierto": np.nan, "anulado": 0, "bono": .03, "mia": 1, "hora": "16:00", "casa": "", "mejor": 2.1, "vista": 2.1, "vista_h": "2026-12-26 09:00", "juicio": np.nan}
     pd.DataFrame([{**base, "local": a, "visitante": b, "apuesta": "Gana " + a, "nivel": n} for a, b in (("Betis", "Celta"), ("Elche", "Getafe")) for n in ("ventaja", "c200")]).to_csv(f, index=False)
     r = registro.liquidar(f, h)
     assert list(r["acierto"]) == [0, 0, 0, 0]
@@ -772,11 +780,67 @@ def test_dos_goles_en_la_segunda_parte(tmp_path):
     assert registro.elegidas(r, 1)["cobradas"] == 1
 
 
-def test_precio_de_ahora():
-    r = pd.DataFrame([{**dict.fromkeys(registro.COLS), "fecha": "2026-12-26", "div": "E0", "local": "A", "visitante": "B", "clave": "1X2:0", "cara": 1, "apuesta": "Gana A", "prob": .5, "bono": .02, "cuota": 2.1,
-                       "acierto": np.nan, "cierre": np.nan, "anulado": 0, "nivel": "ventaja", "oferta": 0, "mia": 1, "hora": "16:00"}])
-    p = registro.elegidas(r, 1, ahora={("E0", "A", "B", "1X2:0"): 1.95})["dias"][0]["j"][0]["p"][0]
-    assert p["a"] == 1.95 and p["b365"] == 2.1 and "a" not in registro.elegidas(r, 1)["dias"][0]["j"][0]["p"][0]
+def test_precio_de_ahora(tmp_path):
+    """Una elegida solo cuenta si el día del partido seguía pagando la mínima, y a lo que pagaba ese día."""
+    base = {"fecha": "2026-12-26", "div": "E0", "clave": "1X2:0", "cara": 1, "prob": .5, "bono": .02, "cuota": 2.1, "acierto": np.nan, "cierre": np.nan, "anulado": 0, "nivel": "ventaja", "oferta": 0, "mia": 1, "hora": "16:00"}
+    f = tmp_path / "r.csv"
+    def cuenta(px, q={}, hora="2026-12-26 10:00"):
+        pd.DataFrame([{**dict.fromkeys(registro.COLS), **base, "local": "A", "visitante": "B", "apuesta": "Gana A"}]).to_csv(f, index=False)
+        r = registro.mirar(f, {("E0", "A", "B", "1X2:0"): px} if px else {}, q, hora)
+        x = registro.elegidas(r, 1)["dias"][0]["j"][0]
+        r["acierto"] = 1.
+        t = registro.elegidas(r, 1)
+        return x, t["n"], t["saldo"], t["dias"][0]["j"][0].get("nc", "")
+    x, n, saldo, nc = cuenta((2.05, "2026-12-26 09:00"))
+    assert x["p"][0]["a"] == 2.05 and x["p"][0]["b365"] == 2.1 and (n, saldo, nc) == (1, 1.05, "")
+    assert cuenta((1.95, "2026-12-26 09:00"))[1:] == (0, 0, "Ya pagaba menos de la mínima")
+    assert cuenta((2.1, "2026-12-24 15:30"))[1:] == cuenta(None)[1:] == (0, 0, "No sé si seguía pagando la mínima")
+    assert cuenta((2.1, "2026-12-26 09:00"), {("2026-12-26", "A - B", "1X2:0"): -1})[1:] == (0, 0, "La descarté antes")
+    assert cuenta((1.5, "2026-12-26 17:00"), hora="2026-12-26 17:30")[0]["p"][0].get("a") is None                 # empezado el partido, ya no se toca
+
+
+def test_se_repone_la_que_baja(tmp_path):
+    """Si una de las dos victorias del día baja de la mínima, entra otra en su lugar."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    f = pd.DataFrame({"i": range(3), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": ["L0", "L1", "L2"], "Visitante": ["V0", "V1", "V2"], "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}",
+                      "p": .58, "normal": .45, "ok": np.nan, "p2g": [.6, .598, .596], "bono": .015, "cuota": 1.65, "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    par = lambda r: list(r.loc[r["mia"] == 4, "local"])
+    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "a")) == ["L0", "L1"]
+    _ve(tmp_path / "r.csv", L0=1.5)
+    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "b")) == ["L0", "L1", "L2"]
+
+
+def test_analisis(tmp_path):
+    """Tabla, campo, rachas, enfrentamientos y bajas, y lo que pesa a favor y en contra de cada apuesta."""
+    from pronosticador import analisis
+    dia, eq = pd.Timestamp("2026-12-26"), ["A", "B", "C", "D"]
+    filas, n = [], 0
+    for v in range(4):                                        # A gana siempre, D pierde siempre
+        for a in eq:
+            for b in eq:
+                if a != b:
+                    d = eq.index(b) - eq.index(a)
+                    filas.append({"Div": "E0", "Fecha": pd.Timestamp("2026-08-01") + pd.Timedelta(days=3 * n), "Local": a, "Visitante": b, "GH": 2 if d > 0 else 0, "GA": 0 if d > 0 else 2, "H1H": 0, "H1A": 0, "TH": 8, "TA": 3})
+                    n += 1
+    h = datos.limpiar(pd.DataFrame(filas))
+    x = pd.DataFrame({"Div": "E0", "Fecha": dia, "Local": ["D"], "Visitante": ["A"]})
+    an = analisis.datos_de(x, h)[0]
+    assert an["t"] == [[4, 0, 24], [1, 72, 24]] and an["ca"] == [0, 0, 12] and an["fu"] == [12, 0, 0] and an["ra"] == [["P", 20], ["G", 20]]
+    assert len(an["e"]) == 6 and an["e"][0][1:] == ["D", 0, 2]
+    nn = {"l": ["x", "y", "z (duda)"], "v": ["1", "2", "3", "4", "5", "6"]}
+    r = analisis.razones("1X2:2", 1, "D", "A", {**an, "t": [[9, 0, 24], [1, 72, 24]]}, nn)
+    assert any("ganó 6 de los últimos 6" in t for t in r["si"]) and any(t.startswith("A fuera: 12 victorias, 0 empates") for t in r["si"]) and any("va 1.º" in t for t in r["si"])
+    assert r["no"] == ["A, con 6 bajas: 1, 2, 3, 4 y 2 más"] and not any("bajas" in t for t in r["si"])              # una duda no es una baja
+    r = analisis.razones("DO:2+Th4.5", 1, "D", "A", an, None, {("Th4.5", 1): [(9, 10), (2, 10)]})
+    assert r["si"] == ["Más de 4,5 tiros a puerta de D: 9 de sus últimos 10"] and "A ha ganado los 20 últimos" in r["no"]
+    # las noticias mal escritas no paran la app, y sus cuotas mandan si son más recientes
+    f = tmp_path / "n.json"
+    assert analisis.noticias(f) == {}
+    f.write_text("{mal")
+    assert analisis.noticias(f) == {}
+    f.write_text('{"2026-12-26": {"D - A": {"c": {"1X2:2": [1.65, "2026-12-26 07:27"], "1X2:0": 3}}}, "nota": 1}')
+    assert analisis.precios(analisis.noticias(f), {("2026-12-26", "D - A"): ("E0", "D", "A")}) == {("E0", "D", "A", "1X2:2"): (1.65, "2026-12-26 07:27")}
 
 
 def test_copas(tmp_path, monkeypatch):

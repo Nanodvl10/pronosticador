@@ -1,0 +1,68 @@
+{
+ "2026-12-26": {
+  "Fulham - Brighton": {
+   "h": "2026-12-26 07:45",
+   "l": ["Robinson (sancionado)", "Charles (sancionado)", "Sessegnon", "King", "Bobb", "Lecomte"],
+   "v": ["Dunk", "Mitoma", "Ferguson", "Yalcouyé", "Yohanna"],
+   "n": "Fulham pierde a dos titulares por sanción. Brighton repite casi el mismo equipo que ganó 4-0 al Ipswich, pero en Craven Cottage casi nunca gana.",
+   "q": {"1X2:2": 1},
+   "u": ["https://thefootballfaithful.com/fulham-vs-brighton/", "https://dailysports.net/predictions/a-boxing-day-clash-between-two-contrasting-sides-fulham-vs-brighton-prediction-26122026"]
+  },
+  "Cardiff - Millwall": {
+   "h": "2026-12-26 07:45",
+   "l": ["Lawlor", "Osho", "Chambers", "Ng", "Fish"],
+   "v": ["Coburn", "Luongo", "Kelly"],
+   "n": "Cardiff juega sin cinco defensas, aunque ya venía así: ha ganado los dos últimos marcando cuatro goles en cada uno. Colwill es duda.",
+   "q": {"1X2:0": 0},
+   "u": ["https://dave.sport/news/cardiff-city-injury-news-millwall-boxing-day/", "https://www.millwallfc.co.uk/news/2026/december/24/preview---cardiff-city-v-millwall/"]
+  },
+  "West Ham - Norwich": {
+   "h": "2026-12-26 07:45",
+   "l": ["Bowen", "Solomon", "Álvarez", "Austbø", "Lamadrid"],
+   "v": ["McLean (sancionado)", "Kvistgaarden (sancionado)", "Touré", "Ahmed", "Diallo", "Slimane", "Schwartau"],
+   "n": "Norwich viene sin su capitán ni su mejor delantero, pero lleva 11 sin perder. A West Ham le faltan Bowen y Solomon.",
+   "c": {"1X2:0": [1.65, "2026-12-26 07:27"]},
+   "q": {"1X2:0": 0},
+   "u": ["https://premierleaguenewsnow.com/2026/12/24/west-ham-vs-norwich-boxing-day-team-news/", "https://dailysports.net/predictions/a-clash-of-the-championships-best-attacks-west-ham-vs-norwich-prediction/"]
+  },
+  "Hull - Liverpool": {
+   "h": "2026-12-26 07:45",
+   "l": ["McBurnie", "Coyle", "Morita", "Iroegbunam", "Matazo", "Stroud", "Targett"],
+   "v": ["Araújo (sancionado)", "Gravenberch", "Ekitike", "Bradley", "Leoni"],
+   "n": "A Hull le falta su máximo goleador, pero en casa no ha perdido en toda la liga. Liverpool está corto de centrales: Van Dijk es duda.",
+   "q": {"1X2:2": 0},
+   "u": ["https://thefootballfaithful.com/hull-city-vs-liverpool-predicted-lineup-and-team-news/", "https://www.tntsports.co.uk/betting/tips/hull-city-vs-liverpool-prediction-tips-and-odds-premier-league-26-12-26/"]
+  },
+  "Blackburn - Birmingham": {
+   "h": "2026-12-26 07:45",
+   "l": ["Bejoku (sancionado)", "Gudjohnsen (duda)"],
+   "v": [],
+   "n": "El máximo goleador de Blackburn es duda y Birmingham llega casi completo.",
+   "c": {"1X2:0": [3.4, "2026-12-26 07:27"]},
+   "q": {"1X2:0": -1},
+   "u": ["https://dailysports.net/predictions/blackburn-birmingham-prediction-and-preview-for-championship-matchday-23/", "https://statz.ai/news/19728902-blackburn-vs-birmingham-predictions-betting-tips"]
+  },
+  "Kilmarnock - Rangers": {
+   "h": "2026-12-26 07:45",
+   "l": ["Stryjek", "Hugill (duda)", "Stanger (duda)"],
+   "v": ["Neil", "Chermiti"],
+   "n": "Rangers no tiene bajas nuevas y recupera a Penrice. Kilmarnock es el último.",
+   "q": {"1X2:2+Ta4.5": 1},
+   "u": ["https://dave.sport/news/rangers-injury-update-nedeljkovic/", "https://readrangers.com/2026/12/24/how-to-watch-kilmarnock-vs-rangers-tv-channel-kickoff-time-and-team-news"]
+  },
+  "Celtic - Motherwell": {
+   "h": "2026-12-26 07:45",
+   "l": ["Baur", "Johnston", "Osmand", "McGregor (duda)"],
+   "v": ["O'Donnell", "Koutroumbis", "Williams", "Said", "Connelly", "Hodge (duda)"],
+   "n": "La duda de Celtic es McGregor, su capitán. A Motherwell le faltan cinco.",
+   "u": ["https://sports.yahoo.com/soccer/articles/celtic-v-motherwell-team-news-221600077.html", "https://sportskeeda.com/football/celtic-vs-motherwell-prediction-betting-tips-december-26th-2026"]
+  },
+  "Club Brugge - Charleroi": {
+   "h": "2026-12-26 07:45",
+   "l": ["Ordóñez"],
+   "v": ["Nzita"],
+   "n": "Los dos llegan casi completos: solo falta un defensa en cada equipo.",
+   "u": ["https://www.lokaalnieuws.online/2026/12/25/club-brugge-charleroi-voorbeschouwing-tweede-kerstdag/"]
+  }
+ }
+}
