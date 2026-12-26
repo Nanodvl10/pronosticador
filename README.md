@@ -160,7 +160,7 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña arriba la lista de lo que hay que apostar (hasta tres victorias sueltas), con una casilla para escribir lo que paga Bet365 en ese momento, cuánto poner (el 0,5 % del bote) y un botón para apuntarla. Las combinaciones están en «Combis». La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
+Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña arriba la lista de lo que hay que apostar (hasta tres victorias sueltas), con una casilla para escribir lo que paga Bet365 en ese momento, cuánto poner (el 0,5 % del bote) y un botón para apuntarla. Debajo, una combinación corta (de 1,50 a 1,70) por partido: 16 a la vista, primero las ligas grandes, y el resto plegado. Su cuota en Bet365 no se conoce, así que cada una lleva su mínima (con un 2 % a favor) y su casilla. La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
 
 | Grupo | Regla | Prueba |
 |---|---|---|

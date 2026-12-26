@@ -568,7 +568,7 @@ def test_combis_elegidas(tmp_path):
     registro.apuntar(f, pd.concat([otra, g.head(2)]), "a")                # al principio solo hay una apta; luego salen más
     r = registro.apuntar(f, pd.concat([otra, g]), "b")
     c = registro.combis(r)
-    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.93 and c["dias"][0]["j"][0]["apuesta"] == "G2,5+T7,5"
+    assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L1", "L2", "L3"] and c["dias"][0]["j"][0]["cuota_min"] == 1.97 and c["dias"][0]["j"][0]["apuesta"] == "G2,5+T7,5"
     assert registro.elegidas(r, 1)["pendientes"] == registro.elegidas(r, 2)["pendientes"] == 0
     h = datos.limpiar(pd.DataFrame([{"Div": "SP1", "Fecha": pd.Timestamp("2026-12-26"), "Local": f"L{j}", "Visitante": f"V{j}", "GH": 3 if j == 1 else 1, "GA": 0, "H1H": 0, "H1A": 0, "TH": 8 if j == 1 else 4, "TA": 1} for j in range(6)]))
     c = registro.combis(registro.liquidar(f, h))

@@ -115,7 +115,7 @@ def combis(r: pd.DataFrame, dias=12) -> dict:
     c = r[(r["mia"] == 3) & (r["anulado"] == 0)] if len(r) else r
     y = c[c["acierto"].notna() & (c["juicio"] != -1)]
     ficha = lambda u: {"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "o": OBJETIVOS[u.nivel][0], "k": u.clave, "s": 1, "apuesta": str(u.apuesta).replace(".5", ",5"),
-                       "prob": round(float(u.prob), 4), "cuota_min": cuota_minima(u.prob), **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)}), **({} if np.isnan(u.juicio) else {"ju": int(u.juicio)})}
+                       "prob": round(float(u.prob), 4), "cuota_min": cuota_minima(u.prob / (1 + MARGEN)), **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)}), **({} if np.isnan(u.juicio) else {"ju": int(u.juicio)})}
     return {"n": int(len(y)), "ok": int(y["acierto"].sum()), "dicho": round(float(y["prob"].sum()), 1), "pendientes": int(len(c) - len(y)),
             "dias": [{"f": f, "j": [ficha(u) for u in g.itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
 
