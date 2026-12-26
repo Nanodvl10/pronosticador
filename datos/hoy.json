@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-26",
- "generado": "2026-12-26 16:52",
+ "generado": "2026-12-26 18:21",
  "grandes": 25,
- "quedan": 6,
+ "quedan": 5,
  "partidos": [
   {
    "partido": "Hull - Liverpool",
@@ -45,14 +45,6 @@
    "elegidas": [
     "1X2:2+Sa12.5"
    ],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Oud-Heverlee Leuven - Westerlo",
-   "div": "B1",
-   "hora": "18:15",
-   "elegidas": [],
    "precio": [],
    "jugadores": 1
   },
