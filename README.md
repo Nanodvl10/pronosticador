@@ -160,12 +160,18 @@ cuotas de Bet365, Bwin o William Hill por encima del mercado sin contar la ofert
 
 ### Elegidas: las que haría cada día
 
-Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña todos los días con partidos: arriba, la lista de lo que hay que apostar (hasta tres victorias sueltas); debajo, por qué, y aparte tres combinaciones de 1,50 a 1,70. La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
+Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir las cuotas. «Del día» enseña arriba la lista de lo que hay que apostar (hasta tres victorias sueltas), con una casilla para escribir lo que paga Bet365 en ese momento, cuánto poner (el 0,5 % del bote) y un botón para apuntarla. Las combinaciones están en «Combis». La mínima de cualquier victoria deja un 2 % a favor (`oferta.MARGEN`).
 
 | Grupo | Regla | Prueba |
 |---|---|---|
-| Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. Si no hay tres, se completan con las que más cerca se quedan (`oferta.PAR`) | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 (2019-26): 1.577, 52,5 %, +1,6 % (±4,9), +1,3 %, 5 de 8 temporadas |
+| Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 (2019-26): 1.577, 52,5 %, +1,6 % (±4,9), +1,3 %, 5 de 8 temporadas |
 | De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | Antes de contar los remates y a la cuota publicada: 3.451, se cobra el 30 %, +6,8 % (±0,3), peor racha 18 fallos |
+
+**Sin ventaja no hay apuesta.** Entre agosto y mayo, en el 49 % de los días con partidos de la oferta alguna victoria pagaba un 2 % o más a la cuota final de Bet365 (2019-26); a la cuota publicada, en el 53 % (2015-26). Los demás días se rellenaba con las que más cerca se quedaban: 2.141, un -1,0 % según el precio final aunque cobraron un +5,6 % (±4,1); a la cuota publicada, 2.986, -0,7 % y -0,2 % (±3,5). No dan ventaja y se han quitado.
+
+**Si la cuota sube después de elegirla**, el mercado se fía menos: baja el porcentaje y sube la mínima en la misma proporción (`registro._sube`). Si baja de la mínima, sale de la lista.
+
+**Cuánto poner.** Un cuarto de Kelly con las ventajas calculadas pediría de un 1 a un 3 % del bote; con la comprobada (+1,3 % a cuota 1,97), un 0,3 %. La página pone un 0,5 % fijo.
 
 **Sueltas y no juntas.** Con las victorias del día a la cuota final de Bet365 (2019-26), 1 unidad a cada una:
 

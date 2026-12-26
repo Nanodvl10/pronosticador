@@ -21,7 +21,7 @@ import pandas as pd
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PAR, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, a_la_par, con_ventaja, dobles
+from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -162,14 +162,13 @@ def armar(f: pd.DataFrame, ctx: dict, hist: pd.DataFrame, paquete: dict, reg: di
     return info
 
 
-def a_apuntar(f: pd.DataFrame, hoy: pd.Timestamp | None = None) -> pd.DataFrame:
+def a_apuntar(f: pd.DataFrame) -> pd.DataFrame:
     if "previo" in f:                 # sin cuotas es provisional: se apunta cuando las haya
         f = f[~f["previo"].astype(bool)]
     if f.empty:
         return f.assign(nivel="", ventaja=0.)
     b = bombazos(f)
-    par = [a_la_par(f, hoy + pd.Timedelta(days=PAR["dias"]))] if hoy is not None else []
-    return pd.concat(par + [dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis.mejores(f, por={**dict.fromkeys(combis.OBJETIVOS, 1), "combi15": 3}, al_dia=30)] + [lo_mejor(f, n) for n in NIVELES])
+    return pd.concat([dobles(f), con_ventaja(f), b[b["ventaja"] <= BOMBAZO["errata"]]] + [compensan(f, n=15), combis.mejores(f, por={**dict.fromkeys(combis.OBJETIVOS, 1), "combi15": 3}, al_dia=30)] + [lo_mejor(f, n) for n in NIVELES])
 
 
 def imprimir(dia: dict, n=5) -> None:
@@ -287,7 +286,7 @@ def main(argv=None) -> int:
             for (*k, c), (q, _) in (vistos := analisis.precios(nn, suyo)).items():      # la cuota vista esta mañana manda sobre la guardada: con ella se elige
                 f.loc[(f["Div"] == k[0]) & (f["Local"] == k[1]) & (f["Visitante"] == k[2]) & (f["clave"] == c) & (f["cara"] == 1), "cuota"] = q
             fichas_ = {k: (d[0], ctx[i].get("an", {}), ctx[i].get("arb")) for i, (k, d) in zip(u.index, suyo.items())}
-            registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f, pd.Timestamp(ahora.date())), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}")
+            registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}")
             r = registro.mirar(REGISTRO, ultimos_precios(t, prox, vistos), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
             info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
@@ -296,9 +295,9 @@ def main(argv=None) -> int:
                 if con and all(con):
                     d["om"] = 1
         info["jugados"] = registro.jugados(con_copas, pd.Timestamp(ahora.date()), dos)
-        info |= {"elegidas": registro.elegidas(r, 2), "altas": registro.elegidas(r, 1), "par": registro.elegidas(r, 4), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
+        info |= {"elegidas": registro.elegidas(r, 2), "altas": registro.elegidas(r, 1), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
         if not f.empty:
-            for g in ("elegidas", "altas", "par", "combis"):
+            for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
     for d in info["dias"]:
         imprimir(d)

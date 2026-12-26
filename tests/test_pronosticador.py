@@ -590,22 +590,6 @@ def test_combis_elegidas(tmp_path):
     assert [x["partido"][:2] for x in c["dias"][0]["j"]] == ["L3", "L4", "L5"]
 
 
-def test_a_la_par(tmp_path):
-    """Si no hay tres victorias pagadas de más, se completa con las que más cerca se quedan. La mínima es la misma para todas: un 2 % a favor."""
-    from pronosticador import oferta
-    dia = pd.Timestamp("2026-12-26")
-    f = lambda cuotas, p, d=0: pd.DataFrame({"i": range(len(p)), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{d + j}" for j in range(len(p))], "Visitante": [f"V{d + j}" for j in range(len(p))], "categoria": "Resultado",
-                                             "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}", "p": np.array(p) - .015, "normal": .45, "ok": np.nan, "p2g": p, "bono": .015, "cuota": cuotas, "cuota_max": 9., "bwin": np.nan, "casa": ""})
-    g = f([1.90, 1.60, 1.70, 1.65, 1.40, 1.66], [.54, .62, .585, .58, .72, .598])                       # +2,6 %; -0,8; -0,55; -4,3; una de cuota baja; -0,7
-    pon = lambda g, t: registro.apuntar(tmp_path / "r.csv", pd.concat([oferta.a_la_par(g, dia), oferta.con_ventaja(g)]), t)
-    r = pon(g, "a")
-    j = registro.elegidas(r, 2)["dias"][0]["j"]
-    assert sorted(x["b365"] for x in j) == [1.66, 1.7, 1.9] and (r["nivel"] == "par").sum() == 2
-    assert all(x["cuota_min"] == cuota_minima(x["prob"] / 1.02) == x["p"][0]["cuota_min"] for x in j)
-    r = pon(f([1.60], [.624], 10), "b")
-    assert len(registro.elegidas(r, 2)["dias"][0]["j"]) == 3 and oferta.a_la_par(g, dia - pd.Timedelta(days=1)).empty
-
-
 def test_factores():
     """El que remata más y lleva menos goles de los que merece sube; el rival, baja lo mismo. Solo cuenta lo de antes del partido."""
     from pronosticador import factores
@@ -807,19 +791,7 @@ def test_precio_de_ahora(tmp_path):
     assert cuenta((1.5, "2026-12-26 17:00"), hora="2026-12-26 17:30")[0]["p"][0].get("a") is None                 # empezado el partido, ya no se toca
 
 
-def test_se_repone_la_que_baja(tmp_path):
-    """Si una de las tres victorias del día baja de la mínima, entra otra en su lugar."""
-    from pronosticador import oferta
-    dia = pd.Timestamp("2026-12-26")
-    f = pd.DataFrame({"i": range(4), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": [f"L{j}" for j in range(4)], "Visitante": [f"V{j}" for j in range(4)], "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}",
-                      "p": .58, "normal": .45, "ok": np.nan, "p2g": [.6, .598, .596, .594], "bono": .015, "cuota": 1.65, "cuota_max": 9., "bwin": np.nan, "casa": ""})
-    par = lambda r: list(r.loc[(r["nivel"] == "par") & (r["mia"] == 2), "local"])
-    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "a")) == ["L0", "L1", "L2"]
-    _ve(tmp_path / "r.csv")                                                    # siguen igual, por debajo de la mínima: se quedan
-    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "b")) == ["L0", "L1", "L2"]
-    r = registro.leer(tmp_path / "r.csv")
-    registro.mirar(tmp_path / "r.csv", {("SP1", "L0", "V0", "1X2:0"): (1.5, "2026-12-26 10:00")}, {}, "2026-12-26 10:05")
-    assert par(registro.apuntar(tmp_path / "r.csv", oferta.a_la_par(f, dia), "b")) == ["L0", "L1", "L2", "L3"]
+
 
 
 def test_analisis(tmp_path):
@@ -883,3 +855,17 @@ def test_copas(tmp_path, monkeypatch):
     assert r[["Local", "Visitante", "GH", "GA"]].values.tolist() == [["Dortmund", "FC Koln", 3, 1]]                 # el 1-0 sin minuto se queda fuera
     assert copas.dos_goles(tmp_path, hist, r, {"DFB"}) == {("DFB", "2026-12-02", "Dortmund", "FC Koln", "1X2:0")}
     assert set(casas.partidos(t, hist.iloc[:0])["Div"]) == {"DFB"}
+
+
+def test_si_sube_la_cuota_sube_la_minima(tmp_path):
+    """Una cuota que sube dice que el mercado se fía menos: baja el porcentaje y sube la mínima. Si baja, la mínima no se toca y la apuesta se cae."""
+    from pronosticador import oferta
+    dia = pd.Timestamp("2026-12-26")
+    f = pd.DataFrame({"i": range(3), "Fecha": dia, "Hora": "15:00", "Div": "SP1", "Local": ["L0", "L1", "L2"], "Visitante": ["V0", "V1", "V2"], "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}",
+                      "p": np.array([.574, .675, .50]) - .015, "normal": .45, "ok": np.nan, "p2g": [.574, .675, .50], "bono": .015, "cuota": [1.85, 1.57, 2.10], "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    registro.apuntar(tmp_path / "r.csv", oferta.con_ventaja(f), "a")
+    r = registro.mirar(tmp_path / "r.csv", {("SP1", l, v, "1X2:0"): (q, "2026-12-26 08:40") for l, v, q in (("L0", "V0", 1.91), ("L1", "V1", 1.48), ("L2", "V2", 2.12))}, {}, "2026-12-26 08:45")
+    x = {j["p"][0]["partido"][:2]: j for j in registro.elegidas(r, 2)["dias"][0]["j"]}
+    assert x["L0"]["cuota_min"] == cuota_minima(.574 / 1.02 * 1.85 / 1.91) and abs(x["L0"]["prob"] - .574 * 1.85 / 1.91) < 1e-3
+    assert x["L1"]["cuota_min"] == cuota_minima(.675 / 1.02) and x["L2"]["prob"] == .5            # baja, o sube menos de un 2 %: igual
+    assert list(r.loc[registro._caidas(r) & (r["mia"] == 2), "local"]) == ["L1"]

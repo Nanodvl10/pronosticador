@@ -9,17 +9,18 @@ import pandas as pd
 from .cuotas import sin_margen
 from .ligas import nombre
 from .combis import DIARIAS, OBJETIVOS, contraria, tipo
-from .oferta import AUMENTO, DIA, MARGEN, PAR, PROBABLE, de_la_pareja
+from .oferta import AUMENTO, DIA, MARGEN, PROBABLE, de_la_pareja
 from .mercados import Mercado, acierto, resultados
 from .modelo import reales
 from .ranking import cuota_minima, hora_espanola
 
 COLS = ["fecha", "div", "local", "visitante", "categoria", "clave", "cara", "apuesta", "prob", "cuota", "apuntado", "acierto", "anulado", "nivel", "mejor", "casa", "grupo", "oferta", "bono", "cierre", "mia", "hora", "vista", "vista_h", "juicio"]
 ID = ["fecha", "div", "local", "visitante", "clave", "cara", "nivel"]
-CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 30, "combi": 15, "combi3": 10, "combi5": 10, "par": 99}
-OFERTA = ["ventaja", "par", "doble"]     # las que cuentan con el pago anticipado: sueltas, a la par y dobles
-SUELTAS = ["ventaja", "par"]
+CUPO = {"doble": 24, "ventaja": 40, "compensa": 15, "bombazo": 12, "combi15": 30, "combi": 15, "combi3": 10, "combi5": 10}
+OFERTA = ["ventaja", "doble"]     # las que cuentan con el pago anticipado
+SUELTAS = ["ventaja"]
 PAGA = {"ventaja": "cuota", "compensa": "cuota", "bombazo": "mejor"}     # a qué cuota se cuenta cada uno
+SUBE = 1.02   # subidas menores son la diferencia de siempre entre las dos fuentes de cuotas
 FRESCA = 24  # horas antes del partido a las que se tiene que haber visto el precio para que una elegida cuente
 ESPERA = 10  # días que se espera un resultado antes de anular el pronóstico
 
@@ -38,7 +39,7 @@ def leer(ruta: Path) -> pd.DataFrame:
     for c in ("bono", "cierre"):       # lo que suma el pago anticipado y la probabilidad de cobrar según el precio final
         if c not in r:
             r[c] = np.nan
-    if "mia" not in r:                 # las elegidas: 2 las del día, 4 las que salen a la par, 1 las de cuota alta, 3 las combis
+    if "mia" not in r:                 # las elegidas: 2 las del día, 1 las de cuota alta, 3 las combis
         r["mia"], r["hora"] = 0, ""
     r["mia"], r["hora"] = r["mia"].fillna(0).astype(int), r["hora"].fillna("").astype(str)
     if "vista" not in r:               # lo último que se supo que pagaba Bet365, cuándo, y lo que dijo el análisis
@@ -81,17 +82,7 @@ def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
     probable = lambda j: j["nivel"] == "ventaja" and suelo <= j["o"] <= techo
     r = _marcar(r, [j for j in nuevas if probable(j)], 2, PROBABLE)
     r = _marcar(r, [j for j in nuevas if j["nivel"] == "doble" or j["o"] > techo], 1, DIA)
-    return _a_la_par(r)
-
-
-def _a_la_par(r: pd.DataFrame) -> pd.DataFrame:
-    """Completa cada día hasta que haya dos victorias con cuota conocida. Las que no hacen falta no quedan apuntadas."""
-    for f, g in r[(r["nivel"] == "par") & (r["mia"] == 0)].groupby("fecha"):
-        ya = r[r["mia"].isin([2, 4]) & (r["fecha"] == f)]
-        g, ya = g[~g["local"].isin(ya["local"])], ya[~_caidas(ya)]
-        faltan = PAR["al_dia"] - ya["nivel"].isin(SUELTAS).sum()
-        r.loc[g.index[(g["prob"] * g["cuota"]).argsort(kind="stable")[::-1]][:max(faltan, 0)], "mia"] = 2
-    return r[(r["nivel"] != "par") | (r["mia"] > 0)].reset_index(drop=True)
+    return r
 
 
 def _elegir_combis(r: pd.DataFrame, aptas: pd.DataFrame) -> pd.DataFrame:
@@ -142,14 +133,20 @@ def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.
     return r
 
 
+def _sube(r: pd.DataFrame) -> pd.Series:
+    """Cuánto ha subido la cuota desde que se eligió. Si sube, el mercado se fía menos de ese equipo: la mínima sube igual. Si baja, no se toca."""
+    m = (r["vista"] / r["cuota"]).fillna(1.)
+    return m.where(m > SUBE, 1.)
+
+
 def _suelo(r: pd.DataFrame) -> pd.Series:
     """La cuota desde la que compensa cada victoria."""
-    return ((1 + MARGEN) / r["prob"]).round(4)
+    return ((1 + MARGEN) / r["prob"] * _sube(r)).round(4)
 
 
 def _caidas(r: pd.DataFrame) -> pd.Series:
     """Las que ya no se pueden hacer: Bet365 paga menos de la mínima o el análisis las descarta."""
-    return ((r["vista"] < _suelo(r) - .006) & (r["vista"] < r["cuota"] - .006)) | (r["juicio"] == -1)          # las de relleno ya entran por debajo: solo caen si bajan más
+    return (r["vista"] < _suelo(r) - .006) | (r["juicio"] == -1)
 
 
 def mirar(ruta: Path, precios: dict, juicios: dict, ahora: str) -> pd.DataFrame:
@@ -184,11 +181,13 @@ def elegidas(r: pd.DataFrame, grupo: int, dias=12) -> dict:
     tot = {"n": 0, "cobradas": 0, "saldo": 0., "pendientes": 0}
     for j in _jugadas(r[r["mia"] == grupo]) if len(r) else []:
         g, doble = j["g"], j["nivel"] not in SUELTAS
+        sube = dict(zip(g.index, _sube(g)))
+        m = float(np.prod(list(sube.values())))
         x = {"p": [{"fecha": u.fecha, "hora": u.hora, "liga": nombre(u.div), "div": u.div, "partido": f"{u.local} - {u.visitante}", "k": u.clave, "s": int(u.cara), "apuesta": str(u.apuesta),
-                    "prob": round(float(u.prob), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob / (1 + MARGEN)), "v": round(float(u.prob * u.cuota - 1), 4),
+                    "prob": round(float(u.prob / sube[u.Index]), 4), "b365": round(float(u.cuota), 2), "cuota_min": cuota_minima(u.prob / (1 + MARGEN) / sube[u.Index]), "v": round(float(u.prob * u.cuota - 1), 4),
                     **({"a": round(float(u.vista), 2), "ah": u.vista_h} if u.vista == u.vista else {}),
                     **({} if np.isnan(u.acierto) else {"ok": int(u.acierto)})} for u in g.itertuples()],
-             "prob": round(float(j["p"]), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"] / (1 + MARGEN)), "v": round(float(j["v"]), 4)}
+             "prob": round(float(j["p"] / m), 4), "b365": round(float(j["o"]), 2), "cuota_min": cuota_minima(1 / j["min"] / (1 + MARGEN) / m), "v": round(float(j["v"]), 4)}
         por.setdefault(j["f"], []).append(x)
         if g["juicio"].notna().any():
             x["ju"] = int(g["juicio"].min())
@@ -343,7 +342,7 @@ def resumen(r: pd.DataFrame, recientes=80) -> dict:
     """Aciertos reales frente a lo prometido. Una categoría pasa a "observación" si falla
     más de lo que la mala suerte puede explicar (2,5 desviaciones típicas)."""
     par = _dobles(r[r["nivel"] == "doble"] if len(r) else r)
-    r = r[~r["nivel"].isin(["doble", "par"])] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
+    r = r[~r["nivel"].isin(["doble"])] if len(r) else r     # sus apuestas ya cuentan sueltas: aquí irían repetidas
     h = r[r["acierto"].notna()] if len(r) else r
     esp = r[r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
     pend = {"pendientes": int(len(esp)), "espera": _lista(esp.sort_values(["fecha", "prob"], ascending=[True, False], kind="stable").head(recientes * 2))}

@@ -45,12 +45,11 @@ MARGEN = .02                     # lo que tiene que pagar de más una victoria p
 # empezar (2019-26), que es la que se encuentra quien apuesta ese día. `fina`: lo que valían según el precio final de todo el mercado
 PRUEBA_PROBABLE = {"n": 2720, "desde": "2015-07-01", "cobra": .527, "cuota": 2.00, "temporadas": [9, 12], "racha": 10, "peor": 28, "al_mes": 20, "mes": [.56, 10.9],
                    "roi": {"roi": .037, "err": .038}, "fina": {"roi": .021, "err": .003},
-                   "final": {"n": 1577, "desde": "2019-07-26", "cobra": .525, "cuota": 1.97, "al_mes": 18, "temporadas": [5, 8], "peor": 38, "mes": [.52, 13.8], "roi": .016, "err": .049, "fina": .013}}
+                   "final": {"dias": .49, "n": 1577, "desde": "2019-07-26", "cobra": .525, "cuota": 1.97, "al_mes": 18, "temporadas": [5, 8], "peor": 38, "mes": [.52, 13.8], "roi": .016, "err": .049, "fina": .013}}
 # Lo que pasa con esas cuotas hasta el partido (19-nov a 24-dic de 2026, cuotas guardadas a diario): de las `n` que habría elegido, solo `siguen`
 # pagando la mínima unas 5 horas antes. Las que mejor pagan son las que Bet365 corrige: bajan un 3,5 % de media y 19 bajaron un 5 % o más
 BAJAN = {"n": 34, "siguen": 8, "dias": 35, "fina": -.017}
 # Para completar el día: las que más cerca se quedan. La mínima es la misma, así que solo se hacen si Bet365 paga más de lo que se sabía
-PAR = {"cuota": (1.45, 2.4), "peor": -.03, "al_dia": 3, "dias": 3}
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
@@ -121,12 +120,6 @@ def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
 def de_la_pareja(p, o, gana):
     """Ventaja y cuota mínima de una doble. `gana`: que ganen las dos sin pago anticipado, que es cuando hay aumento."""
     return p * o + AUMENTO * (o - 1) * gana - 1, (1 + AUMENTO * gana) / (p + AUMENTO * gana)
-
-
-def a_la_par(f: pd.DataFrame, hasta: pd.Timestamp) -> pd.DataFrame:
-    """Victorias que Bet365 pagaba casi por lo que valen. Al apuntarlas se cogen las que hagan falta."""
-    g = _compensan(f[f["Fecha"] <= hasta], PAR["peor"], PAR["cuota"][1])
-    return g[g["cuota"] >= PAR["cuota"][0]].assign(nivel="par")
 
 
 def dobles(f: pd.DataFrame, n=12) -> pd.DataFrame:
