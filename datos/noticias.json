@@ -99,10 +99,11 @@
    }
   },
   "Hull - Liverpool": {
-   "h": "2026-12-26 09:13",
+   "h": "2026-12-26 18:15",
    "l": [
     "McBurnie",
     "Coyle",
+    "Giles",
     "Morita",
     "Iroegbunam",
     "Matazo",
@@ -110,20 +111,21 @@
     "Targett"
    ],
    "v": [
+    "Van Dijk",
     "Araújo (sancionado)",
-    "Van Dijk (duda)",
+    "Gakpo",
+    "Barcola",
     "Gravenberch",
     "Ekitike",
-    "Bradley",
-    "Leoni"
+    "Bradley"
    ],
-   "n": "A Hull le falta McBurnie, su referencia en ataque. Liverpool llega corto de centrales: Araújo está sancionado y Van Dijk tiene pocas opciones de jugar.",
+   "n": "Liverpool cambia a cuatro: Wirtz es suplente, Gakpo y Barcola no están y tampoco los centrales Van Dijk y Araújo. Isak y Alisson son titulares. A Hull le falta McBurnie.",
    "q": {
     "1X2:2": 0
    },
    "u": [
-    "https://littlebigreddot.com/hull-city-liverpool-boxing-day-preview-team-news-mkm-stadium/",
-    "https://thefootballfaithful.com/hull-city-vs-liverpool-predicted-lineup-and-team-news/"
+    "https://www.sportsmole.co.uk/football/liverpool/news/no-barcola-wirtz-benched-hull-liverpool-team-news-confirmed_611842.html",
+    "https://lfcglobe.co.uk/hull-city-vs-liverpool-starting-xi-26-december-2026/"
    ],
    "c": {
     "1X2:2": [
@@ -131,7 +133,42 @@
      "2026-12-26 16:47"
     ]
    },
-   "a": "Darren England"
+   "a": "Darren England",
+   "t": [
+    [
+     "Tzolakis",
+     "Norton-Cuffy",
+     "Ajayi",
+     "Egan",
+     "Mendy",
+     "Thomas",
+     "Gourna-Douath",
+     "Crooks",
+     "Slater",
+     "Belloumi",
+     "Ansah"
+    ],
+    [
+     "Alisson",
+     "Frimpong",
+     "Gomez",
+     "Jacquet",
+     "Kerkez",
+     "Nyoni",
+     "Mac Allister",
+     "Muñoz",
+     "Szoboszlai",
+     "Ngumoha",
+     "Isak"
+    ]
+   ],
+   "f": {
+    "1X2:2": {
+     "no": [
+      "Liverpool hace cuatro cambios y deja a Wirtz en el banquillo"
+     ]
+    }
+   }
   },
   "Blackburn - Birmingham": {
    "h": "2026-12-26 07:45",
@@ -156,37 +193,66 @@
    ]
   },
   "Kilmarnock - Rangers": {
-   "h": "2026-12-26 09:13",
+   "h": "2026-12-26 18:18",
    "l": [
     "Stryjek",
-    "Hugill (duda)",
-    "Stanger (duda)"
+    "Stanger"
    ],
    "v": [
     "Neil",
     "Chermiti",
     "Yokota",
-    "Souttar (duda)"
+    "Souttar",
+    "Nedeljkovic"
    ],
-   "n": "Rangers recupera a Penrice, que estaba sancionado, y no pierde a nadie nuevo. Kilmarnock tiene entrenador nuevo, David Gray.",
+   "n": "Rangers repite el mismo once del último partido, con Naderi en punta y Penrice en el banquillo. En Kilmarnock juega Hugill, que era duda. Su entrenador, David Gray, es nuevo.",
    "q": {
     "1X2:2+Ta4.5": 0
    },
    "u": [
-    "https://thefalse9.com/2026/12/rangers-news-today-26-december-2026.html",
-    "https://www.inkl.com/news/sfa-confirm-rangers-boxing-day-referee-and-var-appointments-for-kilmarnock-clash"
+    "https://readrangers.com/2026/12/26/mcinnes-keeps-the-faith-confirmed-rangers-lineup-vs-kilmarnock",
+    "https://www.vavel.com/en-us/soccer/2026/12/26/1285126-kilmarnock-vs-rangers-live-latest-score-goals-and-scottish-premiership-updates.html"
    ],
    "f": {
     "1X2:2+Ta4.5": {
      "si": [
-      "Rangers se juega el liderato, con Celtic a dos puntos"
+      "Rangers se juega el liderato, con Celtic a dos puntos",
+      "Rangers repite once, sin rotaciones"
      ],
      "no": [
       "Kilmarnock tiene entrenador nuevo, David Gray"
      ]
     }
    },
-   "a": "David Dickinson"
+   "a": "David Dickinson",
+   "t": [
+    [
+     "Mantl",
+     "McCarthy",
+     "Kamara",
+     "Deas",
+     "Brandon",
+     "Lowery",
+     "Tshibola",
+     "Schjønning-Larsen",
+     "Ring",
+     "Hugill",
+     "Kiltie"
+    ],
+    [
+     "Pandur",
+     "Sterling",
+     "Makhanya",
+     "Fernandez",
+     "Rommens",
+     "Raskin",
+     "Chukwuani",
+     "Bouanani",
+     "Kim Min-su",
+     "Gassama",
+     "Naderi"
+    ]
+   ]
   },
   "Celtic - Motherwell": {
    "h": "2026-12-26 09:13",
@@ -263,8 +329,8 @@
    ],
    "c": {
     "1X2:2": [
-     2.0,
-     "2026-12-26 16:46"
+     1.91,
+     "2026-12-26 18:19"
     ]
    },
    "f": {
@@ -316,23 +382,26 @@
    }
   },
   "Standard - St. Gilloise": {
-   "h": "2026-12-26 09:13",
+   "h": "2026-12-26 18:18",
    "l": [
     "Eckert",
+    "Zeqiri",
     "Fossey",
-    "Homawoo"
+    "Homawoo",
+    "Karamoko (duda)"
    ],
    "v": [
     "Mac Allister",
+    "Biondic",
     "Chambaere (duda)"
    ],
    "a": "Nicolas Laforge",
-   "n": "Standard juega sin Eckert, Fossey y Homawoo. A Union solo le falta seguro Mac Allister, que tiene una lesión larga.",
+   "n": "Standard pierde a sus delanteros Eckert y Zeqiri, y Karamoko es duda por la rodilla. A Union le faltan Mac Allister y Biondic.",
    "q": {
     "1X2:2+Sa12.5": 0
    },
    "u": [
-    "https://mediapronos.com/pronostic-standard-liege-royale-union-saint-gillo-compo-probable-26-12/",
+    "https://www.walfoot.be/news/2026-12-26/les-compositions-probables-de-standard-union",
     "https://voetbalfocus.be/scheidsrechters-kerstvoetbal-visser-laforge/"
    ]
   },
