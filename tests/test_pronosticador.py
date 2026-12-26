@@ -946,3 +946,21 @@ def test_alineacion_y_lista_del_dia(tmp_path):
     M.para_la_tarea(ruta, info, r, hoy)
     x = json.loads(ruta.read_text())
     assert (x["grandes"], x["quedan"]) == (3, 1)
+
+
+def test_once_de_hoy():
+    """El once anunciado mueve la victoria pocos puntos, hacia el lado que toca, y la mínima va con ella."""
+    from collections import defaultdict, deque
+    from pronosticador import jugadores as J
+    mem = type("M", (), {})()
+    ape = [chr(97 + i) * 4 for i in range(23)]
+    mem.jug = {i: {"nom": f"Nombre {ape[i]}"} for i in range(1, 23)}
+    mem.minutos = {("E0", "A"): deque([{i: 1. for i in range(1, 12)}] * 6), ("E0", "B"): deque([{1: 1.}] * 3)}
+    assert J.parecido(mem, "E0", "A", ape[1:12]) == 1 and J.parecido(mem, "E0", "A", ape[6:17]) == round(6 / 11, 3)
+    assert J.parecido(mem, "E0", "A", ["Otro"] * 11) is None and J.parecido(mem, "E0", "B", [ape[1]] * 11) is None and J.parecido(mem, "E0", "A", [ape[1]]) is None
+    assert J.puntos_del_once([1.2, 1.2], [J.ONCE_NORMAL] * 2) == [0, 0]
+    a, b = J.puntos_del_once([1.0, 2.2], [J.ONCE_NORMAL, .4])
+    assert a > 0 > b > -.25
+    x = {"prob": .675, "cuota_min": 1.52}
+    J.con_el_once(x, 1, [a, b], .02, lambda p: round(1 / p, 2))
+    assert -.05 < x["on"] < 0 and x["prob"] < .675 and x["cuota_min"] > 1.51

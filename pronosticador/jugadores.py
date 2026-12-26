@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.special import gammaln
+from scipy.stats import skellam
 
 from . import calendario, casas
 
@@ -30,6 +31,7 @@ PREVIO = dict(zip(COSAS, (6., 8., 14., 6., 6., 14., 12.)))      # partidos del p
 LINEAS = {"sot": (1, 2), "shots": (1, 2, 3, 4), "goals": (1,), "ga": (1,), "fouls_suffered": (1, 2), "fouls_committed": (1, 2)}
 LIGAS = ("E0", "SP1", "I1", "D1", "F1", "E1", "SP2", "SC0", "N1", "P1", "B1", "T1", "G1")      # donde Bet365 suele tener jugadores
 OLVIDO, MARGEN, DIAS, POR_PARTIDO, APUNTA = .985, .02, 3, 12, 2
+ONCE_NORMAL, EFECTO = .634, (.114, -.169)            # lo que pesa el once propio en los goles que se marcan, y el del rival
 PRUEBA = {"n": 1246, "dicho": .623, "real": .661, "racha": .757}      # las dos mejores de cada partido, a ciegas; y lo que repite quien lo hizo en 9 o 10 de 10
 COLS = ["fecha", "div", "local", "visitante", "jugador", "id", "cosa", "linea", "prob", "apuntado", "ok"]
 _PESOS = json.loads((Path(__file__).parent / "jugadores.json").read_text())
@@ -71,6 +73,7 @@ class Memoria:
         self.liga, self.puesto = defaultdict(lambda: [np.zeros(n), 0.]), defaultdict(lambda: [np.zeros(n), 0.])
         self.eq = defaultdict(lambda: [np.zeros(n), np.zeros(n), 0.])
         self.onces, self._n = defaultdict(list), {}
+        self.minutos = defaultdict(lambda: deque(maxlen=10))         # quién jugó y cuánto en los 10 últimos partidos de cada equipo
         self.base = p[(p["starter"] == 1) & (p["puesto"] != "P")]
         for (div, _, loc, vis), g in p[p["minutes"] > 0].groupby(["Div", "Fecha", "Local", "Visitante"], sort=False):
             liga, X = self.liga[div], g[COSAS].to_numpy(float)
@@ -81,6 +84,7 @@ class Memoria:
                 liga[0] += x
                 liga[1] += 1
                 self.onces[div, eq].append(set(g["player_id"][q & g["starter"].eq(1).to_numpy()]))
+                self.minutos[div, eq].append(dict(zip(g["player_id"][q], (g["minutes"][q] / 90).clip(upper=1))))
             for x, i, nom, pu, m, tit in zip(X, g["player_id"], g["name"], g["puesto"], g["minutes"], g["starter"]):
                 j = self.jug[i]
                 j["x"], j["m"], j["nom"] = j["x"] * OLVIDO + x, j["m"] * OLVIDO + m / 90, nom
@@ -165,6 +169,43 @@ def _once_dado(mem: Memoria, div: str, eq: str, once: list[str]) -> list:
     return sorted(i for i in vistos if any(set(s) <= set(_llano(mem.jug[i]["nom"]).split()) for s in dichos))
 
 
+def parecido(mem: Memoria, div: str, eq: str, once: list[str]) -> float | None:
+    """Cuánto se parece el once anunciado al de siempre: la parte de los minutos de los 10 últimos partidos que jugaron los que salen hoy (lo normal es .63)."""
+    u = mem.minutos.get((div, eq), [])
+    if len(u) < 5 or len(once) != 11:
+        return None
+    juega = defaultdict(float)
+    for d in u:
+        for i, m in d.items():
+            juega[i] += m / len(u)
+    nombres, usados, tot = {i: set(_llano(mem.jug[i]["nom"]).split()) for i in juega}, set(), 0.
+    for b in once:
+        s = set(_llano(b).split())
+        if c := sorted((i for i in juega if s and s <= nombres[i] and i not in usados), key=lambda i: -juega[i]):
+            usados.add(c[0])
+            tot += juega[c[0]]
+    return round(tot / 11, 3) if len(usados) >= 5 else None          # con menos de 5 conocidos, lo que falla son los nombres
+
+
+def puntos_del_once(l: list[float], on: list[float]) -> list[float]:
+    """Lo que cambia la probabilidad de que gane cada uno por el once que saca, en logit. `l`: goles esperados.
+
+    Medido en 14.591 partidos de las cinco grandes ligas desde 2018, siempre con lo anterior: donde el cambio era de -2,9 puntos se pasaba de 40,3 a 37,4 y salió el 36,5 %;
+    donde era de +1,8, de 45,9 a 47,8 y salió el 47,5. En un partido cualquiera es menos de 1 punto."""
+    a, b = (x - ONCE_NORMAL for x in on)
+    n = [l[0] * np.exp(EFECTO[0] * a + EFECTO[1] * b), l[1] * np.exp(EFECTO[0] * b + EFECTO[1] * a)]
+    lo = lambda p: np.log(p / (1 - p))
+    gana = lambda x, y: float(skellam.sf(0, x, y))
+    return [round(float(lo(gana(*n)) - lo(gana(*l))), 4), round(float(lo(gana(*n[::-1])) - lo(gana(*l[::-1]))), 4)]
+
+
+def con_el_once(x: dict, lado: int, on: list[float], margen: float, minima) -> None:
+    """Corrige una victoria ya elegida (`prob` y `cuota_min`) y apunta en `on` los puntos que le suma o le quita."""
+    p = 1 / (1 + np.exp(-(np.log(x["prob"] / (1 - x["prob"])) + on[lado])))
+    x["on"], x["prob"] = round(float(p - x["prob"]), 4), round(float(p), 4)
+    x["cuota_min"] = minima(p / (1 + margen))
+
+
 def del_partido(mem: Memoria, div: str, loc: str, vis: str, noticia: dict | None = None) -> list[dict]:
     """Lo que más se sale de lo normal en su puesto, de los titulares probables de los dos equipos, o de los anunciados (`t` en las noticias)."""
     out, dados = [], (noticia or {}).get("t") or [[], []]
@@ -215,6 +256,10 @@ def poner(dias: list[dict], carpeta: Path, hist: pd.DataFrame, noticias: dict, a
     r = liquidar(r, p, ahora)
     mem, nuevas = Memoria(p), []
     for f, x in ps:
+        t = ((noticias or {}).get((f, f"{x['l']} - {x['v']}")) or {}).get("t") or []
+        on = [parecido(mem, x["div"], q, o) for q, o in zip((x["l"], x["v"]), t)] if len(t) == 2 else []
+        if len(on) == 2 and None not in on and x["e"].get("l"):
+            x["e"]["on"] = on
         js = del_partido(mem, x["div"], x["l"], x["v"], (noticias or {}).get((f, f"{x['l']} - {x['v']}")))
         if not js:
             continue

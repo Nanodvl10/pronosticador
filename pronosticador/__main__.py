@@ -326,6 +326,16 @@ def main(argv=None) -> int:
         info |= {"elegidas": registro.elegidas(r, 2), "altas": registro.elegidas(r, 1), "combis": registro.combis(r), "casas": casas.version(), "cuotas": datos.fecha_cuotas(DATOS / "csv"), "fuente": datos.fuente(DATOS / "csv"), "designaciones": desig}
         if not f.empty:
             info["jugadores"] = jugadores.poner(info["dias"], DATOS / "csv", hist, nn, pd.Timestamp(f"{ahora:%Y-%m-%d %H:%M}"), REGISTRO.with_name("jugadores.csv"))
+            onces = {(d["fecha"], f"{p['l']} - {p['v']}"): jugadores.puntos_del_once(p["e"]["l"], p["e"]["on"]) for d in info["dias"] for p in d["partidos"] if p["e"].get("on")}
+            for d in info["elegidas"]["dias"]:
+                for x in d["j"]:
+                    p = x["p"][0]
+                    if len(x["p"]) == 1 and p["k"] in ("1X2:0", "1X2:2") and "ok" not in p and (o := onces.get((p["fecha"], p["partido"]))):
+                        for y in (p, x):
+                            jugadores.con_el_once(y, p["k"] == "1X2:2", o, MARGEN, cuota_minima)
+            for x in info.get("cerca", []):
+                if o := onces.get((x["fecha"], x["partido"])):
+                    jugadores.con_el_once(x, x["k"] == "1X2:2", o, MARGEN, cuota_minima)
             for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
         para_la_tarea(REGISTRO.with_name("hoy.json"), info, r, f"{ahora:%Y-%m-%d}")
