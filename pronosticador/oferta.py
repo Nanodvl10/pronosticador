@@ -43,6 +43,7 @@ PRUEBA_DIA = {"n": 3451, "desde": "2012-07-01", "cobra": .296, "cuota": 4.00, "t
 # Las del día: victorias de 1,50 a 2,40 que Bet365 paga algo de más y una doble de dos favoritos de los que sobran. `ventaja` mínima y
 # cuántas al día. Las sueltas de `DIA` empiezan donde acaban estas, para que ninguna esté en los dos grupos
 PROBABLE = {"cuota": (1.45, 2.4), "suelta": (.02, 3)}
+CERCA = {"cuota": (1.3, 2.5), "pierde": -.05}      # las que se enseñan aunque no lleguen: a lo que pagan, de cada 100 se pierden como mucho 5
 MARGEN = .02                     # lo que tiene que pagar de más una victoria para hacerla: con menos, el propio error se lo come
 # Hasta 3 al día en las ligas de la oferta con un 2 % de valor o más. A la cuota publicada (2015-26) y a la FINAL de Bet365, la de justo antes de
 # empezar (2019-26), que es la que se encuentra quien apuesta ese día. `fina`: lo que valían según el precio final de todo el mercado
@@ -117,6 +118,29 @@ def _compensan(f: pd.DataFrame, minimo: float, tope: float) -> pd.DataFrame:
 def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
     """Victorias que Bet365 paga por encima de lo que valen contando la oferta. Una por partido."""
     return _compensan(f, VENTAJA, CUOTA_MAX).groupby("Fecha", sort=False).head(n).copy()
+
+
+def cerca(f: pd.DataFrame, precios: dict, n=8, dias=2) -> list[dict]:
+    """Las victorias de favoritos que menos cuestan aunque hoy no lleguen a la mínima: para tenerlas a la vista por si la cuota sube.
+
+    `precios`: {(liga, local, visitante, clave): (cuota, hora)}, lo último que se sabe que paga Bet365. Una por partido y como mucho `n` al día."""
+    lo, hi = CERCA["cuota"]
+    g = f[f["p2g"].notna() & f["cuota"].notna() & f["clave"].isin(["1X2:0", "1X2:2"]) & (f["cara"] == 1)] if "p2g" in f else f.iloc[:0]
+    out = []
+    for r in g.itertuples():
+        q, h = precios.get((r.Div, r.Local, r.Visitante, r.clave), (r.cuota, ""))
+        if lo <= q <= hi and CERCA["pierde"] <= r.p2g * q - 1 < MARGEN:
+            out.append({"f": f"{r.Fecha:%Y-%m-%d}", "Hora": r.Hora, "div": r.Div, "partido": f"{r.Local} - {r.Visitante}", "k": r.clave, "s": 1,
+                        "apuesta": f"Gana {r.Local if r.clave == '1X2:0' else r.Visitante}", "prob": round(float(r.p2g), 4), "a": round(float(q), 2), "ah": h})
+    out.sort(key=lambda x: (x["f"], -x["prob"] * x["a"]))
+    vistos, cuantas, buenas = set(), {}, []
+    for x in out:
+        cuantas.setdefault(x["f"], 0)
+        if (x["f"], x["partido"]) not in vistos and cuantas[x["f"]] < n and len(cuantas) <= dias:
+            vistos.add((x["f"], x["partido"]))
+            cuantas[x["f"]] += 1
+            buenas.append(x)
+    return buenas
 
 
 def aqui(div: str, cuota: float) -> float:

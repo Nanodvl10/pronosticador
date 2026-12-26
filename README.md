@@ -195,7 +195,18 @@ La doble falla 6 o 7 de cada 10 y no cambia lo que queda al mes, así que ya no 
 
 Las dos de cada partido que van a la portada: 1.246, decía 62,3 % y salió 66,1 % (±2,6). Mirar solo la racha es peor (tirar a puerta: error 0,585 frente a 0,525): quien lo hizo en 9 o 10 de sus 10 últimos lo repite el 76 % de las veces. Con las grandes estrellas se queda corto: al 1 % que más remata le daba un 79 % de hacer 2 o más y salió el 87 % (156 casos), porque solo conoce esta temporada. Valen solo si el jugador es titular. Se apuntan y se liquidan en `datos/jugadores.csv`.
 
-**Lo que paga de verdad «Crear apuesta»** (Bet365 España, 26-12-2026, visto por el usuario): City o empate + City más de 3,5 tiros a puerta, 1,50 con mínima 1,66; West Ham o empate + West Ham más de 3,5, 1,44 con mínima 1,55. Es decir, a la larga se pierde entre un 5 y un 8 %. Haaland, 2 o más remates: 1,083.
+**Lo que paga de verdad «Crear apuesta»** (Bet365 España, 26-12-2026, visto por el usuario). Las cuatro por debajo de la mínima; a la larga se pierden unos 9 € de cada 100. Por eso las combinadas van plegadas en la portada.
+
+| Combinada | Pagaba | Mínima | Vale |
+|---|---|---|---|
+| City o empate + City más de 3,5 tiros a puerta | 1,50 | 1,66 | -8 % |
+| West Ham o empate + West Ham más de 3,5 tiros a puerta | 1,44 | 1,55 | -5 % |
+| Everton o empate + menos de 3,5 goles | 1,55 | 1,74 | -9 % |
+| Brentford o empate + Brentford más de 11,5 remates | 1,44 | 1,72 | -15 % |
+
+Haaland, 2 o más remates: 1,083.
+
+**Victorias a vigilar** (`oferta.cerca`). Hasta 8 al día de las ligas de la oferta, a cuota de 1,30 a 2,50, que hoy no llegan a la mínima pero pierden como mucho un 5 %. No son apuestas elegidas ni cuentan en el balance: se enseñan con su mínima por si la cuota sube.
 
 **Fallos de Bet365.** Buscar cuotas suyas por encima de lo que piensan las demás casas no da dinero en resultado y 2,5 goles: pagó un 3 % o más de la cuenta en 360 de 748.923 cuotas (2012-26), que valían un +0,5 % (±1,6) según el precio final y cobraron un -5,3 % (±15). En el hándicap asiático hay indicios con cuotas de más de un día antes (+4,4 % ±5,6, solo 15 partidos): falta muestra.
 

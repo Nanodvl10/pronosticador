@@ -20,11 +20,11 @@ import pandas as pd
 
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, jugadores, registro, web
-from .ligas import PRINCIPALES
-from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, aqui, con_ventaja, dobles
+from .ligas import PRINCIPALES, nombre
+from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, MARGEN, PRUEBA_PROBABLE, aqui, cerca, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
-from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
+from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, cuota_minima, elegir, fichas, hora_espanola, lo_mejor, presentar, presentar_dobles, rachas
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
@@ -289,8 +289,10 @@ def main(argv=None) -> int:
                 f.loc[(f["Div"] == k[0]) & (f["Local"] == k[1]) & (f["Visitante"] == k[2]) & (f["clave"] == c) & (f["cara"] == 1), "cuota"] = q
             fichas_ = {k: (d[0], ctx[i].get("an", {}), ctx[i].get("arb")) for i, (k, d) in zip(u.index, suyo.items())}
             registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}", repone=(casas.version() or {}).get("f", "") >= f"{ahora - pd.Timedelta(hours=12):%Y-%m-%d %H:%M}")
-            r = registro.mirar(REGISTRO, ultimos_precios(t, prox, vistos), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
+            ultimos = ultimos_precios(t, prox, vistos)
+            r = registro.mirar(REGISTRO, ultimos, {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
+            info["cerca"] = [{"fecha": x.pop("f"), "hora": hora_espanola(x.pop("Hora")), "liga": nombre(x["div"]), **x, "cuota_min": cuota_minima(x["prob"] / (1 + MARGEN))} for x in cerca(f, ultimos)]
             info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
             for d in info["dias"]:             # días en los que todas las cuotas son de open-matchday: su hora es otra
                 con = [(p["div"], p["l"], p["v"]) in nuevos for p in d["partidos"] if not p["e"].get("sc")]

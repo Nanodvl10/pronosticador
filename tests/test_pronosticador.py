@@ -917,3 +917,13 @@ def test_jugadores(tmp_path):
     q = J.liquidar(r, p, pd.Timestamp("2026-12-26"))
     assert q["ok"].tolist()[:3] == [1, 0, -1] and np.isnan(q["ok"].iloc[3]) and J._balance(q)["n"] == 2
     assert J._falta("Erling Haaland", ["Haaland (duda)"]) == "d" and J._falta("Virgil van Dijk", ["Van Dijk"]) == "b" and J._falta("João Pedro", ["Neto"]) == ""
+
+
+def test_victorias_cerca():
+    """Se enseñan las victorias que casi llegan a la mínima: una por partido, con el último precio conocido, y ni las que ya compensan ni las que cuestan mucho."""
+    from pronosticador import oferta
+    fila = lambda n, k, p, q, f="2026-12-26": {"Fecha": pd.Timestamp(f), "Hora": "15:00", "Div": "E0", "Local": f"L{n}", "Visitante": f"V{n}", "clave": k, "cara": 1, "p2g": p, "cuota": q}
+    f = pd.DataFrame([fila(1, "1X2:0", .66, 1.50), fila(1, "1X2:2", .20, 4.9), fila(2, "1X2:2", .50, 2.10), fila(3, "1X2:0", .50, 1.85), fila(4, "1X2:0", .60, 1.70), fila(5, "GT2.5", .60, 1.65), fila(6, "1X2:0", .60, 1.65, "2026-12-29"), fila(7, "1X2:0", .60, 1.65, "2026-12-30")])
+    x = oferta.cerca(f, {("E0", "L4", "V4", "1X2:0"): (1.62, "2026-12-26 12:38")})
+    assert [(y["partido"], y["k"], y["a"]) for y in x] == [("L1 - V1", "1X2:0", 1.5), ("L4 - V4", "1X2:0", 1.62), ("L6 - V6", "1X2:0", 1.65)] and x[1]["ah"] == "2026-12-26 12:38" and x[0]["apuesta"] == "Gana L1"
+    assert len(oferta.cerca(pd.DataFrame([fila(n, "1X2:0", .66, 1.5) for n in range(20)]), {})) == 8 and oferta.cerca(f.drop(columns="p2g"), {}) == []
