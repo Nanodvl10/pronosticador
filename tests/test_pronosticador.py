@@ -927,3 +927,22 @@ def test_victorias_cerca():
     x = oferta.cerca(f, {("E0", "L4", "V4", "1X2:0"): (1.62, "2026-12-26 12:38")})
     assert [(y["partido"], y["k"], y["a"]) for y in x] == [("L1 - V1", "1X2:0", 1.5), ("L4 - V4", "1X2:0", 1.62), ("L6 - V6", "1X2:0", 1.65)] and x[1]["ah"] == "2026-12-26 12:38" and x[0]["apuesta"] == "Gana L1"
     assert len(oferta.cerca(pd.DataFrame([fila(n, "1X2:0", .66, 1.5) for n in range(20)]), {})) == 8 and oferta.cerca(f.drop(columns="p2g"), {}) == []
+
+
+def test_alineacion_y_lista_del_dia(tmp_path):
+    """Con la alineación anunciada solo salen los que juegan. Y la tarea sabe qué partidos quedan y cuántos había."""
+    from pronosticador import __main__ as M, jugadores as J
+    mem = type("M", (), {})()
+    mem.onces, mem.jug = {("E0", "A"): [{1, 2}, {2, 3}]}, {1: {"nom": "Erling Haaland"}, 2: {"nom": "Rúben Dias"}, 3: {"nom": "Phil Foden"}}
+    assert J._once_dado(mem, "E0", "A", ["Haaland", "Dias", "Un Desconocido"]) == [1, 2] and J._once_dado(mem, "E0", "B", ["Haaland"]) == []
+    ruta, hoy = tmp_path / "hoy.json", "2026-12-26"
+    r = pd.DataFrame([{"fecha": hoy, "local": "A", "visitante": "B", "clave": "1X2:0", "mia": 2, "acierto": np.nan, "anulado": 0}])
+    p = lambda l, v, d, **e: {"l": l, "v": v, "div": d, "hora": "16:00", "e": e}
+    info = {"generado": hoy + " 09:20", "dias": [{"fecha": hoy, "partidos": [p("A", "B", "E0"), p("C", "D", "E1", j=[{"e": 1}]), p("E", "F", "E3"), p("G", "H", "SP1")]}], "cerca": [{"fecha": hoy, "partido": "G - H", "k": "1X2:2"}]}
+    M.para_la_tarea(ruta, info, r, hoy)
+    x = json.loads(ruta.read_text())
+    assert (x["grandes"], x["quedan"]) == (3, 3) and [(y["partido"], y["precio"]) for y in x["partidos"]] == [("A - B", ["1X2:0"]), ("G - H", ["1X2:2"]), ("C - D", [])]
+    info["dias"][0]["partidos"] = info["dias"][0]["partidos"][:1]
+    M.para_la_tarea(ruta, info, r, hoy)
+    x = json.loads(ruta.read_text())
+    assert (x["grandes"], x["quedan"]) == (3, 1)

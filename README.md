@@ -208,6 +208,8 @@ Haaland, 2 o más remates: 1,083.
 
 **Victorias a vigilar** (`oferta.cerca`). Hasta 8 al día de las ligas de la oferta, a cuota de 1,30 a 2,50, que hoy no llegan a la mínima pero pierden como mucho un 5 %. No son apuestas elegidas ni cuentan en el balance: se enseñan con su mínima por si la cuota sube.
 
+**Durante el día.** Las estadísticas se publican una vez al día, así que los porcentajes apenas cambian. Lo que cambia son las cuotas, las bajas y las alineaciones: una tarea programada las busca a las 9:10 y, si hay 8 partidos o más en las ligas grandes, también a las 12:10, 15:10, 18:10 y 20:10. Lee `datos/hoy.json` (qué partidos quedan y cuántos había) y escribe `datos/noticias.json`, que lanza la actualización. Con la alineación anunciada (`t`), los jugadores que no son titulares dejan de salir.
+
 **Fallos de Bet365.** Buscar cuotas suyas por encima de lo que piensan las demás casas no da dinero en resultado y 2,5 goles: pagó un 3 % o más de la cuenta en 360 de 748.923 cuotas (2012-26), que valían un +0,5 % (±1,6) según el precio final y cobraron un -5,3 % (±15). En el hándicap asiático hay indicios con cuotas de más de un día antes (+4,4 % ±5,6, solo 15 partidos): falta muestra.
 
 También se probó una lista de las que más aciertan (75-82 %): 8.221 prometían un 78,6 % y salió un 78,1 %, pero Bet365 se queda un 2 % en ellas, así que a la larga pierden. La racha de los últimos 10 partidos no añade nada al modelo, que ya la lleva dentro.

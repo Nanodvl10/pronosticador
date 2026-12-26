@@ -158,13 +158,21 @@ def _falta(nombre: str, bajas: list[str]) -> str:
     return ""
 
 
+def _once_dado(mem: Memoria, div: str, eq: str, once: list[str]) -> list:
+    """Los titulares ya anunciados que se conocen. La alineación viene por el apellido o el nombre entero."""
+    vistos = {i for o in mem.onces.get((div, eq), []) for i in o}
+    dichos = [s for b in once if (s := _llano(b).split())]
+    return sorted(i for i in vistos if any(set(s) <= set(_llano(mem.jug[i]["nom"]).split()) for s in dichos))
+
+
 def del_partido(mem: Memoria, div: str, loc: str, vis: str, noticia: dict | None = None) -> list[dict]:
-    """Lo que más se sale de lo normal en su puesto, de los titulares probables de los dos equipos."""
-    out = []
+    """Lo que más se sale de lo normal en su puesto, de los titulares probables de los dos equipos, o de los anunciados (`t` en las noticias)."""
+    out, dados = [], (noticia or {}).get("t") or [[], []]
     for lado, (eq, riv) in enumerate(((loc, vis), (vis, loc))):
-        for i in mem.once(div, eq):
+        dado = len(dados) == 2 and len(dados[lado]) >= 10 and _once_dado(mem, div, eq, dados[lado])
+        for i in dado or mem.once(div, eq):
             j = mem.jug[i]
-            if j["tit"] < 4 or not j["puesto"] or max(j["puesto"], key=j["puesto"].get) == "P" or (f := _falta(j["nom"], (noticia or {}).get("lv"[lado]))) == "b":
+            if j["tit"] < 4 or not j["puesto"] or max(j["puesto"], key=j["puesto"].get) == "P" or (f := "" if dado else _falta(j["nom"], (noticia or {}).get("lv"[lado]))) == "b":
                 continue
             pu, med = max(j["puesto"], key=j["puesto"].get), mem.medias(i, div, eq, riv, lado == 0)
             for c, lineas in LINEAS.items():
@@ -173,7 +181,7 @@ def del_partido(mem: Memoria, div: str, loc: str, vis: str, noticia: dict | None
                 if not buenas or buenas[-1][1] > .82:
                     continue
                 k, p = buenas[-1]
-                out.append({"n": j["nom"], "i": int(i), "s": lado, "c": c, "k": k, "p": round(p, 4), "u": [int(x[COSAS.index(c)]) for x in j["u"]], "v": p - mem.normal(pu, c, k), **({"d": 1} if f else {})})
+                out.append({"n": j["nom"], "i": int(i), "s": lado, "c": c, "k": k, "p": round(p, 4), "u": [int(x[COSAS.index(c)]) for x in j["u"]], "v": p - mem.normal(pu, c, k), **({"d": 1} if f else {}), **({"t": 1} if dado else {})})
     out.sort(key=lambda x: ("fouls" in x["c"], -x["v"]))              # primero lo que hacen con el balón; las faltas, detrás
     vistos, buenos = defaultdict(int), []
     for x in out:

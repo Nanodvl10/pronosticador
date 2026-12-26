@@ -79,7 +79,7 @@ jobs:
           git config user.email "ranking-bot@users.noreply.github.com"
           if [ -f datos/registro.csv ]; then
             git add datos/registro.csv datos/arbitros.csv
-            [ ! -f datos/jugadores.csv ] || git add datos/jugadores.csv
+            for f in datos/jugadores.csv datos/hoy.json; do [ ! -f $f ] || git add $f; done
             git diff --cached --quiet || (git commit -m "Registro del $(date +%F)" && git pull --rebase -X theirs && git push)
           fi
       - uses: actions/configure-pages@v5

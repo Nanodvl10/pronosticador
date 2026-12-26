@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-26",
+ "generado": "2026-12-26 16:48",
+ "grandes": 25,
+ "quedan": 6,
+ "partidos": [
+  {
+   "partido": "Hull - Liverpool",
+   "div": "E0",
+   "hora": "18:30",
+   "elegidas": [
+    "1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Newcastle - Man City",
+   "div": "E0",
+   "hora": "21:00",
+   "elegidas": [
+    "1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Kilmarnock - Rangers",
+   "div": "SC0",
+   "hora": "18:45",
+   "elegidas": [
+    "1X2:2+Ta4.5"
+   ],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Standard - St. Gilloise",
+   "div": "B1",
+   "hora": "20:45",
+   "elegidas": [
+    "1X2:2+Sa12.5"
+   ],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Oud-Heverlee Leuven - Westerlo",
+   "div": "B1",
+   "hora": "18:15",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "RAAL La Louviere - Beveren",
+   "div": "B1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  }
+ ]
+}

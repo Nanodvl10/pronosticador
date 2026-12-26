@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
@@ -28,6 +29,7 @@ from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan
 
 log = logging.getLogger("pronosticador")
 DATOS, WEB = Path(os.getenv("PRON_DATOS", "datos")), Path(os.getenv("PRON_WEB", "web"))
+GRANDES = ["E0", "SP1", "I1", "D1", "F1", "UCL", "UEL", "UEC", "E1", "SP2", "SC0", "N1", "P1", "B1", "T1", "G1"]
 MODELO, REGISTRO, ARBITROS = DATOS / "modelo.joblib", DATOS / "registro.csv", DATOS / "arbitros.csv"
 NOTICIAS = DATOS / "noticias.json"           # las bajas del día, que se escriben cada mañana leyendo las previas
 CADUCA_HORAS, VERSION = 20, 16
@@ -198,6 +200,28 @@ def ultimos_precios(t: pd.DataFrame, prox: pd.DataFrame, vistos: dict) -> dict:
     return out
 
 
+def para_la_tarea(ruta: Path, info: dict, r: pd.DataFrame, hoy: str) -> None:
+    """`hoy.json`: qué partidos de hoy quedan por mirar (bajas, alineación y precio) y cuántos hay en las ligas grandes. Lo lee la tarea que busca las noticias."""
+    try:
+        antes = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        antes = {}
+    dia = next((d for d in info["dias"] if d["fecha"] == hoy), {"partidos": []})
+    n = sum(p["div"] in GRANDES for p in dia["partidos"])
+    mias = r[(r["fecha"] == hoy) & (r["mia"] > 0) & r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
+    out = []
+    for p in dia["partidos"]:
+        m = f"{p['l']} - {p['v']}"
+        g = mias[(mias["local"] == p["l"]) & (mias["visitante"] == p["v"])] if len(mias) else mias
+        px = [k for k in g.loc[g["mia"] != 3, "clave"] if k in ("1X2:0", "1X2:2")] if len(g) else []
+        px += [c["k"] for c in info.get("cerca", []) if c["fecha"] == hoy and c["partido"] == m and c["k"] not in px]
+        j = any(x.get("e") for x in p["e"].get("j", []))
+        if len(g) or px or j:
+            out.append({"partido": m, "div": p["div"], "hora": p["hora"], "elegidas": sorted(set(g["clave"])) if len(g) else [], "precio": sorted(set(px)), **({"jugadores": 1} if j else {})})
+    out.sort(key=lambda x: (not (x["elegidas"] or x["precio"]), GRANDES.index(x["div"]) if x["div"] in GRANDES else 99, x["hora"]))
+    ruta.write_text(json.dumps({"fecha": hoy, "generado": info["generado"], "grandes": max(n, antes.get("grandes", 0) if antes.get("fecha") == hoy else 0), "quedan": n, "partidos": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="pronosticador", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("orden", choices=["hoy", "entrenar", "arbitros", "backtest", "demo"])
@@ -304,6 +328,7 @@ def main(argv=None) -> int:
             info["jugadores"] = jugadores.poner(info["dias"], DATOS / "csv", hist, nn, pd.Timestamp(f"{ahora:%Y-%m-%d %H:%M}"), REGISTRO.with_name("jugadores.csv"))
             for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
+        para_la_tarea(REGISTRO.with_name("hoy.json"), info, r, f"{ahora:%Y-%m-%d}")
     for d in info["dias"]:
         imprimir(d)
     print(f"\nPágina: {web.escribir(info, WEB)}")
