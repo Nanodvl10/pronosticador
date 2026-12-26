@@ -644,7 +644,7 @@ function juzga(){
 
 /* ---------- mis apuestas: solo en este móvil. Se resuelven solas con los resultados ---------- */
 // cada una: g partidos {f,m,l,p,q,o: con pago anticipado}, p y q del total, e euros, r 1 ganada, 0 perdida, -1 devuelta, null pendiente
-let AP=[];try{AP=JSON.parse(localStorage.getItem('apuestas')||'[]').filter(a=>a&&a.g?.length&&a.q>1)}catch{}
+let AP=[];try{AP=JSON.parse(localStorage.getItem('apuestas')||'[]').filter(a=>a&&a.g?.length&&a.g.every(g=>g.l?.length)&&a.q>1)}catch{}
 const guardaAP=()=>{try{localStorage.setItem('apuestas',JSON.stringify(AP));return true}catch{return false}};
 const vispera=f=>{const[a,m,d]=f.split('-').map(Number);return new Date(Date.UTC(a,m-1,d-1)).toISOString().slice(0,10)},jugado=(f,m)=>{const J=D.jugados||{};return J[f+'|'+m]||J[sigue(f)+'|'+m]||J[vispera(f)+'|'+m]};
 function salio(g,x){
@@ -757,5 +757,8 @@ async function refresca(mano){if(D.prueba)return;if(mano)$('ref').classList.add(
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresca();if(S.v==='elegidas')anotado()}});
 setInterval(()=>{if(!document.hidden&&!dlg.open&&S.v!=='boleto')refresca()},6e5);
 history.scrollRestoration='manual';if(history.state?.ficha)history.replaceState(null,'');
-resuelve();abreEn();pinta();globo();
+// Si algo guardado en el móvil está mal, que no se quede en blanco: se abre igual, en la lista de partidos
+try{resuelve();abreEn();pinta();globo()}catch(e){console.error(e);S.v='partidos';try{pinta()}catch{}avisa('Algo ha fallado al abrir: '+e.message)}
+if('serviceWorker'in navigator&&!D.prueba)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!D.prueba&&location.protocol.startsWith('http'))fetch('manifest.webmanifest?'+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?.(9000)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{const a=document.createElement('p');a.className='nota no';a.textContent='No llego a la web. Ves la copia guardada en el móvil: '+$('gen').textContent+'. Si hay fútbol, puede que tu operador la corte: prueba con datos móviles o con otro WiFi.';document.querySelector('main').prepend(a)});
 }</script></body></html>
