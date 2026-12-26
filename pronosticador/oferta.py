@@ -17,6 +17,9 @@ from scipy.interpolate import RegularGridInterpolator
 from .cuotas import goles_implicitos, sin_margen
 from .factores import corregir
 
+# Las dos fuentes traen la cuota inglesa de Bet365. La de España es igual en la Premier, pero a los favoritos de la Championship les paga menos:
+# el 26-12-2026, 1,96 por 2,00, 1,53 por 1,57, 2,20 por 2,25 y 1,81 por 1,85, con el empate y el otro equipo igual. En SP2 no se ha medido: va por prudencia
+AQUI = {"E1": .978, "SP2": .978}
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
 COPAS_OFERTA = ("UCL", "UEL", "UEC", "CDR")
 HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
@@ -45,11 +48,10 @@ MARGEN = .02                     # lo que tiene que pagar de más una victoria p
 # empezar (2019-26), que es la que se encuentra quien apuesta ese día. `fina`: lo que valían según el precio final de todo el mercado
 PRUEBA_PROBABLE = {"n": 2720, "desde": "2015-07-01", "cobra": .527, "cuota": 2.00, "temporadas": [9, 12], "racha": 10, "peor": 28, "al_mes": 20, "mes": [.56, 10.9],
                    "roi": {"roi": .037, "err": .038}, "fina": {"roi": .021, "err": .003},
-                   "final": {"dias": .49, "n": 1577, "desde": "2019-07-26", "cobra": .525, "cuota": 1.97, "al_mes": 18, "temporadas": [5, 8], "peor": 38, "mes": [.52, 13.8], "roi": .016, "err": .049, "fina": .013}}
+                   "final": {"dias": .42, "n": 1337, "desde": "2019-08-02", "cobra": .537, "cuota": 1.97, "al_mes": 15, "temporadas": [4, 8], "peor": 30, "roi": .037, "err": .053, "fina": .014}}     # ya con la cuota de aquí
 # Lo que pasa con esas cuotas hasta el partido (19-nov a 24-dic de 2026, cuotas guardadas a diario): de las `n` que habría elegido, solo `siguen`
 # pagando la mínima unas 5 horas antes. Las que mejor pagan son las que Bet365 corrige: bajan un 3,5 % de media y 19 bajaron un 5 % o más
 BAJAN = {"n": 34, "siguen": 8, "dias": 35, "fina": -.017}
-# Para completar el día: las que más cerca se quedan. La mínima es la misma, así que solo se hacen si Bet365 paga más de lo que se sabía
 # El cálculo se queda corto: ir 2 arriba al descanso y no ganar pasó 1.406 veces y salían 1.230 (un 14 % más, ±6; en estas ligas, un 22 % ±10)
 CORRECCION = 1.10
 _G, _EJE = 9, np.arange(.2, 4.61, .2)
@@ -115,6 +117,11 @@ def _compensan(f: pd.DataFrame, minimo: float, tope: float) -> pd.DataFrame:
 def con_ventaja(f: pd.DataFrame, n=40) -> pd.DataFrame:
     """Victorias que Bet365 paga por encima de lo que valen contando la oferta. Una por partido."""
     return _compensan(f, VENTAJA, CUOTA_MAX).groupby("Fecha", sort=False).head(n).copy()
+
+
+def aqui(div: str, cuota: float) -> float:
+    """Lo que paga Bet365 en España por una victoria, a partir de la cuota inglesa."""
+    return round(cuota * AQUI[div], 2) if div in AQUI and cuota < 2.5 else cuota
 
 
 def de_la_pareja(p, o, gana):

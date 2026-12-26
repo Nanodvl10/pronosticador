@@ -21,7 +21,7 @@ import pandas as pd
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, registro, web
 from .ligas import PRINCIPALES
-from .oferta import BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, con_ventaja, dobles
+from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, PRUEBA_PROBABLE, aqui, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
 from .ranking import BOMBAZO, NIVELES, bombazos, candidatas, catalogo, compensan, contexto, elegir, fichas, lo_mejor, presentar, presentar_dobles, rachas
@@ -192,8 +192,8 @@ def ultimos_precios(t: pd.DataFrame, prox: pd.DataFrame, vistos: dict) -> dict:
     fd = datos.fecha_cuotas(DATOS / "csv")
     if fd and len(prox) and {"O1", "O2"} <= set(prox):
         for x in prox[["Div", "Local", "Visitante", "O1", "O2"]].itertuples(index=False, name=None):
-            out |= {(*x[:3], k): (float(q), fd) for k, q in (("1X2:0", x[3]), ("1X2:2", x[4])) if q == q}
-    for otros in ({k: (q, v["f"]) for k, q in casas.precios(t).items()} if v else {}, vistos):
+            out |= {(*x[:3], k): (aqui(x[0], float(q)), fd) for k, q in (("1X2:0", x[3]), ("1X2:2", x[4])) if q == q}
+    for otros in ({k: (aqui(k[0], q), v["f"]) for k, q in casas.precios(t).items()} if v else {}, vistos):
         out |= {k: x for k, x in otros.items() if x[1] >= out.get(k, (0, ""))[1]}
     return out
 
@@ -283,6 +283,8 @@ def main(argv=None) -> int:
                     an["s"] = [round(float(sube.at[i, k]), 4) for k in ("1X2:0", "1X2:2")]
                 ctx[i] = {**ctx.get(i, {}), "an": an, **({"no": no} if (no := nn.get((f"{u.at[i, 'Fecha']:%Y-%m-%d}", f"{u.at[i, 'Local']} - {u.at[i, 'Visitante']}"))) else {})}
             suyo = {(f"{x.Fecha:%Y-%m-%d}", f"{x.Local} - {x.Visitante}"): (x.Div, x.Local, x.Visitante) for x in u.itertuples()}
+            m = f["Div"].isin(AQUI) & f["clave"].isin(["1X2:0", "1X2:2"]) & (f["cara"] == 1) & f["cuota"].notna()
+            f.loc[m, "cuota"] = [aqui(d, q) for d, q in zip(f.loc[m, "Div"], f.loc[m, "cuota"])]
             for (*k, c), (q, _) in (vistos := analisis.precios(nn, suyo)).items():      # la cuota vista esta mañana manda sobre la guardada: con ella se elige
                 f.loc[(f["Div"] == k[0]) & (f["Local"] == k[1]) & (f["Visitante"] == k[2]) & (f["clave"] == c) & (f["cara"] == 1), "cuota"] = q
             fichas_ = {k: (d[0], ctx[i].get("an", {}), ctx[i].get("arb")) for i, (k, d) in zip(u.index, suyo.items())}

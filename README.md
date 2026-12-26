@@ -164,10 +164,12 @@ Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir
 
 | Grupo | Regla | Prueba |
 |---|---|---|
-| Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 (2019-26): 1.577, 52,5 %, +1,6 % (±4,9), +1,3 %, 5 de 8 temporadas |
+| Victorias del día (`oferta.PROBABLE`, `mia`=2) | Hasta 3, cuota de 1,45 a 2,40, con la probabilidad del precio corregida por los remates y un 2 % o más a favor. | A la cuota publicada (2015-26): 2.720, se cobra el 52,7 %, +3,7 % (±3,8), +2,1 % según el precio final, 9 de 12 temporadas. A la cuota final de Bet365 en España (2019-26): 1.337, se cobra el 53,7 %, +3,7 % (±5,3), +1,4 % según el precio final, 4 de 8 temporadas |
 | De cuota alta (`oferta.DIA`, `mia`=1) | Hasta 2 dobles (desde un 5 %) y 3 sueltas de más de 2,40 (desde un 4 %) | Antes de contar los remates y a la cuota publicada: 3.451, se cobra el 30 %, +6,8 % (±0,3), peor racha 18 fallos |
 
-**Sin ventaja no hay apuesta.** Entre agosto y mayo, en el 49 % de los días con partidos de la oferta alguna victoria pagaba un 2 % o más a la cuota final de Bet365 (2019-26); a la cuota publicada, en el 53 % (2015-26). Los demás días se rellenaba con las que más cerca se quedaban: 2.141, un -1,0 % según el precio final aunque cobraron un +5,6 % (±4,1); a la cuota publicada, 2.986, -0,7 % y -0,2 % (±3,5). No dan ventaja y se han quitado.
+**La cuota de España.** football-data y open-matchday traen la cuota inglesa de Bet365 (573 partidos de noviembre y diciembre de 2026: mismo margen en las dos, liga por liga). La de España, que publica telefootball.net y coincide con la que ve el usuario, es igual en la Premier; en la Championship paga alrededor de un 2,2 % menos al favorito (`oferta.AQUI`). Las mismas 1.577 apuestas cobradas a esa cuota bajan de un +1,3 a un +0,8 % según el precio final; eligiéndolas ya con ella quedan 1.337 y un +1,4 %.
+
+**Sin ventaja no hay apuesta.** Entre agosto y mayo, en el 42 % de los días con partidos de la oferta alguna victoria pagaba un 2 % o más a la cuota final de Bet365 en España (2019-26); a la cuota publicada, en el 48 % (2015-26). Los demás días se rellenaba con las que más cerca se quedaban: 2.141, un -1,0 % según el precio final aunque cobraron un +5,6 % (±4,1); a la cuota publicada, 2.986, -0,7 % y -0,2 % (±3,5). No dan ventaja y se han quitado.
 
 **Si la cuota sube después de elegirla**, el mercado se fía menos: baja el porcentaje y sube la mínima en la misma proporción (`registro._sube`). Si baja de la mínima, sale de la lista. Cuando las cuotas son de las últimas 12 horas, su sitio lo ocupa otra que sí pague un 2 % o más.
 

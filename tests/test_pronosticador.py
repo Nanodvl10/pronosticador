@@ -882,3 +882,10 @@ def test_las_caidas_dejan_sitio(tmp_path):
     registro.mirar(ruta, {("SP1", "L1", "V1", "1X2:0"): (1.48, "2026-12-26 08:40"), ("SP1", "L2", "V2", "1X2:0"): (1.96, "2026-12-26 08:40")}, {}, "2026-12-26 08:45")
     assert mias(registro.apuntar(ruta, oferta.con_ventaja(f), "2026-12-26 09:15")) == ["L0", "L1", "L2"]
     assert mias(registro.apuntar(ruta, oferta.con_ventaja(f), "2026-12-26 09:20", repone=True)) == ["L0", "L1", "L2", "L3"]
+
+
+def test_cuota_de_aqui():
+    """Los favoritos de segunda pagan menos en España; la Premier, los no favoritos y el resto se quedan igual."""
+    from pronosticador.oferta import aqui
+    assert [aqui("E1", q) for q in (2.0, 1.57, 2.25, 1.85)] == [1.96, 1.54, 2.2, 1.81]
+    assert aqui("E1", 3.3) == 3.3 and aqui("E0", 1.91) == 1.91 and aqui("B1", 1.5) == 1.5
