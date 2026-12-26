@@ -869,3 +869,16 @@ def test_si_sube_la_cuota_sube_la_minima(tmp_path):
     assert x["L0"]["cuota_min"] == cuota_minima(.574 / 1.02 * 1.85 / 1.91) and abs(x["L0"]["prob"] - .574 * 1.85 / 1.91) < 1e-3
     assert x["L1"]["cuota_min"] == cuota_minima(.675 / 1.02) and x["L2"]["prob"] == .5            # baja, o sube menos de un 2 %: igual
     assert list(r.loc[registro._caidas(r) & (r["mia"] == 2), "local"]) == ["L1"]
+
+
+def test_las_caidas_dejan_sitio(tmp_path):
+    """Con cuotas de hoy, el sitio de las que bajaron lo ocupa otra que ya estaba apuntada. Con cuotas viejas no se cambia nada, y nunca entra una que ya ha empezado."""
+    from pronosticador import oferta
+    dia, k = pd.Timestamp("2026-12-26"), 5
+    f = pd.DataFrame({"i": range(k), "Fecha": dia, "Hora": ["15:00"] * 4 + ["08:00"], "Div": "SP1", "Local": [f"L{j}" for j in range(k)], "Visitante": [f"V{j}" for j in range(k)], "categoria": "Resultado", "clave": "1X2:0", "cara": 1, "plantilla": "Gana {L}",
+                      "p": np.array([.574, .675, .50, .661, .66]) - .015, "normal": .45, "ok": np.nan, "p2g": [.574, .675, .50, .661, .66], "bono": .015, "cuota": [1.85, 1.57, 2.13, 1.555, 1.555], "cuota_max": 9., "bwin": np.nan, "casa": ""})
+    ruta, mias = tmp_path / "r.csv", lambda r: sorted(r.loc[r["mia"] == 2, "local"])
+    assert mias(registro.apuntar(ruta, oferta.con_ventaja(f), "2026-12-26 08:08")) == ["L0", "L1", "L2"]
+    registro.mirar(ruta, {("SP1", "L1", "V1", "1X2:0"): (1.48, "2026-12-26 08:40"), ("SP1", "L2", "V2", "1X2:0"): (1.96, "2026-12-26 08:40")}, {}, "2026-12-26 08:45")
+    assert mias(registro.apuntar(ruta, oferta.con_ventaja(f), "2026-12-26 09:15")) == ["L0", "L1", "L2"]
+    assert mias(registro.apuntar(ruta, oferta.con_ventaja(f), "2026-12-26 09:20", repone=True)) == ["L0", "L1", "L2", "L3"]

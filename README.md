@@ -169,7 +169,7 @@ Van en grupos, cada uno con su cuenta. Se marcan en el registro (`mia`) al salir
 
 **Sin ventaja no hay apuesta.** Entre agosto y mayo, en el 49 % de los días con partidos de la oferta alguna victoria pagaba un 2 % o más a la cuota final de Bet365 (2019-26); a la cuota publicada, en el 53 % (2015-26). Los demás días se rellenaba con las que más cerca se quedaban: 2.141, un -1,0 % según el precio final aunque cobraron un +5,6 % (±4,1); a la cuota publicada, 2.986, -0,7 % y -0,2 % (±3,5). No dan ventaja y se han quitado.
 
-**Si la cuota sube después de elegirla**, el mercado se fía menos: baja el porcentaje y sube la mínima en la misma proporción (`registro._sube`). Si baja de la mínima, sale de la lista.
+**Si la cuota sube después de elegirla**, el mercado se fía menos: baja el porcentaje y sube la mínima en la misma proporción (`registro._sube`). Si baja de la mínima, sale de la lista. Cuando las cuotas son de las últimas 12 horas, su sitio lo ocupa otra que sí pague un 2 % o más.
 
 **Cuánto poner.** Un cuarto de Kelly con las ventajas calculadas pediría de un 1 a un 3 % del bote; con la comprobada (+1,3 % a cuota 1,97), un 0,3 %. La página pone un 0,5 % fijo.
 

@@ -74,13 +74,14 @@ def _jugadas(r: pd.DataFrame) -> list[dict]:
     return sorted(out, key=lambda j: (j["f"], j["nivel"] != "doble", -j["v"]))
 
 
-def _elegir(r: pd.DataFrame, ahora: str) -> pd.DataFrame:
+def _elegir(r: pd.DataFrame, ahora: str, tambien=()) -> pd.DataFrame:
     """Marca las que haría cada día. Lo elegido no se quita: si salen más cuotas, solo se añade hasta llenar el cupo.
 
     Son dos grupos con su cuenta aparte: las del día (2) y las de cuota alta (1). Un partido puede estar suelto en uno y en una doble en el otro."""
     nuevas, (suelo, techo) = _jugadas(r[r["apuntado"] == ahora]), PROBABLE["cuota"]
     probable = lambda j: j["nivel"] == "ventaja" and suelo <= j["o"] <= techo
-    r = _marcar(r, [j for j in nuevas if probable(j)], 2, PROBABLE)
+    otras = _jugadas(r[(r["nivel"] == "ventaja") & (r["mia"] == 0) & (r["apuntado"] != ahora) & r["acierto"].isna() & np.array([k in tambien for k in zip(r["fecha"], r["local"], r["clave"])], bool)])
+    r = _marcar(r, sorted((j for j in nuevas + otras if probable(j)), key=lambda j: (j["f"], -j["v"])), 2, PROBABLE, bool(tambien))
     r = _marcar(r, [j for j in nuevas if j["nivel"] == "doble" or j["o"] > techo], 1, DIA)
     return r
 
@@ -119,9 +120,12 @@ def combis(r: pd.DataFrame, dias=12) -> dict:
             "dias": [{"f": f, "j": [ficha(u) for u in g.itertuples()]} for f, g in list(c.groupby("fecha"))[-dias:]]}
 
 
-def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict) -> pd.DataFrame:
+def _marcar(r: pd.DataFrame, nuevas: list[dict], grupo: int, regla: dict, repone=False) -> pd.DataFrame:
+    """`repone`: las que ya no pagan la mínima dejan su sitio libre. Solo si las cuotas son de hoy: con cuotas viejas se cambiaría una caída por otra."""
     ya, quedan = r[r["mia"] == grupo], {}
     usados = set(zip(ya["fecha"], ya["local"]))
+    if repone:
+        ya = ya[~_caidas(ya)]
     for j in nuevas:
         minimo, cupo = regla["doble" if j["nivel"] == "doble" else "suelta"]
         k = (j["f"], j["nivel"])
@@ -209,7 +213,7 @@ def elegidas(r: pd.DataFrame, grupo: int, dias=12) -> dict:
     return {**tot, **_valor(val), "dias": [{"f": f, "j": v} for f, v in sorted(por.items())][-dias:]}
 
 
-def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFrame:
+def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10, repone=False) -> pd.DataFrame:
     """Añade pronósticos nuevos. Si ya estaba apuntado, se respeta la probabilidad original.
 
     El cupo es por día y nivel: aunque el ranking cambie entre una actualización y otra,
@@ -229,7 +233,9 @@ def apuntar(ruta: Path, picks: pd.DataFrame, ahora: str, cupo=10) -> pd.DataFram
     viejos = r["apuntado"] != ahora
     puesto = r.groupby(["fecha", "nivel"]).cumcount()
     r = r[viejos | (puesto < r["nivel"].map(CUPO).fillna(cupo))].reset_index(drop=True)
-    r = _elegir(r, ahora)
+    # con cuotas de hoy, las que se cayeron dejan su sitio a las que sí pagan lo suficiente, aunque se apuntaran antes
+    pagan = n[(n["nivel"] == "ventaja") & (n["prob"] * n["cuota"] - 1 >= PROBABLE["suelta"][0]) & (n["fecha"] + " " + n["hora"].fillna("").str[:5] > ahora[:16])] if repone else n[:0]
+    r = _elegir(r, ahora, set(zip(pagan["fecha"], pagan["local"], pagan["clave"])))
     if "apta" in picks:
         r = _elegir_combis(r, n[(picks["apta"] == True).to_numpy()[n.index]])          # noqa: E712  (en los demás niveles es NaN)
     guardar(ruta, r)

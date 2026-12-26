@@ -286,7 +286,7 @@ def main(argv=None) -> int:
             for (*k, c), (q, _) in (vistos := analisis.precios(nn, suyo)).items():      # la cuota vista esta mañana manda sobre la guardada: con ella se elige
                 f.loc[(f["Div"] == k[0]) & (f["Local"] == k[1]) & (f["Visitante"] == k[2]) & (f["clave"] == c) & (f["cara"] == 1), "cuota"] = q
             fichas_ = {k: (d[0], ctx[i].get("an", {}), ctx[i].get("arb")) for i, (k, d) in zip(u.index, suyo.items())}
-            registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}")
+            registro.apuntar(REGISTRO, analisis.ordenar(a_apuntar(f), fichas_, hist), f"{ahora:%Y-%m-%d %H:%M}", repone=(casas.version() or {}).get("f", "") >= f"{ahora - pd.Timedelta(hours=12):%Y-%m-%d %H:%M}")
             r = registro.mirar(REGISTRO, ultimos_precios(t, prox, vistos), {(*k, c): q for k, v in nn.items() for c, q in (v.get("q") or {}).items()}, f"{ahora:%Y-%m-%d %H:%M}")
             info = armar(f, ctx, hist, paquete, registro.resumen(r), False)
             info["coste"], nuevos = casas.coste(f), set(pd.concat([mas, tc])[casas.PARTIDO].itertuples(index=False, name=None))
