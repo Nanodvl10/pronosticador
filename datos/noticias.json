@@ -690,15 +690,20 @@
    ]
   },
   "Anderlecht - St Truiden": {
-   "h": "2026-12-27 09:19",
+   "h": "2026-12-27 12:33",
    "l": [
+    "Biancone",
     "Bentayeb",
+    "Hey",
     "Camara (duda)"
    ],
-   "v": [],
+   "v": [
+    "Soelle Soelle",
+    "Diouf"
+   ],
    "a": "Erik Lambrechts",
-   "m": "Anderlecht llega lanzado y casi completo, así que espero que lleve el peso en su campo. St Truiden no es de encerrarse: sabe salir jugando desde su portero Kokubo y también en largo, y eso puede dar un partido de ida y vuelta. Lo puede torcer que Anderlecht se relaje en plena Navidad.",
-   "n": "Anderlecht solo pierde a Bentayeb y tiene la duda de Camara. St Truiden viaja sin bajas conocidas, pero su entrenador, De Roeck, está sancionado y no estará en el banquillo.",
+   "m": "Anderlecht llega lanzado y espero que lleve el peso en su campo, con Bertaccini y Cvetković arriba. Le falta Biancone, el jefe de su defensa, y entra Barry, de 20 años: ahí puede encontrar huecos St Truiden, que no es de encerrarse. Puede salir un partido de ida y vuelta; esa defensa nueva es lo que puede torcerlo.",
+   "n": "Anderlecht pierde a última hora a Biancone, tocado desde el partido con Standard, y juega Barry. A St Truiden le faltan Soelle Soelle y Diouf, y su entrenador, De Roeck, está sancionado.",
    "f": {
     "Gh0.5+S25.5": {
      "si": [
@@ -711,8 +716,8 @@
     "Gh0.5+S25.5": 0
    },
    "u": [
-    "https://www.anderlecht-online.be/nl/article/255749",
-    "https://www.voetbalprimeur.be/nieuws/2174191/stvv-zonder-de-roeck-naar-rsc-anderlecht-zullen-onze-kansen-moeten-benutten.html"
+    "https://www.anderlecht-online.be/nl/article/255768",
+    "https://www.voetbalbelgie.be/artikel/opstelling-anderlecht-stvv-geen-biancone"
    ]
   },
   "Gent - Antwerp": {
