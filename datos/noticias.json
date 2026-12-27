@@ -526,8 +526,8 @@
    },
    "c": {
     "1X2:2": [
-     1.62,
-     "2026-12-27 09:19"
+     1.65,
+     "2026-12-27 12:16"
     ]
    },
    "q": {
@@ -569,8 +569,8 @@
    },
    "c": {
     "1X2:2": [
-     1.4,
-     "2026-12-27 09:19"
+     1.38,
+     "2026-12-27 12:16"
     ]
    },
    "q": {
@@ -602,7 +602,7 @@
    "c": {
     "1X2:0": [
      2.05,
-     "2026-12-27 09:19"
+     "2026-12-27 12:16"
     ]
    },
    "u": [
@@ -625,25 +625,24 @@
    }
   },
   "Hearts - Hibernian": {
-   "h": "2026-12-27 09:19",
+   "h": "2026-12-27 12:17",
    "l": [
     "Halkett",
     "Miller",
     "Milne",
     "Ageu",
-    "Kingsley (duda)",
-    "Spittal (duda)"
+    "Spittal"
    ],
    "v": [
     "Bushiri",
     "Megwa",
     "Lowe",
-    "Šuto (duda)",
-    "Passlack (duda)"
+    "Šuto",
+    "Passlack"
    ],
    "a": "Ryan Lee",
-   "m": "Es el derbi de Edimburgo y Hearts juega en su campo, así que lo veo saliendo a mandar, con Braga como hombre de gol. Hibernian apunta a repetir el once de su último empate y a buscar a Boyle y Elding a la espalda. Al ser un derbi puede trabarse, y Hearts llega con varias bajas atrás.",
-   "n": "Hearts no tiene a Halkett, Milne ni Miller, y Kingsley y Spittal son duda. Hibernian sigue sin Bushiri ni Megwa, y su capitán Passlack podría volver tras siete semanas.",
+   "m": "Hearts pone juntos a Braga y Kaboré arriba, así que lo veo saliendo a mandar en su campo, con McCart y Fagan-Walcott atrás por las bajas. Hibernian casi repite equipo y buscará la espalda con Boyle y Elding. Al ser un derbi puede trabarse, y esa defensa de circunstancias de Hearts es lo que más puede torcerlo.",
+   "n": "Alineaciones oficiales. Hearts cambia a tres (entran Kerjota, Magnússon y Borchgrevink) y Kingsley es suplente. Hibernian solo cambia a uno: vuelve Mayor. Passlack no está convocado.",
    "f": {
     "1X2:0+Sh12.5": {
      "si": [
@@ -658,8 +657,36 @@
     "1X2:0+Sh12.5": 0
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/hearts/edinburgh-derby/preview/hearts-vs-hibernian-prediction-team-news-lineups_611816.html",
-    "https://dave.sport/news/hearts-vs-hibs-injury-news/"
+    "https://news.bet365.com/en-gb/article/hearts-v-hibernian-confirmed-lineups-and-team-news/2026122710520440552",
+    "https://www.sportsmole.co.uk/football/hearts/edinburgh-derby/preview/hearts-vs-hibernian-prediction-team-news-lineups_611816.html"
+   ],
+   "t": [
+    [
+     "Reus",
+     "Altena",
+     "Fagan-Walcott",
+     "McCart",
+     "Borchgrevink",
+     "Kerjota",
+     "Magnússon",
+     "Mendy",
+     "McPake",
+     "Braga",
+     "Kaboré"
+    ],
+    [
+     "Salinger",
+     "Mulligan",
+     "Mayor",
+     "Ivezić",
+     "Obita",
+     "Chaiwa",
+     "Newell",
+     "Wright",
+     "McGrath",
+     "Boyle",
+     "Elding"
+    ]
    ]
   },
   "Anderlecht - St Truiden": {
