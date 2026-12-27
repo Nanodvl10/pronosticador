@@ -1,21 +1,9 @@
 {
  "fecha": "2026-12-27",
- "generado": "2026-12-27 15:23",
+ "generado": "2026-12-27 18:20",
  "grandes": 14,
- "quedan": 11,
+ "quedan": 9,
  "partidos": [
-  {
-   "partido": "Man United - Nott'm Forest",
-   "div": "E0",
-   "hora": "17:30",
-   "elegidas": [
-    "1X2:0"
-   ],
-   "precio": [
-    "1X2:0"
-   ],
-   "jugadores": 1
-  },
   {
    "partido": "Crystal Palace - Arsenal",
    "div": "E0",
@@ -91,15 +79,7 @@
   {
    "partido": "Santa Clara - Estrela",
    "div": "P1",
-   "hora": "16:30",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Genk - Lommel SK",
-   "div": "B1",
-   "hora": "16:00",
+   "hora": "",
    "elegidas": [],
    "precio": [],
    "jugadores": 1
