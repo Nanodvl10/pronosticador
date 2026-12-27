@@ -569,8 +569,8 @@
    },
    "c": {
     "1X2:2": [
-     1.38,
-     "2026-12-27 15:17"
+     1.36,
+     "2026-12-27 18:16"
     ]
    },
    "q": {
@@ -723,21 +723,23 @@
    ]
   },
   "Gent - Antwerp": {
-   "h": "2026-12-27 09:19",
+   "h": "2026-12-27 18:17",
    "l": [
     "Burgess",
     "Ngom",
     "De Vlieger",
-    "Balikwisha",
-    "Van der Heyden (duda)",
-    "Goore (duda)"
+    "Balikwisha"
    ],
    "v": [
-    "Hamdaoui"
+    "Vermeeren (sancionado)",
+    "Zinchenko",
+    "Foulon",
+    "Hamdaoui",
+    "Schelfhout (sancionado)"
    ],
    "a": "Jan Boterberg",
-   "m": "Gent quiere cerrar el año entre los cuatro primeros y debería llevar la iniciativa en casa, con Cissé como referencia. Atrás está justo: sin Burgess y con Van der Heyden en el aire. Antwerp llega casi entero y con un entrenador interino, y puede hacerle daño si Gent se abre demasiado.",
-   "n": "Gent sigue sin Burgess, y Van der Heyden y Goore no han hecho toda la semana con el grupo. A Antwerp, con entrenador interino, solo le falta Hamdaoui.",
+   "m": "Gent quiere cerrar el año entre los cuatro primeros y recupera a Van der Heyden y Goore, así que lo veo llevando la iniciativa en casa. Antwerp, con entrenador interino, pierde a Vermeeren en el centro del campo y puede sufrir con el balón. Lo torcería que Gent, sin Burgess atrás, se abra demasiado.",
+   "n": "Gent recupera a Van der Heyden y Goore. En Antwerp no juega Vermeeren, sancionado, y tampoco están Zinchenko ni Foulon; entran Dierckx y Somers.",
    "f": {
     "Th4.5+Ka1.5": {
      "si": [
@@ -749,8 +751,8 @@
     "Th4.5+Ka1.5": 0
    },
    "u": [
-    "https://www.voetbalprimeur.be/nieuws/2173897/de-mil-geeft-blessure-update-bij-kaa-gent-voor-duel-met-antwerp.html",
-    "https://news.bet365.nl/nl-nl/article/gent-antwerp-wedtips-mogelijke-opstellingen-en-waar-te-kijken/2026122609012515043"
+    "https://www.fotmob.com/matches/royal-antwerp-vs-gent/3au4i1",
+    "https://www.voetbalprimeur.be/nieuws/2173897/de-mil-geeft-blessure-update-bij-kaa-gent-voor-duel-met-antwerp.html"
    ]
   },
   "Mechelen - Waregem": {
