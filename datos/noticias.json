@@ -491,5 +491,256 @@
     "https://www.fotmob.com/matches/sk-beveren-vs-raal-la-louviere/9m2dbut9"
    ]
   }
+ },
+ "2026-12-27": {
+  "Coventry - Chelsea": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Awoniyi",
+    "Wright",
+    "Eccles",
+    "Woolfenden",
+    "Rudoni (duda)"
+   ],
+   "v": [
+    "Colwill (sancionado)",
+    "James",
+    "Hato",
+    "Emegha",
+    "Anselmino",
+    "João Pedro (duda)",
+    "Gittens (duda)"
+   ],
+   "a": "Farai Hallam",
+   "m": "Espero a Chelsea con el balón y a Coventry esperando con tres centrales, buscando las bandas y el balón parado de Hamer. Si Palmer está a su nivel, Chelsea debería encontrar huecos. Lo puede torcer su defensa: sin Colwill ni James, y Lacroix volvería tras más de dos meses sin jugar.",
+   "n": "Chelsea pierde a Colwill por sanción, pero Palmer apunta a titular y Lacroix está listo. João Pedro se decide a última hora. En Coventry falta Awoniyi y Rudoni es duda.",
+   "f": {
+    "1X2:2": {
+     "si": [
+      "Palmer entrena bien tras su enfermedad y apunta a titular"
+     ],
+     "no": [
+      "Coventry se juega alejarse del descenso"
+     ]
+    }
+   },
+   "c": {
+    "1X2:2": [
+     1.62,
+     "2026-12-27 09:19"
+    ]
+   },
+   "q": {
+    "1X2:2": 0
+   },
+   "u": [
+    "https://thefalse9.com/2026/12/coventry-city-vs-chelsea-lineups-team-news-colwill-rudoni-27-december.html",
+    "https://thehardtackle.com/round-up/2026/12/26/coventry-city-vs-chelsea-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ]
+  },
+  "Crystal Palace - Arsenal": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Mateta",
+    "Sarr",
+    "Chilwell",
+    "Timber",
+    "Riad",
+    "Ahanor",
+    "Doucouré",
+    "Strand Larsen (duda)"
+   ],
+   "v": [
+    "Saka"
+   ],
+   "a": "Paul Tierney",
+   "m": "Arsenal, líder, debería tener el balón y empujar por las bandas ante un Palace que en casa se junta mucho atrás. Sin Mateta ni Sarr, a Palace le costará salir a la contra y dependerá de Nketiah. Puede torcerlo que Arsenal lleva seis partidos de liga encajando y que Palace se juega la salvación.",
+   "n": "Palace pierde a Mateta, su delantero, por lesión, y Strand Larsen es duda aunque su entrenador es optimista. A Arsenal solo le falta Saka, y recupera a Zubimendi.",
+   "f": {
+    "DO:0+C1X2:2": {
+     "si": [
+      "Arsenal es líder y defiende su ventaja",
+      "Arsenal recupera a Zubimendi"
+     ],
+     "no": [
+      "Palace está en descenso y necesita puntos"
+     ]
+    }
+   },
+   "c": {
+    "1X2:2": [
+     1.4,
+     "2026-12-27 09:19"
+    ]
+   },
+   "q": {
+    "DO:0+C1X2:2": 0
+   },
+   "u": [
+    "https://www.cpfc.co.uk/news/first-team/team-news-frank-on-mitchell-and-mateta-ahead-of-arsenal/",
+    "https://www.sportsmole.co.uk/football/arsenal/preview/crystal-palace-vs-arsenal-prediction-team-news-lineups_611801.html"
+   ]
+  },
+  "Man United - Nott'm Forest": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Martínez",
+    "De Ligt",
+    "Yoro",
+    "Baleba",
+    "Sesko",
+    "Ugarte",
+    "Mbeumo (duda)"
+   ],
+   "v": [
+    "Wood",
+    "Savona"
+   ],
+   "a": "Andy Madley",
+   "m": "United está último y tiene que ir a por el partido, con una defensa de circunstancias: Maguire y seguramente Shaw de central. Eso le viene bien a Forest, que sale rápido a la contra con Gibbs-White. Lo veo abierto. Puede torcerlo para Forest que fuera de casa le cuesta mucho ganar.",
+   "n": "United confirma seis bajas, tres de ellas centrales, y Mbeumo es duda. Forest recupera a Murillo tras su sanción y Delap está listo. United es último de la liga.",
+   "c": {
+    "1X2:0": [
+     2.05,
+     "2026-12-27 09:19"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html",
+    "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-nottm-forest-prediction-team-news-lineups_611802.html"
+   ]
+  },
+  "Hearts - Hibernian": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Halkett",
+    "Miller",
+    "Milne",
+    "Ageu",
+    "Kingsley (duda)",
+    "Spittal (duda)"
+   ],
+   "v": [
+    "Bushiri",
+    "Megwa",
+    "Lowe",
+    "Šuto (duda)",
+    "Passlack (duda)"
+   ],
+   "a": "Ryan Lee",
+   "m": "Es el derbi de Edimburgo y Hearts juega en su campo, así que lo veo saliendo a mandar, con Braga como hombre de gol. Hibernian apunta a repetir el once de su último empate y a buscar a Boyle y Elding a la espalda. Al ser un derbi puede trabarse, y Hearts llega con varias bajas atrás.",
+   "n": "Hearts no tiene a Halkett, Milne ni Miller, y Kingsley y Spittal son duda. Hibernian sigue sin Bushiri ni Megwa, y su capitán Passlack podría volver tras siete semanas.",
+   "f": {
+    "1X2:0+Sh12.5": {
+     "si": [
+      "Hearts ha tenido toda la semana para prepararlo, sin Europa"
+     ],
+     "no": [
+      "Es un derbi, y su rival tampoco ha jugado entre semana"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0+Sh12.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/hearts/edinburgh-derby/preview/hearts-vs-hibernian-prediction-team-news-lineups_611816.html",
+    "https://dave.sport/news/hearts-vs-hibs-injury-news/"
+   ]
+  },
+  "Anderlecht - St Truiden": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Bentayeb",
+    "Camara (duda)"
+   ],
+   "v": [],
+   "a": "Erik Lambrechts",
+   "m": "Anderlecht llega lanzado y casi completo, así que espero que lleve el peso en su campo. St Truiden no es de encerrarse: sabe salir jugando desde su portero Kokubo y también en largo, y eso puede dar un partido de ida y vuelta. Lo puede torcer que Anderlecht se relaje en plena Navidad.",
+   "n": "Anderlecht solo pierde a Bentayeb y tiene la duda de Camara. St Truiden viaja sin bajas conocidas, pero su entrenador, De Roeck, está sancionado y no estará en el banquillo.",
+   "f": {
+    "Gh0.5+S25.5": {
+     "si": [
+      "El entrenador de St Truiden está sancionado",
+      "Anderlecht quiere acabar el año tercero"
+     ]
+    }
+   },
+   "q": {
+    "Gh0.5+S25.5": 0
+   },
+   "u": [
+    "https://www.anderlecht-online.be/nl/article/255749",
+    "https://www.voetbalprimeur.be/nieuws/2174191/stvv-zonder-de-roeck-naar-rsc-anderlecht-zullen-onze-kansen-moeten-benutten.html"
+   ]
+  },
+  "Gent - Antwerp": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Burgess",
+    "Ngom",
+    "De Vlieger",
+    "Balikwisha",
+    "Van der Heyden (duda)",
+    "Goore (duda)"
+   ],
+   "v": [
+    "Hamdaoui"
+   ],
+   "a": "Jan Boterberg",
+   "m": "Gent quiere cerrar el año entre los cuatro primeros y debería llevar la iniciativa en casa, con Cissé como referencia. Atrás está justo: sin Burgess y con Van der Heyden en el aire. Antwerp llega casi entero y con un entrenador interino, y puede hacerle daño si Gent se abre demasiado.",
+   "n": "Gent sigue sin Burgess, y Van der Heyden y Goore no han hecho toda la semana con el grupo. A Antwerp, con entrenador interino, solo le falta Hamdaoui.",
+   "f": {
+    "Th4.5+Ka1.5": {
+     "si": [
+      "Gent se juega acabar entre los cuatro primeros"
+     ]
+    }
+   },
+   "q": {
+    "Th4.5+Ka1.5": 0
+   },
+   "u": [
+    "https://www.voetbalprimeur.be/nieuws/2173897/de-mil-geeft-blessure-update-bij-kaa-gent-voor-duel-met-antwerp.html",
+    "https://news.bet365.nl/nl-nl/article/gent-antwerp-wedtips-mogelijke-opstellingen-en-waar-te-kijken/2026122609012515043"
+   ]
+  },
+  "Mechelen - Waregem": {
+   "h": "2026-12-27 09:19",
+   "l": [
+    "Ayodele",
+    "Raman",
+    "Hjelde",
+    "Decherf",
+    "Boersma",
+    "Corbanie (duda)",
+    "St. Jago (duda)"
+   ],
+   "v": [
+    "Panduro (duda)",
+    "Diakité (duda)"
+   ],
+   "a": "Kevin Van Damme",
+   "m": "Primer partido en casa de Hollerbach con Mechelen, que pide orden y defender junto para frenar las salidas rápidas de Waregem. Con tan pocos defensas sanos, veo a Waregem llegando con frecuencia. Lo puede torcer que Mechelen se cierre bien y el partido se quede parado.",
+   "n": "Mechelen estrena entrenador en casa, Hollerbach, y tiene pocos defensas disponibles. Waregem llega casi completo y no ha perdido en liga con su interino, Colpaert.",
+   "f": {
+    "Sa9.5+K2.5": {
+     "si": [
+      "Mechelen tiene muchos defensas lesionados",
+      "Mechelen pelea por no bajar"
+     ],
+     "no": [
+      "Su nuevo entrenador pide ante todo defender junto y con orden"
+     ]
+    }
+   },
+   "q": {
+    "Sa9.5+K2.5": 0
+   },
+   "u": [
+    "https://www.radioreflex.be/2026/12/24/kv-mechelen-trekt-met-hernieuwd-vertrouwen-naar-laatste-wedstrijd-van-het-jaar/",
+    "https://www.fotmob.com/fr/matches/kv-mechelen-vs-zulte-waregem/2qncp1"
+   ]
+  }
  }
 }
