@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-27",
- "generado": "2026-12-27 12:35",
+ "generado": "2026-12-27 14:20",
  "grandes": 14,
- "quedan": 14,
+ "quedan": 12,
  "partidos": [
   {
    "partido": "Coventry - Chelsea",
@@ -38,26 +38,6 @@
    "precio": [
     "1X2:2"
    ],
-   "jugadores": 1
-  },
-  {
-   "partido": "Hearts - Hibernian",
-   "div": "SC0",
-   "hora": "13:00",
-   "elegidas": [
-    "1X2:0+Sh12.5"
-   ],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Anderlecht - St Truiden",
-   "div": "B1",
-   "hora": "13:30",
-   "elegidas": [
-    "Gh0.5+S25.5"
-   ],
-   "precio": [],
    "jugadores": 1
   },
   {
