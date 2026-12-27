@@ -570,7 +570,7 @@
    "c": {
     "1X2:2": [
      1.38,
-     "2026-12-27 12:16"
+     "2026-12-27 15:17"
     ]
    },
    "q": {
@@ -582,7 +582,7 @@
    ]
   },
   "Man United - Nott'm Forest": {
-   "h": "2026-12-27 09:19",
+   "h": "2026-12-27 15:19",
    "l": [
     "Martínez",
     "De Ligt",
@@ -594,20 +594,22 @@
    ],
    "v": [
     "Wood",
-    "Savona"
+    "Savona",
+    "McAtee (duda)",
+    "Domínguez (duda)"
    ],
    "a": "Andy Madley",
    "m": "United está último y tiene que ir a por el partido, con una defensa de circunstancias: Maguire y seguramente Shaw de central. Eso le viene bien a Forest, que sale rápido a la contra con Gibbs-White. Lo veo abierto. Puede torcerlo para Forest que fuera de casa le cuesta mucho ganar.",
-   "n": "United confirma seis bajas, tres de ellas centrales, y Mbeumo es duda. Forest recupera a Murillo tras su sanción y Delap está listo. United es último de la liga.",
+   "n": "Pochettino descarta a Martínez y De Ligt. Mbeumo salió cojeando ante Arsenal, pero ya entrenó el día 24 y se espera que esté. En Forest vuelve Murillo; McAtee y Domínguez se deciden a última hora.",
    "c": {
     "1X2:0": [
      2.05,
-     "2026-12-27 12:16"
+     "2026-12-27 15:17"
     ]
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/man-utd/injury-news/news/poch-confirms-six-absences-as-united-crisis-bites_611859.html",
-    "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-nottm-forest-prediction-team-news-lineups_611802.html"
+    "https://manutdnews.com/mauricio-pochettino-already-knows-his-man-utd-defence-vs-nottingham-forest-after-saturday-update",
+    "https://www.mltzm.com/en/29984"
    ],
    "f": {
     "1X2:0": {
@@ -786,6 +788,45 @@
    "u": [
     "https://www.radioreflex.be/2026/12/24/kv-mechelen-trekt-met-hernieuwd-vertrouwen-naar-laatste-wedstrijd-van-het-jaar/",
     "https://www.fotmob.com/fr/matches/kv-mechelen-vs-zulte-waregem/2qncp1"
+   ]
+  },
+  "Genk - Lommel SK": {
+   "h": "2026-12-27 15:19",
+   "l": [
+    "Haroun",
+    "Nkuba",
+    "Durosinmi (duda)",
+    "Adedeji-Sternberg (duda)"
+   ],
+   "v": [
+    "Banguera",
+    "De Grand",
+    "Adewoye (duda)",
+    "Lama (duda)"
+   ],
+   "a": "Simon Bourdeaud'hui",
+   "m": "Espero a Genk mandando en su campo y a Lommel buscando a Konadu cuando pueda correr. Genk echaría de menos a Durosinmi, su delantero, que se lesionó en Charleroi y no llega a tope. Puede torcerlo que Lommel empata mucho: tres de sus últimos cinco partidos.",
+   "n": "Durosinmi, delantero de Genk, se lesionó en Charleroi: no está a tope y es duda. Adedeji-Sternberg arrastra un golpe en el tobillo. Lee Johnson dirige hoy su último partido con Lommel.",
+   "u": [
+    "https://voetbalfocus.be/genk-lommel-simons-erenbjerg-durosinmi/",
+    "https://www.bet-experts.nl/nieuws/genk-lommel-united-voorspelling-wedtips"
+   ]
+  },
+  "Santa Clara - Estrela": {
+   "h": "2026-12-27 15:19",
+   "l": [],
+   "v": [
+    "Doué (sancionado)",
+    "Arévalo",
+    "Scholze",
+    "Encada (duda)",
+    "Marcus (duda)"
+   ],
+   "m": "Santa Clara llega arriba en la tabla y juega en su isla, así que lo veo llevando la iniciativa ante un Estrela con varias bajas. No lo veo fácil: los dos vienen de empatar 1-1 y Estrela solo ha perdido uno de sus últimos cinco partidos.",
+   "n": "A Estrela le falta Doué por sanción, y Arévalo y Scholze por problemas físicos; Encada y Marcus son duda. Además, el jueves juega la Copa de Portugal en Felgueiras.",
+   "u": [
+    "https://tvi.iol.pt/noticias/estrela-amadora/liga/pepa-fala-em-resiliencia-ha-que-colocar-a-energia-toda-no-santa-clara",
+    "https://thefootballfaithful.com/santa-clara-vs-estrela-amadora-prediction-odds-27-12-2026"
    ]
   }
  }
