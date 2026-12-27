@@ -1,13 +1,13 @@
 {
- "fecha": "2026-12-26",
- "generado": "2026-12-26 20:24",
- "grandes": 25,
- "quedan": 3,
+ "fecha": "2026-12-27",
+ "generado": "2026-12-27 09:24",
+ "grandes": 14,
+ "quedan": 14,
  "partidos": [
   {
-   "partido": "Newcastle - Man City",
+   "partido": "Coventry - Chelsea",
    "div": "E0",
-   "hora": "21:00",
+   "hora": "15:00",
    "elegidas": [
     "1X2:2"
    ],
@@ -17,19 +17,121 @@
    "jugadores": 1
   },
   {
-   "partido": "Standard - St. Gilloise",
-   "div": "B1",
-   "hora": "20:45",
+   "partido": "Man United - Nott'm Forest",
+   "div": "E0",
+   "hora": "17:30",
    "elegidas": [
-    "1X2:2+Sa12.5"
+    "1X2:0"
+   ],
+   "precio": [
+    "1X2:0"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Crystal Palace - Arsenal",
+   "div": "E0",
+   "hora": "20:00",
+   "elegidas": [
+    "DO:0+C1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Hearts - Hibernian",
+   "div": "SC0",
+   "hora": "13:00",
+   "elegidas": [
+    "1X2:0+Sh12.5"
    ],
    "precio": [],
    "jugadores": 1
   },
   {
-   "partido": "RAAL La Louviere - Beveren",
+   "partido": "Anderlecht - St Truiden",
    "div": "B1",
-   "hora": "20:45",
+   "hora": "13:30",
+   "elegidas": [
+    "Gh0.5+S25.5"
+   ],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Gent - Antwerp",
+   "div": "B1",
+   "hora": "18:30",
+   "elegidas": [
+    "Th4.5+Ka1.5"
+   ],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Mechelen - Waregem",
+   "div": "B1",
+   "hora": "19:15",
+   "elegidas": [
+    "Sa9.5+K2.5"
+   ],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Benfica - Sp Lisbon",
+   "div": "P1",
+   "hora": "",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Casa Pia - Famalicao",
+   "div": "P1",
+   "hora": "",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Estoril - Alverca",
+   "div": "P1",
+   "hora": "",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Guimaraes - Rio Ave",
+   "div": "P1",
+   "hora": "",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Moreirense - Academico Viseu",
+   "div": "P1",
+   "hora": "",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Santa Clara - Estrela",
+   "div": "P1",
+   "hora": "16:30",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Genk - Lommel SK",
+   "div": "B1",
+   "hora": "16:00",
    "elegidas": [],
    "precio": [],
    "jugadores": 1
