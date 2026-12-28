@@ -1,86 +1,38 @@
 {
- "fecha": "2026-12-27",
- "generado": "2026-12-27 18:20",
- "grandes": 14,
- "quedan": 9,
+ "fecha": "2026-12-28",
+ "generado": "2026-12-28 09:27",
+ "grandes": 3,
+ "quedan": 3,
  "partidos": [
   {
-   "partido": "Crystal Palace - Arsenal",
-   "div": "E0",
-   "hora": "20:00",
+   "partido": "Maritimo - Sp Braga",
+   "div": "P1",
+   "hora": "19:00",
    "elegidas": [
-    "DO:0+C1X2:2"
+    "DO:0+Sa11.5",
+    "DO:0+Ta3.5"
    ],
-   "precio": [
-    "1X2:2"
-   ],
+   "precio": [],
    "jugadores": 1
   },
   {
-   "partido": "Gent - Antwerp",
-   "div": "B1",
-   "hora": "18:30",
+   "partido": "Gil Vicente - Arouca",
+   "div": "P1",
+   "hora": "19:45",
    "elegidas": [
-    "Th4.5+Ka1.5"
+    "Sh12.5+Ch2.5"
    ],
    "precio": [],
    "jugadores": 1
   },
   {
-   "partido": "Mechelen - Waregem",
-   "div": "B1",
-   "hora": "19:15",
+   "partido": "Porto - Nacional",
+   "div": "P1",
+   "hora": "21:45",
    "elegidas": [
-    "Sa9.5+K2.5"
+    "1X2:0+Ch6.5",
+    "Gh2.5+Th5.5"
    ],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Benfica - Sp Lisbon",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Casa Pia - Famalicao",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Estoril - Alverca",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Guimaraes - Rio Ave",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Moreirense - Academico Viseu",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1
-  },
-  {
-   "partido": "Santa Clara - Estrela",
-   "div": "P1",
-   "hora": "",
-   "elegidas": [],
    "precio": [],
    "jugadores": 1
   }
