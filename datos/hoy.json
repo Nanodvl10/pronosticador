@@ -1,38 +1,159 @@
 {
- "fecha": "2026-12-28",
- "generado": "2026-12-28 17:44",
- "grandes": 3,
- "quedan": 3,
+ "fecha": "2026-12-29",
+ "generado": "2026-12-29 00:50",
+ "grandes": 15,
+ "quedan": 15,
  "partidos": [
   {
-   "partido": "Maritimo - Sp Braga",
-   "div": "P1",
+   "partido": "Hull - Leeds",
+   "div": "E0",
+   "hora": "20:30",
+   "elegidas": [
+    "1X2:2",
+    "DO:0+Sa11.5"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Tottenham - Brighton",
+   "div": "E0",
+   "hora": "20:30",
+   "elegidas": [
+    "S24.5+Ka0.5",
+    "Sa10.5+K3.5"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Everton - Man City",
+   "div": "E0",
+   "hora": "21:15",
+   "elegidas": [
+    "DO:0+K5.5!",
+    "Sa12.5+C1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Derby - Sheffield United",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Middlesbrough - Bolton",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [
+    "1X2:0"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Norwich - Charlton",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [
+    "1X2:0"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Watford - Wolves",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "West Brom - Preston",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [
+    "1X2:0"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Birmingham - Cardiff",
+   "div": "E1",
+   "hora": "21:00",
+   "elegidas": [
+    "1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Southampton - West Ham",
+   "div": "E1",
+   "hora": "21:15",
+   "elegidas": [
+    "1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1
+  },
+  {
+   "partido": "Wrexham - Blackburn",
+   "div": "E1",
    "hora": "19:00",
-   "elegidas": [
-    "DO:0+Sa11.5",
-    "DO:0+Ta3.5"
-   ],
+   "elegidas": [],
    "precio": [],
    "jugadores": 1
   },
   {
-   "partido": "Gil Vicente - Arouca",
-   "div": "P1",
-   "hora": "19:45",
-   "elegidas": [
-    "Sh12.5+Ch2.5"
-   ],
+   "partido": "Bristol City - Stoke",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
    "precio": [],
    "jugadores": 1
   },
   {
-   "partido": "Porto - Nacional",
-   "div": "P1",
-   "hora": "21:45",
-   "elegidas": [
-    "1X2:0+Ch6.5",
-    "Gh2.5+Th5.5"
-   ],
+   "partido": "Burnley - Lincoln",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Millwall - Portsmouth",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Swansea - QPR",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
    "precio": [],
    "jugadores": 1
   }
