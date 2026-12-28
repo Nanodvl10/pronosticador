@@ -938,7 +938,7 @@
  },
  "2026-12-29": {
   "Hull - Leeds": {
-   "h": "2026-12-28 09:20",
+   "h": "2026-12-29 00:45",
    "l": [
     "McBurnie",
     "Norton-Cuffy (sancionado)",
@@ -956,22 +956,24 @@
     "Gudmundsson (duda)"
    ],
    "m": "Hull llega con la plantilla en cuadro: sin su goleador, sin dos sancionados y con Mendy tocado, así que puede tener que poner tres centrales y defender junto. Leeds recupera a Ampadu para ordenar el medio, que en Villa fue un desorden. El peligro es que Hull se cierre bien y Leeds venga cansado o con cambios.",
-   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, sigue sin McBurnie y Coyle, y Mendy es duda. En Leeds vuelve Ampadu tras cumplir sanción.",
+   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, y sigue sin McBurnie. En Leeds vuelve Ampadu; Stach y Gudmundsson se deciden a última hora. Farke no quiere hacer siete u ocho cambios.",
    "f": {
     "1X2:2": {
      "si": [
-      "Ampadu vuelve a Leeds tras cumplir su sanción"
+      "Ampadu vuelve a Leeds tras cumplir su sanción",
+      "Farke descarta hacer siete u ocho cambios"
      ],
      "no": [
-      "Farke avisó de que haría más cambios después del partido de Villa"
+      "Farke avisó de algún cambio después del partido de Villa"
      ]
     },
     "DO:0+Sa11.5": {
      "si": [
-      "Ampadu vuelve a Leeds tras cumplir su sanción"
+      "Ampadu vuelve a Leeds tras cumplir su sanción",
+      "Farke descarta hacer siete u ocho cambios"
      ],
      "no": [
-      "Farke avisó de que haría más cambios después del partido de Villa"
+      "Farke avisó de algún cambio después del partido de Villa"
      ]
     }
    },
@@ -986,21 +988,22 @@
     "DO:0+Sa11.5": 1
    },
    "u": [
-    "https://www.theleedspress.com/hull-city-vs-leeds-united-team-news-as-11-out-4-doubts-55097/",
-    "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html"
+    "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html",
+    "https://www.leedsallover.com/not-a-fan-daniel-farke-on-leeds-united-changes-vs-hull-city/"
    ]
   },
   "Everton - Man City": {
-   "h": "2026-12-28 09:20",
+   "h": "2026-12-29 00:45",
    "l": [
-    "Norgaard"
+    "Norgaard",
+    "Grealish"
    ],
    "v": [
     "Kovacic"
    ],
    "a": "Chris Kavanagh",
    "m": "City debería tener el balón y vivir en campo contrario, con Haaland en racha. Everton viene de oír pitos de su gente y recupera a Garner en el medio. Lo veo esperando atrás y buscando el error, porque el portero Donnarumma llega señalado y puede descansar. Si City perdona, el campo puede apretar.",
-   "n": "Maresca se plantea dar descanso al portero Donnarumma tras otro fallo; Rulli sería el recambio. En Everton vuelve Garner de sanción. City solo tiene la baja de Kovacic.",
+   "n": "Grealish no puede jugar: está cedido por el City. Maresca se plantea dar descanso al portero Donnarumma, pero dice que no está decidido. En Everton vuelve Garner de sanción.",
    "f": {
     "DO:0+K5.5!": {
      "si": [
@@ -1016,42 +1019,42 @@
     "Sa12.5+C1X2:2": 0
    },
    "u": [
-    "https://dave.sport/daily-talking-points/man-city-talking-points-28-december-2026/",
-    "https://football-fixtures.co.uk/match/everton-vs-man-city-2026-12-29"
+    "https://thefalse9.com/2026/12/everton-vs-man-city-lineups-team-news-grealish-donnarumma-29-december.html",
+    "https://dave.sport/daily-talking-points/man-city-talking-points-28-december-2026/"
    ]
   },
   "Tottenham - Brighton": {
-   "h": "2026-12-28 09:20",
+   "h": "2026-12-29 00:45",
    "l": [
     "Simons",
     "Savio",
     "Odobert",
     "Mudryk",
-    "Adarabioyo",
-    "Marmoush (duda)"
+    "Adarabioyo"
    ],
    "v": [
     "Dunk",
-    "Mitoma",
+    "Mitoma (duda)",
     "Ferguson",
     "Yalcouyé",
     "Yohanna",
     "Tzimas (duda)"
    ],
    "m": "De Zerbi se mide a su antiguo equipo. Los dos suelen salir con cuatro atrás y un punta con tres por detrás, así que espero duelos parejos y llegadas. Tottenham va justo de extremos por las lesiones, y Brighton llega con confianza aunque siga sin Dunk atrás. Lo puede torcer el cansancio: los dos jugaron el sábado.",
-   "n": "Tottenham sigue sin Simons, Savio, Odobert ni Mudryk, y Marmoush es duda. A Brighton le faltan Dunk, que apunta a enero, y Mitoma.",
+   "n": "Tottenham sigue sin Simons, Savio, Odobert ni Mudryk; De Zerbi dice que Marmoush ya puede ser titular. A Brighton le falta Dunk, y Mitoma acaba de volver a entrenar con el grupo.",
    "q": {
     "S24.5+Ka0.5": 0,
     "Sa10.5+K3.5": 0
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/spurs/injury-news/injuries-and-suspensions/marmoush-chances-savio-latest-tottenham-injury-suspension-list-vs-brighton_611852.html",
-    "https://www.imjustbrighton.co.uk/brighton-news/hurzeler-dunk-mitoma-injury-update-fulham-boxing-day-2026"
+    "https://thefalse9.com/2026/12/tottenham-vs-brighton-lineups-team-news-solanke-marmoush-dunk-29-december.html",
+    "https://dave.sport/news/tottenham-vs-brighton-preview-29-dec-2026/"
    ]
   },
   "Birmingham - Cardiff": {
-   "h": "2026-12-28 09:20",
+   "h": "2026-12-29 00:45",
    "l": [
+    "Laird",
     "Neumann (duda)"
    ],
    "v": [
@@ -1062,11 +1065,11 @@
     "Ng"
    ],
    "m": "Birmingham viene de ganar fuera y pelea arriba, pero en su campo está sufriendo atrás. Cardiff tiene gol y puede hacer daño a la espalda, con Moylan como jugador a seguir. Su problema es la defensa: siguen fuera varios centrales y fuera de casa le cuesta. Lo veo con ocasiones para los dos.",
-   "n": "Cardiff sigue sin varios defensas, entre ellos Lawlor y Fish, y su entrenador vuelve al banquillo tras estar enfermo. En Birmingham, Neumann podría volver.",
+   "n": "El entrenador de Cardiff, Barry-Murphy, sigue con gripe y no se sabe si podrá viajar; ante Millwall dirigió su ayudante. Cardiff sigue sin varios defensas y Birmingham sin Laird.",
    "f": {
     "1X2:2": {
-     "si": [
-      "El entrenador de Cardiff vuelve al banquillo tras estar enfermo"
+     "no": [
+      "El entrenador de Cardiff es duda por gripe"
      ]
     }
    },
@@ -1080,8 +1083,8 @@
     "1X2:2": 0
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html",
-    "https://dave.sport/news/cardiff-city-injury-news-millwall-boxing-day/"
+    "https://dave.sport/news/birmingham-vs-cardiff-injury-news-29-dec-2026/",
+    "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
    ]
   },
   "Southampton - West Ham": {
@@ -1115,6 +1118,46 @@
    "u": [
     "https://1001rss.com/article/4833004-southampton-vs-west-ham-united-prediction-team-news-lineups",
     "https://www.whufc.com/en/news/match-officials-confirmed-for-southampton-away-dec-2026"
+   ]
+  },
+  "Benfica - Sp Lisbon": {
+   "h": "2026-12-29 00:45",
+   "l": [
+    "Durán (duda)",
+    "Rafa Silva (duda)"
+   ],
+   "v": [],
+   "a": "Fábio Veríssimo",
+   "m": "Derbi en la Luz con el Benfica en una racha de ocho victorias seguidas en liga y Pavlidis en gran momento. El Sporting llega con todos y viene marcando mucho, así que espero un partido abierto. Lo puede cambiar que Benfica marque pronto, o que Luis Suárez, que lleva cinco partidos sin gol, vuelva a acertar.",
+   "n": "El Sporting tiene a toda la plantilla disponible. En el Benfica son duda Rafa Silva y Durán, y Barreiro apunta a llegar.",
+   "u": [
+    "https://observador.pt/prognosticos/prognostico-benfica-vs-sporting-liga-portugal-betclic-29-12-2026/",
+    "https://www.abola.pt/noticias/eis-o-arbitro-para-o-derbi-entre-benfica-e-sporting-na-luz-2026122318325125938"
+   ]
+  }
+ },
+ "2026-12-30": {
+  "Coventry - Brentford": {
+   "h": "2026-12-29 00:45",
+   "l": [
+    "Yirenkyi (sancionado)",
+    "Wright",
+    "Awoniyi",
+    "Eccles"
+   ],
+   "v": [
+    "Collins",
+    "Henry",
+    "Hickey",
+    "Schuster",
+    "Wilson"
+   ],
+   "a": "Josh Smith",
+   "m": "Los partidos de Coventry en casa suelen ser de ida y vuelta, con goles en las dos áreas. Llega tocado, sin ganar en cuatro partidos y encajando mucho. Brentford es más sólido, pero le faltan varios defensas y Coventry puede aprovecharlo. Quien marque primero lo tendrá mucho mejor.",
+   "n": "Coventry pierde a Yirenkyi por sanción y sigue sin Wright, Awoniyi ni Eccles. A Brentford le faltan Collins, Henry, Hickey, Schuster y Wilson.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/coventry-city/relegation-battle/preview/coventry-vs-brentford-prediction-team-news-lineups_611967.html",
+    "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026"
    ]
   }
  }
