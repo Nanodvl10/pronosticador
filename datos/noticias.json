@@ -831,5 +831,291 @@
     "https://thefootballfaithful.com/santa-clara-vs-estrela-amadora-prediction-odds-27-12-2026"
    ]
   }
+ },
+ "2026-12-28": {
+  "Maritimo - Sp Braga": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Santiago",
+    "Alani (duda)",
+    "Guzzo (duda)"
+   ],
+   "v": [
+    "Niakaté",
+    "Barisic",
+    "Wind",
+    "Marqués"
+   ],
+   "a": "Miguel Fonseca",
+   "m": "Espero a Braga con el balón y a Marítimo buscando la contra. El local está hundido en la tabla y cambió hace poco de entrenador. Braga recupera a Lagerbielke, pero le faltan dos centrales, y su técnico admite que fuera de casa rinde mal: si se despista atrás, el partido se le puede complicar.",
+   "n": "Braga viaja sin los centrales Niakaté y Barisic ni el delantero Wind, pero vuelve Lagerbielke. Marítimo tiene en duda a Alani y Guzzo.",
+   "f": {
+    "DO:0+Sa11.5": {
+     "no": [
+      "Marítimo tiene entrenador nuevo desde hace pocos partidos"
+     ]
+    },
+    "DO:0+Ta3.5": {
+     "no": [
+      "Marítimo tiene entrenador nuevo desde hace pocos partidos"
+     ]
+    }
+   },
+   "q": {
+    "DO:0+Sa11.5": 0,
+    "DO:0+Ta3.5": 0
+   },
+   "u": [
+    "https://www.abola.pt/noticias/franclim-quer-mudar-rapidamente-o-registo-penoso-do-sc-braga-fora-de-casa-2026122715145948063",
+    "https://www.sportsmole.co.uk/football/maritimo/preview/maritimo-vs-braga-prediction-team-news-lineups_611849.html"
+   ]
+  },
+  "Gil Vicente - Arouca": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Espigares",
+    "Tchaptchet"
+   ],
+   "v": [],
+   "a": "João Gonçalves",
+   "m": "Dos equipos separados por un punto. Arouca quiere la pelota y sale jugando en corto; Gil Vicente piensa apretar arriba para robarle cerca del área. Si esa presión funciona, el local tendrá llegadas. Si Arouca la supera, el partido se puede volver de ida y vuelta, y ahí manda menos el local.",
+   "n": "El técnico de Gil Vicente pide presionar a un Arouca que quiere el balón. Sigue sin el central Espigares, pero recupera a Elimbi.",
+   "f": {
+    "Sh12.5+Ch2.5": {
+     "si": [
+      "El técnico de Gil Vicente quiere un equipo que presione y lleve la iniciativa"
+     ],
+     "no": [
+      "Arouca suele querer el balón, según el técnico rival"
+     ]
+    }
+   },
+   "q": {
+    "Sh12.5+Ch2.5": 0
+   },
+   "u": [
+    "https://ominho.pt/luis-pinto-quer-gil-vicente-proativo-para-contrariar-futebol-do-arouca/",
+    "https://rodaviva.pt/invicto-em-19-jogos-frente-ao-gil-vicente-fca-procura-ampliar-dominio-historico/"
+   ]
+  },
+  "Porto - Nacional": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Giménez (duda)",
+    "Vasco Sousa (duda)"
+   ],
+   "v": [
+    "Léo Santos"
+   ],
+   "a": "João Pinheiro",
+   "m": "Porto llevará el peso en su campo y llega casi completo. El técnico de Nacional reconoce que no va a dominar y que tocará defender bien, así que espero mucho juego cerca de su área. Lo que puede torcerlo: Nacional quiere salir con descaro cuando robe, y a Porto le han marcado en los últimos partidos.",
+   "n": "Porto solo tiene a Giménez y Vasco Sousa entre algodones. Nacional recupera a Baeza y pierde a Léo Santos. Si gana, Porto se va a seis puntos del Benfica, que juega mañana.",
+   "f": {
+    "1X2:0+Ch6.5": {
+     "si": [
+      "Si gana, Porto saca seis puntos al Benfica, que juega mañana",
+      "El técnico de Nacional admite que no van a dominar"
+     ]
+    },
+    "Gh2.5+Th5.5": {
+     "si": [
+      "Si gana, Porto saca seis puntos al Benfica, que juega mañana"
+     ],
+     "no": [
+      "El técnico de Nacional prepara un plan para que Porto tenga pocas ocasiones"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0+Ch6.5": 0,
+    "Gh2.5+Th5.5": 0
+   },
+   "u": [
+    "https://futebol365.pt/artigo/fc-porto-recebe-o-nacional-so-com-duas-limitacoes-e-pode-ganhar-margem-antes-do-derbi/",
+    "https://bolanarede.pt/nacional/cdnacional/joao-henriques-anteve-fc-porto-x-cd-nacional-o-porto-nao-vai-mudar-absolutamente-nada-porque-no-seu-adn-e-uma-equipa-para-ganhar-os-jogos-todos/"
+   ]
+  }
+ },
+ "2026-12-29": {
+  "Hull - Leeds": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "McBurnie",
+    "Norton-Cuffy (sancionado)",
+    "Gourna-Douath (sancionado)",
+    "Coyle",
+    "Mendy (duda)",
+    "Giles (duda)",
+    "Iroegbunam",
+    "Morita"
+   ],
+   "v": [
+    "Aaronson",
+    "Joseph",
+    "Stach (duda)",
+    "Gudmundsson (duda)"
+   ],
+   "m": "Hull llega con la plantilla en cuadro: sin su goleador, sin dos sancionados y con Mendy tocado, así que puede tener que poner tres centrales y defender junto. Leeds recupera a Ampadu para ordenar el medio, que en Villa fue un desorden. El peligro es que Hull se cierre bien y Leeds venga cansado o con cambios.",
+   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, sigue sin McBurnie y Coyle, y Mendy es duda. En Leeds vuelve Ampadu tras cumplir sanción.",
+   "f": {
+    "1X2:2": {
+     "si": [
+      "Ampadu vuelve a Leeds tras cumplir su sanción"
+     ],
+     "no": [
+      "Farke avisó de que haría más cambios después del partido de Villa"
+     ]
+    },
+    "DO:0+Sa11.5": {
+     "si": [
+      "Ampadu vuelve a Leeds tras cumplir su sanción"
+     ],
+     "no": [
+      "Farke avisó de que haría más cambios después del partido de Villa"
+     ]
+    }
+   },
+   "c": {
+    "1X2:2": [
+     1.8,
+     "2026-12-28 09:20"
+    ]
+   },
+   "q": {
+    "1X2:2": 1,
+    "DO:0+Sa11.5": 1
+   },
+   "u": [
+    "https://www.theleedspress.com/hull-city-vs-leeds-united-team-news-as-11-out-4-doubts-55097/",
+    "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html"
+   ]
+  },
+  "Everton - Man City": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Norgaard"
+   ],
+   "v": [
+    "Kovacic"
+   ],
+   "a": "Chris Kavanagh",
+   "m": "City debería tener el balón y vivir en campo contrario, con Haaland en racha. Everton viene de oír pitos de su gente y recupera a Garner en el medio. Lo veo esperando atrás y buscando el error, porque el portero Donnarumma llega señalado y puede descansar. Si City perdona, el campo puede apretar.",
+   "n": "Maresca se plantea dar descanso al portero Donnarumma tras otro fallo; Rulli sería el recambio. En Everton vuelve Garner de sanción. City solo tiene la baja de Kovacic.",
+   "f": {
+    "DO:0+K5.5!": {
+     "si": [
+      "El árbitro Kavanagh saca de media 4,4 amarillas por partido"
+     ],
+     "no": [
+      "City puede cambiar de portero: Maresca duda con Donnarumma"
+     ]
+    }
+   },
+   "q": {
+    "DO:0+K5.5!": 0,
+    "Sa12.5+C1X2:2": 0
+   },
+   "u": [
+    "https://dave.sport/daily-talking-points/man-city-talking-points-28-december-2026/",
+    "https://football-fixtures.co.uk/match/everton-vs-man-city-2026-12-29"
+   ]
+  },
+  "Tottenham - Brighton": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Simons",
+    "Savio",
+    "Odobert",
+    "Mudryk",
+    "Adarabioyo",
+    "Marmoush (duda)"
+   ],
+   "v": [
+    "Dunk",
+    "Mitoma",
+    "Ferguson",
+    "Yalcouyé",
+    "Yohanna",
+    "Tzimas (duda)"
+   ],
+   "m": "De Zerbi se mide a su antiguo equipo. Los dos suelen salir con cuatro atrás y un punta con tres por detrás, así que espero duelos parejos y llegadas. Tottenham va justo de extremos por las lesiones, y Brighton llega con confianza aunque siga sin Dunk atrás. Lo puede torcer el cansancio: los dos jugaron el sábado.",
+   "n": "Tottenham sigue sin Simons, Savio, Odobert ni Mudryk, y Marmoush es duda. A Brighton le faltan Dunk, que apunta a enero, y Mitoma.",
+   "q": {
+    "S24.5+Ka0.5": 0,
+    "Sa10.5+K3.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/spurs/injury-news/injuries-and-suspensions/marmoush-chances-savio-latest-tottenham-injury-suspension-list-vs-brighton_611852.html",
+    "https://www.imjustbrighton.co.uk/brighton-news/hurzeler-dunk-mitoma-injury-update-fulham-boxing-day-2026"
+   ]
+  },
+  "Birmingham - Cardiff": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Neumann (duda)"
+   ],
+   "v": [
+    "Lawlor",
+    "Fish",
+    "Chambers",
+    "Osho",
+    "Ng"
+   ],
+   "m": "Birmingham viene de ganar fuera y pelea arriba, pero en su campo está sufriendo atrás. Cardiff tiene gol y puede hacer daño a la espalda, con Moylan como jugador a seguir. Su problema es la defensa: siguen fuera varios centrales y fuera de casa le cuesta. Lo veo con ocasiones para los dos.",
+   "n": "Cardiff sigue sin varios defensas, entre ellos Lawlor y Fish, y su entrenador vuelve al banquillo tras estar enfermo. En Birmingham, Neumann podría volver.",
+   "f": {
+    "1X2:2": {
+     "si": [
+      "El entrenador de Cardiff vuelve al banquillo tras estar enfermo"
+     ]
+    }
+   },
+   "c": {
+    "1X2:2": [
+     3.75,
+     "2026-12-28 09:20"
+    ]
+   },
+   "q": {
+    "1X2:2": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html",
+    "https://dave.sport/news/cardiff-city-injury-news-millwall-boxing-day/"
+   ]
+  },
+  "Southampton - West Ham": {
+   "h": "2026-12-28 09:20",
+   "l": [
+    "Downes",
+    "Welington",
+    "Bree"
+   ],
+   "v": [
+    "Bowen",
+    "Solomon (duda)",
+    "Álvarez",
+    "Areola (duda)",
+    "Walker-Peters (duda)",
+    "Austbø",
+    "Lamadrid"
+   ],
+   "a": "Matt Donohue",
+   "m": "Duelo directo: llegan igualados a puntos. Southampton es otro equipo en su campo, donde casi no concede, aunque ahora le faltan laterales. West Ham suele crecer en la segunda parte y tiene a Castellanos arriba, pero sin Bowen pierde desborde. Lo veo muy parejo, y quien marque primero lo tendrá de cara.",
+   "n": "West Ham sigue sin Bowen y Solomon es duda por el tobillo. A Southampton le faltan los laterales Welington y Bree y el medio Downes. Los dos tienen 35 puntos.",
+   "c": {
+    "1X2:2": [
+     2.4,
+     "2026-12-28 09:20"
+    ]
+   },
+   "q": {
+    "1X2:2": 0
+   },
+   "u": [
+    "https://1001rss.com/article/4833004-southampton-vs-west-ham-united-prediction-team-news-lineups",
+    "https://www.whufc.com/en/news/match-officials-confirmed-for-southampton-away-dec-2026"
+   ]
+  }
  }
 }
