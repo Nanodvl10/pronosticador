@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29 09:27",
- "grandes": 15,
- "quedan": 15,
+ "generado": "2026-12-29 12:19",
+ "grandes": 17,
+ "quedan": 17,
  "partidos": [
   {
    "partido": "Hull - Leeds",
@@ -25,7 +25,9 @@
     "S24.5+Ka0.5",
     "Sa10.5+K3.5"
    ],
-   "precio": [],
+   "precio": [
+    "1X2:2"
+   ],
    "jugadores": 1
   },
   {
@@ -152,6 +154,22 @@
    "partido": "Swansea - QPR",
    "div": "E1",
    "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Casa Pia - Famalicao",
+   "div": "P1",
+   "hora": "19:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Benfica - Sp Lisbon",
+   "div": "P1",
+   "hora": "21:45",
    "elegidas": [],
    "precio": [],
    "jugadores": 1
