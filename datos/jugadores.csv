@@ -67,12 +67,12 @@ fecha,div,local,visitante,jugador,id,cosa,linea,prob,apuntado,ok
 2026-12-27,B1,Mechelen,Waregem,Marley Aké,291677,shots,1,0.7688,2026-12-27 09:23,1.0
 2026-12-27,SC0,Hearts,Hibernian,Cláudio Braga,405624,shots,4,0.5367,2026-12-27 09:23,0.0
 2026-12-27,SC0,Hearts,Hibernian,Severin Sabri Guendouz,366334,shots,2,0.5288,2026-12-27 09:23,-1.0
-2026-12-28,P1,Maritimo,Sp Braga,Martín Tejón,367656,shots,2,0.6611,2026-12-28 09:26,
-2026-12-28,P1,Maritimo,Sp Braga,Paulo Henrique,222217,shots,1,0.5665,2026-12-28 09:26,
-2026-12-28,P1,Gil Vicente,Arouca,Murilo,172285,shots,2,0.6721,2026-12-28 09:26,
-2026-12-28,P1,Gil Vicente,Arouca,Walace França,382870,shots,2,0.6523,2026-12-28 09:26,
-2026-12-28,P1,Porto,Nacional,Gabri Veiga,307381,shots,2,0.6697,2026-12-28 09:26,
-2026-12-28,P1,Porto,Nacional,Victor Froholdt,373520,sot,1,0.5187,2026-12-28 09:26,
+2026-12-28,P1,Maritimo,Sp Braga,Martín Tejón,367656,shots,2,0.6611,2026-12-28 09:26,1.0
+2026-12-28,P1,Maritimo,Sp Braga,Paulo Henrique,222217,shots,1,0.5665,2026-12-28 09:26,1.0
+2026-12-28,P1,Gil Vicente,Arouca,Murilo,172285,shots,2,0.6721,2026-12-28 09:26,1.0
+2026-12-28,P1,Gil Vicente,Arouca,Walace França,382870,shots,2,0.6523,2026-12-28 09:26,1.0
+2026-12-28,P1,Porto,Nacional,Gabri Veiga,307381,shots,2,0.6697,2026-12-28 09:26,0.0
+2026-12-28,P1,Porto,Nacional,Victor Froholdt,373520,sot,1,0.5187,2026-12-28 09:26,0.0
 2026-12-29,E0,Hull,Leeds,Mohamed Belloumi,320417,shots,2,0.6594,2026-12-29 00:49,
 2026-12-29,E0,Hull,Leeds,Sorba Thomas,250478,shots,1,0.6962,2026-12-29 00:49,
 2026-12-29,E0,Tottenham,Brighton,Pedro Porro,268533,shots,1,0.7045,2026-12-29 00:49,

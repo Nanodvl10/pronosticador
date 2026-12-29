@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29 00:50",
+ "generado": "2026-12-29 09:24",
  "grandes": 15,
  "quedan": 15,
  "partidos": [
@@ -25,9 +25,7 @@
     "S24.5+Ka0.5",
     "Sa10.5+K3.5"
    ],
-   "precio": [
-    "1X2:2"
-   ],
+   "precio": [],
    "jugadores": 1
   },
   {
@@ -101,6 +99,7 @@
     "1X2:2"
    ],
    "precio": [
+    "1X2:0",
     "1X2:2"
    ],
    "jugadores": 1
