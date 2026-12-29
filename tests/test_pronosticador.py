@@ -981,6 +981,7 @@ def test_lectura_de_cada_partido():
     j = {(x["m"], x["k"]): x for x in r["dias"][0]["j"]}
     assert j["A - B", "1X2:0"]["o"] == 1.5 and j["A - B", "1X2:2"]["ok"] == 0 and "ok" not in j["E - F", "NO:EXISTE"] and len(j) == 6
     assert [x["v"] for x in r["dias"][0]["j"]] == ["clara"] * 2 + ["buena"] * 3 + ["fuera"] and r["dias"][1]["j"][0]["hora"] == "18:00"
+    assert lectura.reunir({(dia, "A - B"): {"p": [p("G3.5!", "buena"), p("G1.5!", "buena")]}}, h, [])["ok"] == 1              # «menos de»
     assert lectura.reunir({}, h, []) == {"n": 0, "ok": 0, "nq": 0, "saldo": 0., "dias": []}
     d = lectura.dossier({"l": "A", "v": "B", "p": [.5, None], "q": [1.9, 3.4, 4], "e": {"g": [1.6, .9], "f": ["GGP", "PPE"], "an": {"t": [[1, 30, 12], [9, 12, 12]], "e": [["2026-01-02", "B", 0, 1]]}}},
                         [{"k": "1X2:0", "t": "Gana {L}"}, {"k": "BTTS", "t": "Ambos marcan: sí"}])

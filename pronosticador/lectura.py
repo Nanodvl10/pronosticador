@@ -45,8 +45,10 @@ def de_un_partido(n: dict) -> list[dict]:
 
 
 def _salio(clave: str, res: tuple, j: int) -> float:
+    no = "+" not in clave and clave.endswith("!")      # «menos de», suelto
     try:
-        return float(acierto(Mercado(clave, "", ""), *res)[j])
+        y = float(acierto(Mercado(clave.rstrip("!") if no else clave, "", ""), *res)[j])
+        return 1 - y if no else y
     except (KeyError, ValueError, IndexError):         # una clave que no existe se queda sin resolver
         return np.nan
 
