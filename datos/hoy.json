@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29 16:04",
+ "generado": "2026-12-29 18:22",
  "grandes": 17,
  "quedan": 17,
  "partidos": [
@@ -22,6 +22,7 @@
    "div": "E0",
    "hora": "20:30",
    "elegidas": [
+    "1X2:2",
     "S24.5+Ka0.5",
     "Sa10.5+K3.5"
    ],
@@ -82,16 +83,6 @@
    "jugadores": 1
   },
   {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [
-    "1X2:2"
-   ],
-   "jugadores": 1
-  },
-  {
    "partido": "West Brom - Preston",
    "div": "E1",
    "hora": "20:45",
@@ -109,7 +100,6 @@
     "1X2:2"
    ],
    "precio": [
-    "1X2:0",
     "1X2:2"
    ],
    "jugadores": 1
@@ -152,6 +142,14 @@
   },
   {
    "partido": "Millwall - Portsmouth",
+   "div": "E1",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1
+  },
+  {
+   "partido": "Watford - Wolves",
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
