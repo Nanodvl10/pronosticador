@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29 20:08",
+ "generado": "2026-12-29 20:15",
  "grandes": 17,
  "quedan": 41,
  "destacan": [
@@ -871,7 +871,7 @@
     "bet365": {
      "1": 3.2,
      "X": 3.4,
-     "2": 2.38
+     "2": 2.15
     },
     "espera": {
      "goles": [
@@ -940,7 +940,9 @@
     "DO:0+K5.5!",
     "Sa12.5+C1X2:2"
    ],
-   "precio": [],
+   "precio": [
+    "1X2:2"
+   ],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -1495,9 +1497,7 @@
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [
-    "1X2:2"
-   ],
+   "precio": [],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -1688,9 +1688,7 @@
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [
-    "1X2:0"
-   ],
+   "precio": [],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -1867,7 +1865,9 @@
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [],
+   "precio": [
+    "1X2:0"
+   ],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -2199,7 +2199,6 @@
     "si gana Norwich": {
      "a favor": [
       "Remates por partido: Norwich hace 15,3 y recibe 12,7; Charlton, 11,7 y 17,0",
-      "Charlton, con 3 bajas: Chalobah, Knibbs, Rankin-Costello",
       "Goles por partido: Norwich marca 2,2 y encaja 1,0; Charlton, 1,3 y 1,1",
       "Charlton fuera: 1 victoria, 3 empates y 7 derrotas",
       "Norwich lleva 12 sin perder",
@@ -2217,7 +2216,6 @@
      ],
      "en contra": [
       "Remates por partido: Charlton hace 11,7 y recibe 17,0; Norwich, 15,3 y 12,7",
-      "Charlton, con 3 bajas: Chalobah, Knibbs, Rankin-Costello",
       "Goles por partido: Charlton marca 1,3 y encaja 1,1; Norwich, 2,2 y 1,0",
       "Charlton fuera: 1 victoria, 3 empates y 7 derrotas",
       "Norwich lleva 12 sin perder",
@@ -2240,9 +2238,7 @@
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [
-    "1X2:0"
-   ],
+   "precio": [],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -2360,7 +2356,7 @@
      ]
     },
     "bet365": {
-     "1": 1.96,
+     "1": 1.86,
      "X": 3.6,
      "2": 3.4
     },
@@ -2429,7 +2425,9 @@
    "div": "E1",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [],
+   "precio": [
+    "1X2:2"
+   ],
    "jugadores": 1,
    "datos": {
     "prob": {
@@ -2813,6 +2811,7 @@
     "1X2:2"
    ],
    "precio": [
+    "1X2:0",
     "1X2:2"
    ],
    "jugadores": 1,
@@ -2977,8 +2976,7 @@
       "Cardiff, con 6 bajas: Lawlor, Fish, Chambers, Osho y 2 más",
       "Goles por partido: Cardiff marca 2,1 y encaja 2,2; Birmingham, 1,6 y 1,3",
       "Cardiff fuera: 1 victoria, 3 empates y 7 derrotas",
-      "Cardiff va 16.º con 28 puntos, por detrás de Birmingham (5.º, 39)",
-      "El entrenador de Cardiff es duda por gripe"
+      "Cardiff va 16.º con 28 puntos, por detrás de Birmingham (5.º, 39)"
      ]
     },
     "entre ellos": [
