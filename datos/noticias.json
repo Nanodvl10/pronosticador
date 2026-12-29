@@ -1053,7 +1053,7 @@
    ]
   },
   "Everton - Man City": {
-   "h": "2026-12-29 20:01",
+   "h": "2026-12-29 20:12",
    "l": [
     "Norgaard",
     "Grealish"
@@ -1062,25 +1062,25 @@
     "Kovacic"
    ],
    "a": "Chris Kavanagh",
-   "m": "City debería tener el balón y vivir en campo contrario, con Haaland en racha. Everton viene de oír pitos de su gente y recupera a Garner en el medio. Lo veo esperando atrás y buscando el error, porque el portero Donnarumma llega señalado y puede descansar. Si City perdona, el campo puede apretar.",
-   "n": "Grealish no puede jugar: está cedido por el City. Maresca se plantea dar descanso al portero Donnarumma, pero dice que no está decidido. En Everton vuelve Garner de sanción.",
+   "m": "City sale con casi todo su ataque: Haaland, Doku, Semenyo y Cherki, y debería vivir en campo contrario. Everton recupera a Garner y pone arriba a Johnson, así que lo espero atrás y saliendo rápido. Rulli entra en la portería por Donnarumma, y ahí tiene Everton su opción si aprieta pronto.",
+   "n": "Alineaciones oficiales: en City juega Rulli y Donnarumma se queda en el banquillo, como Foden. En Everton vuelve Garner y Barry es suplente. Grealish no puede jugar.",
    "f": {
     "DO:0+K5.5!": {
      "si": [
       "El árbitro Kavanagh saca de media 4,4 amarillas por partido"
      ],
      "no": [
-      "City puede cambiar de portero: Maresca duda con Donnarumma"
+      "City deja en el banquillo a su portero titular, Donnarumma"
      ]
     }
    },
    "q": {
-    "DO:0+K5.5!": 0,
+    "DO:0+K5.5!": -1,
     "Sa12.5+C1X2:2": 0
    },
    "u": [
-    "https://thefalse9.com/2026/12/everton-vs-man-city-lineups-team-news-grealish-donnarumma-29-december.html",
-    "https://www.sportsmole.co.uk/football/everton/title-race/preview/everton-vs-man-city-prediction-team-news-lineups_611903.html"
+    "https://www.toffeeweb.com/season/26-27/news/everton-vs-manchester-city-confirmed-team-lineups/",
+    "https://cityxtra.co.uk/match-coverage/confirmed-line-ups-everton-vs-manchester-city-premier-league-1"
    ],
    "c": {
     "1X2:2": [
@@ -1105,6 +1105,34 @@
       "City ha ganado 4 de sus 8 salidas"
      ]
     }
+   ],
+   "t": [
+    [
+     "Pickford",
+     "O'Brien",
+     "Tarkowski",
+     "Branthwaite",
+     "Mykolenko",
+     "Armstrong",
+     "Garner",
+     "Dewsbury-Hall",
+     "Alcaraz",
+     "George",
+     "Johnson"
+    ],
+    [
+     "Rulli",
+     "Nunes",
+     "Dias",
+     "Guehi",
+     "O'Reilly",
+     "Anderson",
+     "Bouaddi",
+     "Semenyo",
+     "Cherki",
+     "Doku",
+     "Haaland"
+    ]
    ]
   },
   "Tottenham - Brighton": {
@@ -1137,8 +1165,8 @@
    "a": "Jarred Gillett",
    "c": {
     "1X2:2": [
-     2.38,
-     "2026-12-29 18:19"
+     2.15,
+     "2026-12-29 20:12"
     ]
    },
    "i": "20:30",
@@ -1189,11 +1217,10 @@
    ]
   },
   "Birmingham - Cardiff": {
-   "h": "2026-12-29 20:01",
+   "h": "2026-12-29 20:12",
    "l": [
     "Laird",
-    "Leonard",
-    "Neumann (duda)"
+    "Leonard"
    ],
    "v": [
     "Lawlor",
@@ -1203,15 +1230,8 @@
     "Ng",
     "Robinson"
    ],
-   "m": "Birmingham sufre atrás en su campo: un punto y nueve goles encajados en los tres últimos. Cardiff tiene gol, ganó 4-1 en su última salida y llega con la defensa muy tocada. Espero un partido abierto, con espacios para los dos. Un gol temprano lo rompería del todo.",
-   "n": "El entrenador de Cardiff, Barry-Murphy, vuelve al banquillo tras la gripe. Siguen fuera varios defensas suyos. Birmingham sigue sin Laird.",
-   "f": {
-    "1X2:2": {
-     "no": [
-      "El entrenador de Cardiff es duda por gripe"
-     ]
-    }
-   },
+   "m": "Birmingham sufre atrás en su campo: un punto y nueve goles encajados en los tres últimos. Cardiff sale a jugar, con Salech, Willock y Tanner, y una defensa remendada por las bajas. Espero un partido abierto, con espacios para los dos. Lo puede torcer que Birmingham se guarde más, como en sus últimos partidos.",
+   "n": "Alineaciones oficiales: Cardiff solo hace un cambio, entra Tanner, y siguen fuera varios defensas. En Birmingham, Neumann vuelve al banquillo y falta Laird.",
    "c": {
     "1X2:2": [
      3.2,
@@ -1226,8 +1246,8 @@
     "1X2:2": 0
    },
    "u": [
-    "https://britbrief.co.uk/sports/football/cardiff-face-birmingham-with-eight-out-and-barry-murphy-doubt.html",
-    "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
+    "https://www.cardiffcityfc.co.uk/news/team-news-birmingham-city-vs-cardiff-city-0",
+    "https://www.whoscored.com/news/jh_-Sko7FkWBUSKkb3uFAw/show/birmingham-vs-cardiff-confirmed-lineups"
    ],
    "i": "21:00",
    "d": "E1",
@@ -1246,10 +1266,38 @@
       "Cardiff no marcó en su último partido"
      ]
     }
+   ],
+   "t": [
+    [
+     "Beadle",
+     "Osayi-Samuel",
+     "Fry",
+     "Klarer",
+     "Cochrane",
+     "Solís",
+     "Iwata",
+     "Vicente",
+     "Stansfield",
+     "Gray",
+     "Priske"
+    ],
+    [
+     "Trott",
+     "Bagan",
+     "Bielik",
+     "Scanlon",
+     "R. Colwill",
+     "J. Colwill",
+     "Turnbull",
+     "Moylan",
+     "Tanner",
+     "Willock",
+     "Salech"
+    ]
    ]
   },
   "Southampton - West Ham": {
-   "h": "2026-12-29 20:01",
+   "h": "2026-12-29 20:12",
    "l": [
     "Downes",
     "Welington",
@@ -1266,7 +1314,7 @@
    ],
    "a": "Matt Donohue",
    "m": "Southampton en su campo es otro equipo: no ha perdido y casi no encaja. West Ham marca mucho y crece al final, con casi la mitad de sus goles pasada la hora. Sin Bowen le falta desborde. Lo veo parejo, y el peligro para el local está en la última media hora.",
-   "n": "Parker no espera recuperar a ningún lesionado en West Ham: sin Bowen, y con Solomon, Areola y Walker-Peters en el aire. A Southampton le faltan Welington, Bree y Downes. Los dos tienen 35 puntos.",
+   "n": "West Ham hace dos cambios: entran Engels y Cornet por Mukasa y Ajala, y sigue Castellanos arriba. No recupera a ningún lesionado. A Southampton le faltan Welington, Bree y Downes.",
    "c": {
     "1X2:2": [
      2.55,
@@ -1277,7 +1325,7 @@
     "1X2:2": 0
    },
    "u": [
-    "https://westhamworld.co.uk/team-news-2/southampton-west-ham-team-news-injury-update-december-2026",
+    "https://westhamworld.co.uk/team-news-2/confirmed-west-ham-starting-xi-southampton-december-2026",
     "https://www.whufc.com/en/news/match-officials-confirmed-for-southampton-away-dec-2026"
    ],
    "i": "21:15",
@@ -1426,7 +1474,7 @@
    ]
   },
   "Norwich - Charlton": {
-   "h": "2026-12-29 20:01",
+   "h": "2026-12-29 20:12",
    "l": [
     "McLean (sancionado)",
     "Touré",
@@ -1435,19 +1483,18 @@
    ],
    "v": [
     "Chalobah",
-    "Knibbs",
-    "Rankin-Costello"
+    "Knibbs"
    ],
-   "m": "Norwich no pierde desde octubre, pero en su campo siempre encaja, así que sus partidos suelen tener goles. Kvistgaarden debería volver arriba. Charlton sufre mucho fuera y debería esperar atrás. La duda es cómo sale el equipo en el estreno de Tomasson.",
-   "n": "Tomasson dirige su primer partido con Norwich. Kvistgaarden ya ha cumplido su sanción y McLean sigue sancionado. A Charlton le faltan Chalobah, Knibbs y Rankin-Costello.",
+   "m": "Norwich no pierde desde octubre y Kvistgaarden vuelve a la punta, así que lo espero atacando desde el principio. En su campo también suele encajar, y por eso sus partidos tienen goles. Charlton sufre mucho fuera y debería esperar atrás. La duda es cómo sale el equipo en el estreno de Tomasson.",
+   "n": "Alineaciones oficiales: Kvistgaarden es titular en el estreno de Tomasson; McLean sigue sancionado. En Charlton juega Grant arriba y Rankin-Costello vuelve, en el banquillo.",
    "u": [
-    "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-charlton-prediction-team-news-lineups_611870.html",
-    "https://www.itv.com/news/anglia/2026-12-24/norwich-city-to-appoint-jon-dahl-tomasson-as-interim-head-coach"
+    "https://www.whoscored.com/news/jWGXAbUPfk2--J0BLD_4NA/show/norwich-vs-charlton-confirmed-lineups",
+    "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-charlton-prediction-team-news-lineups_611870.html"
    ],
    "c": {
     "1X2:0": [
      1.49,
-     "2026-12-29 18:19"
+     "2026-12-29 20:12"
     ]
    },
    "i": "20:45",
@@ -1460,13 +1507,42 @@
      "si": [
       "Norwich lleva 12 partidos sin perder",
       "Los seis últimos de Norwich acabaron con dos goles o más",
-      "Charlton ha sumado seis puntos en 11 salidas"
+      "Charlton ha sumado seis puntos en 11 salidas",
+      "Kvistgaarden vuelve de titular tras su sanción"
      ],
      "no": [
       "Se estrena Tomasson en el banquillo de Norwich",
       "Siguen fuera McLean, Touré y Schwartau"
      ]
     }
+   ],
+   "t": [
+    [
+     "Grimshaw",
+     "Stacey",
+     "Darling",
+     "McConville",
+     "Yongwa",
+     "Field",
+     "Wright",
+     "Maghoma",
+     "Brooks",
+     "Musaba",
+     "Kvistgaarden"
+    ],
+    [
+     "Okonkwo",
+     "Ramsay",
+     "Jones",
+     "Koumetio",
+     "Edwards",
+     "Coventry",
+     "Skipp",
+     "Campbell",
+     "Carey",
+     "Alli",
+     "Grant"
+    ]
    ]
   },
   "Watford - Wolves": {
@@ -1561,7 +1637,7 @@
    ]
   },
   "Swansea - QPR": {
-   "h": "2026-12-29 20:01",
+   "h": "2026-12-29 20:12",
    "l": [
     "Stamenic",
     "Burgess",
@@ -1578,11 +1654,11 @@
     "Poku",
     "Lloyd"
    ],
-   "m": "Swansea lleva la iniciativa en casa y marca siempre: 11 partidos seguidos. QPR fuera se queda muy corto y no pasa de un gol desde agosto. Lo espero esperando atrás y buscando a Chair. Lo puede torcer que Swansea, sin Stamenic, pierda el medio.",
-   "n": "Swansea pierde a Stamenic por el tobillo, entre seis y ocho semanas, y sigue sin Burgess. A QPR le faltan su capitán Dunne, hasta marzo, y varios defensas más.",
+   "m": "Swansea lleva la iniciativa en casa y marca siempre: 11 partidos seguidos. QPR cambia a cinco y deja en el banquillo a Chair, Smyth y Burrell, así que lo veo todavía más corto arriba, con Kone de punta. Lo puede torcer que Swansea, sin Stamenic, pierda el medio, o que QPR meta a los suplentes con el partido abierto.",
+   "n": "Alineaciones oficiales: QPR hace cinco cambios y Chair, Smyth, Vale y Burrell son suplentes. Swansea sigue sin Stamenic, lesionado del tobillo, ni Burgess.",
    "u": [
-    "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-qpr-prediction-team-news-lineups_611908.html",
-    "https://dave.sport/news/swansea-vs-qpr-preview-29-dec-2026/"
+    "https://www.westlondonsport.com/qpr/swansea-v-qpr-line-ups-alemayehu-starts-as-rangers-make-five-changes",
+    "https://www.whoscored.com/news/x4heA6J_aUO7pHBYzP-YZg/show/cng112-20261229-swansea-vs-queens-park-rangers-confirmed-lineup-1798569828"
    ],
    "i": "20:45",
    "d": "E1",
@@ -1594,17 +1670,52 @@
      "si": [
       "QPR no ha marcado más de un gol en sus nueve últimas salidas",
       "Swansea ha encajado ocho goles en 11 partidos de liga en casa",
-      "QPR ha ganado uno de sus nueve últimos fuera"
+      "QPR ha ganado uno de sus nueve últimos fuera",
+      "Chair, Smyth y Burrell empiezan en el banquillo de QPR"
      ],
      "no": [
       "QPR le metió cinco a Swansea en octubre",
       "Swansea ha encajado en sus cuatro últimos partidos"
      ]
     }
-   ]
+   ],
+   "t": [
+    [
+     "Vigouroux",
+     "Seelt",
+     "Cabango",
+     "Lissah",
+     "Tymon",
+     "Widell",
+     "Iorpenda",
+     "Eustáquio",
+     "Eom",
+     "Opoku",
+     "Vipotnik"
+    ],
+    [
+     "Charles",
+     "Adamson",
+     "Morrison",
+     "Edwards",
+     "Kemper",
+     "Varane",
+     "Madsen",
+     "Kamara",
+     "Alemayehu",
+     "Dembélé",
+     "Kone"
+    ]
+   ],
+   "c": {
+    "1X2:0": [
+     1.86,
+     "2026-12-29 20:12"
+    ]
+   }
   },
   "Bromley - Oxford": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:12",
    "l": [
     "Reece Oxford (duda)",
     "Watson (duda)"
@@ -1618,8 +1729,9 @@
    "i": "20:45",
    "d": "E2",
    "m": "Oxford, tercero, debería mandar ante el último. Bromley concede muchísimo y viene de un 5-0. Con Brannagan de vuelta, Oxford gana orden en el medio. Lo puede torcer el ruido con su entrenador, que habla con otro club.",
-   "n": "Vuelve Brannagan tras su sanción. El entrenador de Oxford va a hablar con el Bristol City.",
+   "n": "Oxford solo hace un cambio: su capitán Brannagan vuelve de titular tras la sanción. El entrenador de Oxford va a hablar con el Bristol City.",
    "u": [
+    "https://www.oufc.co.uk/news/team-news-oxford-united-take-bromley",
     "https://www.sportsmole.co.uk/football/bromley/preview/bromley-vs-oxford-utd-prediction-team-news-lineups_611884.html"
    ],
    "p": [
