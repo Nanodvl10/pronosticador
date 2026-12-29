@@ -938,7 +938,7 @@
  },
  "2026-12-29": {
   "Hull - Leeds": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:01",
    "l": [
     "McBurnie",
     "Norton-Cuffy (sancionado)",
@@ -976,8 +976,8 @@
    },
    "c": {
     "1X2:2": [
-     1.83,
-     "2026-12-29 18:19"
+     1.75,
+     "2026-12-29 20:01"
     ]
    },
    "q": {
@@ -1021,6 +1021,20 @@
    ],
    "p": [
     {
+     "k": "G3.5!",
+     "t": "Menos de 4 goles",
+     "v": "buena",
+     "si": [
+      "Leeds no ha marcado en cinco de sus seis últimas salidas",
+      "Los seis últimos de Leeds no pasaron de tres goles",
+      "Hull es de los que menos encaja: 17 goles"
+     ],
+     "no": [
+      "Hull ha marcado en sus siete últimos partidos",
+      "Hull cambia su defensa de cinco por una de cuatro"
+     ]
+    },
+    {
      "k": "1X2:2",
      "t": "Gana Leeds",
      "v": "fuera",
@@ -1033,13 +1047,13 @@
       "Hull lleva nueve partidos de liga sin perder en casa",
       "Hull ha marcado en sus siete últimos partidos"
      ],
-     "o": 1.83,
-     "oh": "2026-12-29 19:02"
+     "o": 1.75,
+     "oh": "2026-12-29 20:01"
     }
    ]
   },
   "Everton - Man City": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:01",
    "l": [
     "Norgaard",
     "Grealish"
@@ -1078,25 +1092,23 @@
    "d": "E0",
    "p": [
     {
-     "k": "1X2:2",
-     "t": "Gana Man City",
+     "k": "Ga1.5",
+     "t": "City marca 2 goles o más",
      "v": "buena",
      "si": [
-      "Everton lleva siete partidos de liga sin ganar",
-      "Everton ha encajado dos goles en sus cinco últimos",
-      "City lleva tres victorias seguidas"
+      "Everton ha encajado dos goles en cada uno de sus cinco últimos",
+      "City ha marcado dos o más en cinco de sus seis últimos de liga",
+      "Haaland lleva 16 goles en liga"
      ],
      "no": [
-      "City solo ha ganado 4 de 8 fuera",
-      "Everton solo ha perdido dos partidos en casa"
-     ],
-     "o": 1.57,
-     "oh": "2026-12-29 19:02"
+      "Everton solo ha perdido dos partidos en casa",
+      "City ha ganado 4 de sus 8 salidas"
+     ]
     }
    ]
   },
   "Tottenham - Brighton": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:01",
    "l": [
     "Simons",
     "Savio",
@@ -1161,25 +1173,23 @@
    ],
    "p": [
     {
-     "k": "DO:0+C7.5",
-     "t": "Empate o Brighton + más de 7 córners",
+     "k": "DO:0",
+     "t": "Empate o Brighton",
      "v": "buena",
      "si": [
       "Brighton es tercero, el que más marca y el que menos encaja",
-      "Brighton ha tirado 15 veces o más en sus ocho últimos de liga",
+      "Lleva cinco partidos de liga sin perder",
       "Tottenham sigue sin Simons, Savio y Odobert"
      ],
      "no": [
       "Tottenham no pierde en casa desde hace seis partidos",
-      "Marmoush vuelve y es titular"
-     ],
-     "o": 1.62,
-     "oh": "2026-12-29 19:02"
+      "Brighton deja a Minteh y Rutter en el banquillo"
+     ]
     }
    ]
   },
   "Birmingham - Cardiff": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 20:01",
    "l": [
     "Laird",
     "Leonard",
@@ -1193,8 +1203,8 @@
     "Ng",
     "Robinson"
    ],
-   "m": "Birmingham viene de ganar fuera y pelea arriba, pero en su campo está sufriendo atrás. Cardiff tiene gol y puede hacer daño a la espalda, con Moylan como jugador a seguir. Su problema es la defensa: siguen fuera varios centrales y fuera de casa le cuesta. Lo veo con ocasiones para los dos.",
-   "n": "El entrenador de Cardiff, Barry-Murphy, sale de una gripe y se decide a última hora si viaja; ante Millwall dirigió su ayudante. Siguen fuera cinco defensas suyos. A Birmingham le falta Laird.",
+   "m": "Birmingham sufre atrás en su campo: un punto y nueve goles encajados en los tres últimos. Cardiff tiene gol, ganó 4-1 en su última salida y llega con la defensa muy tocada. Espero un partido abierto, con espacios para los dos. Un gol temprano lo rompería del todo.",
+   "n": "El entrenador de Cardiff, Barry-Murphy, vuelve al banquillo tras la gripe. Siguen fuera varios defensas suyos. Birmingham sigue sin Laird.",
    "f": {
     "1X2:2": {
      "no": [
@@ -1205,11 +1215,11 @@
    "c": {
     "1X2:2": [
      3.2,
-     "2026-12-29 18:19"
+     "2026-12-29 20:01"
     ],
     "1X2:0": [
      1.96,
-     "2026-12-29 18:19"
+     "2026-12-29 20:01"
     ]
    },
    "q": {
@@ -1218,10 +1228,28 @@
    "u": [
     "https://britbrief.co.uk/sports/football/cardiff-face-birmingham-with-eight-out-and-barry-murphy-doubt.html",
     "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
+   ],
+   "i": "21:00",
+   "d": "E1",
+   "p": [
+    {
+     "k": "G2.5",
+     "t": "Más de 2 goles",
+     "v": "buena",
+     "si": [
+      "Birmingham ha encajado nueve goles en sus tres últimos en casa",
+      "Cardiff marcó 12 goles en los cuatro partidos antes de Millwall",
+      "A Cardiff le faltan varios defensas"
+     ],
+     "no": [
+      "Los tres últimos de Birmingham no pasaron de dos goles",
+      "Cardiff no marcó en su último partido"
+     ]
+    }
    ]
   },
   "Southampton - West Ham": {
-   "h": "2026-12-29 18:19",
+   "h": "2026-12-29 20:01",
    "l": [
     "Downes",
     "Welington",
@@ -1237,12 +1265,12 @@
     "Lamadrid"
    ],
    "a": "Matt Donohue",
-   "m": "Duelo directo: llegan igualados a puntos. Southampton es otro equipo en su campo, donde casi no concede, aunque ahora le faltan laterales. West Ham suele crecer en la segunda parte y tiene a Castellanos arriba, pero sin Bowen pierde desborde. Lo veo muy parejo, y quien marque primero lo tendrá de cara.",
+   "m": "Southampton en su campo es otro equipo: no ha perdido y casi no encaja. West Ham marca mucho y crece al final, con casi la mitad de sus goles pasada la hora. Sin Bowen le falta desborde. Lo veo parejo, y el peligro para el local está en la última media hora.",
    "n": "Parker no espera recuperar a ningún lesionado en West Ham: sin Bowen, y con Solomon, Areola y Walker-Peters en el aire. A Southampton le faltan Welington, Bree y Downes. Los dos tienen 35 puntos.",
    "c": {
     "1X2:2": [
      2.55,
-     "2026-12-29 18:19"
+     "2026-12-29 20:01"
     ]
    },
    "q": {
@@ -1251,10 +1279,29 @@
    "u": [
     "https://westhamworld.co.uk/team-news-2/southampton-west-ham-team-news-injury-update-december-2026",
     "https://www.whufc.com/en/news/match-officials-confirmed-for-southampton-away-dec-2026"
+   ],
+   "i": "21:15",
+   "d": "E1",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Southampton o empate",
+     "v": "buena",
+     "si": [
+      "En casa no ha perdido: nueve victorias y dos empates",
+      "Solo ha encajado cuatro goles en 11 partidos en su campo",
+      "West Ham sigue sin Bowen y Solomon es duda"
+     ],
+     "no": [
+      "West Ham es de los que más marca: 45 goles",
+      "West Ham no pierde desde hace tres partidos",
+      "Le faltan los laterales Welington y Bree"
+     ]
+    }
    ]
   },
   "Benfica - Sp Lisbon": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-29 20:01",
    "l": [
     "Durán (duda)",
     "Rafa Silva (duda)"
@@ -1266,10 +1313,28 @@
    "u": [
     "https://observador.pt/prognosticos/prognostico-benfica-vs-sporting-liga-portugal-betclic-29-12-2026/",
     "https://www.abola.pt/noticias/eis-o-arbitro-para-o-derbi-entre-benfica-e-sporting-na-luz-2026122318325125938"
+   ],
+   "i": "21:45",
+   "d": "P1",
+   "p": [
+    {
+     "k": "BTTS",
+     "t": "Marcan los dos",
+     "v": "buena",
+     "si": [
+      "Benfica es el que más marca de la liga: 46 goles",
+      "Benfica ha encajado en sus cuatro últimos partidos",
+      "Sporting llega con toda la plantilla"
+     ],
+     "no": [
+      "Luis Suárez lleva cinco partidos sin marcar",
+      "Uno de sus tres últimos derbis acabó 1-0"
+     ]
+    }
    ]
   },
   "Derby - Sheffield United": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 20:01",
    "l": [
     "Forsyth",
     "Taylor",
@@ -1296,10 +1361,28 @@
      2.15,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "G2.5!",
+     "t": "Menos de 3 goles",
+     "v": "buena",
+     "si": [
+      "Derby ha encajado tres goles en sus seis últimos partidos",
+      "Cinco de los seis últimos de Derby no pasaron de dos goles",
+      "Sheffield United no ha ganado en sus cuatro últimas salidas"
+     ],
+     "no": [
+      "A Derby le faltan varios defensas",
+      "Sheffield United ganó sus dos últimas visitas"
+     ]
+    }
+   ]
   },
   "Middlesbrough - Bolton": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 20:01",
    "l": [
     "Lankshear",
     "Peart-Harris",
@@ -1320,13 +1403,32 @@
      1.39,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Middlesbrough",
+     "v": "fuera",
+     "si": [
+      "Es líder y goleó 5-1 a Bolton en octubre",
+      "Solo ha perdido uno de sus cuatro últimos"
+     ],
+     "no": [
+      "Sin Lankshear marcó cuatro goles en cinco partidos",
+      "Bolton ha ganado cinco de sus seis últimos",
+      "No marcó en cuatro de sus diez últimos"
+     ],
+     "o": 1.39,
+     "oh": "2026-12-29 20:01"
+    }
+   ]
   },
   "Norwich - Charlton": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 20:01",
    "l": [
     "McLean (sancionado)",
-    "Kvistgaarden (duda)",
     "Touré",
     "Schwartau",
     "Slimane"
@@ -1336,8 +1438,8 @@
     "Knibbs",
     "Rankin-Costello"
    ],
-   "m": "Norwich marca mucho y en casa se siente fuerte, aunque casi siempre encaja. Charlton viene de ganar al Southampton, pero fuera sufre y le cuesta hacer gol, así que lo veo esperando atrás. La novedad es el banquillo: Tomasson se estrena con Norwich, y un cambio así puede animar o descolocar al equipo.",
-   "n": "Tomasson dirige su primer partido con Norwich, donde sustituye a Clement hasta final de temporada. McLean sigue sancionado y no está claro si Kvistgaarden ya ha cumplido. Charlton pierde a Rankin-Costello.",
+   "m": "Norwich no pierde desde octubre, pero en su campo siempre encaja, así que sus partidos suelen tener goles. Kvistgaarden debería volver arriba. Charlton sufre mucho fuera y debería esperar atrás. La duda es cómo sale el equipo en el estreno de Tomasson.",
+   "n": "Tomasson dirige su primer partido con Norwich. Kvistgaarden ya ha cumplido su sanción y McLean sigue sancionado. A Charlton le faltan Chalobah, Knibbs y Rankin-Costello.",
    "u": [
     "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-charlton-prediction-team-news-lineups_611870.html",
     "https://www.itv.com/news/anglia/2026-12-24/norwich-city-to-appoint-jon-dahl-tomasson-as-interim-head-coach"
@@ -1347,10 +1449,28 @@
      1.49,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "DO:2+G1.5",
+     "t": "Norwich o empate + 2 goles o más",
+     "v": "clara",
+     "si": [
+      "Norwich lleva 12 partidos sin perder",
+      "Los seis últimos de Norwich acabaron con dos goles o más",
+      "Charlton ha sumado seis puntos en 11 salidas"
+     ],
+     "no": [
+      "Se estrena Tomasson en el banquillo de Norwich",
+      "Siguen fuera McLean, Touré y Schwartau"
+     ]
+    }
+   ]
   },
   "Watford - Wolves": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:01",
    "l": [
     "Ngakia",
     "Bola",
@@ -1371,33 +1491,31 @@
    ],
    "c": {
     "1X2:2": [
-     1.66,
-     "2026-12-29 18:19"
+     1.68,
+     "2026-12-29 20:01"
     ]
    },
    "i": "20:45",
    "d": "E1",
    "p": [
     {
-     "k": "1X2:2",
-     "t": "Gana Wolves",
-     "v": "dudosa",
+     "k": "G2.5",
+     "t": "Más de 2 goles",
+     "v": "buena",
      "si": [
-      "Ha perdido uno de sus 14 últimos partidos",
-      "Watford ha encajado 12 goles en cuatro partidos"
+      "Los cuatro últimos de Watford tuvieron cinco goles o más",
+      "Watford tiene una de las peores defensas de la categoría",
+      "A Wolves le faltan Djiga y Krejci atrás"
      ],
      "no": [
-      "Lleva tres sin ganar y se le escapan las ventajas",
-      "Le faltan Djiga y Krejci atrás",
-      "Su entrenador piensa en hacer cambios"
-     ],
-     "o": 1.66,
-     "oh": "2026-12-29 19:02"
+      "Tres de los seis últimos de Wolves no pasaron de dos goles",
+      "Wolves sigue sin Jiménez arriba"
+     ]
     }
    ]
   },
   "West Brom - Preston": {
-   "h": "2026-12-29 19:44",
+   "h": "2026-12-29 20:01",
    "l": [
     "Nzingoula (sancionado)",
     "Bany",
@@ -1427,25 +1545,23 @@
    "d": "E1",
    "p": [
     {
-     "k": "1X2:0",
-     "t": "Gana West Brom",
+     "k": "G3.5!",
+     "t": "Menos de 4 goles",
      "v": "buena",
      "si": [
-      "Solo ha perdido un partido en casa",
-      "Preston, último, ha ganado 1 de 11 fuera",
-      "Lleva nueve partidos sin perder contra Preston"
+      "Los seis últimos de West Brom no pasaron de dos goles",
+      "Cinco de los seis últimos de Preston acabaron con tres o menos",
+      "A West Brom le faltan Nzingoula y Bany en el medio"
      ],
      "no": [
-      "Preston empata mucho: cuatro de los seis últimos",
-      "Le faltan Nzingoula y Bany en el medio"
-     ],
-     "o": 1.37,
-     "oh": "2026-12-29 19:02"
+      "Si West Brom marca pronto, Preston tendrá que abrirse",
+      "Preston es último y encajó tres del Middlesbrough"
+     ]
     }
    ]
   },
   "Swansea - QPR": {
-   "h": "2026-12-29 18:19",
+   "h": "2026-12-29 20:01",
    "l": [
     "Stamenic",
     "Burgess",
@@ -1462,11 +1578,29 @@
     "Poku",
     "Lloyd"
    ],
-   "m": "Swansea sale a por la promoción, pero lleva tres empates seguidos y pierde a Stamenic en el medio. QPR viene sin su capitán, Dunne, y con más bajas atrás, aunque le metió cinco en octubre. Espero a Swansea atacando y a QPR buscando la espalda. Si el gol local no llega pronto, puede volver a atascarse.",
+   "m": "Swansea lleva la iniciativa en casa y marca siempre: 11 partidos seguidos. QPR fuera se queda muy corto y no pasa de un gol desde agosto. Lo espero esperando atrás y buscando a Chair. Lo puede torcer que Swansea, sin Stamenic, pierda el medio.",
    "n": "Swansea pierde a Stamenic por el tobillo, entre seis y ocho semanas, y sigue sin Burgess. A QPR le faltan su capitán Dunne, hasta marzo, y varios defensas más.",
    "u": [
     "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-qpr-prediction-team-news-lineups_611908.html",
     "https://dave.sport/news/swansea-vs-qpr-preview-29-dec-2026/"
+   ],
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "Ga1.5!",
+     "t": "QPR marca un gol como mucho",
+     "v": "clara",
+     "si": [
+      "QPR no ha marcado más de un gol en sus nueve últimas salidas",
+      "Swansea ha encajado ocho goles en 11 partidos de liga en casa",
+      "QPR ha ganado uno de sus nueve últimos fuera"
+     ],
+     "no": [
+      "QPR le metió cinco a Swansea en octubre",
+      "Swansea ha encajado en sus cuatro últimos partidos"
+     ]
+    }
    ]
   },
   "Bromley - Oxford": {
@@ -1520,23 +1654,6 @@
    "n": "Reading sigue sin Marriott, su máximo goleador, ni Roberts.",
    "u": [
     "https://www.sportsmole.co.uk/football/reading/preview/reading-vs-peterborough-prediction-team-news-lineups_611899.html"
-   ],
-   "p": [
-    {
-     "k": "1X2:0",
-     "t": "Gana Reading",
-     "v": "buena",
-     "si": [
-      "Es el que más goles marca de su liga: 41",
-      "Lleva tres victorias seguidas con diez goles",
-      "Hace un mes le ganó 5-0 en la copa"
-     ],
-     "no": [
-      "Falta Marriott, su máximo goleador"
-     ],
-     "o": 1.45,
-     "oh": "2026-12-29 19:02"
-    }
    ]
   },
   "Bristol City - Stoke": {
@@ -1558,23 +1675,6 @@
    "n": "Bristol City juega con entrenador interino y sin Pring, Tolaj ni Twine. A Stoke le faltan Ampah, Soumaré, Bocat y Cissé.",
    "u": [
     "https://thehardtackle.com/round-up/2026/12/29/bristol-city-vs-stoke-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
-   ],
-   "p": [
-    {
-     "k": "1X2:2",
-     "t": "Gana Stoke",
-     "v": "fuera",
-     "si": [
-      "Stoke es cuarto y Bristol City está en descenso",
-      "Bristol City ha ganado 1 de sus 15 últimos"
-     ],
-     "no": [
-      "Stoke lleva tres salidas sin ganar",
-      "Bristol City acaba de cortar cinco derrotas seguidas"
-     ],
-     "o": 2.3,
-     "oh": "2026-12-29 19:02"
-    }
    ]
   }
  },
