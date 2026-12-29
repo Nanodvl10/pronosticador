@@ -114,6 +114,9 @@ def dossier(p: dict, mercados: list[dict]) -> dict:
     return out
 
 
+TIPO = {**dict.fromkeys(("W", "X", "D", "E", "A", "HW", "HX"), "resultado"), **dict.fromkeys(("S", "St", "T", "Tt"), "tiros"), **dict.fromkeys(("C", "Ct", "CW", "CX"), "córners"), "K": "tarjetas", "Kt": "tarjetas"}
+
+
 def criba(f: pd.DataFrame, hist: pd.DataFrame, hoy: str, ahora: str = "", n=45, por_partido=3) -> list[dict]:
     """De todos los partidos de hoy y todos los mercados, los que más destacan: por dónde empezar a mirar, no qué apostar.
 
@@ -129,9 +132,9 @@ def criba(f: pd.DataFrame, hist: pd.DataFrame, hoy: str, ahora: str = "", n=45, 
         a, na, b, nb = v.get((r.i, r.clave, r.cara), [0, 0, 0, 0])
         if min(na, nb) < 6 or min(a / na, b / nb) < .6:
             continue
-        m, fam = f"{r.Local} - {r.Visitante}", familia(r.clave)
+        m, fam = f"{r.Local} - {r.Visitante}", TIPO.get(familia(r.clave)[0], "goles")
         suyas = [x for x in out if x["partido"] == m]
-        if len(suyas) >= por_partido or any(x["_f"] == fam for x in suyas):
+        if len(suyas) >= por_partido or any(x["_f"] == fam for x in suyas) or sum(x["_f"] == fam for x in out) >= n // 4:       # de todo un poco: si no, solo saldrían remates
             continue
         out.append({"partido": m, "div": r.Div, "liga": nombre(r.Div), "hora": hora_espanola(r.Hora), "k": r.clave + ("" if r.cara else "!"),
                     "t": r.plantilla.replace("{L}", r.Local).replace("{V}", r.Visitante).replace(".5", ",5"), "prob": round(100 * r.p), "normal": round(100 * r.normal),
