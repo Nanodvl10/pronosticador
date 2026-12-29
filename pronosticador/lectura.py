@@ -13,6 +13,8 @@ import pandas as pd
 
 from .ligas import nombre
 from .mercados import Mercado, acierto, resultados
+from .combis import familia
+from .ranking import hora_espanola, rachas
 
 VEREDICTOS = ("clara", "buena", "dudosa", "fuera")
 CUENTAN = ("clara", "buena")          # las otras dos no se proponen
@@ -110,3 +112,30 @@ def dossier(p: dict, mercados: list[dict]) -> dict:
     if e.get("f") and any(e["f"]):
         out["ultimos"] = {l: e["f"][0], v: e["f"][1]}
     return out
+
+
+def criba(f: pd.DataFrame, hist: pd.DataFrame, hoy: str, ahora: str = "", n=45, por_partido=3) -> list[dict]:
+    """De todos los partidos de hoy y todos los mercados, los que más destacan: por dónde empezar a mirar, no qué apostar.
+
+    Tienen que ser probables, salirse de lo normal en su liga y haberse cumplido a menudo en los últimos partidos de los dos.
+    Manda lo que se sale de lo normal: las rachas por sí solas no aciertan más."""
+    c = f[(f["Fecha"] == pd.Timestamp(hoy)) & f["p"].between(.58, .88) & (f["p"] - f["normal"] >= .03)]
+    c = c[~(c["clave"].str.contains(":") & (c["cara"] == 0)) & ~c["clave"].str.startswith("EN")]
+    c = c[[not ahora or f"{hoy} {hora_espanola(h)[:5]}" > ahora[:16] for h in c["Hora"]]]
+    if c.empty:
+        return []
+    v, out = rachas(c, hist), []
+    for r in c.assign(_s=c["p"] - c["normal"]).sort_values("_s", ascending=False, kind="stable").itertuples():
+        a, na, b, nb = v.get((r.i, r.clave, r.cara), [0, 0, 0, 0])
+        if min(na, nb) < 6 or min(a / na, b / nb) < .6:
+            continue
+        m, fam = f"{r.Local} - {r.Visitante}", familia(r.clave)
+        suyas = [x for x in out if x["partido"] == m]
+        if len(suyas) >= por_partido or any(x["_f"] == fam for x in suyas):
+            continue
+        out.append({"partido": m, "div": r.Div, "liga": nombre(r.Div), "hora": hora_espanola(r.Hora), "k": r.clave + ("" if r.cara else "!"),
+                    "t": r.plantilla.replace("{L}", r.Local).replace("{V}", r.Visitante).replace(".5", ",5"), "prob": round(100 * r.p), "normal": round(100 * r.normal),
+                    r.Local: f"{a} de {na}", r.Visitante: f"{b} de {nb}", "_f": fam})
+        if len(out) >= n:
+            break
+    return [{k: x for k, x in y.items() if k != "_f"} for y in out]

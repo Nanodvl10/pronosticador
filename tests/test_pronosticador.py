@@ -941,7 +941,7 @@ def test_alineacion_y_lista_del_dia(tmp_path):
     info = {"generado": hoy + " 09:20", "dias": [{"fecha": hoy, "partidos": [p("A", "B", "E0"), p("C", "D", "E1", j=[{"e": 1}]), p("E", "F", "E3"), p("G", "H", "SP1")]}], "cerca": [{"fecha": hoy, "partido": "G - H", "k": "1X2:2"}]}
     M.para_la_tarea(ruta, info, r, hoy)
     x = json.loads(ruta.read_text())
-    assert (x["grandes"], x["quedan"]) == (3, 3) and [(y["partido"], y["precio"]) for y in x["partidos"]] == [("A - B", ["1X2:0"]), ("G - H", ["1X2:2"]), ("C - D", [])]
+    assert (x["grandes"], x["quedan"]) == (3, 4) and [(y["partido"], y["precio"]) for y in x["partidos"]] == [("A - B", ["1X2:0"]), ("G - H", ["1X2:2"]), ("C - D", [])]
     info["dias"][0]["partidos"] = info["dias"][0]["partidos"][:1]
     M.para_la_tarea(ruta, info, r, hoy)
     x = json.loads(ruta.read_text())
@@ -986,3 +986,16 @@ def test_lectura_de_cada_partido():
     d = lectura.dossier({"l": "A", "v": "B", "p": [.5, None], "q": [1.9, 3.4, 4], "e": {"g": [1.6, .9], "f": ["GGP", "PPE"], "an": {"t": [[1, 30, 12], [9, 12, 12]], "e": [["2026-01-02", "B", 0, 1]]}}},
                         [{"k": "1X2:0", "t": "Gana {L}"}, {"k": "BTTS", "t": "Ambos marcan: sí"}])
     assert d["prob"] == {"1X2:0": ["Gana A", 50]} and d["espera"] == {"goles": [1.6, .9]} and d["si gana A"]["a favor"] and d["entre ellos"] == ["2026-01-02 (campo de B): 0-1"]
+
+
+def test_criba_de_todo_el_mercado(motor, liga):
+    """Lo que más destaca de todos los partidos del día: probable, fuera de lo normal, cumplido por los dos y sin repetir tipo."""
+    from pronosticador import lectura
+    mod, mt, x, _ = motor
+    corte = x["Fecha"].max()
+    y = x[x["Fecha"] == corte]
+    f = candidatas(y, mod.predecir(y), mt, liga[liga["Fecha"] < corte])
+    c = lectura.criba(f, liga[liga["Fecha"] < corte], f"{corte:%Y-%m-%d}", n=20)
+    assert 0 < len(c) <= 20 and all(58 <= u["prob"] <= 88 and u["prob"] > u["normal"] for u in c)
+    assert max(pd.Series([u["partido"] for u in c]).value_counts()) <= 3 and all(int(v.split(" de ")[0]) / int(v.split(" de ")[1]) >= .6 for u in c for k, v in u.items() if k in u["partido"].split(" - "))
+    assert lectura.criba(f, liga, "2030-01-01") == []
