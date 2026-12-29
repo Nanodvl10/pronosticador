@@ -938,7 +938,7 @@
  },
  "2026-12-29": {
   "Hull - Leeds": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-29 09:21",
    "l": [
     "McBurnie",
     "Norton-Cuffy (sancionado)",
@@ -955,8 +955,8 @@
     "Stach (duda)",
     "Gudmundsson (duda)"
    ],
-   "m": "Hull llega con la plantilla en cuadro: sin su goleador, sin dos sancionados y con Mendy tocado, así que puede tener que poner tres centrales y defender junto. Leeds recupera a Ampadu para ordenar el medio, que en Villa fue un desorden. El peligro es que Hull se cierre bien y Leeds venga cansado o con cambios.",
-   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, y sigue sin McBurnie. En Leeds vuelve Ampadu; Stach y Gudmundsson se deciden a última hora. Farke no quiere hacer siete u ocho cambios.",
+   "m": "Hull llega en cuadro: sin su goleador, con dos sancionados y Mendy tocado, así que puede poner cinco atrás y defender junto. Leeds recupera a Ampadu para ordenar el medio y a Okafor arriba. Pero Hull lleva nueve partidos de liga sin perder en casa y a Leeds le cuesta marcar fuera: si no abre pronto la lata, se le puede atascar.",
+   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, y sigue sin McBurnie. En Leeds vuelve Ampadu; Stach y Gudmundsson son duda. Farke no quiere hacer siete u ocho cambios.",
    "f": {
     "1X2:2": {
      "si": [
@@ -979,8 +979,8 @@
    },
    "c": {
     "1X2:2": [
-     1.8,
-     "2026-12-28 09:20"
+     1.83,
+     "2026-12-29 09:19"
     ]
    },
    "q": {
@@ -989,11 +989,12 @@
    },
    "u": [
     "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html",
-    "https://www.leedsallover.com/not-a-fan-daniel-farke-on-leeds-united-changes-vs-hull-city/"
-   ]
+    "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/triple-blow-triple-change-how-hull-could-line-up-against-leeds_611877.html"
+   ],
+   "a": "Thomas Bramall"
   },
   "Everton - Man City": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-29 09:21",
    "l": [
     "Norgaard",
     "Grealish"
@@ -1020,17 +1021,24 @@
    },
    "u": [
     "https://thefalse9.com/2026/12/everton-vs-man-city-lineups-team-news-grealish-donnarumma-29-december.html",
-    "https://dave.sport/daily-talking-points/man-city-talking-points-28-december-2026/"
-   ]
+    "https://www.sportsmole.co.uk/football/everton/title-race/preview/everton-vs-man-city-prediction-team-news-lineups_611903.html"
+   ],
+   "c": {
+    "1X2:2": [
+     1.57,
+     "2026-12-29 09:19"
+    ]
+   }
   },
   "Tottenham - Brighton": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-29 09:21",
    "l": [
     "Simons",
     "Savio",
     "Odobert",
     "Mudryk",
-    "Adarabioyo"
+    "Adarabioyo",
+    "Marmoush (duda)"
    ],
    "v": [
     "Dunk",
@@ -1040,21 +1048,29 @@
     "Yohanna",
     "Tzimas (duda)"
    ],
-   "m": "De Zerbi se mide a su antiguo equipo. Los dos suelen salir con cuatro atrás y un punta con tres por detrás, así que espero duelos parejos y llegadas. Tottenham va justo de extremos por las lesiones, y Brighton llega con confianza aunque siga sin Dunk atrás. Lo puede torcer el cansancio: los dos jugaron el sábado.",
-   "n": "Tottenham sigue sin Simons, Savio, Odobert ni Mudryk; De Zerbi dice que Marmoush ya puede ser titular. A Brighton le falta Dunk, y Mitoma acaba de volver a entrenar con el grupo.",
+   "m": "De Zerbi se mide a su antiguo equipo. Los dos suelen salir con cuatro atrás y un punta con tres por detrás, así que espero duelos parejos y llegadas. Tottenham va justo de extremos y puede guardar a Maddison; Brighton llega con confianza aunque siga sin Dunk. Lo puede torcer el cansancio: los dos jugaron el sábado.",
+   "n": "Tottenham sigue sin Simons, Savio, Odobert ni Mudryk. Marmoush apura para llegar y Maddison, que vuelve de una lesión larga, puede descansar. A Brighton le falta Dunk y Mitoma es duda.",
    "q": {
     "S24.5+Ka0.5": 0,
     "Sa10.5+K3.5": 0
    },
    "u": [
     "https://thefalse9.com/2026/12/tottenham-vs-brighton-lineups-team-news-solanke-marmoush-dunk-29-december.html",
-    "https://dave.sport/news/tottenham-vs-brighton-preview-29-dec-2026/"
-   ]
+    "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html"
+   ],
+   "a": "Jarred Gillett",
+   "c": {
+    "1X2:2": [
+     2.15,
+     "2026-12-29 09:19"
+    ]
+   }
   },
   "Birmingham - Cardiff": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-29 09:21",
    "l": [
     "Laird",
+    "Leonard",
     "Neumann (duda)"
    ],
    "v": [
@@ -1062,10 +1078,11 @@
     "Fish",
     "Chambers",
     "Osho",
-    "Ng"
+    "Ng",
+    "Robinson"
    ],
    "m": "Birmingham viene de ganar fuera y pelea arriba, pero en su campo está sufriendo atrás. Cardiff tiene gol y puede hacer daño a la espalda, con Moylan como jugador a seguir. Su problema es la defensa: siguen fuera varios centrales y fuera de casa le cuesta. Lo veo con ocasiones para los dos.",
-   "n": "El entrenador de Cardiff, Barry-Murphy, sigue con gripe y no se sabe si podrá viajar; ante Millwall dirigió su ayudante. Cardiff sigue sin varios defensas y Birmingham sin Laird.",
+   "n": "El entrenador de Cardiff, Barry-Murphy, sale de una gripe y se decide a última hora si viaja; ante Millwall dirigió su ayudante. Siguen fuera cinco defensas suyos. A Birmingham le falta Laird.",
    "f": {
     "1X2:2": {
      "no": [
@@ -1075,20 +1092,20 @@
    },
    "c": {
     "1X2:2": [
-     3.75,
-     "2026-12-28 09:20"
+     3.6,
+     "2026-12-29 09:19"
     ]
    },
    "q": {
     "1X2:2": 0
    },
    "u": [
-    "https://dave.sport/news/birmingham-vs-cardiff-injury-news-29-dec-2026/",
+    "https://britbrief.co.uk/sports/football/cardiff-face-birmingham-with-eight-out-and-barry-murphy-doubt.html",
     "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-cardiff-prediction-team-news-lineups_611916.html"
    ]
   },
   "Southampton - West Ham": {
-   "h": "2026-12-28 09:20",
+   "h": "2026-12-29 09:21",
    "l": [
     "Downes",
     "Welington",
@@ -1105,18 +1122,18 @@
    ],
    "a": "Matt Donohue",
    "m": "Duelo directo: llegan igualados a puntos. Southampton es otro equipo en su campo, donde casi no concede, aunque ahora le faltan laterales. West Ham suele crecer en la segunda parte y tiene a Castellanos arriba, pero sin Bowen pierde desborde. Lo veo muy parejo, y quien marque primero lo tendrá de cara.",
-   "n": "West Ham sigue sin Bowen y Solomon es duda por el tobillo. A Southampton le faltan los laterales Welington y Bree y el medio Downes. Los dos tienen 35 puntos.",
+   "n": "West Ham sigue sin Bowen y Solomon es duda por el tobillo; el portero Areola ya entrena con el grupo. A Southampton le faltan los laterales Welington y Bree y el medio Downes. Los dos tienen 35 puntos.",
    "c": {
     "1X2:2": [
-     2.4,
-     "2026-12-28 09:20"
+     2.5,
+     "2026-12-29 09:19"
     ]
    },
    "q": {
     "1X2:2": 0
    },
    "u": [
-    "https://1001rss.com/article/4833004-southampton-vs-west-ham-united-prediction-team-news-lineups",
+    "https://www.sportsmole.co.uk/football/southampton/preview/southampton-vs-west-ham-prediction-team-news-lineups_611929.html",
     "https://www.whufc.com/en/news/match-officials-confirmed-for-southampton-away-dec-2026"
    ]
   },
@@ -1134,6 +1151,142 @@
     "https://observador.pt/prognosticos/prognostico-benfica-vs-sporting-liga-portugal-betclic-29-12-2026/",
     "https://www.abola.pt/noticias/eis-o-arbitro-para-o-derbi-entre-benfica-e-sporting-na-luz-2026122318325125938"
    ]
+  },
+  "Derby - Sheffield United": {
+   "h": "2026-12-29 09:21",
+   "l": [
+    "Forsyth",
+    "Taylor",
+    "Murkin",
+    "Langås",
+    "Ozoh",
+    "Clarke"
+   ],
+   "v": [
+    "Seriki",
+    "Doherty",
+    "Chong",
+    "Oné",
+    "Burrows (duda)"
+   ],
+   "m": "Derby ha dejado de regalar goles: lleva seis partidos sin perder y suele jugar con tres centrales, así que lo espero cerrado. Sheffield United tiene más gol, con Bamford y Ayew arriba, y viene de ganarle al líder. Lo puede torcer que Derby aguante, porque a los de Wilder les está costando ganar fuera.",
+   "n": "Derby sigue sin varios defensas (Forsyth, Taylor, Murkin, Langås y Clarke). A Sheffield United le faltan Seriki, Doherty y Chong. Derby pelea por no bajar y Sheffield United por meterse en la promoción.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/derby-county/preview/derby-vs-sheff-utd-prediction-team-news-lineups_611887.html",
+    "https://starting11.com/fixtures/derby-vs-sheffield-utd-20261229"
+   ],
+   "c": {
+    "1X2:2": [
+     2.1,
+     "2026-12-29 09:19"
+    ]
+   }
+  },
+  "Middlesbrough - Bolton": {
+   "h": "2026-12-29 09:21",
+   "l": [
+    "Lankshear",
+    "Peart-Harris",
+    "Pukstas",
+    "Jones (duda)"
+   ],
+   "v": [
+    "McAtee"
+   ],
+   "m": "El líder debería mandar en su campo, pero sin Lankshear, su goleador, le cuesta mucho más marcar. Bolton llega en su mejor momento y fuera de casa compite bien, con Hardie acertado arriba. Espero a Middlesbrough con el balón y a Bolton saliendo rápido. Si el gol local tarda, se puede complicar.",
+   "n": "Middlesbrough sigue sin su goleador, Lankshear: marcó solo cuatro goles en los cinco partidos que se perdió. Bolton viene de ganar al Burnley y a McAtee aún le falta para volver.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/middlesbrough/preview/middlesbrough-vs-bolton-prediction-team-news-lineups_611869.html",
+    "https://thefootballfaithful.com/middlesbrough-vs-bolton-wanderers-prediction-odds-29-12-2026/"
+   ],
+   "c": {
+    "1X2:0": [
+     1.35,
+     "2026-12-29 09:19"
+    ]
+   }
+  },
+  "Norwich - Charlton": {
+   "h": "2026-12-29 09:21",
+   "l": [
+    "McLean (sancionado)",
+    "Kvistgaarden (duda)",
+    "Touré",
+    "Schwartau",
+    "Slimane"
+   ],
+   "v": [
+    "Chalobah",
+    "Knibbs",
+    "Rankin-Costello"
+   ],
+   "m": "Norwich marca mucho y en casa se siente fuerte, aunque casi siempre encaja. Charlton viene de ganar al Southampton, pero fuera sufre y le cuesta hacer gol, así que lo veo esperando atrás. La novedad es el banquillo: Tomasson se estrena con Norwich, y un cambio así puede animar o descolocar al equipo.",
+   "n": "Tomasson dirige su primer partido con Norwich, donde sustituye a Clement hasta final de temporada. McLean sigue sancionado y no está claro si Kvistgaarden ya ha cumplido. Charlton pierde a Rankin-Costello.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-charlton-prediction-team-news-lineups_611870.html",
+    "https://www.itv.com/news/anglia/2026-12-24/norwich-city-to-appoint-jon-dahl-tomasson-as-interim-head-coach"
+   ],
+   "c": {
+    "1X2:0": [
+     1.53,
+     "2026-12-29 09:19"
+    ]
+   }
+  },
+  "Watford - Wolves": {
+   "h": "2026-12-29 09:21",
+   "l": [
+    "Ngakia",
+    "Bola",
+    "Maamma",
+    "Kjerrumgaard (duda)"
+   ],
+   "v": [
+    "Jiménez",
+    "Djiga",
+    "James",
+    "Krejci (duda)"
+   ],
+   "m": "Watford se ha vuelto loco con su nuevo entrenador, Iordanescu: marca y encaja mucho en cada partido. Wolves es mejor y debería tener más llegadas, pero le faltan centrales y últimamente se le escapan partidos que iba ganando. Espero un partido abierto, y ese desorden es justo lo que puede dar vida a Watford.",
+   "n": "Wolves sigue sin Jiménez ni el central Djiga, y Krejci apunta a no llegar; su entrenador puede hacer algún cambio. Lleva tres partidos sin ganar. Watford suma 12 goles a favor y 12 en contra en los últimos cuatro.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/wolves/preview/watford-vs-wolves-prediction-team-news-lineups_611871.html",
+    "https://www.livescore.com/en/news/football/england-championship/peixoto-on-another-defensive-injury-blow-and-wolves-draw-with-swansea-hayters/"
+   ],
+   "c": {
+    "1X2:2": [
+     1.57,
+     "2026-12-29 09:19"
+    ]
+   }
+  },
+  "West Brom - Preston": {
+   "h": "2026-12-29 09:21",
+   "l": [
+    "Nzingoula (sancionado)",
+    "Bany",
+    "Townsend",
+    "Collyer",
+    "Pereira",
+    "Price (duda)"
+   ],
+   "v": [
+    "Kenny",
+    "Gibbs",
+    "Hughes (duda)"
+   ],
+   "m": "West Brom es sólido y en su campo casi nunca falla, pero pierde medio centro del campo: Nzingoula y Bany. Preston, último, suele jugar con tres centrales y se agarra a los empates. Espero mucho dominio local y pocas ocasiones claras. Si West Brom no marca pronto, Preston sabe hacer el partido muy largo.",
+   "n": "West Brom pierde a Nzingoula, expulsado en Lincoln, y a Bany, que se lesionó allí. Si gana puede meterse entre los dos primeros. Preston es último y tiene tocado al central Hughes.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/west-brom-albion/preview/west-brom-vs-preston-prediction-team-news-lineups_611914.html",
+    "https://starting11.com/fixtures/west-brom-vs-preston-20261229"
+   ],
+   "c": {
+    "1X2:0": [
+     1.39,
+     "2026-12-29 09:19"
+    ]
+   }
   }
  },
  "2026-12-30": {
