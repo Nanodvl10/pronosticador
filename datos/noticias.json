@@ -938,25 +938,22 @@
  },
  "2026-12-29": {
   "Hull - Leeds": {
-   "h": "2026-12-29 18:19",
+   "h": "2026-12-29 19:44",
    "l": [
     "McBurnie",
     "Norton-Cuffy (sancionado)",
     "Gourna-Douath (sancionado)",
     "Coyle",
-    "Mendy (duda)",
-    "Giles (duda)",
+    "Mendy",
     "Iroegbunam",
     "Morita"
    ],
    "v": [
     "Aaronson",
-    "Joseph",
-    "Stach (duda)",
-    "Gudmundsson (duda)"
+    "Joseph"
    ],
-   "m": "Hull llega en cuadro: sin su goleador, con dos sancionados y Mendy tocado, así que puede poner cinco atrás y defender junto. Leeds recupera a Ampadu para ordenar el medio y a Okafor arriba. Pero Hull lleva nueve partidos de liga sin perder en casa y a Leeds le cuesta marcar fuera: se le puede atascar.",
-   "n": "Hull pierde por sanción a Norton-Cuffy y Gourna-Douath, y sigue sin McBurnie. En Leeds vuelve Ampadu y Stach apunta a entrar en la convocatoria; Gudmundsson se decide a última hora.",
+   "m": "Hull cambia y sale con cuatro atrás, con Ansah solo arriba. Leeds pone tres centrales, Ampadu en el medio y Calvert-Lewin en punta. Espero un partido cerrado: a Leeds le cuesta mucho marcar fuera y Hull en su campo casi no pierde. Un gol pronto de Leeds lo cambiaría todo.",
+   "n": "Alineaciones oficiales: en Hull juega Giles y falta Mendy. En Leeds vuelve Ampadu, y Stach y Gudmundsson empiezan en el banquillo.",
    "f": {
     "1X2:2": {
      "si": [
@@ -988,13 +985,61 @@
     "DO:0+Sa11.5": 1
    },
    "u": [
-    "https://www.leedsallover.com/hull-city-v-leeds-united-anton-stach-injury-boost-confirmed/",
-    "https://thefalse9.com/2026/12/leeds-news-today-29-december-2026.html"
+    "https://www.whoscored.com/news/9enchVih20KPaEC4V7h_4A/show/hull-vs-leeds-confirmed-lineups",
+    "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-leeds-prediction-team-news-lineups_611875.html"
    ],
-   "a": "Thomas Bramall"
+   "a": "Thomas Bramall",
+   "i": "20:30",
+   "d": "E0",
+   "t": [
+    [
+     "Tzolakis",
+     "Egan",
+     "Ajayi",
+     "McNair",
+     "Giles",
+     "Crooks",
+     "Slater",
+     "Thomas",
+     "Gelhardt",
+     "Belloumi",
+     "Ansah"
+    ],
+    [
+     "Trafford",
+     "Muharemovic",
+     "Elvedi",
+     "Rodon",
+     "Bogle",
+     "Tanaka",
+     "Ampadu",
+     "Justin",
+     "Longstaff",
+     "Okafor",
+     "Calvert-Lewin"
+    ]
+   ],
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Leeds",
+     "v": "fuera",
+     "si": [
+      "A Hull le faltan McBurnie, su goleador, y dos sancionados",
+      "Vuelve Ampadu al medio de Leeds"
+     ],
+     "no": [
+      "Leeds no ha marcado en cinco de sus seis últimas salidas",
+      "Hull lleva nueve partidos de liga sin perder en casa",
+      "Hull ha marcado en sus siete últimos partidos"
+     ],
+     "o": 1.83,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
   },
   "Everton - Man City": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 19:44",
    "l": [
     "Norgaard",
     "Grealish"
@@ -1028,10 +1073,30 @@
      1.65,
      "2026-12-29 15:16"
     ]
-   }
+   },
+   "i": "21:15",
+   "d": "E0",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Man City",
+     "v": "buena",
+     "si": [
+      "Everton lleva siete partidos de liga sin ganar",
+      "Everton ha encajado dos goles en sus cinco últimos",
+      "City lleva tres victorias seguidas"
+     ],
+     "no": [
+      "City solo ha ganado 4 de 8 fuera",
+      "Everton solo ha perdido dos partidos en casa"
+     ],
+     "o": 1.57,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
   },
   "Tottenham - Brighton": {
-   "h": "2026-12-29 18:19",
+   "h": "2026-12-29 19:44",
    "l": [
     "Simons",
     "Savio",
@@ -1041,21 +1106,21 @@
    ],
    "v": [
     "Dunk",
-    "Mitoma (duda)",
+    "Mitoma",
     "Ferguson",
     "Yalcouyé",
     "Yohanna",
-    "Tzimas (duda)"
+    "Tzimas"
    ],
-   "m": "De Zerbi se mide a su antiguo equipo. Los dos suelen salir con cuatro atrás y un punta con tres por detrás, así que espero duelos parejos y llegadas. Tottenham va justo de extremos y puede guardar a Maddison; Brighton llega con confianza aunque siga sin Dunk. Lo puede torcer el cansancio: los dos jugaron el sábado.",
-   "n": "De Zerbi confirma que Marmoush vuelve a la convocatoria. Tottenham sigue sin Simons, Savio, Odobert ni Mudryk. A Brighton le falta Dunk, y Mitoma, que ya entrena, es duda.",
+   "m": "De Zerbi contra su antiguo equipo. Marmoush es titular y Solanke y Maddison esperan en el banquillo. Brighton llega mejor y suele rematar mucho, así que lo espero mandando a ratos. Lo puede torcer que Tottenham en casa lleva seis partidos sin perder.",
+   "n": "Alineaciones oficiales: Marmoush es titular en Tottenham; Solanke y Maddison, suplentes. En Brighton faltan Dunk y Mitoma, y Minteh y Rutter empiezan en el banquillo.",
    "q": {
     "S24.5+Ka0.5": 0,
     "Sa10.5+K3.5": 0
    },
    "u": [
-    "https://sports.yahoo.com/soccer/articles/tottenham-predicted-lineup-vs-brighton-123057769.html",
-    "https://dave.sport/news/tottenham-vs-brighton-injury-news-29-dec-2026/"
+    "https://www.whoscored.com/news/u5Y2uou4YEq0wV7EsrBf_g/show/tottenham-vs-brighton-confirmed-lineups",
+    "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-brighton-prediction-team-news-lineups_611902.html"
    ],
    "a": "Jarred Gillett",
    "c": {
@@ -1063,7 +1128,55 @@
      2.38,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:30",
+   "d": "E0",
+   "t": [
+    [
+     "Kinsky",
+     "Robertson",
+     "Van de Ven",
+     "Van Hecke",
+     "Porro",
+     "Gallagher",
+     "Fernandes",
+     "Gray",
+     "Bergvall",
+     "Tel",
+     "Marmoush"
+    ],
+    [
+     "Verbruggen",
+     "Vuskovic",
+     "Struijk",
+     "Kadioglu",
+     "Hadjam",
+     "Gross",
+     "Chema Andrés",
+     "Hinshelwood",
+     "Gómez",
+     "De Cuyper",
+     "Kostoulas"
+    ]
+   ],
+   "p": [
+    {
+     "k": "DO:0+C7.5",
+     "t": "Empate o Brighton + más de 7 córners",
+     "v": "buena",
+     "si": [
+      "Brighton es tercero, el que más marca y el que menos encaja",
+      "Brighton ha tirado 15 veces o más en sus ocho últimos de liga",
+      "Tottenham sigue sin Simons, Savio y Odobert"
+     ],
+     "no": [
+      "Tottenham no pierde en casa desde hace seis partidos",
+      "Marmoush vuelve y es titular"
+     ],
+     "o": 1.62,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
   },
   "Birmingham - Cardiff": {
    "h": "2026-12-29 09:21",
@@ -1237,7 +1350,7 @@
    }
   },
   "Watford - Wolves": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 19:44",
    "l": [
     "Ngakia",
     "Bola",
@@ -1261,10 +1374,30 @@
      1.66,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Wolves",
+     "v": "dudosa",
+     "si": [
+      "Ha perdido uno de sus 14 últimos partidos",
+      "Watford ha encajado 12 goles en cuatro partidos"
+     ],
+     "no": [
+      "Lleva tres sin ganar y se le escapan las ventajas",
+      "Le faltan Djiga y Krejci atrás",
+      "Su entrenador piensa en hacer cambios"
+     ],
+     "o": 1.66,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
   },
   "West Brom - Preston": {
-   "h": "2026-12-29 09:21",
+   "h": "2026-12-29 19:44",
    "l": [
     "Nzingoula (sancionado)",
     "Bany",
@@ -1289,7 +1422,27 @@
      1.35,
      "2026-12-29 18:19"
     ]
-   }
+   },
+   "i": "20:45",
+   "d": "E1",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana West Brom",
+     "v": "buena",
+     "si": [
+      "Solo ha perdido un partido en casa",
+      "Preston, último, ha ganado 1 de 11 fuera",
+      "Lleva nueve partidos sin perder contra Preston"
+     ],
+     "no": [
+      "Preston empata mucho: cuatro de los seis últimos",
+      "Le faltan Nzingoula y Bany en el medio"
+     ],
+     "o": 1.37,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
   },
   "Swansea - QPR": {
    "h": "2026-12-29 18:19",
@@ -1314,6 +1467,114 @@
    "u": [
     "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-qpr-prediction-team-news-lineups_611908.html",
     "https://dave.sport/news/swansea-vs-qpr-preview-29-dec-2026/"
+   ]
+  },
+  "Bromley - Oxford": {
+   "h": "2026-12-29 19:44",
+   "l": [
+    "Reece Oxford (duda)",
+    "Watson (duda)"
+   ],
+   "v": [
+    "Dembélé",
+    "Helik",
+    "Harris",
+    "McDonnell"
+   ],
+   "i": "20:45",
+   "d": "E2",
+   "m": "Oxford, tercero, debería mandar ante el último. Bromley concede muchísimo y viene de un 5-0. Con Brannagan de vuelta, Oxford gana orden en el medio. Lo puede torcer el ruido con su entrenador, que habla con otro club.",
+   "n": "Vuelve Brannagan tras su sanción. El entrenador de Oxford va a hablar con el Bristol City.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/bromley/preview/bromley-vs-oxford-utd-prediction-team-news-lineups_611884.html"
+   ],
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Oxford",
+     "v": "clara",
+     "si": [
+      "Bromley es último y el que más goles encaja: 46",
+      "Bromley ha ganado 1 de 9 en casa y viene de perder 5-0",
+      "Vuelve Brannagan, el capitán de Oxford"
+     ],
+     "no": [
+      "El entrenador de Oxford negocia irse al Bristol City",
+      "Oxford ha perdido dos de sus tres últimos"
+     ],
+     "o": 1.57,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
+  },
+  "Reading - Peterboro": {
+   "h": "2026-12-29 19:44",
+   "l": [
+    "Marriott",
+    "Roberts"
+   ],
+   "v": [],
+   "i": "21:00",
+   "d": "E2",
+   "m": "Reading llega lanzado y ya goleó a este rival en la copa. Espero que ataque desde el principio. Peterborough viene de cortar su mala racha y repetirá equipo. El pero es que a Reading le falta Marriott, su goleador.",
+   "n": "Reading sigue sin Marriott, su máximo goleador, ni Roberts.",
+   "u": [
+    "https://www.sportsmole.co.uk/football/reading/preview/reading-vs-peterborough-prediction-team-news-lineups_611899.html"
+   ],
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Reading",
+     "v": "buena",
+     "si": [
+      "Es el que más goles marca de su liga: 41",
+      "Lleva tres victorias seguidas con diez goles",
+      "Hace un mes le ganó 5-0 en la copa"
+     ],
+     "no": [
+      "Falta Marriott, su máximo goleador"
+     ],
+     "o": 1.45,
+     "oh": "2026-12-29 19:02"
+    }
+   ]
+  },
+  "Bristol City - Stoke": {
+   "h": "2026-12-29 19:44",
+   "l": [
+    "Pring",
+    "Tolaj",
+    "Twine"
+   ],
+   "v": [
+    "Ampah",
+    "Soumaré",
+    "Bocat",
+    "Cissé"
+   ],
+   "i": "20:45",
+   "d": "E1",
+   "m": "Stoke es mejor y está arriba, pero fuera se atasca y viene de perder. Bristol City, con entrenador interino, acaba de cortar una racha muy mala. Lo veo más igualado de lo que dice la tabla, y con el empate muy vivo.",
+   "n": "Bristol City juega con entrenador interino y sin Pring, Tolaj ni Twine. A Stoke le faltan Ampah, Soumaré, Bocat y Cissé.",
+   "u": [
+    "https://thehardtackle.com/round-up/2026/12/29/bristol-city-vs-stoke-city-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ],
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Stoke",
+     "v": "fuera",
+     "si": [
+      "Stoke es cuarto y Bristol City está en descenso",
+      "Bristol City ha ganado 1 de sus 15 últimos"
+     ],
+     "no": [
+      "Stoke lleva tres salidas sin ganar",
+      "Bristol City acaba de cortar cinco derrotas seguidas"
+     ],
+     "o": 2.3,
+     "oh": "2026-12-29 19:02"
+    }
    ]
   }
  },

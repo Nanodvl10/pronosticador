@@ -20,7 +20,7 @@ import joblib
 import pandas as pd
 
 from . import backtest as bt
-from . import analisis, arbitros, calendario, casas, combis, copas, datos, jugadores, registro, web
+from . import analisis, arbitros, calendario, casas, combis, copas, datos, jugadores, lectura, registro, web
 from .ligas import PRINCIPALES, nombre
 from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, MARGEN, PRUEBA_PROBABLE, aqui, cerca, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
@@ -201,7 +201,7 @@ def ultimos_precios(t: pd.DataFrame, prox: pd.DataFrame, vistos: dict) -> dict:
 
 
 def para_la_tarea(ruta: Path, info: dict, r: pd.DataFrame, hoy: str) -> None:
-    """`hoy.json`: qué partidos de hoy quedan por mirar (bajas, alineación y precio) y cuántos hay en las ligas grandes. Lo lee la tarea que busca las noticias."""
+    """`hoy.json`: qué partidos de hoy quedan por analizar, con lo que se sabe de cada uno, y cuántos hay en las ligas grandes. Lo lee la tarea que los analiza."""
     try:
         antes = json.loads(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -216,9 +216,9 @@ def para_la_tarea(ruta: Path, info: dict, r: pd.DataFrame, hoy: str) -> None:
         px = [k for k in g.loc[g["mia"] != 3, "clave"] if k in ("1X2:0", "1X2:2")] if len(g) else []
         px += [c["k"] for c in info.get("cerca", []) if c["fecha"] == hoy and c["partido"] == m and c["k"] not in px]
         j = any(x.get("e") for x in p["e"].get("j", []))
-        if len(g) or px or j:
-            out.append({"partido": m, "div": p["div"], "hora": p["hora"], "elegidas": sorted(set(g["clave"])) if len(g) else [], "precio": sorted(set(px)), **({"jugadores": 1} if j else {})})
-    out.sort(key=lambda x: (not (x["elegidas"] or x["precio"]), GRANDES.index(x["div"]) if x["div"] in GRANDES else 99, x["hora"]))
+        if len(g) or px or j or p["div"] in GRANDES:
+            out.append({"partido": m, "div": p["div"], "hora": p["hora"], "elegidas": sorted(set(g["clave"])) if len(g) else [], "precio": sorted(set(px)), **({"jugadores": 1} if j else {}), "datos": lectura.dossier(p, info.get("mercados", []))})
+    out.sort(key=lambda x: (GRANDES.index(x["div"]) if x["div"] in GRANDES else 99, x["hora"]))         # por lo que importa el partido, no por lo que paga
     ruta.write_text(json.dumps({"fecha": hoy, "generado": info["generado"], "grandes": max(n, antes.get("grandes", 0) if antes.get("fecha") == hoy else 0), "quedan": n, "partidos": out}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -338,6 +338,7 @@ def main(argv=None) -> int:
                     jugadores.con_el_once(x, x["k"] == "1X2:2", o, MARGEN, cuota_minima)
             for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
+        info["lecturas"] = lectura.reunir(nn, con_copas, info["dias"])
         para_la_tarea(REGISTRO.with_name("hoy.json"), info, r, f"{ahora:%Y-%m-%d}")
     for d in info["dias"]:
         imprimir(d)

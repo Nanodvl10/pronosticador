@@ -964,3 +964,24 @@ def test_once_de_hoy():
     x = {"prob": .675, "cuota_min": 1.52}
     J.con_el_once(x, 1, [a, b], .02, lambda p: round(1 / p, 2))
     assert -.05 < x["on"] < 0 and x["prob"] < .675 and x["cuota_min"] > 1.51
+
+
+def test_lectura_de_cada_partido():
+    """El análisis de cada partido: lo mal escrito no entra, vale la cuota más reciente y solo cuentan las propuestas escritas antes de empezar."""
+    from pronosticador import lectura
+    dia = "2026-12-26"
+    h = datos.limpiar(pd.DataFrame([{"Div": "E0", "Fecha": pd.Timestamp(dia), "Local": a, "Visitante": b, "GH": 2, "GA": 0, "H1H": 1, "H1A": 0, "TH": 8, "TA": 3, "CH": 5, "CA": 4} for a, b in (("A", "B"), ("C", "D"), ("E", "F"))]))
+    p = lambda k, v, **o: {"k": k, "t": "x", "v": v, "si": ["s"], "no": [], **o}
+    nn = {(dia, "A - B"): {"h": dia + " 12:00", "i": "16:00", "d": "E0", "c": {"1X2:0": [1.5, dia + " 15:00"]}, "p": [p("1X2:0", "clara", o=1.6, oh=dia + " 12:00"), p("DO:2+C7.5", "buena"), p("1X2:2", "fuera", o=5)]},
+          (dia, "C - D"): {"h": dia + " 16:30", "i": "16:00", "d": "E0", "p": [p("1X2:0", "clara", o=2)]},                                  # escrito tarde
+          (dia, "E - F"): {"h": dia + " 12:00", "i": "16:00", "d": "E0", "p": [p("NO:EXISTE", "buena"), {"v": "rara", "t": "x"}, "nada", p("1X2:2", "buena", o=3)]},
+          ("2026-12-27", "G - H"): {"h": dia + " 12:00", "p": [p("", "buena")]}, ("2026-12-27", "I - J"): {"p": 3}}
+    r = lectura.reunir(nn, h, [{"fecha": "2026-12-27", "partidos": [{"l": "G", "v": "H", "hora": "18:00", "div": "SP1"}]}])
+    assert (r["n"], r["ok"], r["nq"], r["saldo"]) == (3, 2, 2, -.5)
+    j = {(x["m"], x["k"]): x for x in r["dias"][0]["j"]}
+    assert j["A - B", "1X2:0"]["o"] == 1.5 and j["A - B", "1X2:2"]["ok"] == 0 and "ok" not in j["E - F", "NO:EXISTE"] and len(j) == 6
+    assert [x["v"] for x in r["dias"][0]["j"]] == ["clara"] * 2 + ["buena"] * 3 + ["fuera"] and r["dias"][1]["j"][0]["hora"] == "18:00"
+    assert lectura.reunir({}, h, []) == {"n": 0, "ok": 0, "nq": 0, "saldo": 0., "dias": []}
+    d = lectura.dossier({"l": "A", "v": "B", "p": [.5, None], "q": [1.9, 3.4, 4], "e": {"g": [1.6, .9], "f": ["GGP", "PPE"], "an": {"t": [[1, 30, 12], [9, 12, 12]], "e": [["2026-01-02", "B", 0, 1]]}}},
+                        [{"k": "1X2:0", "t": "Gana {L}"}, {"k": "BTTS", "t": "Ambos marcan: sí"}])
+    assert d["prob"] == {"1X2:0": ["Gana A", 50]} and d["espera"] == {"goles": [1.6, .9]} and d["si gana A"]["a favor"] and d["entre ellos"] == ["2026-01-02 (campo de B): 0-1"]
