@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-29",
- "generado": "2026-12-29 20:05",
+ "generado": "2026-12-29 20:08",
  "grandes": 17,
  "quedan": 41,
  "destacan": [
@@ -77,18 +77,6 @@
    "Burton": "6 de 10"
   },
   {
-   "partido": "Southampton - West Ham",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:15",
-   "k": "S26.5",
-   "t": "Más de 26,5 remates",
-   "prob": 79,
-   "normal": 38,
-   "Southampton": "10 de 10",
-   "West Ham": "6 de 10"
-  },
-  {
    "partido": "Leyton Orient - Leicester",
    "div": "E2",
    "liga": "League One",
@@ -111,54 +99,6 @@
    "normal": 31,
    "Birmingham": "7 de 10",
    "Cardiff": "7 de 10"
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ta4.5",
-   "t": "Oxford más de 4,5 tiros a puerta",
-   "prob": 67,
-   "normal": 30,
-   "Bromley": "6 de 10",
-   "Oxford": "7 de 10"
-  },
-  {
-   "partido": "Birmingham - Cardiff",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:00",
-   "k": "T9.5",
-   "t": "Más de 9,5 tiros a puerta",
-   "prob": 67,
-   "normal": 30,
-   "Birmingham": "7 de 10",
-   "Cardiff": "6 de 10"
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ta4.5",
-   "t": "Leicester más de 4,5 tiros a puerta",
-   "prob": 67,
-   "normal": 30,
-   "Leyton Orient": "6 de 10",
-   "Leicester": "6 de 10"
-  },
-  {
-   "partido": "AFC Wimbledon - Luton",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ta4.5",
-   "t": "Luton más de 4,5 tiros a puerta",
-   "prob": 67,
-   "normal": 30,
-   "AFC Wimbledon": "6 de 10",
-   "Luton": "6 de 10"
   },
   {
    "partido": "AFC Wimbledon - Luton",
@@ -185,18 +125,6 @@
    "Man City": "7 de 10"
   },
   {
-   "partido": "Barnsley - Burton",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "S26.5",
-   "t": "Más de 26,5 remates",
-   "prob": 69,
-   "normal": 32,
-   "Barnsley": "8 de 10",
-   "Burton": "6 de 10"
-  },
-  {
    "partido": "Rochdale - Salford",
    "div": "E3",
    "liga": "League Two",
@@ -221,138 +149,6 @@
    "Harrogate": "9 de 10"
   },
   {
-   "partido": "Hull - Leeds",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "20:30",
-   "k": "Sh12.5!",
-   "t": "Hull menos de 12,5 remates",
-   "prob": 73,
-   "normal": 41,
-   "Hull": "9 de 10",
-   "Leeds": "6 de 10"
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 76,
-   "normal": 44,
-   "Bromley": "8 de 10",
-   "Oxford": "9 de 10"
-  },
-  {
-   "partido": "Blackpool - Bradford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Sa11.5",
-   "t": "Bradford más de 11,5 remates",
-   "prob": 72,
-   "normal": 40,
-   "Blackpool": "8 de 10",
-   "Bradford": "6 de 10"
-  },
-  {
-   "partido": "Southampton - West Ham",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:15",
-   "k": "Ta4.5",
-   "t": "West Ham más de 4,5 tiros a puerta",
-   "prob": 62,
-   "normal": 31,
-   "Southampton": "7 de 10",
-   "West Ham": "7 de 10"
-  },
-  {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Ta3.5",
-   "t": "Wolves más de 3,5 tiros a puerta",
-   "prob": 79,
-   "normal": 48,
-   "Watford": "8 de 10",
-   "Wolves": "8 de 10"
-  },
-  {
-   "partido": "Reading - Peterboro",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "21:00",
-   "k": "Sh12.5",
-   "t": "Reading más de 12,5 remates",
-   "prob": 82,
-   "normal": 52,
-   "Reading": "8 de 10",
-   "Peterboro": "6 de 10"
-  },
-  {
-   "partido": "Hull - Leeds",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "20:30",
-   "k": "Th4.5!",
-   "t": "Hull menos de 4,5 tiros a puerta",
-   "prob": 78,
-   "normal": 48,
-   "Hull": "6 de 10",
-   "Leeds": "7 de 10"
-  },
-  {
-   "partido": "Birmingham - Cardiff",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:00",
-   "k": "Sa12.5",
-   "t": "Cardiff más de 12,5 remates",
-   "prob": 65,
-   "normal": 35,
-   "Birmingham": "8 de 10",
-   "Cardiff": "9 de 10"
-  },
-  {
-   "partido": "Crewe - Tranmere",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Sa11.5",
-   "t": "Tranmere más de 11,5 remates",
-   "prob": 71,
-   "normal": 43,
-   "Crewe": "8 de 10",
-   "Tranmere": "7 de 10"
-  },
-  {
-   "partido": "Sheffield Weds - Mansfield",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 72,
-   "normal": 44,
-   "Sheffield Weds": "9 de 10",
-   "Mansfield": "7 de 10"
-  },
-  {
-   "partido": "Reading - Peterboro",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "21:00",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 72,
-   "normal": 44,
-   "Reading": "7 de 10",
-   "Peterboro": "7 de 10"
-  },
-  {
    "partido": "Watford - Wolves",
    "div": "E1",
    "liga": "Championship",
@@ -363,30 +159,6 @@
    "normal": 56,
    "Watford": "8 de 10",
    "Wolves": "9 de 10"
-  },
-  {
-   "partido": "Boston Utd - Harrogate",
-   "div": "EC",
-   "liga": "National League",
-   "hora": "20:45",
-   "k": "Th4.5!",
-   "t": "Boston Utd menos de 4,5 tiros a puerta",
-   "prob": 72,
-   "normal": 46,
-   "Boston Utd": "7 de 10",
-   "Harrogate": "8 de 10"
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "S22.5",
-   "t": "Más de 22,5 remates",
-   "prob": 83,
-   "normal": 57,
-   "Leyton Orient": "9 de 10",
-   "Leicester": "6 de 10"
   },
   {
    "partido": "Everton - Man City",
@@ -401,148 +173,376 @@
    "Man City": "7 de 10"
   },
   {
-   "partido": "Plymouth - Milton Keynes Dons",
+   "partido": "Watford - Wolves",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "20:45",
+   "k": "Kh1.5",
+   "t": "Watford más de 1,5 tarjetas",
+   "prob": 79,
+   "normal": 53,
+   "Watford": "10 de 10",
+   "Wolves": "8 de 10"
+  },
+  {
+   "partido": "Bromley - Oxford",
    "div": "E2",
    "liga": "League One",
    "hora": "20:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 70,
-   "normal": 44,
-   "Plymouth": "8 de 10",
-   "Milton Keynes Dons": "6 de 10"
-  },
-  {
-   "partido": "Gillingham - Barnet",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Sa10.5",
-   "t": "Barnet más de 10,5 remates",
-   "prob": 77,
-   "normal": 51,
-   "Gillingham": "8 de 10",
-   "Barnet": "7 de 10"
-  },
-  {
-   "partido": "Everton - Man City",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "21:15",
-   "k": "Sh14.5!",
-   "t": "Everton menos de 14,5 remates",
+   "k": "DO:0",
+   "t": "Oxford o empate",
    "prob": 82,
    "normal": 57,
-   "Everton": "6 de 10",
-   "Man City": "10 de 10"
+   "Bromley": "9 de 10",
+   "Oxford": "8 de 10"
   },
   {
-   "partido": "Walsall - Chesterfield",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Sa10.5",
-   "t": "Chesterfield más de 10,5 remates",
-   "prob": 76,
-   "normal": 51,
-   "Walsall": "8 de 10",
-   "Chesterfield": "7 de 10"
-  },
-  {
-   "partido": "Reading - Peterboro",
+   "partido": "AFC Wimbledon - Luton",
    "div": "E2",
    "liga": "League One",
-   "hora": "21:00",
-   "k": "Th3.5",
-   "t": "Reading más de 3,5 tiros a puerta",
-   "prob": 85,
-   "normal": 60,
-   "Reading": "9 de 10",
-   "Peterboro": "7 de 10"
-  },
-  {
-   "partido": "Middlesbrough - Bolton",
-   "div": "E1",
-   "liga": "Championship",
    "hora": "20:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 76,
-   "normal": 51,
-   "Middlesbrough": "6 de 10",
-   "Bolton": "6 de 10"
-  },
-  {
-   "partido": "West Brom - Preston",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "S23.5",
-   "t": "Más de 23,5 remates",
-   "prob": 82,
-   "normal": 58,
-   "West Brom": "7 de 10",
-   "Preston": "8 de 10"
+   "k": "Ca4.5",
+   "t": "Luton más de 4,5 córners",
+   "prob": 72,
+   "normal": 47,
+   "AFC Wimbledon": "7 de 10",
+   "Luton": "7 de 10"
   },
   {
    "partido": "Hull - Leeds",
    "div": "E0",
    "liga": "Premier League",
    "hora": "20:30",
-   "k": "Sa10.5",
-   "t": "Leeds más de 10,5 remates",
+   "k": "DO:0",
+   "t": "Leeds o empate",
    "prob": 81,
    "normal": 57,
-   "Hull": "9 de 10",
-   "Leeds": "6 de 10"
+   "Hull": "6 de 10",
+   "Leeds": "7 de 10"
   },
   {
-   "partido": "Crewe - Tranmere",
-   "div": "E3",
-   "liga": "League Two",
+   "partido": "Hull - Leeds",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Ch5.5!",
+   "t": "Hull menos de 5,5 córners",
+   "prob": 77,
+   "normal": 55,
+   "Hull": "8 de 10",
+   "Leeds": "9 de 10"
+  },
+  {
+   "partido": "Birmingham - Cardiff",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "21:00",
+   "k": "Gh1.5",
+   "t": "Birmingham más de 1,5 goles",
+   "prob": 64,
+   "normal": 42,
+   "Birmingham": "6 de 10",
+   "Cardiff": "6 de 10"
+  },
+  {
+   "partido": "Boston Utd - Harrogate",
+   "div": "EC",
+   "liga": "National League",
    "hora": "20:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 70,
-   "normal": 46,
-   "Crewe": "6 de 10",
-   "Tranmere": "8 de 10"
+   "k": "DO:0",
+   "t": "Harrogate o empate",
+   "prob": 78,
+   "normal": 56,
+   "Boston Utd": "8 de 10",
+   "Harrogate": "6 de 10"
   },
   {
-   "partido": "Sheffield Weds - Mansfield",
+   "partido": "Everton - Man City",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "Ch5.5!",
+   "t": "Everton menos de 5,5 córners",
+   "prob": 76,
+   "normal": 55,
+   "Everton": "6 de 10",
+   "Man City": "6 de 10"
+  },
+  {
+   "partido": "Leyton Orient - Leicester",
    "div": "E2",
    "liga": "League One",
    "hora": "20:45",
-   "k": "Sa11.5",
-   "t": "Mansfield más de 11,5 remates",
-   "prob": 64,
-   "normal": 40,
-   "Sheffield Weds": "7 de 10",
-   "Mansfield": "6 de 10"
+   "k": "DO:0",
+   "t": "Leicester o empate",
+   "prob": 78,
+   "normal": 57,
+   "Leyton Orient": "6 de 10",
+   "Leicester": "7 de 10"
+  },
+  {
+   "partido": "Bromley - Oxford",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "Ca4.5",
+   "t": "Oxford más de 4,5 córners",
+   "prob": 68,
+   "normal": 47,
+   "Bromley": "6 de 10",
+   "Oxford": "8 de 10"
+  },
+  {
+   "partido": "Newport County - Shrewsbury",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "Ka1.5",
+   "t": "Shrewsbury más de 1,5 tarjetas",
+   "prob": 85,
+   "normal": 66,
+   "Newport County": "9 de 10",
+   "Shrewsbury": "6 de 10"
+  },
+  {
+   "partido": "Blackpool - Bradford",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "Ca4.5",
+   "t": "Bradford más de 4,5 córners",
+   "prob": 66,
+   "normal": 47,
+   "Blackpool": "6 de 10",
+   "Bradford": "7 de 10"
   },
   {
    "partido": "West Brom - Preston",
    "div": "E1",
    "liga": "Championship",
    "hora": "20:45",
-   "k": "Th4.5",
-   "t": "West Brom más de 4,5 tiros a puerta",
-   "prob": 69,
-   "normal": 46,
-   "West Brom": "6 de 10",
+   "k": "Ch4.5",
+   "t": "West Brom más de 4,5 córners",
+   "prob": 81,
+   "normal": 62,
+   "West Brom": "8 de 10",
    "Preston": "7 de 10"
   },
   {
-   "partido": "Benfica - Sp Lisbon",
-   "div": "P1",
-   "liga": "Liga Portugal",
-   "hora": "21:45",
-   "k": "S24.5",
-   "t": "Más de 24,5 remates",
-   "prob": 67,
-   "normal": 45,
-   "Benfica": "6 de 10",
-   "Sp Lisbon": "6 de 10"
+   "partido": "Blackpool - Bradford",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "DO:0",
+   "t": "Bradford o empate",
+   "prob": 75,
+   "normal": 57,
+   "Blackpool": "10 de 10",
+   "Bradford": "8 de 10"
+  },
+  {
+   "partido": "Gillingham - Barnet",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "DO:0",
+   "t": "Barnet o empate",
+   "prob": 75,
+   "normal": 57,
+   "Gillingham": "6 de 10",
+   "Barnet": "9 de 10"
+  },
+  {
+   "partido": "Rochdale - Salford",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "DO:0",
+   "t": "Salford o empate",
+   "prob": 75,
+   "normal": 57,
+   "Rochdale": "6 de 10",
+   "Salford": "8 de 10"
+  },
+  {
+   "partido": "Swindon - Exeter",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "Ka2.5!",
+   "t": "Exeter menos de 2,5 tarjetas",
+   "prob": 79,
+   "normal": 62,
+   "Swindon": "8 de 10",
+   "Exeter": "9 de 10"
+  },
+  {
+   "partido": "Gillingham - Barnet",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "Ca4.5",
+   "t": "Barnet más de 4,5 córners",
+   "prob": 63,
+   "normal": 46,
+   "Gillingham": "8 de 10",
+   "Barnet": "7 de 10"
+  },
+  {
+   "partido": "Leyton Orient - Leicester",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "Ga0.5",
+   "t": "Leicester más de 0,5 goles",
+   "prob": 87,
+   "normal": 70,
+   "Leyton Orient": "9 de 10",
+   "Leicester": "9 de 10"
+  },
+  {
+   "partido": "Norwich - Charlton",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "20:45",
+   "k": "Ca4.5!",
+   "t": "Charlton menos de 4,5 córners",
+   "prob": 71,
+   "normal": 55,
+   "Norwich": "6 de 10",
+   "Charlton": "6 de 10"
+  },
+  {
+   "partido": "Wigan - Notts County",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "K3.5",
+   "t": "Más de 3,5 tarjetas",
+   "prob": 71,
+   "normal": 55,
+   "Wigan": "8 de 10",
+   "Notts County": "7 de 10"
+  },
+  {
+   "partido": "Boston Utd - Harrogate",
+   "div": "EC",
+   "liga": "National League",
+   "hora": "20:45",
+   "k": "Ca3.5",
+   "t": "Harrogate más de 3,5 córners",
+   "prob": 77,
+   "normal": 61,
+   "Boston Utd": "7 de 10",
+   "Harrogate": "7 de 10"
+  },
+  {
+   "partido": "Reading - Peterboro",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "21:00",
+   "k": "DO:2",
+   "t": "Reading o empate",
+   "prob": 84,
+   "normal": 69,
+   "Reading": "6 de 10",
+   "Peterboro": "8 de 10"
+  },
+  {
+   "partido": "Rochdale - Salford",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "Ca3.5",
+   "t": "Salford más de 3,5 córners",
+   "prob": 77,
+   "normal": 62,
+   "Rochdale": "8 de 10",
+   "Salford": "7 de 10"
+  },
+  {
+   "partido": "Cambridge - Doncaster",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "Ch5.5",
+   "t": "Cambridge más de 5,5 córners",
+   "prob": 58,
+   "normal": 44,
+   "Cambridge": "6 de 10",
+   "Doncaster": "6 de 10"
+  },
+  {
+   "partido": "Burnley - Lincoln",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "20:45",
+   "k": "Kh1.5",
+   "t": "Burnley más de 1,5 tarjetas",
+   "prob": 68,
+   "normal": 53,
+   "Burnley": "9 de 10",
+   "Lincoln": "7 de 10"
+  },
+  {
+   "partido": "Hull - Leeds",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Ka2.5!",
+   "t": "Leeds menos de 2,5 tarjetas",
+   "prob": 75,
+   "normal": 61,
+   "Hull": "7 de 10",
+   "Leeds": "8 de 10"
+  },
+  {
+   "partido": "Sheffield Weds - Mansfield",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "20:45",
+   "k": "Ka2.5!",
+   "t": "Mansfield menos de 2,5 tarjetas",
+   "prob": 78,
+   "normal": 65,
+   "Sheffield Weds": "7 de 10",
+   "Mansfield": "9 de 10"
+  },
+  {
+   "partido": "Tottenham - Brighton",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Gh1.5!",
+   "t": "Tottenham menos de 1,5 goles",
+   "prob": 64,
+   "normal": 51,
+   "Tottenham": "6 de 10",
+   "Brighton": "8 de 10"
+  },
+  {
+   "partido": "Gillingham - Barnet",
+   "div": "E3",
+   "liga": "League Two",
+   "hora": "20:45",
+   "k": "Ga0.5",
+   "t": "Barnet más de 0,5 goles",
+   "prob": 81,
+   "normal": 69,
+   "Gillingham": "8 de 10",
+   "Barnet": "9 de 10"
+  },
+  {
+   "partido": "West Brom - Preston",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "20:45",
+   "k": "Ka1.5",
+   "t": "Preston más de 1,5 tarjetas",
+   "prob": 76,
+   "normal": 64,
+   "West Brom": "6 de 10",
+   "Preston": "7 de 10"
   }
  ],
  "partidos": [
@@ -4102,6 +4102,187 @@
    }
   },
   {
+   "partido": "Cambridge - Doncaster",
+   "div": "E2",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Cambridge",
+      46
+     ],
+     "1X2:1": [
+      "Empate",
+      28
+     ],
+     "1X2:2": [
+      "Gana Doncaster",
+      25
+     ],
+     "DO:2": [
+      "Cambridge o empate",
+      75
+     ],
+     "DO:0": [
+      "Doncaster o empate",
+      54
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      74
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      48
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      26
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      53
+     ],
+     "Gh0.5": [
+      "Cambridge más de 0,5 goles",
+      80
+     ],
+     "Gh1.5": [
+      "Cambridge más de 1,5 goles",
+      45
+     ],
+     "Ga0.5": [
+      "Doncaster más de 0,5 goles",
+      67
+     ],
+     "Ga1.5": [
+      "Doncaster más de 1,5 goles",
+      29
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      81
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      71
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      59
+     ],
+     "Ch3.5": [
+      "Cambridge más de 3,5 córners",
+      84
+     ],
+     "Ch4.5": [
+      "Cambridge más de 4,5 córners",
+      71
+     ],
+     "Ca3.5": [
+      "Doncaster más de 3,5 córners",
+      57
+     ],
+     "Ca4.5": [
+      "Doncaster más de 4,5 córners",
+      40
+     ],
+     "C1X2:0": [
+      "Cambridge saca más córners",
+      66
+     ],
+     "C1X2:2": [
+      "Doncaster saca más córners",
+      25
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      54
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      35
+     ],
+     "Th3.5": [
+      "Cambridge más de 3,5 tiros a puerta",
+      65
+     ],
+     "Th4.5": [
+      "Cambridge más de 4,5 tiros a puerta",
+      47
+     ],
+     "Ta3.5": [
+      "Doncaster más de 3,5 tiros a puerta",
+      42
+     ],
+     "Ta4.5": [
+      "Doncaster más de 4,5 tiros a puerta",
+      24
+     ]
+    },
+    "bet365": {
+     "1": 2.05,
+     "X": 3.5,
+     "2": 3.4
+    },
+    "espera": {
+     "goles": [
+      1.5,
+      1.1
+     ],
+     "remates": [
+      14.5,
+      11.1
+     ],
+     "tiros a puerta": [
+      4.5,
+      3.3
+     ],
+     "corners": [
+      6.4,
+      4.2
+     ],
+     "tarjetas": [
+      1.7,
+      2.1
+     ]
+    },
+    "si gana Cambridge": {
+     "a favor": [
+      "Cambridge juega mejor de lo que dicen sus resultados",
+      "Cambridge en casa: 5 victorias, 2 empates y 3 derrotas",
+      "Cambridge va 9.º con 30 puntos y Doncaster, 14.º con 26"
+     ],
+     "en contra": [
+      "Goles por partido: Cambridge marca 1,2 y encaja 1,9; Doncaster, 1,5 y 1,6",
+      "Doncaster ha ganado los 3 últimos"
+     ]
+    },
+    "si gana Doncaster": {
+     "a favor": [
+      "Doncaster ha ganado los 3 últimos"
+     ],
+     "en contra": [
+      "Remates por partido: Doncaster hace 13,2 y recibe 15,3; Cambridge, 12,8 y 11,9",
+      "Cambridge juega mejor de lo que dicen sus resultados",
+      "Doncaster fuera: 3 victorias, 2 empates y 5 derrotas",
+      "Cambridge en casa: 5 victorias, 2 empates y 3 derrotas",
+      "Doncaster va 14.º con 26 puntos, por detrás de Cambridge (9.º, 30)"
+     ]
+    },
+    "entre ellos": [
+     "2022-01-18 (campo de Cambridge): 3-1",
+     "2021-10-26 (campo de Doncaster): 1-1"
+    ],
+    "ultimos": {
+     "Cambridge": "GGPGP",
+     "Doncaster": "GEGGG"
+    }
+   }
+  },
+  {
    "partido": "Leyton Orient - Leicester",
    "div": "E2",
    "hora": "20:45",
@@ -4276,191 +4457,6 @@
     "ultimos": {
      "Leyton Orient": "GPPEP",
      "Leicester": "GPGPG"
-    }
-   }
-  },
-  {
-   "partido": "Plymouth - Milton Keynes Dons",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Plymouth",
-      39
-     ],
-     "1X2:1": [
-      "Empate",
-      26
-     ],
-     "1X2:2": [
-      "Gana Milton Keynes Dons",
-      35
-     ],
-     "DO:2": [
-      "Plymouth o empate",
-      65
-     ],
-     "DO:0": [
-      "Milton Keynes Dons o empate",
-      61
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      81
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      58
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      35
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      61
-     ],
-     "Gh0.5": [
-      "Plymouth más de 0,5 goles",
-      80
-     ],
-     "Gh1.5": [
-      "Plymouth más de 1,5 goles",
-      46
-     ],
-     "Ga0.5": [
-      "Milton Keynes Dons más de 0,5 goles",
-      77
-     ],
-     "Ga1.5": [
-      "Milton Keynes Dons más de 1,5 goles",
-      42
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      79
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      69
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      57
-     ],
-     "Ch3.5": [
-      "Plymouth más de 3,5 córners",
-      71
-     ],
-     "Ch4.5": [
-      "Plymouth más de 4,5 córners",
-      55
-     ],
-     "Ca3.5": [
-      "Milton Keynes Dons más de 3,5 córners",
-      72
-     ],
-     "Ca4.5": [
-      "Milton Keynes Dons más de 4,5 córners",
-      56
-     ],
-     "C1X2:0": [
-      "Plymouth saca más córners",
-      44
-     ],
-     "C1X2:2": [
-      "Milton Keynes Dons saca más córners",
-      46
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      45
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      26
-     ],
-     "Th3.5": [
-      "Plymouth más de 3,5 tiros a puerta",
-      68
-     ],
-     "Th4.5": [
-      "Plymouth más de 4,5 tiros a puerta",
-      51
-     ],
-     "Ta3.5": [
-      "Milton Keynes Dons más de 3,5 tiros a puerta",
-      58
-     ],
-     "Ta4.5": [
-      "Milton Keynes Dons más de 4,5 tiros a puerta",
-      39
-     ]
-    },
-    "bet365": {
-     "1": 2.3,
-     "X": 3.5,
-     "2": 2.7
-    },
-    "espera": {
-     "goles": [
-      1.5,
-      1.4
-     ],
-     "remates": [
-      14.6,
-      13.1
-     ],
-     "tiros a puerta": [
-      4.7,
-      4.1
-     ],
-     "corners": [
-      5.2,
-      5.2
-     ],
-     "tarjetas": [
-      1.6,
-      1.8
-     ]
-    },
-    "si gana Plymouth": {
-     "a favor": [
-      "Milton Keynes Dons lleva más goles de los que merecen sus tiros",
-      "Milton Keynes Dons fuera: 1 victoria, 6 empates y 3 derrotas",
-      "Entre ellos, Plymouth ganó 3 de los últimos 6"
-     ],
-     "en contra": [
-      "Remates por partido: Plymouth hace 12,6 y recibe 15,2; Milton Keynes Dons, 14,1 y 11,2",
-      "Goles por partido: Plymouth marca 1,0 y encaja 1,6; Milton Keynes Dons, 2,6 y 1,1",
-      "Plymouth en casa: 3 victorias, 3 empates y 4 derrotas",
-      "Plymouth va 11.º con 29 puntos, por detrás de Milton Keynes Dons (8.º, 31)"
-     ]
-    },
-    "si gana Milton Keynes Dons": {
-     "a favor": [
-      "Remates por partido: Milton Keynes Dons hace 14,1 y recibe 11,2; Plymouth, 12,6 y 15,2",
-      "Goles por partido: Milton Keynes Dons marca 2,6 y encaja 1,1; Plymouth, 1,0 y 1,6"
-     ],
-     "en contra": [
-      "Milton Keynes Dons lleva más goles de los que merecen sus tiros",
-      "Milton Keynes Dons fuera: 1 victoria, 6 empates y 3 derrotas"
-     ]
-    },
-    "entre ellos": [
-     "2023-01-01 (campo de Plymouth): 3-1",
-     "2022-10-15 (campo de Milton Keynes Dons): 1-4",
-     "2022-04-30 (campo de Plymouth): 0-5",
-     "2021-12-08 (campo de Milton Keynes Dons): 1-1",
-     "2021-03-16 (campo de Milton Keynes Dons): 2-1",
-     "2020-12-19 (campo de Plymouth): 1-0"
-    ],
-    "ultimos": {
-     "Plymouth": "EEPEG",
-     "Milton Keynes Dons": "EGEPG"
     }
    }
   },
@@ -4642,190 +4638,174 @@
    }
   },
   {
-   "partido": "Crewe - Tranmere",
-   "div": "E3",
+   "partido": "Wigan - Notts County",
+   "div": "E2",
    "hora": "20:45",
    "elegidas": [],
    "precio": [],
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Crewe",
-      34
+      "Gana Wigan",
+      31
      ],
      "1X2:1": [
       "Empate",
-      27
+      28
      ],
      "1X2:2": [
-      "Gana Tranmere",
-      39
+      "Gana Notts County",
+      40
      ],
      "DO:2": [
-      "Crewe o empate",
-      61
+      "Wigan o empate",
+      60
      ],
      "DO:0": [
-      "Tranmere o empate",
-      66
+      "Notts County o empate",
+      69
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      79
+      72
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      55
+      46
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      32
+      24
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      59
+      53
      ],
      "Gh0.5": [
-      "Crewe más de 0,5 goles",
-      76
+      "Wigan más de 0,5 goles",
+      69
      ],
      "Gh1.5": [
-      "Crewe más de 1,5 goles",
-      41
+      "Wigan más de 1,5 goles",
+      32
      ],
      "Ga0.5": [
-      "Tranmere más de 0,5 goles",
-      78
+      "Notts County más de 0,5 goles",
+      74
      ],
      "Ga1.5": [
-      "Tranmere más de 1,5 goles",
-      43
+      "Notts County más de 1,5 goles",
+      39
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      76
+      74
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      65
+      62
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      53
+      50
      ],
      "Ch3.5": [
-      "Crewe más de 3,5 córners",
-      71
-     ],
-     "Ch4.5": [
-      "Crewe más de 4,5 córners",
-      56
-     ],
-     "Ca3.5": [
-      "Tranmere más de 3,5 córners",
+      "Wigan más de 3,5 córners",
       67
      ],
-     "Ca4.5": [
-      "Tranmere más de 4,5 córners",
+     "Ch4.5": [
+      "Wigan más de 4,5 córners",
       51
      ],
+     "Ca3.5": [
+      "Notts County más de 3,5 córners",
+      68
+     ],
+     "Ca4.5": [
+      "Notts County más de 4,5 córners",
+      52
+     ],
      "C1X2:0": [
-      "Crewe saca más córners",
-      48
+      "Wigan saca más córners",
+      44
      ],
      "C1X2:2": [
-      "Tranmere saca más córners",
-      42
+      "Notts County saca más córners",
+      45
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      56
+      71
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      36
+      54
      ],
      "Th3.5": [
-      "Crewe más de 3,5 tiros a puerta",
-      57
+      "Wigan más de 3,5 tiros a puerta",
+      47
      ],
      "Th4.5": [
-      "Crewe más de 4,5 tiros a puerta",
-      39
+      "Wigan más de 4,5 tiros a puerta",
+      29
      ],
      "Ta3.5": [
-      "Tranmere más de 3,5 tiros a puerta",
-      64
+      "Notts County más de 3,5 tiros a puerta",
+      57
      ],
      "Ta4.5": [
-      "Tranmere más de 4,5 tiros a puerta",
-      46
+      "Notts County más de 4,5 tiros a puerta",
+      38
      ]
     },
     "bet365": {
-     "1": 2.55,
-     "X": 3.5,
-     "2": 2.4
+     "1": 2.9,
+     "X": 3.3,
+     "2": 2.3
     },
     "espera": {
      "goles": [
-      1.4,
-      1.5
+      1.1,
+      1.3
      ],
      "remates": [
-      13.3,
-      14.4
+      11.0,
+      12.3
      ],
      "tiros a puerta": [
-      4.1,
-      4.5
+      3.6,
+      4.1
      ],
      "corners": [
-      5.2,
+      4.9,
       4.9
      ],
      "tarjetas": [
-      1.8,
-      2.1
+      2.2,
+      2.6
      ]
     },
-    "si gana Crewe": {
-     "a favor": [
-      "Tranmere lleva más goles de los que merecen sus tiros",
-      "Tranmere fuera: 2 victorias, 5 empates y 3 derrotas",
-      "Entre ellos, Crewe ganó 4 de los últimos 6"
-     ],
+    "si gana Wigan": {
+     "a favor": [],
      "en contra": [
-      "Remates por partido: Crewe hace 12,1 y recibe 14,8; Tranmere, 14,3 y 13,7",
-      "Goles por partido: Crewe marca 1,5 y encaja 2,2; Tranmere, 1,9 y 0,8",
-      "Crewe en casa: 3 victorias, 6 empates y 1 derrota",
-      "Tranmere lleva 6 sin perder",
-      "Crewe va 11.º con 29 puntos, por detrás de Tranmere (4.º, 35)"
+      "Remates por partido: Wigan hace 11,8 y recibe 13,8; Notts County, 12,9 y 10,2",
+      "Goles por partido: Wigan marca 1,3 y encaja 1,3; Notts County, 1,4 y 0,4",
+      "Notts County ha ganado los 4 últimos",
+      "Wigan va 17.º con 23 puntos, por detrás de Notts County (12.º, 28)"
      ]
     },
-    "si gana Tranmere": {
+    "si gana Notts County": {
      "a favor": [
-      "Goles por partido: Tranmere marca 1,9 y encaja 0,8; Crewe, 1,5 y 2,2",
-      "Tranmere lleva 6 sin perder",
-      "Tranmere va 4.º con 35 puntos y Crewe, 11.º con 29"
+      "Remates por partido: Notts County hace 12,9 y recibe 10,2; Wigan, 11,8 y 13,8",
+      "Goles por partido: Notts County marca 1,4 y encaja 0,4; Wigan, 1,3 y 1,3",
+      "Notts County ha ganado los 4 últimos",
+      "Notts County va 12.º con 28 puntos y Wigan, 17.º con 23"
      ],
-     "en contra": [
-      "Tranmere lleva más goles de los que merecen sus tiros",
-      "Tranmere fuera: 2 victorias, 5 empates y 3 derrotas",
-      "Entre ellos, Tranmere ganó 1 de los últimos 6"
-     ]
+     "en contra": []
     },
-    "entre ellos": [
-     "2026-02-28 (campo de Crewe): 2-1",
-     "2025-12-13 (campo de Tranmere): 1-4",
-     "2025-04-26 (campo de Tranmere): 2-0",
-     "2024-10-26 (campo de Crewe): 3-1",
-     "2024-02-03 (campo de Tranmere): 0-0",
-     "2023-10-14 (campo de Crewe): 2-0"
-    ],
     "ultimos": {
-     "Crewe": "PGPEE",
-     "Tranmere": "GGGEG"
+     "Wigan": "EEGEP",
+     "Notts County": "EGGGG"
     }
    }
   },
@@ -5006,6 +4986,187 @@
     "ultimos": {
      "Gillingham": "GGPGE",
      "Barnet": "PGGEG"
+    }
+   }
+  },
+  {
+   "partido": "Newport County - Shrewsbury",
+   "div": "E3",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Newport County",
+      50
+     ],
+     "1X2:1": [
+      "Empate",
+      27
+     ],
+     "1X2:2": [
+      "Gana Shrewsbury",
+      23
+     ],
+     "DO:2": [
+      "Newport County o empate",
+      77
+     ],
+     "DO:0": [
+      "Shrewsbury o empate",
+      50
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      72
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      47
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      25
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      52
+     ],
+     "Gh0.5": [
+      "Newport County más de 0,5 goles",
+      80
+     ],
+     "Gh1.5": [
+      "Newport County más de 1,5 goles",
+      46
+     ],
+     "Ga0.5": [
+      "Shrewsbury más de 0,5 goles",
+      64
+     ],
+     "Ga1.5": [
+      "Shrewsbury más de 1,5 goles",
+      26
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      64
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      52
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      40
+     ],
+     "Ch3.5": [
+      "Newport County más de 3,5 córners",
+      68
+     ],
+     "Ch4.5": [
+      "Newport County más de 4,5 córners",
+      52
+     ],
+     "Ca3.5": [
+      "Shrewsbury más de 3,5 córners",
+      52
+     ],
+     "Ca4.5": [
+      "Shrewsbury más de 4,5 córners",
+      35
+     ],
+     "C1X2:0": [
+      "Newport County saca más córners",
+      55
+     ],
+     "C1X2:2": [
+      "Shrewsbury saca más córners",
+      34
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      75
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      58
+     ],
+     "Th3.5": [
+      "Newport County más de 3,5 tiros a puerta",
+      58
+     ],
+     "Th4.5": [
+      "Newport County más de 4,5 tiros a puerta",
+      40
+     ],
+     "Ta3.5": [
+      "Shrewsbury más de 3,5 tiros a puerta",
+      38
+     ],
+     "Ta4.5": [
+      "Shrewsbury más de 4,5 tiros a puerta",
+      22
+     ]
+    },
+    "bet365": {
+     "1": 1.9,
+     "X": 3.5,
+     "2": 3.9
+    },
+    "espera": {
+     "goles": [
+      1.5,
+      1.0
+     ],
+     "remates": [
+      12.7,
+      10.7
+     ],
+     "tiros a puerta": [
+      4.2,
+      3.2
+     ],
+     "corners": [
+      5.0,
+      4.0
+     ],
+     "tarjetas": [
+      1.9,
+      3.2
+     ]
+    },
+    "si gana Newport County": {
+     "a favor": [
+      "Goles por partido: Newport County marca 1,8 y encaja 1,3; Shrewsbury, 1,6 y 2,4",
+      "Newport County en casa: 5 victorias, 5 empates y 0 derrotas",
+      "Newport County lleva 4 sin perder",
+      "Newport County va 12.º con 28 puntos y Shrewsbury, 18.º con 24"
+     ],
+     "en contra": [
+      "Shrewsbury juega mejor de lo que dicen sus resultados"
+     ]
+    },
+    "si gana Shrewsbury": {
+     "a favor": [
+      "Shrewsbury juega mejor de lo que dicen sus resultados"
+     ],
+     "en contra": [
+      "Goles por partido: Shrewsbury marca 1,6 y encaja 2,4; Newport County, 1,8 y 1,3",
+      "Shrewsbury fuera: 3 victorias, 2 empates y 5 derrotas",
+      "Newport County en casa: 5 victorias, 5 empates y 0 derrotas",
+      "Newport County lleva 4 sin perder",
+      "Shrewsbury va 18.º con 24 puntos, por detrás de Newport County (12.º, 28)"
+     ]
+    },
+    "entre ellos": [
+     "2026-03-28 (campo de Newport County): 1-0",
+     "2025-11-15 (campo de Shrewsbury): 1-0"
+    ],
+    "ultimos": {
+     "Newport County": "PEEEG",
+     "Shrewsbury": "PPPGP"
     }
    }
   },
@@ -5192,7 +5353,7 @@
    }
   },
   {
-   "partido": "Walsall - Chesterfield",
+   "partido": "Swindon - Exeter",
    "div": "E3",
    "hora": "20:45",
    "elegidas": [],
@@ -5200,171 +5361,176 @@
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Walsall",
+      "Gana Swindon",
       36
      ],
      "1X2:1": [
       "Empate",
-      26
+      30
      ],
      "1X2:2": [
-      "Gana Chesterfield",
-      38
+      "Gana Exeter",
+      34
      ],
      "DO:2": [
-      "Walsall o empate",
-      62
+      "Swindon o empate",
+      66
      ],
      "DO:0": [
-      "Chesterfield o empate",
+      "Exeter o empate",
       64
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      84
+      72
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      64
+      46
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      40
+      24
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      64
+      53
      ],
      "Gh0.5": [
-      "Walsall más de 0,5 goles",
-      81
+      "Swindon más de 0,5 goles",
+      73
      ],
      "Gh1.5": [
-      "Walsall más de 1,5 goles",
-      47
+      "Swindon más de 1,5 goles",
+      36
      ],
      "Ga0.5": [
-      "Chesterfield más de 0,5 goles",
-      81
+      "Exeter más de 0,5 goles",
+      72
      ],
      "Ga1.5": [
-      "Chesterfield más de 1,5 goles",
-      48
+      "Exeter más de 1,5 goles",
+      35
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      80
+      77
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      70
+      66
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      58
+      54
      ],
      "Ch3.5": [
-      "Walsall más de 3,5 córners",
+      "Swindon más de 3,5 córners",
       71
      ],
      "Ch4.5": [
-      "Walsall más de 4,5 córners",
+      "Swindon más de 4,5 córners",
       55
      ],
      "Ca3.5": [
-      "Chesterfield más de 3,5 córners",
-      73
+      "Exeter más de 3,5 córners",
+      69
      ],
      "Ca4.5": [
-      "Chesterfield más de 4,5 córners",
-      58
+      "Exeter más de 4,5 córners",
+      53
      ],
      "C1X2:0": [
-      "Walsall saca más córners",
-      43
+      "Swindon saca más córners",
+      46
      ],
      "C1X2:2": [
-      "Chesterfield saca más córners",
-      47
+      "Exeter saca más córners",
+      43
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      55
+      44
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      36
+      26
      ],
      "Th3.5": [
-      "Walsall más de 3,5 tiros a puerta",
-      66
+      "Swindon más de 3,5 tiros a puerta",
+      59
      ],
      "Th4.5": [
-      "Walsall más de 4,5 tiros a puerta",
-      48
+      "Swindon más de 4,5 tiros a puerta",
+      41
      ],
      "Ta3.5": [
-      "Chesterfield más de 3,5 tiros a puerta",
-      65
+      "Exeter más de 3,5 tiros a puerta",
+      52
      ],
      "Ta4.5": [
-      "Chesterfield más de 4,5 tiros a puerta",
-      47
+      "Exeter más de 4,5 tiros a puerta",
+      33
      ]
     },
     "bet365": {
      "1": 2.6,
-     "X": 3.5,
-     "2": 2.5
+     "X": 3.3,
+     "2": 2.6
     },
     "espera": {
      "goles": [
-      1.6,
-      1.6
+      1.3,
+      1.2
      ],
      "remates": [
-      13.6,
-      14.0
+      12.6,
+      11.6
      ],
      "tiros a puerta": [
-      4.6,
-      4.6
+      4.2,
+      3.8
      ],
      "corners": [
       5.2,
-      5.4
+      5.0
      ],
      "tarjetas": [
-      1.9,
-      2.0
+      1.8,
+      1.6
      ]
     },
-    "si gana Walsall": {
+    "si gana Swindon": {
      "a favor": [
-      "Chesterfield lleva más goles de los que merecen sus tiros",
-      "Entre ellos, Walsall ganó 2 de los últimos 4"
+      "Exeter fuera: 1 victoria, 3 empates y 6 derrotas"
      ],
      "en contra": [
-      "Goles por partido: Walsall marca 1,8 y encaja 1,2; Chesterfield, 2,1 y 1,0",
-      "Walsall va 5.º con 33 puntos, por detrás de Chesterfield (3.º, 37)"
+      "Remates por partido: Swindon hace 10,6 y recibe 15,2; Exeter, 11,6 y 13,0",
+      "Goles por partido: Swindon marca 0,8 y encaja 1,4; Exeter, 1,2 y 1,1",
+      "Entre ellos, Swindon ganó 1 de los últimos 6",
+      "Swindon va 19.º con 23 puntos, por detrás de Exeter (13.º, 28)"
      ]
     },
-    "si gana Chesterfield": {
-     "a favor": [],
+    "si gana Exeter": {
+     "a favor": [
+      "Entre ellos, Exeter ganó 4 de los últimos 6",
+      "Exeter va 13.º con 28 puntos y Swindon, 19.º con 23"
+     ],
      "en contra": [
-      "Chesterfield lleva más goles de los que merecen sus tiros",
-      "Entre ellos, Chesterfield ganó 0 de los últimos 4"
+      "Exeter fuera: 1 victoria, 3 empates y 6 derrotas"
      ]
     },
     "entre ellos": [
-     "2026-01-31 (campo de Chesterfield): 2-2",
-     "2025-09-06 (campo de Walsall): 1-0",
-     "2025-02-15 (campo de Walsall): 3-1",
-     "2024-10-05 (campo de Chesterfield): 2-2"
+     "2022-03-08 (campo de Exeter): 3-1",
+     "2022-02-05 (campo de Swindon): 1-2",
+     "2020-02-01 (campo de Swindon): 2-1",
+     "2019-08-17 (campo de Exeter): 1-1",
+     "2019-01-01 (campo de Swindon): 0-2",
+     "2018-10-13 (campo de Exeter): 2-0"
     ],
     "ultimos": {
-     "Walsall": "EPGPG",
-     "Chesterfield": "GGGPG"
+     "Swindon": "PPPEG",
+     "Exeter": "EPGEP"
     }
    }
   },
