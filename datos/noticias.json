@@ -1050,7 +1050,18 @@
      "o": 1.75,
      "oh": "2026-12-29 20:01"
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     5
+    ],
+    "ok": {
+     "G3.5!": 0,
+     "1X2:2": 1
+    },
+    "por": "Penalti a los cinco minutos y Hull se hundió. Leí mal un partido cerrado por la mala racha de Leeds fuera."
+   }
   },
   "Everton - Man City": {
    "h": "2026-12-29 20:12",
@@ -1133,7 +1144,17 @@
      "Doku",
      "Haaland"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     0
+    ],
+    "ok": {
+     "Ga1.5": 0
+    },
+    "por": "City no marcó: Everton aguantó y hasta dio en el larguero. Le di demasiado peso al ataque titular de City."
+   }
   },
   "Tottenham - Brighton": {
    "h": "2026-12-29 20:01",
@@ -1214,7 +1235,17 @@
       "Brighton deja a Minteh y Rutter en el banquillo"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     1
+    ],
+    "ok": {
+     "DO:0": 1
+    },
+    "por": "Salió, pero con algo de suerte: Tottenham dio dos veces en el palo y mereció ganar."
+   }
   },
   "Birmingham - Cardiff": {
    "h": "2026-12-29 20:12",
@@ -1294,7 +1325,17 @@
      "Willock",
      "Salech"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     4
+    ],
+    "ok": {
+     "G2.5": 1
+    },
+    "por": "Partido abierto, como se esperaba: Moylan hizo tres goles para Cardiff."
+   }
   },
   "Southampton - West Ham": {
    "h": "2026-12-29 20:12",
@@ -1346,7 +1387,17 @@
       "Le faltan los laterales Welington y Bree"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     3
+    ],
+    "ok": {
+     "DO:2": 0
+    },
+    "por": "West Ham ganó claro, con dos goles de Soucek, el primero de penalti. Pesó de más la racha local en casa."
+   }
   },
   "Benfica - Sp Lisbon": {
    "h": "2026-12-29 20:01",
@@ -1379,7 +1430,17 @@
       "Uno de sus tres últimos derbis acabó 1-0"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     1
+    ],
+    "ok": {
+     "BTTS": 1
+    },
+    "por": "Marcó pronto el Sporting y Benfica remontó antes del descanso. Abierto, como se esperaba."
+   }
   },
   "Derby - Sheffield United": {
    "h": "2026-12-29 20:01",
@@ -1427,7 +1488,17 @@
       "Sheffield United ganó sus dos últimas visitas"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     2
+    ],
+    "ok": {
+     "G2.5!": 0
+    },
+    "por": "Dos goles por equipo: no fue el partido cerrado que se esperaba."
+   }
   },
   "Middlesbrough - Bolton": {
    "h": "2026-12-29 20:01",
@@ -1471,7 +1542,17 @@
      "o": 1.39,
      "oh": "2026-12-29 20:01"
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     2
+    ],
+    "ok": {
+     "1X2:0": 1
+    },
+    "por": "Ganó el líder aunque Bolton marcó dos: desconfié de más por la baja de su goleador."
+   }
   },
   "Norwich - Charlton": {
    "h": "2026-12-29 20:12",
@@ -1543,7 +1624,17 @@
      "Alli",
      "Grant"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     0
+    ],
+    "ok": {
+     "DO:2+G1.5": 0
+    },
+    "por": "Norwich ganó, pero faltó un gol: sobraba pedir dos."
+   }
   },
   "Watford - Wolves": {
    "h": "2026-12-29 20:01",
@@ -1588,7 +1679,17 @@
       "Wolves sigue sin Jiménez arriba"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     0
+    ],
+    "ok": {
+     "G2.5": 0
+    },
+    "por": "Acabó sin goles: me fié de los partidos locos de Watford y no se repitió."
+   }
   },
   "West Brom - Preston": {
    "h": "2026-12-29 20:01",
@@ -1634,7 +1735,17 @@
       "Preston es último y encajó tres del Middlesbrough"
      ]
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     6
+    ],
+    "ok": {
+     "G3.5!": 0
+    },
+    "por": "El colista marcó cuatro en 20 minutos de la primera parte. Nada lo hacía prever."
+   }
   },
   "Swansea - QPR": {
    "h": "2026-12-29 20:12",
@@ -1712,6 +1823,16 @@
      1.86,
      "2026-12-29 20:12"
     ]
+   },
+   "r": {
+    "g": [
+     2,
+     2
+    ],
+    "ok": {
+     "Ga1.5!": 0
+    },
+    "por": "QPR marcó dos por primera vez en muchas salidas: me fié demasiado de esa racha."
    }
   },
   "Bromley - Oxford": {
@@ -1751,7 +1872,17 @@
      "o": 1.57,
      "oh": "2026-12-29 19:02"
     }
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     1
+    ],
+    "ok": {
+     "1X2:2": 0
+    },
+    "por": "Oxford ganaba desde el 30, pero le empataron en el 76 y perdió en el 93."
+   }
   },
   "Reading - Peterboro": {
    "h": "2026-12-29 19:44",
@@ -1792,26 +1923,484 @@
  },
  "2026-12-30": {
   "Coventry - Brentford": {
-   "h": "2026-12-29 00:45",
+   "h": "2026-12-30 09:23",
+   "i": "20:30",
+   "d": "E0",
    "l": [
     "Yirenkyi (sancionado)",
     "Wright",
     "Awoniyi",
-    "Eccles"
+    "Eccles",
+    "Woolfenden",
+    "Rudoni (duda)"
    ],
    "v": [
     "Collins",
     "Henry",
     "Hickey",
+    "Jensen",
     "Schuster",
     "Wilson"
    ],
    "a": "Josh Smith",
-   "m": "Los partidos de Coventry en casa suelen ser de ida y vuelta, con goles en las dos áreas. Llega tocado, sin ganar en cuatro partidos y encajando mucho. Brentford es más sólido, pero le faltan varios defensas y Coventry puede aprovecharlo. Quien marque primero lo tendrá mucho mejor.",
-   "n": "Coventry pierde a Yirenkyi por sanción y sigue sin Wright, Awoniyi ni Eccles. A Brentford le faltan Collins, Henry, Hickey, Schuster y Wilson.",
+   "m": "Coventry llega tocado, sin ganar en cuatro partidos y encajando mucho, y puede perder a Rudoni, su goleador. Brentford no brilla, pero es un equipo difícil de tumbar y recupera a Kelleher en la portería. Lo espero con Brentford más entero. Lo puede torcer su defensa, que sale muy remendada.",
+   "n": "Coventry pierde a Yirenkyi por sanción y Rudoni está pendiente de una prueba. Brentford recupera a Kelleher, pero le faltan varios defensas y ahora también Jensen.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Brentford",
+     "v": "buena",
+     "si": [
+      "Brentford solo ha perdido tres de 17 partidos de liga",
+      "Coventry ha perdido tres de sus cinco últimos",
+      "Coventry ha encajado 13 goles en esos cinco",
+      "Rudoni, su máximo goleador, es duda"
+     ],
+     "no": [
+      "A Brentford le faltan Collins, Hickey y Henry atrás",
+      "Brentford ha ganado uno de sus cinco últimos",
+      "Coventry ganó 2-0 al Ipswich en casa este mes"
+     ]
+    }
+   ],
    "u": [
-    "https://www.sportsmole.co.uk/football/coventry-city/relegation-battle/preview/coventry-vs-brentford-prediction-team-news-lineups_611967.html",
-    "https://www.brentfordfc.com/en/news/match-previews-coventry-city-v-brentford-premier-league-30-12-2026"
+    "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html",
+    "https://www.squawka.com/us/news/premier-league/match-preview-coventry-city-vs-brentford-30-12-26-premier-league/"
+   ]
+  },
+  "Rangers - Dundee": {
+   "h": "2026-12-30 09:23",
+   "i": "20:45",
+   "d": "SC0",
+   "l": [
+    "Chermiti",
+    "Yokota",
+    "Neil"
+   ],
+   "v": [
+    "Murray",
+    "Robertson",
+    "Halliday"
+   ],
+   "m": "Rangers va lanzado y en Ibrox lo espero encima desde el principio, con Naderi arriba. Dundee, con entrenador interino, debería encerrarse con cinco atrás. Sufre mucho fuera y le falta Murray. Lo puede torcer que aguante la primera media hora, o que Rangers piense ya en el derbi con el Celtic.",
+   "n": "Rangers ha ganado sus diez últimos partidos. Dundee, tras dimitir Pressley, ganó 3-2 al St Mirren con un técnico interino.",
+   "p": [
+    {
+     "k": "Gh1.5",
+     "t": "Rangers marca 2 goles o más",
+     "v": "clara",
+     "si": [
+      "Marcó dos o más en cada uno de sus seis últimos de liga",
+      "Dundee ha perdido 8 de sus 10 salidas de liga",
+      "Dundee ha perdido 20 de sus últimas 21 visitas a Ibrox"
+     ],
+     "no": [
+      "Dundee ganó 3-2 en el primer partido con el interino",
+      "En octubre empataron a dos en Dundee",
+      "El siguiente partido es el derbi con el Celtic"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/rangers/preview/rangers-vs-dundee-prediction-team-news-lineups_611968.html",
+    "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
+   ]
+  },
+  "Dundee United - Celtic": {
+   "h": "2026-12-30 09:23",
+   "i": "20:45",
+   "d": "SC0",
+   "l": [
+    "Cameron",
+    "Farrugia",
+    "Ferry (duda)",
+    "Iqbal (duda)"
+   ],
+   "v": [
+    "Johnston",
+    "Osmand",
+    "Baur",
+    "Tounekti",
+    "Hassan",
+    "McGregor (duda)",
+    "Hogh (duda)",
+    "Nygren (duda)"
+   ],
+   "m": "Celtic se dejó dos puntos en casa y no puede fallar más, así que lo espero volcado, con Duran arriba. Fuera está haciendo muchos goles. Dundee United viene de ganar dos partidos por 1-0 y va a esperar atrás. Lo puede torcer que Celtic pierda a McGregor en el medio o que el gol tarde en llegar.",
+   "n": "Celtic está a cuatro puntos del Rangers tras empatar 1-1 con el Motherwell. Duda con McGregor, Hogh y Nygren. Dundee United no tiene a Cameron ni a Farrugia.",
+   "p": [
+    {
+     "k": "Ga1.5",
+     "t": "Celtic marca 2 goles o más",
+     "v": "buena",
+     "si": [
+      "Celtic marcó tres en cada una de sus tres últimas salidas de liga",
+      "Lleva 19 goles en nueve partidos de liga fuera",
+      "Duran es el máximo goleador de la liga, con 13"
+     ],
+     "no": [
+      "Dundee United ha ganado 1-0 sus dos últimos",
+      "McGregor, Hogh y Nygren son duda",
+      "Celtic solo marcó uno en su último partido"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/dundee-united/preview/dundee-utd-vs-celtic-prediction-team-news-lineups_611959.html",
+    "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
+   ]
+  },
+  "St Johnstone - Hearts": {
+   "h": "2026-12-30 09:23",
+   "i": "20:45",
+   "d": "SC0",
+   "l": [
+    "Mitchell",
+    "Boyes",
+    "Alvarez"
+   ],
+   "v": [
+    "Milne",
+    "Ageu",
+    "Miller"
+   ],
+   "m": "Hearts es bastante mejor y este rival se le da de maravilla. St Johnstone concede demasiado: le marcan siempre, al menos dos, y eso contra Braga se paga. Lo espero con Hearts mandando y el local buscando el cambio de golpes. El pero es que Hearts fuera no es tan fiable como en su campo.",
+   "n": "St Johnstone ha sumado un punto en sus cuatro últimos partidos. Hearts es tercero y viene de ganar el derbi 1-0 al Hibernian.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Hearts",
+     "v": "buena",
+     "si": [
+      "Hearts ha ganado sus 11 últimos partidos contra St Johnstone",
+      "St Johnstone ha encajado dos o más en sus seis últimos",
+      "Hearts ha ganado cinco de sus seis últimos de liga"
+     ],
+     "no": [
+      "Hearts solo ha ganado cuatro de nueve salidas de liga",
+      "Viene de perder 4-1 en su última salida, ante Rangers"
+     ],
+     "o": 1.56,
+     "oh": "2026-12-30 09:23"
+    }
+   ],
+   "c": {
+    "1X2:2": [
+     1.56,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/st-johnstone/preview/st-johnstone-vs-hearts-prediction-team-news-lineups_611986.html",
+    "https://plzsoccer.com/news/scottish-premiership-matchday-21-preview"
+   ]
+  },
+  "Hibernian - St Mirren": {
+   "h": "2026-12-30 09:23",
+   "i": "20:45",
+   "d": "SC0",
+   "l": [
+    "Bushiri",
+    "Passlack",
+    "Megwa",
+    "Suto",
+    "Lowe (duda)"
+   ],
+   "v": [
+    "Ayunga",
+    "Baccus",
+    "Mochrie",
+    "Dijksteel"
+   ],
+   "m": "Hibernian sale de favorito, pero en su campo es el que menos puntos ha sumado y le cuesta mucho hacer gol. St Mirren suele jugar con tres centrales y salir rápido, y fuera se siente cómodo. Lo veo mucho más igualado de lo que parece. Si Hibernian marca pronto, eso sí, St Mirren encaja con facilidad.",
+   "n": "Penúltimo contra antepenúltimo, separados por tres puntos. Hibernian lleva cuatro partidos sin ganar y St Mirren viene de perder 3-2 en Dundee.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Hibernian",
+     "v": "fuera",
+     "si": [
+      "Hibernian lleva seis partidos sin perder con St Mirren",
+      "St Mirren ha encajado 41 goles en 20 partidos"
+     ],
+     "no": [
+      "Es el peor local de la liga y lleva cuatro partidos sin ganar",
+      "Es el que menos marca: 22 goles en 19 partidos",
+      "St Mirren ha ganado dos de sus tres últimas salidas"
+     ],
+     "o": 1.76,
+     "oh": "2026-12-30 09:23"
+    }
+   ],
+   "c": {
+    "1X2:0": [
+     1.76,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/hibernian/preview/hibernian-vs-st-mirren-prediction-team-news-lineups_611965.html",
+    "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
+   ]
+  },
+  "Aston Villa - Liverpool": {
+   "h": "2026-12-30 09:23",
+   "i": "21:15",
+   "d": "E0",
+   "l": [
+    "Joao Gomes (sancionado)",
+    "Goretzka",
+    "Onana",
+    "Lindelof (duda)",
+    "Alysson (duda)"
+   ],
+   "v": [
+    "Kerkez (sancionado)",
+    "Ekitike",
+    "Bradley",
+    "Endo",
+    "Van Dijk (duda)",
+    "Gravenberch (duda)",
+    "Gakpo (duda)",
+    "Barcola (duda)"
+   ],
+   "m": "Villa llega en su mejor momento, sólido y con mucho gol. Liverpool tiene más nombre, pero le cuesta marcar, pierde a su lateral izquierdo y tiene en duda a Van Dijk y Gravenberch. Espero a Villa cómodo saliendo rápido. Lo puede torcer Wirtz si encuentra sitio, porque a Villa le falta gente en el medio.",
+   "n": "Quinto contra cuarto, con dos puntos de diferencia. Kerkez está sancionado y Van Dijk y Gravenberch son duda. En Villa falta Joao Gomes, también por sanción.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Villa o empate",
+     "v": "buena",
+     "si": [
+      "Villa lleva 13 partidos de liga sin perder",
+      "Ha ganado los tres últimos sin encajar, uno de ellos al Chelsea",
+      "Liverpool ha marcado seis goles en sus seis últimos de liga",
+      "Kerkez no juega y Van Dijk es duda"
+     ],
+     "no": [
+      "Villa solo ha ganado tres de sus nueve partidos en casa",
+      "Le faltan Joao Gomes, Goretzka y Onana en el medio",
+      "Liverpool solo ha perdido uno de sus seis últimos de liga"
+     ]
+    }
+   ],
+   "c": {
+    "1X2:2": [
+     2.6,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/aston-villa/top-four-race/preview/aston-villa-vs-liverpool-prediction-team-news-lineups_611993.html",
+    "https://thehardtackle.com/round-up/2026/12/30/aston-villa-vs-liverpool-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ]
+  },
+  "Newcastle - Nott'm Forest": {
+   "h": "2026-12-30 09:23",
+   "i": "20:30",
+   "d": "E0",
+   "l": [
+    "Livramento",
+    "Jaouen",
+    "Thiaw (duda)"
+   ],
+   "v": [
+    "Wood"
+   ],
+   "m": "Newcastle está mejor de lo que dice su último resultado, que fue contra el City, y recupera a Wissa. Forest compite, pero fuera casi nunca gana y llega con menos descanso. Lo espero igualado, con Newcastle algo por encima. Lo puede torcer que en su campo Newcastle se atasca muchas veces esta temporada.",
+   "n": "Newcastle recupera a Wissa tras su sanción y espera a Thiaw. Forest jugó el domingo, un día después que su rival, y sigue sin Wood.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Newcastle o empate",
+     "v": "buena",
+     "si": [
+      "Forest solo ha ganado una de sus nueve salidas de liga",
+      "Newcastle no pierde con Forest desde hace seis partidos",
+      "Forest jugó el domingo y tiene un día menos de descanso"
+     ],
+     "no": [
+      "Newcastle solo ha ganado dos de nueve partidos en casa",
+      "Ha perdido los dos últimos en su campo",
+      "Forest solo ha perdido uno de sus seis últimos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-nottm-forest-prediction-team-news-lineups_611954.html"
+   ]
+  },
+  "Fulham - Arsenal": {
+   "h": "2026-12-30 09:23",
+   "i": "20:30",
+   "d": "E0",
+   "l": [
+    "Sessegnon",
+    "King",
+    "Bobb",
+    "Lecomte"
+   ],
+   "v": [
+    "Saka (duda)",
+    "Arrizabalaga (duda)"
+   ],
+   "m": "Arsenal debería tener el balón y encerrar a un Fulham sin gol y en descenso. Recupera a Robinson y Charles, que le dan orden, así que no espero otra goleada. A Arsenal le cuesta cerrar los partidos fuera. Lo que mejor veo es que Fulham haga poco daño. Lo cambiaría un error atrás de Arsenal, que suele encajar.",
+   "n": "Fulham es 18º y ha perdido los tres últimos por 9-0 en total. Vuelven Robinson y Charles. Arsenal, líder, lleva cuatro empates seguidos fuera y tiene a Saka tocado.",
+   "p": [
+    {
+     "k": "Gh1.5!",
+     "t": "Fulham marca un gol como mucho",
+     "v": "buena",
+     "si": [
+      "Fulham no ha marcado en sus tres últimos partidos",
+      "Lleva cuatro goles en sus seis últimos",
+      "Arsenal solo ha encajado 15 goles en 17 partidos",
+      "Le faltan King, Bobb y Sessegnon"
+     ],
+     "no": [
+      "Arsenal ha encajado en sus seis últimos de liga",
+      "Vuelven Robinson y Charles",
+      "Arsenal jugó el domingo y tiene un día menos de descanso"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/fulham-vs-arsenal-injury-suspension-list-predicted-xis_611956.html",
+    "https://thehardtackle.com/round-up/2026/12/30/fulham-vs-arsenal-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ]
+  },
+  "Ipswich - Chelsea": {
+   "h": "2026-12-30 09:23",
+   "i": "21:15",
+   "d": "E0",
+   "l": [
+    "Palacios",
+    "Furlong (duda)",
+    "Emersonn (duda)"
+   ],
+   "v": [
+    "James",
+    "Hato",
+    "Emegha",
+    "Anselmino",
+    "Joao Pedro (duda)"
+   ],
+   "m": "Ipswich casi no marca y concede muchas ocasiones, justo lo que Palmer, Rogers y Neto saben castigar. Con el interino Aluko al menos cortó la caída, así que lo espero muy cerrado. Chelsea debería acabar ganando. Lo puede torcer que João Pedro no llegue, o que Chelsea acuse haber jugado el domingo.",
+   "n": "Ipswich, en descenso, empató 0-0 con el Brentford tras cuatro derrotas seguidas. Chelsea ganó 3-1 en Coventry el domingo y tiene a João Pedro tocado.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Chelsea",
+     "v": "buena",
+     "si": [
+      "Ipswich no ha marcado en cuatro de sus cinco últimos",
+      "Ipswich ha encajado 35 goles en 17 partidos",
+      "Chelsea ha ganado tres de sus cinco últimos de liga"
+     ],
+     "no": [
+      "Chelsea aún no ha ganado dos salidas de liga seguidas",
+      "Ipswich no pierde en casa con Chelsea desde hace tres partidos o más",
+      "João Pedro, su goleador, es duda",
+      "Chelsea tiene un día menos de descanso"
+     ],
+     "o": 1.67,
+     "oh": "2026-12-30 09:23"
+    }
+   ],
+   "c": {
+    "1X2:2": [
+     1.67,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/ipswich-town/injury-news/team-news/ipswich-vs-chelsea-injury-suspension-list-predicted-xis_612033.html",
+    "https://thehardtackle.com/round-up/2026/12/30/ipswich-town-vs-chelsea-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ]
+  },
+  "Crystal Palace - Bournemouth": {
+   "h": "2026-12-30 09:23",
+   "i": "20:30",
+   "d": "E0",
+   "l": [
+    "Mateta",
+    "Sarr",
+    "Riad",
+    "Timber",
+    "Ahanor",
+    "Chilwell",
+    "Doucoure",
+    "Tomiyasu"
+   ],
+   "v": [
+    "Truffert (sancionado)",
+    "Juanlu Sanchez",
+    "Toth"
+   ],
+   "m": "Bournemouth es favorito por la tabla, no por cómo llega: marca poco y no gana desde hace cinco partidos. Palace, con tres centrales, ha levantado la cabeza y viene de empatar con el líder. Lo veo igualado y con el empate muy vivo. El problema de Palace es quién mete los goles sin Mateta ni Sarr.",
+   "n": "Palace ha sumado seis puntos en sus cuatro últimos partidos, pero no tiene a Mateta ni a Sarr. Bournemouth pierde a Truffert por sanción y lleva cinco sin ganar.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Bournemouth",
+     "v": "fuera",
+     "si": [
+      "A Palace le faltan Mateta y Sarr arriba",
+      "Palace es penúltimo y ha encajado 39 goles"
+     ],
+     "no": [
+      "Bournemouth lleva cinco partidos de liga sin ganar",
+      "Solo ha marcado dos goles en esos cinco",
+      "Palace ganó al United y empató con el Arsenal este mes",
+      "Bournemouth ha perdido tres de sus cuatro visitas a Londres"
+     ],
+     "o": 2.0,
+     "oh": "2026-12-30 09:23"
+    }
+   ],
+   "c": {
+    "1X2:2": [
+     2.0,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/crystal-palace-vs-bournemouth-injury-suspension-list-predicted-xis_612031.html",
+    "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-bournemouth-30-12-26-premier-league/"
+   ]
+  },
+  "Man United - Sunderland": {
+   "h": "2026-12-30 09:23",
+   "i": "20:30",
+   "d": "E0",
+   "l": [
+    "Ugarte",
+    "Yoro",
+    "Sesko",
+    "Baleba",
+    "Cunha (duda)",
+    "Lisandro Martinez (duda)",
+    "De Ligt (duda)",
+    "Mount (duda)"
+   ],
+   "v": [
+    "Angulo (sancionado)",
+    "Xhaka (duda)",
+    "Brobbey (duda)",
+    "Le Fee (duda)",
+    "Talbi (duda)",
+    "Alderete (duda)",
+    "Rigg (duda)"
+   ],
+   "n": "United ganó 2-0 al Forest el domingo y está un punto por encima del descenso. Sunderland viene de ganar 2-0 en Everton, con muchos jugadores tocados.",
+   "c": {
+    "1X2:0": [
+     1.6,
+     "2026-12-30 09:23"
+    ]
+   },
+   "u": [
+    "https://thehardtackle.com/round-up/2026/12/30/manchester-united-vs-sunderland-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
    ]
   }
  }
