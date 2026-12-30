@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-30",
- "generado": "2026-12-30 18:16",
+ "generado": "2026-12-30 20:16",
  "grandes": 14,
  "quedan": 14,
  "destacan": [
@@ -1249,11 +1249,11 @@
      "a favor": [
       "Remates por partido: Man United hace 18,5 y recibe 13,6; Sunderland, 11,0 y 14,7",
       "Man United juega mejor de lo que dicen sus resultados",
-      "Sunderland, con 4 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi",
+      "Sunderland, con 7 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi y 3 más",
       "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
      ],
      "en contra": [
-      "Man United, con 4 bajas: Sesko, Baleba, Yoro, Ugarte",
+      "Man United, con 7 bajas: Cunha, Sesko, Baleba, Yoro y 3 más",
       "Goles por partido: Man United marca 1,3 y encaja 2,5; Sunderland, 1,0 y 1,1",
       "Sunderland lleva 4 sin perder",
       "Man United va 17.º con 14 puntos, por detrás de Sunderland (15.º, 17)",
@@ -1262,14 +1262,14 @@
     },
     "si gana Sunderland": {
      "a favor": [
-      "Man United, con 4 bajas: Sesko, Baleba, Yoro, Ugarte",
+      "Man United, con 7 bajas: Cunha, Sesko, Baleba, Yoro y 3 más",
       "Goles por partido: Sunderland marca 1,0 y encaja 1,1; Man United, 1,3 y 2,5",
       "Sunderland lleva 4 sin perder"
      ],
      "en contra": [
       "Remates por partido: Sunderland hace 11,0 y recibe 14,7; Man United, 18,5 y 13,6",
       "Man United juega mejor de lo que dicen sus resultados",
-      "Sunderland, con 4 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi",
+      "Sunderland, con 7 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi y 3 más",
       "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
      ]
     },
@@ -1626,13 +1626,13 @@
     },
     "si gana Aston Villa": {
      "a favor": [
-      "Liverpool, con 4 bajas: Kerkez (sancionado), Ekitike, Bradley, Endo",
+      "Liverpool, con 7 bajas: Van Dijk, Gravenberch, Kerkez (sancionado), Gakpo y 3 más",
       "Aston Villa ha ganado los 3 últimos"
      ],
      "en contra": [
       "Remates por partido: Aston Villa hace 15,6 y recibe 13,7; Liverpool, 19,5 y 14,4",
       "Aston Villa lleva más goles de los que merecen sus tiros",
-      "Aston Villa, con 3 bajas: Joao Gomes (sancionado), Goretzka, Onana",
+      "Aston Villa, con 4 bajas: Joao Gomes (sancionado), Goretzka, Onana, Lindelof",
       "Liverpool fuera: 4 victorias, 3 empates y 1 derrota",
       "Entre ellos, Aston Villa ganó 1 de los últimos 6",
       "Aston Villa va 5.º con 28 puntos, por detrás de Liverpool (4.º, 30)"
@@ -1641,12 +1641,12 @@
     "si gana Liverpool": {
      "a favor": [
       "Aston Villa lleva más goles de los que merecen sus tiros",
-      "Aston Villa, con 3 bajas: Joao Gomes (sancionado), Goretzka, Onana",
+      "Aston Villa, con 4 bajas: Joao Gomes (sancionado), Goretzka, Onana, Lindelof",
       "Liverpool fuera: 4 victorias, 3 empates y 1 derrota",
       "Entre ellos, Liverpool ganó 3 de los últimos 6"
      ],
      "en contra": [
-      "Liverpool, con 4 bajas: Kerkez (sancionado), Ekitike, Bradley, Endo",
+      "Liverpool, con 7 bajas: Van Dijk, Gravenberch, Kerkez (sancionado), Gakpo y 3 más",
       "Goles por partido: Liverpool marca 1,5 y encaja 0,9; Aston Villa, 2,4 y 1,2",
       "Aston Villa ha ganado los 3 últimos"
      ]
@@ -2190,10 +2190,11 @@
     },
     "si gana Dundee United": {
      "a favor": [
-      "Celtic, con 4 bajas: Johnston, Osmand, Baur, Tounekti"
+      "Celtic, con 6 bajas: McGregor, Hogh, Johnston, Osmand y 2 más"
      ],
      "en contra": [
       "Remates por partido: Dundee United hace 15,3 y recibe 19,9; Celtic, 21,4 y 9,0",
+      "Dundee United, con 4 bajas: Cameron, Farrugia, Ferry, Iqbal",
       "Goles por partido: Dundee United marca 1,6 y encaja 1,8; Celtic, 2,2 y 1,2",
       "Celtic fuera: 7 victorias, 0 empates y 2 derrotas",
       "Celtic lleva 4 sin perder",
@@ -2203,13 +2204,14 @@
     "si gana Celtic": {
      "a favor": [
       "Remates por partido: Celtic hace 21,4 y recibe 9,0; Dundee United, 15,3 y 19,9",
+      "Dundee United, con 4 bajas: Cameron, Farrugia, Ferry, Iqbal",
       "Goles por partido: Celtic marca 2,2 y encaja 1,2; Dundee United, 1,6 y 1,8",
       "Celtic fuera: 7 victorias, 0 empates y 2 derrotas",
       "Celtic lleva 4 sin perder",
       "Entre ellos, Celtic ganó 3 de los últimos 6"
      ],
      "en contra": [
-      "Celtic, con 4 bajas: Johnston, Osmand, Baur, Tounekti"
+      "Celtic, con 6 bajas: McGregor, Hogh, Johnston, Osmand y 2 más"
      ]
     },
     "entre ellos": [
