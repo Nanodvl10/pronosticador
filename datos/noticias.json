@@ -2013,7 +2013,7 @@
    ]
   },
   "Dundee United - Celtic": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 18:13",
    "i": "20:45",
    "d": "SC0",
    "l": [
@@ -2027,13 +2027,13 @@
     "Osmand",
     "Baur",
     "Tounekti",
-    "Hassan",
     "McGregor (duda)",
     "Hogh (duda)",
-    "Nygren (duda)"
+    "Nygren (duda)",
+    "Hassan (duda)"
    ],
    "m": "Celtic se dejó dos puntos en casa y no puede fallar más, así que lo espero volcado, con Duran arriba. Fuera está haciendo muchos goles. Dundee United viene de ganar dos partidos por 1-0 y va a esperar atrás. Lo puede torcer que Celtic pierda a McGregor en el medio o que el gol tarde en llegar.",
-   "n": "Celtic está a cuatro puntos del Rangers tras empatar 1-1 con el Motherwell. Duda con McGregor, Hogh y Nygren. Dundee United no tiene a Cameron ni a Farrugia.",
+   "n": "Celtic está a cuatro puntos del Rangers tras empatar 1-1 con el Motherwell. McGregor y Hogh no entrenaron el lunes. Dundee United no tiene a Cameron ni a Farrugia.",
    "p": [
     {
      "k": "Ga1.5",
@@ -2042,18 +2042,18 @@
      "si": [
       "Celtic marcó tres en cada una de sus tres últimas salidas de liga",
       "Lleva 19 goles en nueve partidos de liga fuera",
-      "Duran es el máximo goleador de la liga, con 13"
+      "Duran es de los máximos goleadores de la liga"
      ],
      "no": [
       "Dundee United ha ganado 1-0 sus dos últimos",
-      "McGregor, Hogh y Nygren son duda",
+      "McGregor y Hogh no entrenaron el lunes y Nygren es duda",
       "Celtic solo marcó uno en su último partido"
      ]
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/dundee-united/preview/dundee-utd-vs-celtic-prediction-team-news-lineups_611959.html",
-    "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
+    "https://dave.sport/daily-talking-points/celtic-talking-points-30-december-2026/",
+    "https://www.sportsmole.co.uk/football/dundee-united/preview/dundee-utd-vs-celtic-prediction-team-news-lineups_611959.html"
    ]
   },
   "St Johnstone - Hearts": {
@@ -2237,7 +2237,7 @@
    ]
   },
   "Fulham - Arsenal": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 18:13",
    "i": "20:30",
    "d": "E0",
    "l": [
@@ -2247,11 +2247,11 @@
     "Lecomte"
    ],
    "v": [
-    "Saka (duda)",
+    "Saka",
     "Arrizabalaga (duda)"
    ],
    "m": "Arsenal debería tener el balón y encerrar a un Fulham sin gol y en descenso. Recupera a Robinson y Charles, que le dan orden, así que no espero otra goleada. A Arsenal le cuesta cerrar los partidos fuera. Lo que mejor veo es que Fulham haga poco daño. Lo cambiaría un error atrás de Arsenal, que suele encajar.",
-   "n": "Fulham es 18º y ha perdido los tres últimos por 9-0 en total. Vuelven Robinson y Charles. Arsenal, líder, lleva cuatro empates seguidos fuera y tiene a Saka tocado.",
+   "n": "Fulham es 18º y ha perdido los tres últimos por 9-0 en total. Vuelven Robinson y Charles. Arsenal, líder, lleva cuatro empates seguidos fuera y sigue sin Saka.",
    "p": [
     {
      "k": "Gh1.5!",
@@ -2271,8 +2271,8 @@
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/fulham-vs-arsenal-injury-suspension-list-predicted-xis_611956.html",
-    "https://thehardtackle.com/round-up/2026/12/30/fulham-vs-arsenal-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html",
+    "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/fulham-vs-arsenal-injury-suspension-list-predicted-xis_611956.html"
    ],
    "c": {
     "1X2:2": [
@@ -2282,7 +2282,7 @@
    }
   },
   "Ipswich - Chelsea": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 18:13",
    "i": "21:15",
    "d": "E0",
    "l": [
@@ -2295,10 +2295,11 @@
     "Hato",
     "Emegha",
     "Anselmino",
+    "Palestra",
     "Joao Pedro (duda)"
    ],
    "m": "Ipswich casi no marca y concede muchas ocasiones, justo lo que Palmer, Rogers y Neto saben castigar. Con el interino Aluko al menos cortó la caída, así que lo espero muy cerrado. Chelsea debería acabar ganando. Lo puede torcer que João Pedro no llegue, o que Chelsea acuse haber jugado el domingo.",
-   "n": "Ipswich, en descenso, empató 0-0 con el Brentford tras cuatro derrotas seguidas. Chelsea ganó 3-1 en Coventry el domingo y tiene a João Pedro tocado.",
+   "n": "Ipswich empató 0-0 con el Brentford tras cuatro derrotas seguidas. João Pedro no tiene nada serio en la rodilla, pero podría descansar. En Chelsea vuelve Colwill tras su sanción.",
    "p": [
     {
      "k": "1X2:2",
@@ -2326,8 +2327,8 @@
     ]
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/ipswich-town/injury-news/team-news/ipswich-vs-chelsea-injury-suspension-list-predicted-xis_612033.html",
-    "https://thehardtackle.com/round-up/2026/12/30/ipswich-town-vs-chelsea-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    "https://www.aol.co.uk/articles/chelsea-xi-vs-ipswich-confirmed-100455000.html",
+    "https://www.sportsmole.co.uk/football/ipswich-town/injury-news/team-news/ipswich-vs-chelsea-injury-suspension-list-predicted-xis_612033.html"
    ]
   },
   "Crystal Palace - Bournemouth": {
@@ -2382,29 +2383,30 @@
    ]
   },
   "Man United - Sunderland": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 18:13",
    "i": "20:30",
    "d": "E0",
    "l": [
-    "Ugarte",
-    "Yoro",
     "Sesko",
     "Baleba",
-    "Cunha (duda)",
+    "Yoro",
+    "Ugarte",
     "Lisandro Martinez (duda)",
     "De Ligt (duda)",
-    "Mount (duda)"
+    "Cunha (duda)",
+    "Dorgu (duda)"
    ],
    "v": [
     "Angulo (sancionado)",
-    "Xhaka (duda)",
-    "Brobbey (duda)",
+    "Xhaka",
+    "Brobbey",
+    "Talbi",
     "Le Fee (duda)",
-    "Talbi (duda)",
     "Alderete (duda)",
-    "Rigg (duda)"
+    "Rigg (duda)",
+    "Meunier (duda)"
    ],
-   "n": "United ganó 2-0 al Forest el domingo y está un punto por encima del descenso. Sunderland viene de ganar 2-0 en Everton, con muchos jugadores tocados.",
+   "n": "Sunderland confirma las bajas de Xhaka, Brobbey y Talbi. United espera recuperar a Cunha tras ganar 2-0 al Forest el domingo.",
    "c": {
     "1X2:0": [
      1.57,
@@ -2412,8 +2414,38 @@
     ]
    },
    "u": [
-    "https://thehardtackle.com/round-up/2026/12/30/manchester-united-vs-sunderland-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
-   ]
+    "https://thefalse9.com/2026/12/man-utd-vs-sunderland-lineups-team-news-cunha-angulo-30-december.html",
+    "https://www.squawka.com/us/news/premier-league/match-preview-manchester-united-vs-sunderland-30-12-26-premier-league/"
+   ],
+   "m": "Espero a United con el balón y llegando mucho por fuera, y a Sunderland metido atrás con cinco defensas. Sin Xhaka ni Brobbey le costará salir y aguantar arriba. Lo más claro es el dominio, más que el resultado, porque United falla mucho atrás. Lo puede torcer un gol pronto que cambie el partido.",
+   "p": [
+    {
+     "k": "C1X2:0",
+     "t": "United saca más córners",
+     "v": "buena",
+     "si": [
+      "United hace 18,5 remates por partido y Sunderland, 11",
+      "Se espera a Sunderland encerrado con cinco defensas",
+      "Sunderland no pasó de 4 córners en 9 de sus 10 últimos",
+      "Faltan Xhaka, Brobbey y Talbi para salir de atrás"
+     ],
+     "no": [
+      "Sunderland lleva cuatro partidos sin perder",
+      "United ha perdido 9 de sus 17 partidos de liga",
+      "United juega con un día menos de descanso"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:0": {
+     "no": [
+      "United jugó el domingo, un día después que Sunderland"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0": 0
+   }
   }
  }
 }
