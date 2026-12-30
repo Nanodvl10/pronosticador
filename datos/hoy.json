@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-30",
- "generado": "2026-12-30 15:22",
+ "generado": "2026-12-30 18:16",
  "grandes": 14,
  "quedan": 14,
  "destacan": [
@@ -1249,24 +1249,27 @@
      "a favor": [
       "Remates por partido: Man United hace 18,5 y recibe 13,6; Sunderland, 11,0 y 14,7",
       "Man United juega mejor de lo que dicen sus resultados",
+      "Sunderland, con 4 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi",
       "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
      ],
      "en contra": [
-      "Man United, con 4 bajas: Ugarte, Yoro, Sesko, Baleba",
+      "Man United, con 4 bajas: Sesko, Baleba, Yoro, Ugarte",
       "Goles por partido: Man United marca 1,3 y encaja 2,5; Sunderland, 1,0 y 1,1",
       "Sunderland lleva 4 sin perder",
-      "Man United va 17.º con 14 puntos, por detrás de Sunderland (15.º, 17)"
+      "Man United va 17.º con 14 puntos, por detrás de Sunderland (15.º, 17)",
+      "United jugó el domingo, un día después que Sunderland"
      ]
     },
     "si gana Sunderland": {
      "a favor": [
-      "Man United, con 4 bajas: Ugarte, Yoro, Sesko, Baleba",
+      "Man United, con 4 bajas: Sesko, Baleba, Yoro, Ugarte",
       "Goles por partido: Sunderland marca 1,0 y encaja 1,1; Man United, 1,3 y 2,5",
       "Sunderland lleva 4 sin perder"
      ],
      "en contra": [
       "Remates por partido: Sunderland hace 11,0 y recibe 14,7; Man United, 18,5 y 13,6",
       "Man United juega mejor de lo que dicen sus resultados",
+      "Sunderland, con 4 bajas: Angulo (sancionado), Xhaka, Brobbey, Talbi",
       "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
      ]
     },
@@ -1817,7 +1820,7 @@
     },
     "si gana Ipswich": {
      "a favor": [
-      "Chelsea, con 4 bajas: James, Hato, Emegha, Anselmino"
+      "Chelsea, con 5 bajas: James, Hato, Emegha, Anselmino y 1 más"
      ],
      "en contra": [
       "Remates por partido: Ipswich hace 10,6 y recibe 16,2; Chelsea, 14,5 y 11,9",
@@ -1836,7 +1839,7 @@
       "Chelsea va 8.º con 26 puntos y Ipswich, 20.º con 13"
      ],
      "en contra": [
-      "Chelsea, con 4 bajas: James, Hato, Emegha, Anselmino"
+      "Chelsea, con 5 bajas: James, Hato, Emegha, Anselmino y 1 más"
      ]
     },
     "entre ellos": [
@@ -2187,7 +2190,7 @@
     },
     "si gana Dundee United": {
      "a favor": [
-      "Celtic, con 5 bajas: Johnston, Osmand, Baur, Tounekti y 1 más"
+      "Celtic, con 4 bajas: Johnston, Osmand, Baur, Tounekti"
      ],
      "en contra": [
       "Remates por partido: Dundee United hace 15,3 y recibe 19,9; Celtic, 21,4 y 9,0",
@@ -2206,7 +2209,7 @@
       "Entre ellos, Celtic ganó 3 de los últimos 6"
      ],
      "en contra": [
-      "Celtic, con 5 bajas: Johnston, Osmand, Baur, Tounekti y 1 más"
+      "Celtic, con 4 bajas: Johnston, Osmand, Baur, Tounekti"
      ]
     },
     "entre ellos": [
