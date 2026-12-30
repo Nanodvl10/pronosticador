@@ -1923,7 +1923,7 @@
  },
  "2026-12-30": {
   "Coventry - Brentford": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 20:13",
    "i": "20:30",
    "d": "E0",
    "l": [
@@ -1931,8 +1931,7 @@
     "Wright",
     "Awoniyi",
     "Eccles",
-    "Woolfenden",
-    "Rudoni (duda)"
+    "Woolfenden"
    ],
    "v": [
     "Collins",
@@ -1943,8 +1942,8 @@
     "Wilson"
    ],
    "a": "Josh Smith",
-   "m": "Coventry llega tocado, sin ganar en cuatro partidos y encajando mucho, y puede perder a Rudoni, su goleador. Brentford no brilla, pero es un equipo difícil de tumbar y recupera a Kelleher en la portería. Lo espero con Brentford más entero. Lo puede torcer su defensa, que sale muy remendada.",
-   "n": "Coventry pierde a Yirenkyi por sanción y Rudoni está pendiente de una prueba. Brentford recupera a Kelleher, pero le faltan varios defensas y ahora también Jensen.",
+   "m": "Con Rudoni en el once, Coventry tendrá más llegada de la que esperaba. Aun así encaja demasiado, y Brentford sale con Thiago, Schade y Damsgaard, que pueden hacerle daño a la contra. Sigo viendo a Brentford más entero. Lo puede torcer su defensa, con tres bajas y Lewis-Potter de lateral izquierdo.",
+   "n": "Rudoni supera su prueba y es titular en Coventry. En Brentford vuelve Kelleher a la portería. Siguen fuera Collins, Hickey y Henry, además de Jensen.",
    "p": [
     {
      "k": "DO:0",
@@ -1954,9 +1953,10 @@
       "Brentford solo ha perdido tres de 17 partidos de liga",
       "Coventry ha perdido tres de sus cinco últimos",
       "Coventry ha encajado 13 goles en esos cinco",
-      "Rudoni, su máximo goleador, es duda"
+      "Vuelve Kelleher y arriba salen Thiago, Schade y Damsgaard"
      ],
      "no": [
+      "Rudoni, máximo goleador de Coventry, llega a tiempo y es titular",
       "A Brentford le faltan Collins, Hickey y Henry atrás",
       "Brentford ha ganado uno de sus cinco últimos",
       "Coventry ganó 2-0 al Ipswich en casa este mes"
@@ -1964,15 +1964,43 @@
     }
    ],
    "u": [
-    "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html",
-    "https://www.squawka.com/us/news/premier-league/match-preview-coventry-city-vs-brentford-30-12-26-premier-league/"
+    "https://www.whoscored.com/news/ZNyts3osvEik0g7wxBWmeQ/show/coventry-vs-brentford-confirmed-lineups",
+    "https://thefalse9.com/2026/12/coventry-city-vs-brentford-lineups-team-news-rudoni-jensen-30-december.html"
    ],
    "c": {
     "1X2:2": [
      1.73,
      "2026-12-30 12:11"
     ]
-   }
+   },
+   "t": [
+    [
+     "Rushworth",
+     "Van Ewijk",
+     "Thomas",
+     "Pinnock",
+     "Mfuni",
+     "Grimes",
+     "Onyeka",
+     "Rudoni",
+     "Sakamoto",
+     "Gboho",
+     "Thomas-Asante"
+    ],
+    [
+     "Kelleher",
+     "Kayode",
+     "Ajer",
+     "Van den Berg",
+     "Lewis-Potter",
+     "Janelt",
+     "Yarmoliuk",
+     "Anthony",
+     "Damsgaard",
+     "Schade",
+     "Thiago"
+    ]
+   ]
   },
   "Rangers - Dundee": {
    "h": "2026-12-30 09:23",
@@ -2013,27 +2041,25 @@
    ]
   },
   "Dundee United - Celtic": {
-   "h": "2026-12-30 18:13",
+   "h": "2026-12-30 20:13",
    "i": "20:45",
    "d": "SC0",
    "l": [
     "Cameron",
     "Farrugia",
-    "Ferry (duda)",
-    "Iqbal (duda)"
+    "Ferry",
+    "Iqbal"
    ],
    "v": [
+    "McGregor",
+    "Hogh",
     "Johnston",
     "Osmand",
     "Baur",
-    "Tounekti",
-    "McGregor (duda)",
-    "Hogh (duda)",
-    "Nygren (duda)",
-    "Hassan (duda)"
+    "Tounekti"
    ],
-   "m": "Celtic se dejó dos puntos en casa y no puede fallar más, así que lo espero volcado, con Duran arriba. Fuera está haciendo muchos goles. Dundee United viene de ganar dos partidos por 1-0 y va a esperar atrás. Lo puede torcer que Celtic pierda a McGregor en el medio o que el gol tarde en llegar.",
-   "n": "Celtic está a cuatro puntos del Rangers tras empatar 1-1 con el Motherwell. McGregor y Hogh no entrenaron el lunes. Dundee United no tiene a Cameron ni a Farrugia.",
+   "m": "Celtic pierde a McGregor, que es quien le ordena el juego, pero mantiene a Nygren y Duran arriba y necesita ganar. Lo espero encima desde el principio, con Yang y Forrest por fuera. Dundee United esperará atrás. Lo puede torcer que Celtic se atasque sin su capitán y el gol tarde en llegar.",
+   "n": "McGregor y Hogh no están en la convocatoria de Celtic. Nygren, que era duda, es titular, y Hassan y Jota esperan en el banquillo. Celtic está a cuatro puntos del Rangers.",
    "p": [
     {
      "k": "Ga1.5",
@@ -2042,19 +2068,51 @@
      "si": [
       "Celtic marcó tres en cada una de sus tres últimas salidas de liga",
       "Lleva 19 goles en nueve partidos de liga fuera",
-      "Duran es de los máximos goleadores de la liga"
+      "Duran es de los máximos goleadores de la liga y es titular",
+      "Nygren, que era duda, también sale de inicio"
      ],
      "no": [
+      "Celtic juega sin McGregor en el medio ni Hogh arriba",
       "Dundee United ha ganado 1-0 sus dos últimos",
-      "McGregor y Hogh no entrenaron el lunes y Nygren es duda",
       "Celtic solo marcó uno en su último partido"
      ]
     }
    ],
    "u": [
-    "https://dave.sport/daily-talking-points/celtic-talking-points-30-december-2026/",
+    "https://www.whoscored.com/news/aWa3TN8-ikGgFb3A4b1dtA/show/dundee-united-vs-celtic-confirmed-lineups",
     "https://www.sportsmole.co.uk/football/dundee-united/preview/dundee-utd-vs-celtic-prediction-team-news-lineups_611959.html"
-   ]
+   ],
+   "t": [
+    [
+     "Walton",
+     "Rawlins",
+     "Forbes",
+     "Esselink",
+     "Ciubotaru",
+     "Yoro",
+     "Agyei",
+     "Tait",
+     "Sapsford",
+     "Randall",
+     "Bennie"
+    ],
+    [
+     "Sinisalo",
+     "Ralston",
+     "Carter-Vickers",
+     "Scales",
+     "Tierney",
+     "Oxlade-Chamberlain",
+     "Van den Berg",
+     "Yang",
+     "Nygren",
+     "Forrest",
+     "Duran"
+    ]
+   ],
+   "q": {
+    "1X2:2+Ga1.5": 0
+   }
   },
   "St Johnstone - Hearts": {
    "h": "2026-12-30 09:23",
@@ -2150,28 +2208,26 @@
    ]
   },
   "Aston Villa - Liverpool": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 20:13",
    "i": "21:15",
    "d": "E0",
    "l": [
     "Joao Gomes (sancionado)",
     "Goretzka",
     "Onana",
-    "Lindelof (duda)",
-    "Alysson (duda)"
+    "Lindelof"
    ],
    "v": [
+    "Van Dijk",
+    "Gravenberch",
     "Kerkez (sancionado)",
+    "Gakpo",
     "Ekitike",
     "Bradley",
-    "Endo",
-    "Van Dijk (duda)",
-    "Gravenberch (duda)",
-    "Gakpo (duda)",
-    "Barcola (duda)"
+    "Endo"
    ],
-   "m": "Villa llega en su mejor momento, sólido y con mucho gol. Liverpool tiene más nombre, pero le cuesta marcar, pierde a su lateral izquierdo y tiene en duda a Van Dijk y Gravenberch. Espero a Villa cómodo saliendo rápido. Lo puede torcer Wirtz si encuentra sitio, porque a Villa le falta gente en el medio.",
-   "n": "Quinto contra cuarto, con dos puntos de diferencia. Kerkez está sancionado y Van Dijk y Gravenberch son duda. En Villa falta Joao Gomes, también por sanción.",
+   "m": "Liverpool sale sin Van Dijk ni Gravenberch, con Tsimikas atrás y el joven Nyoni en el medio. Es una defensa retocada justo contra un Villa que está fino y sale rápido, con Jackson arriba. Veo a Villa aguantando bien en casa. Lo puede torcer la calidad de Wirtz e Isak, porque a Villa le falta gente en el medio.",
+   "n": "Van Dijk, Gravenberch y Gakpo no están ni en el banquillo de Liverpool; Barcola sí llega y es titular. Tsimikas ocupa el sitio del sancionado Kerkez. En Villa falta Joao Gomes.",
    "p": [
     {
      "k": "DO:2",
@@ -2181,12 +2237,13 @@
       "Villa lleva 13 partidos de liga sin perder",
       "Ha ganado los tres últimos sin encajar, uno de ellos al Chelsea",
       "Liverpool ha marcado seis goles en sus seis últimos de liga",
-      "Kerkez no juega y Van Dijk es duda"
+      "Liverpool juega sin Van Dijk, Gravenberch ni Kerkez"
      ],
      "no": [
       "Villa solo ha ganado tres de sus nueve partidos en casa",
       "Le faltan Joao Gomes, Goretzka y Onana en el medio",
-      "Liverpool solo ha perdido uno de sus seis últimos de liga"
+      "Liverpool solo ha perdido uno de sus seis últimos de liga",
+      "Wirtz, Isak y Barcola son titulares"
      ]
     }
    ],
@@ -2197,9 +2254,42 @@
     ]
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/aston-villa/top-four-race/preview/aston-villa-vs-liverpool-prediction-team-news-lineups_611993.html",
-    "https://thehardtackle.com/round-up/2026/12/30/aston-villa-vs-liverpool-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
-   ]
+    "https://www.101greatgoals.com/football/premier-league/aston-villa-vs-liverpool-live-team-news-line-ups-where-to-watch-tv-channel-online-stream/",
+    "https://www.sportsmole.co.uk/football/aston-villa/top-four-race/preview/aston-villa-vs-liverpool-prediction-team-news-lineups_611993.html"
+   ],
+   "a": "Andrew Madley",
+   "t": [
+    [
+     "Suzuki",
+     "Cash",
+     "Harwood-Bellis",
+     "Pau Torres",
+     "Mings",
+     "Maatsen",
+     "Kamara",
+     "McGinn",
+     "Manzambi",
+     "Mbaye",
+     "Jackson"
+    ],
+    [
+     "Alisson",
+     "Frimpong",
+     "Jacquet",
+     "Araujo",
+     "Tsimikas",
+     "Mac Allister",
+     "Nyoni",
+     "Szoboszlai",
+     "Wirtz",
+     "Barcola",
+     "Isak"
+    ]
+   ],
+   "q": {
+    "1X2:2": 0,
+    "Ta3.5+Ca4.5": 0
+   }
   },
   "Newcastle - Nott'm Forest": {
    "h": "2026-12-30 09:23",
@@ -2237,7 +2327,7 @@
    ]
   },
   "Fulham - Arsenal": {
-   "h": "2026-12-30 18:13",
+   "h": "2026-12-30 20:13",
    "i": "20:30",
    "d": "E0",
    "l": [
@@ -2250,8 +2340,8 @@
     "Saka",
     "Arrizabalaga (duda)"
    ],
-   "m": "Arsenal debería tener el balón y encerrar a un Fulham sin gol y en descenso. Recupera a Robinson y Charles, que le dan orden, así que no espero otra goleada. A Arsenal le cuesta cerrar los partidos fuera. Lo que mejor veo es que Fulham haga poco daño. Lo cambiaría un error atrás de Arsenal, que suele encajar.",
-   "n": "Fulham es 18º y ha perdido los tres últimos por 9-0 en total. Vuelven Robinson y Charles. Arsenal, líder, lleva cuatro empates seguidos fuera y sigue sin Saka.",
+   "m": "Fulham sale con cinco defensas de oficio y Muniz solo arriba: lo espero atrás y buscando alguna contra. Arsenal pone a Saliba y Gabriel juntos y un medio muy fuerte, así que debería tener el balón casi siempre. Lo que mejor veo es que Fulham haga poco daño. Lo cambiaría un despiste atrás de Arsenal, que suele encajar.",
+   "n": "Robinson y Charles vuelven al once de Fulham, que ha perdido los tres últimos por 9-0 en total. Arsenal saca a Havertz arriba, deja a Gyökeres en el banquillo y sigue sin Saka.",
    "p": [
     {
      "k": "Gh1.5!",
@@ -2261,7 +2351,7 @@
       "Fulham no ha marcado en sus tres últimos partidos",
       "Lleva cuatro goles en sus seis últimos",
       "Arsenal solo ha encajado 15 goles en 17 partidos",
-      "Le faltan King, Bobb y Sessegnon"
+      "Saliba, Gabriel y Raya son titulares"
      ],
      "no": [
       "Arsenal ha encajado en sus seis últimos de liga",
@@ -2271,14 +2361,45 @@
     }
    ],
    "u": [
-    "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html",
-    "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/fulham-vs-arsenal-injury-suspension-list-predicted-xis_611956.html"
+    "https://thesportscast.net/2026/12/30/fulham-arsenal-confirmed-lineups-december-30-2026/",
+    "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html"
    ],
    "c": {
     "1X2:2": [
      1.48,
      "2026-12-30 12:11"
     ]
+   },
+   "t": [
+    [
+     "Leno",
+     "Tete",
+     "Affengruber",
+     "Bassey",
+     "Robinson",
+     "Castagne",
+     "Berge",
+     "Charles",
+     "Cairney",
+     "Iwobi",
+     "Muniz"
+    ],
+    [
+     "Raya",
+     "Timber",
+     "Saliba",
+     "Gabriel",
+     "Hincapié",
+     "Rice",
+     "Bruno Guimarães",
+     "Odegaard",
+     "Madueke",
+     "Havertz",
+     "Tzolis"
+    ]
+   ],
+   "q": {
+    "DO:0+Ta3.5": 0
    }
   },
   "Ipswich - Chelsea": {
@@ -2332,7 +2453,7 @@
    ]
   },
   "Crystal Palace - Bournemouth": {
-   "h": "2026-12-30 09:23",
+   "h": "2026-12-30 20:13",
    "i": "20:30",
    "d": "E0",
    "l": [
@@ -2350,8 +2471,8 @@
     "Juanlu Sanchez",
     "Toth"
    ],
-   "m": "Bournemouth es favorito por la tabla, no por cómo llega: marca poco y no gana desde hace cinco partidos. Palace, con tres centrales, ha levantado la cabeza y viene de empatar con el líder. Lo veo igualado y con el empate muy vivo. El problema de Palace es quién mete los goles sin Mateta ni Sarr.",
-   "n": "Palace ha sumado seis puntos en sus cuatro últimos partidos, pero no tiene a Mateta ni a Sarr. Bournemouth pierde a Truffert por sanción y lleva cinco sin ganar.",
+   "m": "Bournemouth sale con Evanilson, Kluivert y Kroupi, pero lleva cinco partidos marcando muy poco. Palace repite con tres centrales, y Strand Larsen será la referencia para salir rápido con Pino y Osorio. Lo veo igualado y con el empate muy vivo. Lo torcería un gol pronto de Bournemouth, porque Palace encaja mucho.",
+   "n": "Palace juega con tres centrales y Strand Larsen arriba, sin Mateta ni Sarr. En Bournemouth, Soler entra atrás sin el sancionado Truffert, y Tavernier y Scott esperan en el banquillo.",
    "p": [
     {
      "k": "1X2:2",
@@ -2378,35 +2499,64 @@
     ]
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/crystal-palace-vs-bournemouth-injury-suspension-list-predicted-xis_612031.html",
-    "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-bournemouth-30-12-26-premier-league/"
-   ]
+    "https://www.whoscored.com/news/L1x_qadiME2m5XCNzhjWPw/show/crystal-palace-vs-bournemouth-confirmed-lineups",
+    "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/crystal-palace-vs-bournemouth-injury-suspension-list-predicted-xis_612031.html"
+   ],
+   "t": [
+    [
+     "Henderson",
+     "Canvot",
+     "Disasi",
+     "Richards",
+     "Khalaili",
+     "Wharton",
+     "Kamada",
+     "Mitchell",
+     "Pino",
+     "Osorio",
+     "Strand Larsen"
+    ],
+    [
+     "Petrovic",
+     "Cook",
+     "Hill",
+     "António Silva",
+     "Soler",
+     "Adams",
+     "Christie",
+     "Rayan",
+     "Kroupi",
+     "Kluivert",
+     "Evanilson"
+    ]
+   ],
+   "q": {
+    "1X2:2": 0
+   }
   },
   "Man United - Sunderland": {
-   "h": "2026-12-30 18:13",
+   "h": "2026-12-30 20:13",
    "i": "20:30",
    "d": "E0",
    "l": [
+    "Cunha",
     "Sesko",
     "Baleba",
     "Yoro",
     "Ugarte",
-    "Lisandro Martinez (duda)",
-    "De Ligt (duda)",
-    "Cunha (duda)",
-    "Dorgu (duda)"
+    "Lisandro Martinez",
+    "De Ligt"
    ],
    "v": [
     "Angulo (sancionado)",
     "Xhaka",
     "Brobbey",
     "Talbi",
-    "Le Fee (duda)",
-    "Alderete (duda)",
-    "Rigg (duda)",
-    "Meunier (duda)"
+    "Alderete",
+    "Rigg",
+    "Meunier"
    ],
-   "n": "Sunderland confirma las bajas de Xhaka, Brobbey y Talbi. United espera recuperar a Cunha tras ganar 2-0 al Forest el domingo.",
+   "n": "Cunha no llega y Rashford juega de delantero; Mount tampoco está convocado. Sunderland pone tres centrales y deja a Le Fée en el banquillo. Alderete, fuera.",
    "c": {
     "1X2:0": [
      1.57,
@@ -2414,10 +2564,10 @@
     ]
    },
    "u": [
-    "https://thefalse9.com/2026/12/man-utd-vs-sunderland-lineups-team-news-cunha-angulo-30-december.html",
-    "https://www.squawka.com/us/news/premier-league/match-preview-manchester-united-vs-sunderland-30-12-26-premier-league/"
+    "https://www.whoscored.com/news/pgvOm8LGIkao9giug05w2A/show/cng112-20261230-manchester-united-vs-sunderland-confirmed-lineup-1798655295",
+    "https://manutdnews.com/confirmed-man-united-xi-vs-sunderland-pochettino-makes-one-change-cunha-injured-diallo-on-bench-again/"
    ],
-   "m": "Espero a United con el balón y llegando mucho por fuera, y a Sunderland metido atrás con cinco defensas. Sin Xhaka ni Brobbey le costará salir y aguantar arriba. Lo más claro es el dominio, más que el resultado, porque United falla mucho atrás. Lo puede torcer un gol pronto que cambie el partido.",
+   "m": "Sunderland sale con tres centrales y dos carrileros, y sin Xhaka ni Brobbey, así que lo espero atrás casi todo el partido. United tendrá el balón y colgará mucho desde fuera, con Rashford arriba. Sin Cunha le falta quien abra esa defensa: por eso veo más claro el dominio que el resultado. Lo torcería un gol pronto.",
    "p": [
     {
      "k": "C1X2:0",
@@ -2425,14 +2575,15 @@
      "v": "buena",
      "si": [
       "United hace 18,5 remates por partido y Sunderland, 11",
-      "Se espera a Sunderland encerrado con cinco defensas",
+      "Sunderland sale con tres centrales y dos carrileros",
       "Sunderland no pasó de 4 córners en 9 de sus 10 últimos",
       "Faltan Xhaka, Brobbey y Talbi para salir de atrás"
      ],
      "no": [
       "Sunderland lleva cuatro partidos sin perder",
       "United ha perdido 9 de sus 17 partidos de liga",
-      "United juega con un día menos de descanso"
+      "United juega con un día menos de descanso",
+      "United pierde a Cunha en ataque"
      ]
     }
    ],
@@ -2445,7 +2596,35 @@
    },
    "q": {
     "1X2:0": 0
-   }
+   },
+   "t": [
+    [
+     "Lammens",
+     "Mazraoui",
+     "Maguire",
+     "Shaw",
+     "Dorgu",
+     "Mainoo",
+     "Andrey Santos",
+     "Mbeumo",
+     "Tielemans",
+     "Bruno Fernandes",
+     "Rashford"
+    ],
+    [
+     "Roefs",
+     "Mukiele",
+     "Danso",
+     "O'Nien",
+     "Hume",
+     "Sadiki",
+     "Ahoka",
+     "Reinildo",
+     "Ta Bi",
+     "Tutierov",
+     "Isidor"
+    ]
+   ]
   }
  }
 }
