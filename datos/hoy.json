@@ -1,559 +1,520 @@
 {
- "fecha": "2026-12-29",
- "generado": "2026-12-29 20:15",
- "grandes": 17,
- "quedan": 41,
+ "fecha": "2026-12-30",
+ "generado": "2026-12-30 09:29",
+ "grandes": 14,
+ "quedan": 14,
  "destacan": [
   {
-   "partido": "AFC Wimbledon - Luton",
-   "div": "E2",
-   "liga": "League One",
+   "partido": "Dundee United - Celtic",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
-   "k": "Sa13.5",
-   "t": "Luton más de 13,5 remates",
-   "prob": 75,
-   "normal": 25,
-   "AFC Wimbledon": "7 de 10",
-   "Luton": "7 de 10"
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Sa12.5",
-   "t": "Oxford más de 12,5 remates",
-   "prob": 78,
-   "normal": 32,
-   "Bromley": "8 de 10",
-   "Oxford": "8 de 10"
-  },
-  {
-   "partido": "Southampton - West Ham",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:15",
-   "k": "Sa13.5",
-   "t": "West Ham más de 13,5 remates",
-   "prob": 73,
-   "normal": 27,
-   "Southampton": "9 de 10",
-   "West Ham": "9 de 10"
-  },
-  {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Sa11.5",
-   "t": "Wolves más de 11,5 remates",
-   "prob": 87,
-   "normal": 43,
-   "Watford": "8 de 10",
-   "Wolves": "10 de 10"
-  },
-  {
-   "partido": "West Brom - Preston",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Sh15.5",
-   "t": "West Brom más de 15,5 remates",
-   "prob": 76,
-   "normal": 34,
-   "West Brom": "7 de 10",
-   "Preston": "7 de 10"
-  },
-  {
-   "partido": "Barnsley - Burton",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Sh15.5",
-   "t": "Barnsley más de 15,5 remates",
-   "prob": 70,
-   "normal": 28,
-   "Barnsley": "7 de 10",
-   "Burton": "6 de 10"
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Sa11.5",
-   "t": "Leicester más de 11,5 remates",
+   "k": "Sa15.5",
+   "t": "Celtic más de 15,5 remates",
    "prob": 80,
-   "normal": 40,
-   "Leyton Orient": "8 de 10",
-   "Leicester": "7 de 10"
+   "normal": 21,
+   "Dundee United": "9 de 10",
+   "Celtic": "8 de 10"
   },
   {
-   "partido": "Birmingham - Cardiff",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:00",
-   "k": "S27.5",
-   "t": "Más de 27,5 remates",
-   "prob": 71,
-   "normal": 31,
-   "Birmingham": "7 de 10",
-   "Cardiff": "7 de 10"
-  },
-  {
-   "partido": "AFC Wimbledon - Luton",
-   "div": "E2",
-   "liga": "League One",
+   "partido": "Rangers - Dundee",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
-   "k": "1X2:2",
-   "t": "Gana Luton",
-   "prob": 68,
-   "normal": 31,
-   "AFC Wimbledon": "6 de 10",
-   "Luton": "6 de 10"
+   "k": "1X2:0",
+   "t": "Gana Rangers",
+   "prob": 88,
+   "normal": 45,
+   "Rangers": "9 de 10",
+   "Dundee": "7 de 10"
   },
   {
-   "partido": "Everton - Man City",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "21:15",
-   "k": "Sa12.5",
-   "t": "Man City más de 12,5 remates",
-   "prob": 77,
-   "normal": 40,
-   "Everton": "9 de 10",
-   "Man City": "7 de 10"
-  },
-  {
-   "partido": "Rochdale - Salford",
-   "div": "E3",
-   "liga": "League Two",
+   "partido": "Rangers - Dundee",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
-   "k": "Sa12.5",
-   "t": "Salford más de 12,5 remates",
-   "prob": 72,
-   "normal": 36,
-   "Rochdale": "6 de 10",
-   "Salford": "6 de 10"
-  },
-  {
-   "partido": "Boston Utd - Harrogate",
-   "div": "EC",
-   "liga": "National League",
-   "hora": "20:45",
-   "k": "Sh8.5!",
-   "t": "Boston Utd menos de 8,5 remates",
-   "prob": 68,
-   "normal": 36,
-   "Boston Utd": "7 de 10",
-   "Harrogate": "9 de 10"
-  },
-  {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Wolves o empate",
-   "prob": 83,
-   "normal": 56,
-   "Watford": "8 de 10",
-   "Wolves": "9 de 10"
-  },
-  {
-   "partido": "Everton - Man City",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "21:15",
-   "k": "DO:0",
-   "t": "Man City o empate",
-   "prob": 83,
-   "normal": 57,
-   "Everton": "8 de 10",
-   "Man City": "7 de 10"
-  },
-  {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Kh1.5",
-   "t": "Watford más de 1,5 tarjetas",
-   "prob": 79,
-   "normal": 53,
-   "Watford": "10 de 10",
-   "Wolves": "8 de 10"
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Oxford o empate",
-   "prob": 82,
-   "normal": 57,
-   "Bromley": "9 de 10",
-   "Oxford": "8 de 10"
-  },
-  {
-   "partido": "AFC Wimbledon - Luton",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ca4.5",
-   "t": "Luton más de 4,5 córners",
-   "prob": 72,
-   "normal": 47,
-   "AFC Wimbledon": "7 de 10",
-   "Luton": "7 de 10"
-  },
-  {
-   "partido": "Hull - Leeds",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "20:30",
-   "k": "DO:0",
-   "t": "Leeds o empate",
-   "prob": 81,
-   "normal": 57,
-   "Hull": "6 de 10",
-   "Leeds": "7 de 10"
-  },
-  {
-   "partido": "Hull - Leeds",
-   "div": "E0",
-   "liga": "Premier League",
-   "hora": "20:30",
-   "k": "Ch5.5!",
-   "t": "Hull menos de 5,5 córners",
-   "prob": 77,
-   "normal": 55,
-   "Hull": "8 de 10",
-   "Leeds": "9 de 10"
-  },
-  {
-   "partido": "Birmingham - Cardiff",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "21:00",
    "k": "Gh1.5",
-   "t": "Birmingham más de 1,5 goles",
-   "prob": 64,
-   "normal": 42,
-   "Birmingham": "6 de 10",
-   "Cardiff": "6 de 10"
+   "t": "Rangers más de 1,5 goles",
+   "prob": 84,
+   "normal": 48,
+   "Rangers": "10 de 10",
+   "Dundee": "8 de 10"
   },
   {
-   "partido": "Boston Utd - Harrogate",
-   "div": "EC",
-   "liga": "National League",
+   "partido": "Dundee United - Celtic",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
-   "k": "DO:0",
-   "t": "Harrogate o empate",
-   "prob": 78,
-   "normal": 56,
-   "Boston Utd": "8 de 10",
-   "Harrogate": "6 de 10"
+   "k": "Ca5.5",
+   "t": "Celtic más de 5,5 córners",
+   "prob": 71,
+   "normal": 36,
+   "Dundee United": "6 de 10",
+   "Celtic": "8 de 10"
   },
   {
-   "partido": "Everton - Man City",
+   "partido": "Aston Villa - Liverpool",
    "div": "E0",
    "liga": "Premier League",
    "hora": "21:15",
-   "k": "Ch5.5!",
-   "t": "Everton menos de 5,5 córners",
-   "prob": 76,
-   "normal": 55,
-   "Everton": "6 de 10",
-   "Man City": "6 de 10"
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Leicester o empate",
-   "prob": 78,
-   "normal": 57,
-   "Leyton Orient": "6 de 10",
-   "Leicester": "7 de 10"
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ca4.5",
-   "t": "Oxford más de 4,5 córners",
-   "prob": 68,
-   "normal": 47,
-   "Bromley": "6 de 10",
-   "Oxford": "8 de 10"
-  },
-  {
-   "partido": "Newport County - Shrewsbury",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Ka1.5",
-   "t": "Shrewsbury más de 1,5 tarjetas",
-   "prob": 85,
-   "normal": 66,
-   "Newport County": "9 de 10",
-   "Shrewsbury": "6 de 10"
-  },
-  {
-   "partido": "Blackpool - Bradford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ca4.5",
-   "t": "Bradford más de 4,5 córners",
-   "prob": 66,
-   "normal": 47,
-   "Blackpool": "6 de 10",
-   "Bradford": "7 de 10"
-  },
-  {
-   "partido": "West Brom - Preston",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Ch4.5",
-   "t": "West Brom más de 4,5 córners",
-   "prob": 81,
-   "normal": 62,
-   "West Brom": "8 de 10",
-   "Preston": "7 de 10"
-  },
-  {
-   "partido": "Blackpool - Bradford",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Bradford o empate",
+   "k": "Sa12.5",
+   "t": "Liverpool más de 12,5 remates",
    "prob": 75,
-   "normal": 57,
-   "Blackpool": "10 de 10",
-   "Bradford": "8 de 10"
+   "normal": 40,
+   "Aston Villa": "7 de 10",
+   "Liverpool": "9 de 10"
   },
   {
-   "partido": "Gillingham - Barnet",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Barnet o empate",
-   "prob": 75,
-   "normal": 57,
-   "Gillingham": "6 de 10",
-   "Barnet": "9 de 10"
+   "partido": "Fulham - Arsenal",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Th4.5!",
+   "t": "Fulham menos de 4,5 tiros a puerta",
+   "prob": 82,
+   "normal": 48,
+   "Fulham": "6 de 10",
+   "Arsenal": "8 de 10"
   },
   {
-   "partido": "Rochdale - Salford",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "DO:0",
-   "t": "Salford o empate",
-   "prob": 75,
-   "normal": 57,
-   "Rochdale": "6 de 10",
-   "Salford": "8 de 10"
-  },
-  {
-   "partido": "Swindon - Exeter",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Ka2.5!",
-   "t": "Exeter menos de 2,5 tarjetas",
-   "prob": 79,
-   "normal": 62,
-   "Swindon": "8 de 10",
-   "Exeter": "9 de 10"
-  },
-  {
-   "partido": "Gillingham - Barnet",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Ca4.5",
-   "t": "Barnet más de 4,5 córners",
-   "prob": 63,
-   "normal": 46,
-   "Gillingham": "8 de 10",
-   "Barnet": "7 de 10"
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ga0.5",
-   "t": "Leicester más de 0,5 goles",
-   "prob": 87,
-   "normal": 70,
-   "Leyton Orient": "9 de 10",
-   "Leicester": "9 de 10"
-  },
-  {
-   "partido": "Norwich - Charlton",
-   "div": "E1",
-   "liga": "Championship",
+   "partido": "Rangers - Dundee",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
    "k": "Ca4.5!",
-   "t": "Charlton menos de 4,5 córners",
-   "prob": 71,
-   "normal": 55,
-   "Norwich": "6 de 10",
-   "Charlton": "6 de 10"
+   "t": "Dundee menos de 4,5 córners",
+   "prob": 83,
+   "normal": 51,
+   "Rangers": "6 de 10",
+   "Dundee": "6 de 10"
   },
   {
-   "partido": "Wigan - Notts County",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "K3.5",
-   "t": "Más de 3,5 tarjetas",
-   "prob": 71,
-   "normal": 55,
-   "Wigan": "8 de 10",
-   "Notts County": "7 de 10"
-  },
-  {
-   "partido": "Boston Utd - Harrogate",
-   "div": "EC",
-   "liga": "National League",
-   "hora": "20:45",
-   "k": "Ca3.5",
-   "t": "Harrogate más de 3,5 córners",
-   "prob": 77,
-   "normal": 61,
-   "Boston Utd": "7 de 10",
-   "Harrogate": "7 de 10"
-  },
-  {
-   "partido": "Reading - Peterboro",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "21:00",
-   "k": "DO:2",
-   "t": "Reading o empate",
-   "prob": 84,
-   "normal": 69,
-   "Reading": "6 de 10",
-   "Peterboro": "8 de 10"
-  },
-  {
-   "partido": "Rochdale - Salford",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Ca3.5",
-   "t": "Salford más de 3,5 córners",
-   "prob": 77,
-   "normal": 62,
-   "Rochdale": "8 de 10",
-   "Salford": "7 de 10"
-  },
-  {
-   "partido": "Cambridge - Doncaster",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ch5.5",
-   "t": "Cambridge más de 5,5 córners",
-   "prob": 58,
-   "normal": 44,
-   "Cambridge": "6 de 10",
-   "Doncaster": "6 de 10"
-  },
-  {
-   "partido": "Burnley - Lincoln",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "20:45",
-   "k": "Kh1.5",
-   "t": "Burnley más de 1,5 tarjetas",
-   "prob": 68,
-   "normal": 53,
-   "Burnley": "9 de 10",
-   "Lincoln": "7 de 10"
-  },
-  {
-   "partido": "Hull - Leeds",
+   "partido": "Coventry - Brentford",
    "div": "E0",
    "liga": "Premier League",
    "hora": "20:30",
-   "k": "Ka2.5!",
-   "t": "Leeds menos de 2,5 tarjetas",
-   "prob": 75,
-   "normal": 61,
-   "Hull": "7 de 10",
-   "Leeds": "8 de 10"
+   "k": "Sa12.5",
+   "t": "Brentford más de 12,5 remates",
+   "prob": 71,
+   "normal": 40,
+   "Coventry": "9 de 10",
+   "Brentford": "7 de 10"
   },
   {
-   "partido": "Sheffield Weds - Mansfield",
-   "div": "E2",
-   "liga": "League One",
-   "hora": "20:45",
-   "k": "Ka2.5!",
-   "t": "Mansfield menos de 2,5 tarjetas",
-   "prob": 78,
-   "normal": 65,
-   "Sheffield Weds": "7 de 10",
-   "Mansfield": "9 de 10"
+   "partido": "Fulham - Arsenal",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "DO:0",
+   "t": "Arsenal o empate",
+   "prob": 87,
+   "normal": 57,
+   "Fulham": "9 de 10",
+   "Arsenal": "10 de 10"
   },
   {
-   "partido": "Tottenham - Brighton",
+   "partido": "Ipswich - Chelsea",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "Sh12.5!",
+   "t": "Ipswich menos de 12,5 remates",
+   "prob": 71,
+   "normal": 41,
+   "Ipswich": "6 de 10",
+   "Chelsea": "7 de 10"
+  },
+  {
+   "partido": "Fulham - Arsenal",
    "div": "E0",
    "liga": "Premier League",
    "hora": "20:30",
    "k": "Gh1.5!",
-   "t": "Tottenham menos de 1,5 goles",
-   "prob": 64,
-   "normal": 51,
-   "Tottenham": "6 de 10",
-   "Brighton": "8 de 10"
-  },
-  {
-   "partido": "Gillingham - Barnet",
-   "div": "E3",
-   "liga": "League Two",
-   "hora": "20:45",
-   "k": "Ga0.5",
-   "t": "Barnet más de 0,5 goles",
+   "t": "Fulham menos de 1,5 goles",
    "prob": 81,
-   "normal": 69,
-   "Gillingham": "8 de 10",
-   "Barnet": "9 de 10"
+   "normal": 51,
+   "Fulham": "9 de 10",
+   "Arsenal": "7 de 10"
   },
   {
-   "partido": "West Brom - Preston",
-   "div": "E1",
-   "liga": "Championship",
+   "partido": "St Johnstone - Hearts",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Sa11.5",
+   "t": "Hearts más de 11,5 remates",
+   "prob": 75,
+   "normal": 46,
+   "St Johnstone": "8 de 10",
+   "Hearts": "9 de 10"
+  },
+  {
+   "partido": "Crystal Palace - Bournemouth",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Sa12.5",
+   "t": "Bournemouth más de 12,5 remates",
+   "prob": 69,
+   "normal": 40,
+   "Crystal Palace": "6 de 10",
+   "Bournemouth": "6 de 10"
+  },
+  {
+   "partido": "St Johnstone - Hearts",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "DO:0",
+   "t": "Hearts o empate",
+   "prob": 83,
+   "normal": 55,
+   "St Johnstone": "8 de 10",
+   "Hearts": "8 de 10"
+  },
+  {
+   "partido": "Ipswich - Chelsea",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "C1X2:2",
+   "t": "Chelsea saca más córners",
+   "prob": 65,
+   "normal": 37,
+   "Ipswich": "8 de 10",
+   "Chelsea": "6 de 10"
+  },
+  {
+   "partido": "St Johnstone - Hearts",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Ga1.5",
+   "t": "Hearts más de 1,5 goles",
+   "prob": 63,
+   "normal": 38,
+   "St Johnstone": "9 de 10",
+   "Hearts": "8 de 10"
+  },
+  {
+   "partido": "Man United - Sunderland",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "S25.5",
+   "t": "Más de 25,5 remates",
+   "prob": 75,
+   "normal": 53,
+   "Man United": "9 de 10",
+   "Sunderland": "6 de 10"
+  },
+  {
+   "partido": "Ipswich - Chelsea",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "Kh1.5",
+   "t": "Ipswich más de 1,5 tarjetas",
+   "prob": 78,
+   "normal": 56,
+   "Ipswich": "7 de 10",
+   "Chelsea": "10 de 10"
+  },
+  {
+   "partido": "Coventry - Brentford",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "DO:0",
+   "t": "Brentford o empate",
+   "prob": 79,
+   "normal": 57,
+   "Coventry": "7 de 10",
+   "Brentford": "8 de 10"
+  },
+  {
+   "partido": "Crystal Palace - Bournemouth",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Ch5.5!",
+   "t": "Crystal Palace menos de 5,5 córners",
+   "prob": 74,
+   "normal": 55,
+   "Crystal Palace": "8 de 10",
+   "Bournemouth": "9 de 10"
+  },
+  {
+   "partido": "Newcastle - Nott'm Forest",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Sa11.5",
+   "t": "Nott'm Forest más de 11,5 remates",
+   "prob": 67,
+   "normal": 48,
+   "Newcastle": "8 de 10",
+   "Nott'm Forest": "8 de 10"
+  },
+  {
+   "partido": "Crystal Palace - Bournemouth",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "DO:0",
+   "t": "Bournemouth o empate",
+   "prob": 75,
+   "normal": 57,
+   "Crystal Palace": "9 de 10",
+   "Bournemouth": "7 de 10"
+  },
+  {
+   "partido": "Aberdeen - Motherwell",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "S25.5",
+   "t": "Más de 25,5 remates",
+   "prob": 66,
+   "normal": 49,
+   "Aberdeen": "7 de 10",
+   "Motherwell": "8 de 10"
+  },
+  {
+   "partido": "Kilmarnock - Falkirk",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Sh12.5",
+   "t": "Kilmarnock más de 12,5 remates",
+   "prob": 73,
+   "normal": 56,
+   "Kilmarnock": "9 de 10",
+   "Falkirk": "9 de 10"
+  },
+  {
+   "partido": "Coventry - Brentford",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Gh1.5!",
+   "t": "Coventry menos de 1,5 goles",
+   "prob": 68,
+   "normal": 51,
+   "Coventry": "7 de 10",
+   "Brentford": "8 de 10"
+  },
+  {
+   "partido": "Man United - Sunderland",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "Ca4.5!",
+   "t": "Sunderland menos de 4,5 córners",
+   "prob": 71,
+   "normal": 55,
+   "Man United": "6 de 10",
+   "Sunderland": "9 de 10"
+  },
+  {
+   "partido": "Aston Villa - Liverpool",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "Ca4.5",
+   "t": "Liverpool más de 4,5 córners",
+   "prob": 61,
+   "normal": 45,
+   "Aston Villa": "6 de 10",
+   "Liverpool": "8 de 10"
+  },
+  {
+   "partido": "Dundee United - Celtic",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "G2.5",
+   "t": "Más de 2,5 goles",
+   "prob": 73,
+   "normal": 58,
+   "Dundee United": "6 de 10",
+   "Celtic": "7 de 10"
+  },
+  {
+   "partido": "Kilmarnock - Falkirk",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Kh1.5",
+   "t": "Kilmarnock más de 1,5 tarjetas",
+   "prob": 68,
+   "normal": 53,
+   "Kilmarnock": "8 de 10",
+   "Falkirk": "6 de 10"
+  },
+  {
+   "partido": "Hibernian - St Mirren",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
    "hora": "20:45",
    "k": "Ka1.5",
-   "t": "Preston más de 1,5 tarjetas",
-   "prob": 76,
-   "normal": 64,
-   "West Brom": "6 de 10",
-   "Preston": "7 de 10"
+   "t": "St Mirren más de 1,5 tarjetas",
+   "prob": 79,
+   "normal": 65,
+   "Hibernian": "7 de 10",
+   "St Mirren": "7 de 10"
+  },
+  {
+   "partido": "Newcastle - Nott'm Forest",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "K3.5",
+   "t": "Más de 3,5 tarjetas",
+   "prob": 69,
+   "normal": 59,
+   "Newcastle": "9 de 10",
+   "Nott'm Forest": "7 de 10"
+  },
+  {
+   "partido": "Hibernian - St Mirren",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Ch4.5",
+   "t": "Hibernian más de 4,5 córners",
+   "prob": 70,
+   "normal": 60,
+   "Hibernian": "7 de 10",
+   "St Mirren": "7 de 10"
+  },
+  {
+   "partido": "Man United - Sunderland",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "K3.5",
+   "t": "Más de 3,5 tarjetas",
+   "prob": 68,
+   "normal": 59,
+   "Man United": "6 de 10",
+   "Sunderland": "8 de 10"
+  },
+  {
+   "partido": "Aston Villa - Liverpool",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "21:15",
+   "k": "Ga0.5",
+   "t": "Liverpool más de 0,5 goles",
+   "prob": 83,
+   "normal": 74,
+   "Aston Villa": "6 de 10",
+   "Liverpool": "7 de 10"
+  },
+  {
+   "partido": "Estoril - Alverca",
+   "div": "P1",
+   "liga": "Liga Portugal",
+   "hora": "21:15",
+   "k": "Ca2.5",
+   "t": "Alverca más de 2,5 córners",
+   "prob": 81,
+   "normal": 73,
+   "Estoril": "8 de 10",
+   "Alverca": "8 de 10"
+  },
+  {
+   "partido": "Hibernian - St Mirren",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Gh0.5",
+   "t": "Hibernian más de 0,5 goles",
+   "prob": 87,
+   "normal": 79,
+   "Hibernian": "7 de 10",
+   "St Mirren": "9 de 10"
+  },
+  {
+   "partido": "Estoril - Alverca",
+   "div": "P1",
+   "liga": "Liga Portugal",
+   "hora": "21:15",
+   "k": "K6.5!",
+   "t": "Menos de 6,5 tarjetas",
+   "prob": 80,
+   "normal": 73,
+   "Estoril": "9 de 10",
+   "Alverca": "10 de 10"
+  },
+  {
+   "partido": "Estoril - Alverca",
+   "div": "P1",
+   "liga": "Liga Portugal",
+   "hora": "21:15",
+   "k": "Ga0.5",
+   "t": "Alverca más de 0,5 goles",
+   "prob": 75,
+   "normal": 68,
+   "Estoril": "7 de 10",
+   "Alverca": "7 de 10"
+  },
+  {
+   "partido": "Newcastle - Nott'm Forest",
+   "div": "E0",
+   "liga": "Premier League",
+   "hora": "20:30",
+   "k": "C1X2:0",
+   "t": "Newcastle saca más córners",
+   "prob": 60,
+   "normal": 54,
+   "Newcastle": "6 de 10",
+   "Nott'm Forest": "6 de 10"
+  },
+  {
+   "partido": "Aberdeen - Motherwell",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "AHh1.5!",
+   "t": "Motherwell +1,5",
+   "prob": 79,
+   "normal": 75,
+   "Aberdeen": "8 de 10",
+   "Motherwell": "9 de 10"
+  },
+  {
+   "partido": "Kilmarnock - Falkirk",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Ga0.5",
+   "t": "Falkirk más de 0,5 goles",
+   "prob": 74,
+   "normal": 70,
+   "Kilmarnock": "9 de 10",
+   "Falkirk": "7 de 10"
+  },
+  {
+   "partido": "Aberdeen - Motherwell",
+   "div": "SC0",
+   "liga": "Premiership escocesa",
+   "hora": "20:45",
+   "k": "Ga0.5",
+   "t": "Motherwell más de 0,5 goles",
+   "prob": 74,
+   "normal": 70,
+   "Aberdeen": "8 de 10",
+   "Motherwell": "8 de 10"
   }
  ],
  "partidos": [
   {
-   "partido": "Hull - Leeds",
+   "partido": "Coventry - Brentford",
    "div": "E0",
    "hora": "20:30",
-   "elegidas": [
-    "1X2:2",
-    "DO:0+Sa11.5"
-   ],
+   "elegidas": [],
    "precio": [
     "1X2:2"
    ],
@@ -561,193 +522,188 @@
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Hull",
-      19
+      "Gana Coventry",
+      21
      ],
      "1X2:1": [
       "Empate",
-      27
+      24
      ],
      "1X2:2": [
-      "Gana Leeds",
-      54
+      "Gana Brentford",
+      55
      ],
      "DO:2": [
-      "Hull o empate",
-      46
+      "Coventry o empate",
+      45
      ],
      "DO:0": [
-      "Leeds o empate",
-      81
+      "Brentford o empate",
+      79
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      72
+      82
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      47
+      61
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      25
+      37
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      50
+      60
      ],
      "Gh0.5": [
-      "Hull más de 0,5 goles",
-      59
+      "Coventry más de 0,5 goles",
+      70
      ],
      "Gh1.5": [
-      "Hull más de 1,5 goles",
-      22
+      "Coventry más de 1,5 goles",
+      32
      ],
      "Ga0.5": [
-      "Leeds más de 0,5 goles",
-      81
+      "Brentford más de 0,5 goles",
+      86
      ],
      "Ga1.5": [
-      "Leeds más de 1,5 goles",
-      48
+      "Brentford más de 1,5 goles",
+      57
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      73
+      74
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      61
+      63
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      49
+      51
      ],
      "Ch3.5": [
-      "Hull más de 3,5 córners",
-      52
+      "Coventry más de 3,5 córners",
+      61
      ],
      "Ch4.5": [
-      "Hull más de 4,5 córners",
-      36
+      "Coventry más de 4,5 córners",
+      45
      ],
      "Ca3.5": [
-      "Leeds más de 3,5 córners",
-      77
+      "Brentford más de 3,5 córners",
+      73
      ],
      "Ca4.5": [
-      "Leeds más de 4,5 córners",
-      63
+      "Brentford más de 4,5 córners",
+      58
      ],
      "C1X2:0": [
-      "Hull saca más córners",
-      28
+      "Coventry saca más córners",
+      36
      ],
      "C1X2:2": [
-      "Leeds saca más córners",
-      62
+      "Brentford saca más córners",
+      54
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      53
+      51
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      34
+      32
      ],
      "Th3.5": [
-      "Hull más de 3,5 tiros a puerta",
-      38
+      "Coventry más de 3,5 tiros a puerta",
+      59
      ],
      "Th4.5": [
-      "Hull más de 4,5 tiros a puerta",
-      22
+      "Coventry más de 4,5 tiros a puerta",
+      41
      ],
      "Ta3.5": [
-      "Leeds más de 3,5 tiros a puerta",
+      "Brentford más de 3,5 tiros a puerta",
       74
      ],
      "Ta4.5": [
-      "Leeds más de 4,5 tiros a puerta",
+      "Brentford más de 4,5 tiros a puerta",
       57
      ]
     },
     "bet365": {
-     "1": 4.5,
-     "X": 3.6,
-     "2": 1.75
+     "1": 4.2,
+     "X": 4.1,
+     "2": 1.73
     },
     "espera": {
      "goles": [
-      0.9,
-      1.6
+      1.2,
+      1.9
      ],
      "remates": [
-      10.4,
-      14.9
+      13.9,
+      15.6
      ],
      "tiros a puerta": [
-      3.2,
+      4.2,
       5.2
      ],
      "corners": [
-      4.0,
-      5.7
+      4.5,
+      5.4
      ],
      "tarjetas": [
-      2.1,
-      1.7
+      1.7,
+      1.9
      ]
     },
-    "si gana Hull": {
+    "si gana Coventry": {
      "a favor": [
-      "Leeds fuera: 2 victorias, 3 empates y 4 derrotas"
+      "Brentford lleva más goles de los que merecen sus tiros",
+      "Brentford, con 6 bajas: Collins, Henry, Hickey, Jensen y 2 más",
+      "Brentford fuera: 2 victorias, 5 empates y 1 derrota"
      ],
      "en contra": [
-      "Remates por partido: Hull hace 10,1 y recibe 17,7; Leeds, 13,5 y 11,4",
-      "Hull lleva más goles de los que merecen sus tiros",
-      "Hull, con 7 bajas: McBurnie, Norton-Cuffy (sancionado), Gourna-Douath (sancionado), Coyle y 3 más",
-      "Entre ellos, Hull ganó 0 de los últimos 6",
-      "Hull va 9.º con 25 puntos, por detrás de Leeds (6.º, 27)"
+      "Remates por partido: Coventry hace 12,2 y recibe 17,0; Brentford, 12,8 y 16,2",
+      "Coventry, con 5 bajas: Yirenkyi (sancionado), Wright, Awoniyi, Eccles y 1 más",
+      "Goles por partido: Coventry marca 1,2 y encaja 2,3; Brentford, 1,6 y 0,9",
+      "Coventry lleva 4 sin ganar",
+      "Coventry va 16.º con 16 puntos, por detrás de Brentford (7.º, 26)"
      ]
     },
-    "si gana Leeds": {
+    "si gana Brentford": {
      "a favor": [
-      "Remates por partido: Leeds hace 13,5 y recibe 11,4; Hull, 10,1 y 17,7",
-      "Hull lleva más goles de los que merecen sus tiros",
-      "Hull, con 7 bajas: McBurnie, Norton-Cuffy (sancionado), Gourna-Douath (sancionado), Coyle y 3 más",
-      "Entre ellos, Leeds ganó 4 de los últimos 6",
-      "Ampadu vuelve a Leeds tras cumplir su sanción",
-      "Farke descarta hacer siete u ocho cambios"
+      "Coventry, con 5 bajas: Yirenkyi (sancionado), Wright, Awoniyi, Eccles y 1 más",
+      "Goles por partido: Brentford marca 1,6 y encaja 0,9; Coventry, 1,2 y 2,3",
+      "Coventry lleva 4 sin ganar",
+      "Brentford va 7.º con 26 puntos y Coventry, 16.º con 16"
      ],
      "en contra": [
-      "Leeds fuera: 2 victorias, 3 empates y 4 derrotas",
-      "Farke avisó de algún cambio después del partido de Villa"
+      "Brentford lleva más goles de los que merecen sus tiros",
+      "Brentford, con 6 bajas: Collins, Henry, Hickey, Jensen y 2 más",
+      "Brentford fuera: 2 victorias, 5 empates y 1 derrota"
      ]
     },
     "entre ellos": [
-     "2025-01-04 (campo de Hull): 3-3",
-     "2024-08-31 (campo de Leeds): 2-0",
-     "2024-04-01 (campo de Leeds): 3-1",
-     "2023-09-20 (campo de Hull): 0-0",
-     "2020-02-29 (campo de Hull): 0-4",
-     "2019-12-10 (campo de Leeds): 2-0"
+     "2021-02-20 (campo de Coventry): 2-0",
+     "2020-10-17 (campo de Brentford): 2-0"
     ],
     "ultimos": {
-     "Hull": "EGGPE",
-     "Leeds": "PGEGP"
+     "Coventry": "GPPEP",
+     "Brentford": "EEGPE"
     }
    }
   },
   {
-   "partido": "Tottenham - Brighton",
+   "partido": "Crystal Palace - Bournemouth",
    "div": "E0",
    "hora": "20:30",
    "elegidas": [
-    "1X2:2",
-    "S24.5+Ka0.5",
-    "Sa10.5+K3.5"
+    "1X2:2"
    ],
    "precio": [
     "1X2:2"
@@ -756,56 +712,56 @@
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Tottenham",
-      29
+      "Gana Crystal Palace",
+      25
      ],
      "1X2:1": [
       "Empate",
-      29
+      26
      ],
      "1X2:2": [
-      "Gana Brighton",
-      42
+      "Gana Bournemouth",
+      49
      ],
      "DO:2": [
-      "Tottenham o empate",
-      58
+      "Crystal Palace o empate",
+      51
      ],
      "DO:0": [
-      "Brighton o empate",
-      71
+      "Bournemouth o empate",
+      75
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      78
+      80
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      54
+      58
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      31
+      34
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      58
+      59
      ],
      "Gh0.5": [
-      "Tottenham más de 0,5 goles",
-      73
+      "Crystal Palace más de 0,5 goles",
+      71
      ],
      "Gh1.5": [
-      "Tottenham más de 1,5 goles",
-      36
+      "Crystal Palace más de 1,5 goles",
+      34
      ],
      "Ga0.5": [
-      "Brighton más de 0,5 goles",
-      79
+      "Bournemouth más de 0,5 goles",
+      83
      ],
      "Ga1.5": [
-      "Brighton más de 1,5 goles",
-      46
+      "Bournemouth más de 1,5 goles",
+      52
      ],
      "C7.5": [
       "Más de 7,5 córners",
@@ -820,125 +776,131 @@
       56
      ],
      "Ch3.5": [
-      "Tottenham más de 3,5 córners",
-      73
+      "Crystal Palace más de 3,5 córners",
+      57
      ],
      "Ch4.5": [
-      "Tottenham más de 4,5 córners",
-      58
+      "Crystal Palace más de 4,5 córners",
+      41
      ],
      "Ca3.5": [
-      "Brighton más de 3,5 córners",
-      69
+      "Bournemouth más de 3,5 córners",
+      81
      ],
      "Ca4.5": [
-      "Brighton más de 4,5 córners",
-      53
+      "Bournemouth más de 4,5 córners",
+      68
      ],
      "C1X2:0": [
-      "Tottenham saca más córners",
-      48
+      "Crystal Palace saca más córners",
+      28
      ],
      "C1X2:2": [
-      "Brighton saca más córners",
-      42
+      "Bournemouth saca más córners",
+      63
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      70
+      51
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      52
+      32
      ],
      "Th3.5": [
-      "Tottenham más de 3,5 tiros a puerta",
-      58
+      "Crystal Palace más de 3,5 tiros a puerta",
+      51
      ],
      "Th4.5": [
-      "Tottenham más de 4,5 tiros a puerta",
-      40
+      "Crystal Palace más de 4,5 tiros a puerta",
+      33
      ],
      "Ta3.5": [
-      "Brighton más de 3,5 tiros a puerta",
-      67
+      "Bournemouth más de 3,5 tiros a puerta",
+      76
      ],
      "Ta4.5": [
-      "Brighton más de 4,5 tiros a puerta",
-      49
+      "Bournemouth más de 4,5 tiros a puerta",
+      61
      ]
     },
     "bet365": {
-     "1": 3.2,
-     "X": 3.4,
-     "2": 2.15
+     "1": 3.6,
+     "X": 3.75,
+     "2": 2.0
     },
     "espera": {
      "goles": [
-      1.3,
-      1.5
+      1.2,
+      1.8
      ],
      "remates": [
-      13.1,
-      14.1
+      11.5,
+      15.2
      ],
      "tiros a puerta": [
-      4.2,
-      4.7
+      3.8,
+      5.4
      ],
      "corners": [
-      5.4,
-      5.0
+      4.3,
+      6.1
      ],
      "tarjetas": [
-      2.2,
-      2.6
+      1.7,
+      2.0
      ]
     },
-    "si gana Tottenham": {
+    "si gana Crystal Palace": {
      "a favor": [
-      "Brighton, con 6 bajas: Dunk, Mitoma, Ferguson, Yalcouyé y 2 más"
+      "Bournemouth, con 3 bajas: Truffert (sancionado), Juanlu Sanchez, Toth",
+      "Crystal Palace lleva 4 sin perder",
+      "Bournemouth lleva 5 sin ganar"
      ],
      "en contra": [
-      "Remates por partido: Tottenham hace 16,2 y recibe 10,5; Brighton, 18,1 y 10,6",
-      "Tottenham, con 5 bajas: Simons, Savio, Odobert, Mudryk y 1 más",
-      "Brighton ha ganado los 3 últimos",
-      "Entre ellos, Tottenham ganó 1 de los últimos 6",
-      "Tottenham va 11.º con 23 puntos, por detrás de Brighton (3.º, 33)"
+      "Remates por partido: Crystal Palace hace 9,7 y recibe 18,2; Bournemouth, 15,4 y 11,8",
+      "Crystal Palace, con 8 bajas: Mateta, Sarr, Riad, Timber y 4 más",
+      "Goles por partido: Crystal Palace marca 1,4 y encaja 2,2; Bournemouth, 1,3 y 1,0",
+      "Crystal Palace en casa: 2 victorias, 1 empate y 5 derrotas",
+      "Entre ellos, Crystal Palace ganó 0 de los últimos 6",
+      "Crystal Palace va 19.º con 13 puntos, por detrás de Bournemouth (12.º, 23)"
      ]
     },
-    "si gana Brighton": {
+    "si gana Bournemouth": {
      "a favor": [
-      "Tottenham, con 5 bajas: Simons, Savio, Odobert, Mudryk y 1 más",
-      "Brighton ha ganado los 3 últimos",
-      "Entre ellos, Brighton ganó 3 de los últimos 6",
-      "Brighton va 3.º con 33 puntos y Tottenham, 11.º con 23"
+      "Remates por partido: Bournemouth hace 15,4 y recibe 11,8; Crystal Palace, 9,7 y 18,2",
+      "Crystal Palace, con 8 bajas: Mateta, Sarr, Riad, Timber y 4 más",
+      "Goles por partido: Bournemouth marca 1,3 y encaja 1,0; Crystal Palace, 1,4 y 2,2",
+      "Crystal Palace en casa: 2 victorias, 1 empate y 5 derrotas",
+      "Entre ellos, Bournemouth ganó 3 de los últimos 6",
+      "Bournemouth va 12.º con 23 puntos y Crystal Palace, 19.º con 13"
      ],
      "en contra": [
-      "Brighton, con 6 bajas: Dunk, Mitoma, Ferguson, Yalcouyé y 2 más"
+      "Bournemouth, con 3 bajas: Truffert (sancionado), Juanlu Sanchez, Toth",
+      "Bournemouth lleva 5 sin ganar",
+      "Crystal Palace lleva 4 sin perder"
      ]
     },
     "entre ellos": [
-     "2026-04-18 (campo de Tottenham): 2-2",
-     "2025-09-20 (campo de Brighton): 2-2",
-     "2025-05-25 (campo de Tottenham): 1-4",
-     "2024-10-06 (campo de Brighton): 3-2",
-     "2024-02-10 (campo de Tottenham): 2-1",
-     "2023-12-28 (campo de Brighton): 4-2"
+     "2026-05-03 (campo de Bournemouth): 3-0",
+     "2025-10-18 (campo de Crystal Palace): 3-3",
+     "2025-04-19 (campo de Crystal Palace): 0-0",
+     "2024-12-26 (campo de Bournemouth): 0-0",
+     "2024-04-02 (campo de Bournemouth): 1-0",
+     "2023-12-06 (campo de Crystal Palace): 0-2"
     ],
     "ultimos": {
-     "Tottenham": "EEPPG",
-     "Brighton": "EEGGG"
+     "Crystal Palace": "PEGEE",
+     "Bournemouth": "EPPEP"
     }
    }
   },
   {
-   "partido": "Everton - Man City",
+   "partido": "Fulham - Arsenal",
    "div": "E0",
-   "hora": "21:15",
+   "hora": "20:30",
    "elegidas": [
-    "DO:0+K5.5!",
-    "Sa12.5+C1X2:2"
+    "DO:0+Ta3.5"
    ],
    "precio": [
     "1X2:2"
@@ -947,7 +909,774 @@
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Everton",
+      "Gana Fulham",
+      13
+     ],
+     "1X2:1": [
+      "Empate",
+      20
+     ],
+     "1X2:2": [
+      "Gana Arsenal",
+      67
+     ],
+     "DO:2": [
+      "Fulham o empate",
+      33
+     ],
+     "DO:0": [
+      "Arsenal o empate",
+      87
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      78
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      55
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      31
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      51
+     ],
+     "Gh0.5": [
+      "Fulham más de 0,5 goles",
+      55
+     ],
+     "Gh1.5": [
+      "Fulham más de 1,5 goles",
+      19
+     ],
+     "Ga0.5": [
+      "Arsenal más de 0,5 goles",
+      87
+     ],
+     "Ga1.5": [
+      "Arsenal más de 1,5 goles",
+      59
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      73
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      62
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      50
+     ],
+     "Ch3.5": [
+      "Fulham más de 3,5 córners",
+      50
+     ],
+     "Ch4.5": [
+      "Fulham más de 4,5 córners",
+      34
+     ],
+     "Ca3.5": [
+      "Arsenal más de 3,5 córners",
+      79
+     ],
+     "Ca4.5": [
+      "Arsenal más de 4,5 córners",
+      65
+     ],
+     "C1X2:0": [
+      "Fulham saca más córners",
+      25
+     ],
+     "C1X2:2": [
+      "Arsenal saca más córners",
+      65
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      49
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      30
+     ],
+     "Th3.5": [
+      "Fulham más de 3,5 tiros a puerta",
+      33
+     ],
+     "Th4.5": [
+      "Fulham más de 4,5 tiros a puerta",
+      18
+     ],
+     "Ta3.5": [
+      "Arsenal más de 3,5 tiros a puerta",
+      73
+     ],
+     "Ta4.5": [
+      "Arsenal más de 4,5 tiros a puerta",
+      56
+     ]
+    },
+    "bet365": {
+     "1": 6.5,
+     "X": 4.33,
+     "2": 1.48
+    },
+    "espera": {
+     "goles": [
+      0.8,
+      2.0
+     ],
+     "remates": [
+      10.7,
+      13.9
+     ],
+     "tiros a puerta": [
+      2.9,
+      5.1
+     ],
+     "corners": [
+      3.9,
+      5.9
+     ],
+     "tarjetas": [
+      2.2,
+      1.4
+     ]
+    },
+    "si gana Fulham": {
+     "a favor": [
+      "Fulham juega mejor de lo que dicen sus resultados"
+     ],
+     "en contra": [
+      "Remates por partido: Fulham hace 10,5 y recibe 14,5; Arsenal, 13,7 y 12,5",
+      "Fulham, con 4 bajas: Sessegnon, King, Bobb, Lecomte",
+      "Goles por partido: Fulham marca 0,8 y encaja 1,7; Arsenal, 1,8 y 1,0",
+      "Fulham en casa: 1 victoria, 2 empates y 5 derrotas",
+      "Fulham ha perdido los 3 últimos",
+      "Arsenal lleva 12 sin perder",
+      "Entre ellos, Fulham ganó 1 de los últimos 6",
+      "Fulham va 18.º con 13 puntos, por detrás de Arsenal (1.º, 38)"
+     ]
+    },
+    "si gana Arsenal": {
+     "a favor": [
+      "Remates por partido: Arsenal hace 13,7 y recibe 12,5; Fulham, 10,5 y 14,5",
+      "Fulham, con 4 bajas: Sessegnon, King, Bobb, Lecomte",
+      "Goles por partido: Arsenal marca 1,8 y encaja 1,0; Fulham, 0,8 y 1,7",
+      "Fulham en casa: 1 victoria, 2 empates y 5 derrotas",
+      "Arsenal lleva 12 sin perder",
+      "Fulham ha perdido los 3 últimos",
+      "Entre ellos, Arsenal ganó 3 de los últimos 6",
+      "Arsenal va 1.º con 38 puntos y Fulham, 18.º con 13"
+     ],
+     "en contra": [
+      "Fulham juega mejor de lo que dicen sus resultados"
+     ]
+    },
+    "entre ellos": [
+     "2026-05-02 (campo de Arsenal): 3-0",
+     "2025-10-18 (campo de Fulham): 0-1",
+     "2025-04-01 (campo de Arsenal): 2-1",
+     "2024-12-08 (campo de Fulham): 1-1",
+     "2023-12-31 (campo de Fulham): 2-1",
+     "2023-08-26 (campo de Arsenal): 2-2"
+    ],
+    "ultimos": {
+     "Fulham": "EEPPP",
+     "Arsenal": "EEGGE"
+    }
+   }
+  },
+  {
+   "partido": "Man United - Sunderland",
+   "div": "E0",
+   "hora": "20:30",
+   "elegidas": [
+    "1X2:0"
+   ],
+   "precio": [
+    "1X2:0"
+   ],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Man United",
+      63
+     ],
+     "1X2:1": [
+      "Empate",
+      21
+     ],
+     "1X2:2": [
+      "Gana Sunderland",
+      16
+     ],
+     "DO:2": [
+      "Man United o empate",
+      84
+     ],
+     "DO:0": [
+      "Sunderland o empate",
+      37
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      81
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      58
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      35
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      56
+     ],
+     "Gh0.5": [
+      "Man United más de 0,5 goles",
+      88
+     ],
+     "Gh1.5": [
+      "Man United más de 1,5 goles",
+      61
+     ],
+     "Ga0.5": [
+      "Sunderland más de 0,5 goles",
+      63
+     ],
+     "Ga1.5": [
+      "Sunderland más de 1,5 goles",
+      26
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      77
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      66
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      55
+     ],
+     "Ch3.5": [
+      "Man United más de 3,5 córners",
+      85
+     ],
+     "Ch4.5": [
+      "Man United más de 4,5 córners",
+      73
+     ],
+     "Ca3.5": [
+      "Sunderland más de 3,5 córners",
+      45
+     ],
+     "Ca4.5": [
+      "Sunderland más de 4,5 córners",
+      29
+     ],
+     "C1X2:0": [
+      "Man United saca más córners",
+      74
+     ],
+     "C1X2:2": [
+      "Sunderland saca más córners",
+      18
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      68
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      50
+     ],
+     "Th3.5": [
+      "Man United más de 3,5 tiros a puerta",
+      86
+     ],
+     "Th4.5": [
+      "Man United más de 4,5 tiros a puerta",
+      74
+     ],
+     "Ta3.5": [
+      "Sunderland más de 3,5 tiros a puerta",
+      38
+     ],
+     "Ta4.5": [
+      "Sunderland más de 4,5 tiros a puerta",
+      21
+     ]
+    },
+    "bet365": {
+     "1": 1.6,
+     "X": 4.33,
+     "2": 5.5
+    },
+    "espera": {
+     "goles": [
+      2.0,
+      1.0
+     ],
+     "remates": [
+      20.2,
+      9.6
+     ],
+     "tiros a puerta": [
+      6.3,
+      3.1
+     ],
+     "corners": [
+      6.6,
+      3.6
+     ],
+     "tarjetas": [
+      2.0,
+      2.7
+     ]
+    },
+    "si gana Man United": {
+     "a favor": [
+      "Remates por partido: Man United hace 18,5 y recibe 13,6; Sunderland, 11,0 y 14,7",
+      "Man United juega mejor de lo que dicen sus resultados",
+      "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
+     ],
+     "en contra": [
+      "Man United, con 4 bajas: Ugarte, Yoro, Sesko, Baleba",
+      "Goles por partido: Man United marca 1,3 y encaja 2,5; Sunderland, 1,0 y 1,1",
+      "Sunderland lleva 4 sin perder",
+      "Man United va 17.º con 14 puntos, por detrás de Sunderland (15.º, 17)"
+     ]
+    },
+    "si gana Sunderland": {
+     "a favor": [
+      "Man United, con 4 bajas: Ugarte, Yoro, Sesko, Baleba",
+      "Goles por partido: Sunderland marca 1,0 y encaja 1,1; Man United, 1,3 y 2,5",
+      "Sunderland lleva 4 sin perder"
+     ],
+     "en contra": [
+      "Remates por partido: Sunderland hace 11,0 y recibe 14,7; Man United, 18,5 y 13,6",
+      "Man United juega mejor de lo que dicen sus resultados",
+      "Sunderland fuera: 2 victorias, 2 empates y 5 derrotas"
+     ]
+    },
+    "entre ellos": [
+     "2026-05-09 (campo de Sunderland): 0-0",
+     "2025-10-04 (campo de Man United): 2-0"
+    ],
+    "ultimos": {
+     "Man United": "PGPPG",
+     "Sunderland": "PGEEG"
+    }
+   }
+  },
+  {
+   "partido": "Newcastle - Nott'm Forest",
+   "div": "E0",
+   "hora": "20:30",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Newcastle",
+      45
+     ],
+     "1X2:1": [
+      "Empate",
+      28
+     ],
+     "1X2:2": [
+      "Gana Nott'm Forest",
+      27
+     ],
+     "DO:2": [
+      "Newcastle o empate",
+      73
+     ],
+     "DO:0": [
+      "Nott'm Forest o empate",
+      55
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      77
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      53
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      30
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      57
+     ],
+     "Gh0.5": [
+      "Newcastle más de 0,5 goles",
+      80
+     ],
+     "Gh1.5": [
+      "Newcastle más de 1,5 goles",
+      47
+     ],
+     "Ga0.5": [
+      "Nott'm Forest más de 0,5 goles",
+      70
+     ],
+     "Ga1.5": [
+      "Nott'm Forest más de 1,5 goles",
+      34
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      78
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      67
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      55
+     ],
+     "Ch3.5": [
+      "Newcastle más de 3,5 córners",
+      79
+     ],
+     "Ch4.5": [
+      "Newcastle más de 4,5 córners",
+      65
+     ],
+     "Ca3.5": [
+      "Nott'm Forest más de 3,5 córners",
+      59
+     ],
+     "Ca4.5": [
+      "Nott'm Forest más de 4,5 córners",
+      42
+     ],
+     "C1X2:0": [
+      "Newcastle saca más córners",
+      60
+     ],
+     "C1X2:2": [
+      "Nott'm Forest saca más córners",
+      30
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      69
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      51
+     ],
+     "Th3.5": [
+      "Newcastle más de 3,5 tiros a puerta",
+      63
+     ],
+     "Th4.5": [
+      "Newcastle más de 4,5 tiros a puerta",
+      44
+     ],
+     "Ta3.5": [
+      "Nott'm Forest más de 3,5 tiros a puerta",
+      56
+     ],
+     "Ta4.5": [
+      "Nott'm Forest más de 4,5 tiros a puerta",
+      38
+     ]
+    },
+    "bet365": {
+     "1": 2.1,
+     "X": 3.5,
+     "2": 3.4
+    },
+    "espera": {
+     "goles": [
+      1.6,
+      1.2
+     ],
+     "remates": [
+      14.5,
+      13.7
+     ],
+     "tiros a puerta": [
+      4.4,
+      4.1
+     ],
+     "corners": [
+      5.9,
+      4.3
+     ],
+     "tarjetas": [
+      2.1,
+      2.7
+     ]
+    },
+    "si gana Newcastle": {
+     "a favor": [
+      "Goles por partido: Newcastle marca 1,6 y encaja 0,9; Nott'm Forest, 1,2 y 1,4",
+      "Nott'm Forest fuera: 1 victoria, 4 empates y 4 derrotas",
+      "Entre ellos, Newcastle ganó 4 de los últimos 6"
+     ],
+     "en contra": [
+      "Remates por partido: Newcastle hace 12,9 y recibe 14,2; Nott'm Forest, 14,1 y 12,4",
+      "Newcastle lleva más goles de los que merecen sus tiros",
+      "Newcastle en casa: 2 victorias, 3 empates y 4 derrotas"
+     ]
+    },
+    "si gana Nott'm Forest": {
+     "a favor": [
+      "Newcastle lleva más goles de los que merecen sus tiros",
+      "Newcastle en casa: 2 victorias, 3 empates y 4 derrotas"
+     ],
+     "en contra": [
+      "Goles por partido: Nott'm Forest marca 1,2 y encaja 1,4; Newcastle, 1,6 y 0,9",
+      "Nott'm Forest fuera: 1 victoria, 4 empates y 4 derrotas",
+      "Entre ellos, Nott'm Forest ganó 1 de los últimos 6",
+      "Nott'm Forest va 13.º con 18 puntos, por detrás de Newcastle (10.º, 25)"
+     ]
+    },
+    "entre ellos": [
+     "2026-05-10 (campo de Nott'm Forest): 1-1",
+     "2025-10-05 (campo de Newcastle): 2-0",
+     "2025-02-23 (campo de Newcastle): 4-3",
+     "2024-11-10 (campo de Nott'm Forest): 1-3",
+     "2024-02-10 (campo de Nott'm Forest): 2-3",
+     "2023-12-26 (campo de Newcastle): 1-3"
+    ],
+    "ultimos": {
+     "Newcastle": "GPGGP",
+     "Nott'm Forest": "EEEGP"
+    }
+   }
+  },
+  {
+   "partido": "Aston Villa - Liverpool",
+   "div": "E0",
+   "hora": "21:15",
+   "elegidas": [
+    "1X2:2",
+    "Ta3.5+Ca4.5"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Aston Villa",
+      36
+     ],
+     "1X2:1": [
+      "Empate",
+      25
+     ],
+     "1X2:2": [
+      "Gana Liverpool",
+      38
+     ],
+     "DO:2": [
+      "Aston Villa o empate",
+      62
+     ],
+     "DO:0": [
+      "Liverpool o empate",
+      64
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      87
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      68
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      45
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      67
+     ],
+     "Gh0.5": [
+      "Aston Villa más de 0,5 goles",
+      83
+     ],
+     "Gh1.5": [
+      "Aston Villa más de 1,5 goles",
+      52
+     ],
+     "Ga0.5": [
+      "Liverpool más de 0,5 goles",
+      83
+     ],
+     "Ga1.5": [
+      "Liverpool más de 1,5 goles",
+      52
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      82
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      72
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      61
+     ],
+     "Ch3.5": [
+      "Aston Villa más de 3,5 córners",
+      72
+     ],
+     "Ch4.5": [
+      "Aston Villa más de 4,5 córners",
+      56
+     ],
+     "Ca3.5": [
+      "Liverpool más de 3,5 córners",
+      76
+     ],
+     "Ca4.5": [
+      "Liverpool más de 4,5 córners",
+      61
+     ],
+     "C1X2:0": [
+      "Aston Villa saca más córners",
+      42
+     ],
+     "C1X2:2": [
+      "Liverpool saca más córners",
+      48
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      63
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      45
+     ],
+     "Th3.5": [
+      "Aston Villa más de 3,5 tiros a puerta",
+      74
+     ],
+     "Th4.5": [
+      "Aston Villa más de 4,5 tiros a puerta",
+      57
+     ],
+     "Ta3.5": [
+      "Liverpool más de 3,5 tiros a puerta",
+      75
+     ],
+     "Ta4.5": [
+      "Liverpool más de 4,5 tiros a puerta",
+      58
+     ]
+    },
+    "bet365": {
+     "1": 2.55,
+     "X": 3.8,
+     "2": 2.6
+    },
+    "espera": {
+     "goles": [
+      1.7,
+      1.7
+     ],
+     "remates": [
+      15.7,
+      16.1
+     ],
+     "tiros a puerta": [
+      5.1,
+      5.3
+     ],
+     "corners": [
+      5.2,
+      5.6
+     ],
+     "tarjetas": [
+      1.8,
+      2.5
+     ]
+    },
+    "si gana Aston Villa": {
+     "a favor": [
+      "Liverpool, con 4 bajas: Kerkez (sancionado), Ekitike, Bradley, Endo",
+      "Aston Villa ha ganado los 3 últimos"
+     ],
+     "en contra": [
+      "Remates por partido: Aston Villa hace 15,6 y recibe 13,7; Liverpool, 19,5 y 14,4",
+      "Aston Villa lleva más goles de los que merecen sus tiros",
+      "Aston Villa, con 3 bajas: Joao Gomes (sancionado), Goretzka, Onana",
+      "Liverpool fuera: 4 victorias, 3 empates y 1 derrota",
+      "Entre ellos, Aston Villa ganó 1 de los últimos 6",
+      "Aston Villa va 5.º con 28 puntos, por detrás de Liverpool (4.º, 30)"
+     ]
+    },
+    "si gana Liverpool": {
+     "a favor": [
+      "Aston Villa lleva más goles de los que merecen sus tiros",
+      "Aston Villa, con 3 bajas: Joao Gomes (sancionado), Goretzka, Onana",
+      "Liverpool fuera: 4 victorias, 3 empates y 1 derrota",
+      "Entre ellos, Liverpool ganó 3 de los últimos 6"
+     ],
+     "en contra": [
+      "Liverpool, con 4 bajas: Kerkez (sancionado), Ekitike, Bradley, Endo",
+      "Goles por partido: Liverpool marca 1,5 y encaja 0,9; Aston Villa, 2,4 y 1,2",
+      "Aston Villa ha ganado los 3 últimos"
+     ]
+    },
+    "entre ellos": [
+     "2026-05-15 (campo de Aston Villa): 4-2",
+     "2025-11-01 (campo de Liverpool): 2-0",
+     "2025-02-19 (campo de Aston Villa): 2-2",
+     "2024-11-09 (campo de Liverpool): 2-0",
+     "2024-05-13 (campo de Aston Villa): 3-3",
+     "2023-09-03 (campo de Liverpool): 3-0"
+    ],
+    "ultimos": {
+     "Aston Villa": "GEGGG",
+     "Liverpool": "GPEGE"
+    }
+   }
+  },
+  {
+   "partido": "Ipswich - Chelsea",
+   "div": "E0",
+   "hora": "21:15",
+   "elegidas": [
+    "1X2:2"
+   ],
+   "precio": [
+    "1X2:2"
+   ],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Ipswich",
       17
      ],
      "1X2:1": [
@@ -955,15 +1684,15 @@
       22
      ],
      "1X2:2": [
-      "Gana Man City",
-      62
+      "Gana Chelsea",
+      61
      ],
      "DO:2": [
-      "Everton o empate",
-      38
+      "Ipswich o empate",
+      39
      ],
      "DO:0": [
-      "Man City o empate",
+      "Chelsea o empate",
       83
      ],
      "G1.5": [
@@ -972,2835 +1701,214 @@
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      62
+      60
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      38
+      36
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      58
+      57
      ],
      "Gh0.5": [
-      "Everton más de 0,5 goles",
-      66
+      "Ipswich más de 0,5 goles",
+      65
      ],
      "Gh1.5": [
-      "Everton más de 1,5 goles",
+      "Ipswich más de 1,5 goles",
       28
      ],
      "Ga0.5": [
-      "Man City más de 0,5 goles",
+      "Chelsea más de 0,5 goles",
       87
      ],
      "Ga1.5": [
-      "Man City más de 1,5 goles",
-      60
+      "Chelsea más de 1,5 goles",
+      59
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      80
+      74
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      70
+      62
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      58
+      50
      ],
      "Ch3.5": [
-      "Everton más de 3,5 córners",
-      54
+      "Ipswich más de 3,5 córners",
+      51
      ],
      "Ch4.5": [
-      "Everton más de 4,5 córners",
-      38
+      "Ipswich más de 4,5 córners",
+      35
      ],
      "Ca3.5": [
-      "Man City más de 3,5 córners",
-      83
+      "Chelsea más de 3,5 córners",
+      79
      ],
      "Ca4.5": [
-      "Man City más de 4,5 córners",
-      71
+      "Chelsea más de 4,5 córners",
+      65
      ],
      "C1X2:0": [
-      "Everton saca más córners",
-      24
+      "Ipswich saca más córners",
+      26
      ],
      "C1X2:2": [
-      "Man City saca más córners",
-      67
+      "Chelsea saca más córners",
+      65
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      52
+      76
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      33
+      60
      ],
      "Th3.5": [
-      "Everton más de 3,5 tiros a puerta",
+      "Ipswich más de 3,5 tiros a puerta",
       46
      ],
      "Th4.5": [
-      "Everton más de 4,5 tiros a puerta",
+      "Ipswich más de 4,5 tiros a puerta",
       28
      ],
      "Ta3.5": [
-      "Man City más de 3,5 tiros a puerta",
-      80
+      "Chelsea más de 3,5 tiros a puerta",
+      79
      ],
      "Ta4.5": [
-      "Man City más de 4,5 tiros a puerta",
-      65
+      "Chelsea más de 4,5 tiros a puerta",
+      64
      ]
     },
     "bet365": {
      "1": 5.0,
      "X": 4.33,
-     "2": 1.65
+     "2": 1.67
     },
     "espera": {
      "goles": [
       1.0,
-      2.1
+      2.0
      ],
      "remates": [
-      10.9,
-      16.5
+      10.6,
+      15.1
      ],
      "tiros a puerta": [
       3.5,
-      5.7
-     ],
-     "corners": [
-      4.1,
-      6.4
-     ],
-     "tarjetas": [
-      2.0,
-      1.7
-     ]
-    },
-    "si gana Everton": {
-     "a favor": [],
-     "en contra": [
-      "Remates por partido: Everton hace 13,0 y recibe 17,0; Man City, 15,8 y 9,2",
-      "Goles por partido: Everton marca 1,0 y encaja 1,8; Man City, 1,5 y 1,5",
-      "Man City fuera: 4 victorias, 2 empates y 2 derrotas",
-      "Everton ha perdido los 3 últimos",
-      "Man City lleva 7 sin perder",
-      "Entre ellos, Everton ganó 0 de los últimos 6",
-      "Everton va 14.º con 18 puntos, por detrás de Man City (2.º, 34)"
-     ]
-    },
-    "si gana Man City": {
-     "a favor": [
-      "Remates por partido: Man City hace 15,8 y recibe 9,2; Everton, 13,0 y 17,0",
-      "Goles por partido: Man City marca 1,5 y encaja 1,5; Everton, 1,0 y 1,8",
-      "Man City fuera: 4 victorias, 2 empates y 2 derrotas",
-      "Man City lleva 7 sin perder",
-      "Everton ha perdido los 3 últimos",
-      "Entre ellos, Man City ganó 4 de los últimos 6",
-      "Man City va 2.º con 34 puntos y Everton, 14.º con 18"
-     ],
-     "en contra": []
-    },
-    "entre ellos": [
-     "2026-05-04 (campo de Everton): 3-3",
-     "2025-10-18 (campo de Man City): 2-0",
-     "2025-04-19 (campo de Everton): 0-2",
-     "2024-12-26 (campo de Man City): 1-1",
-     "2024-02-10 (campo de Man City): 2-0",
-     "2023-12-27 (campo de Everton): 1-3"
-    ],
-    "ultimos": {
-     "Everton": "PEPPP",
-     "Man City": "GEEGG"
-    }
-   }
-  },
-  {
-   "partido": "Bristol City - Stoke",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Bristol City",
-      30
-     ],
-     "1X2:1": [
-      "Empate",
-      29
-     ],
-     "1X2:2": [
-      "Gana Stoke",
-      41
-     ],
-     "DO:2": [
-      "Bristol City o empate",
-      59
-     ],
-     "DO:0": [
-      "Stoke o empate",
-      70
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      72
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      46
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      24
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      53
-     ],
-     "Gh0.5": [
-      "Bristol City más de 0,5 goles",
-      69
-     ],
-     "Gh1.5": [
-      "Bristol City más de 1,5 goles",
-      32
-     ],
-     "Ga0.5": [
-      "Stoke más de 0,5 goles",
-      75
-     ],
-     "Ga1.5": [
-      "Stoke más de 1,5 goles",
-      40
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      78
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      68
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      56
-     ],
-     "Ch3.5": [
-      "Bristol City más de 3,5 córners",
-      69
-     ],
-     "Ch4.5": [
-      "Bristol City más de 4,5 córners",
-      53
-     ],
-     "Ca3.5": [
-      "Stoke más de 3,5 córners",
-      72
-     ],
-     "Ca4.5": [
-      "Stoke más de 4,5 córners",
-      57
-     ],
-     "C1X2:0": [
-      "Bristol City saca más córners",
-      42
-     ],
-     "C1X2:2": [
-      "Stoke saca más córners",
-      47
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      53
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      34
-     ],
-     "Th3.5": [
-      "Bristol City más de 3,5 tiros a puerta",
-      58
-     ],
-     "Th4.5": [
-      "Bristol City más de 4,5 tiros a puerta",
-      40
-     ],
-     "Ta3.5": [
-      "Stoke más de 3,5 tiros a puerta",
-      55
-     ],
-     "Ta4.5": [
-      "Stoke más de 4,5 tiros a puerta",
-      37
-     ]
-    },
-    "bet365": {
-     "1": 3.1,
-     "X": 3.3,
-     "2": 2.25
-    },
-    "espera": {
-     "goles": [
-      1.1,
-      1.4
-     ],
-     "remates": [
-      13.1,
-      12.3
-     ],
-     "tiros a puerta": [
-      4.1,
-      4.0
-     ],
-     "corners": [
-      5.0,
-      5.3
-     ],
-     "tarjetas": [
-      1.8,
-      2.0
-     ]
-    },
-    "si gana Bristol City": {
-     "a favor": [
-      "Bristol City juega mejor de lo que dicen sus resultados",
-      "Stoke, con 4 bajas: Ampah, Soumaré, Bocat, Cissé"
-     ],
-     "en contra": [
-      "Remates por partido: Bristol City hace 11,0 y recibe 15,2; Stoke, 12,8 y 14,2",
-      "Bristol City, con 3 bajas: Pring, Tolaj, Twine",
-      "Goles por partido: Bristol City marca 0,6 y encaja 2,5; Stoke, 1,3 y 1,1",
-      "Bristol City en casa: 2 victorias, 1 empate y 8 derrotas",
-      "Bristol City lleva 10 sin ganar",
-      "Bristol City va 22.º con 20 puntos, por detrás de Stoke (4.º, 42)"
-     ]
-    },
-    "si gana Stoke": {
-     "a favor": [
-      "Bristol City, con 3 bajas: Pring, Tolaj, Twine",
-      "Goles por partido: Stoke marca 1,3 y encaja 1,1; Bristol City, 0,6 y 2,5",
-      "Bristol City en casa: 2 victorias, 1 empate y 8 derrotas",
-      "Bristol City lleva 10 sin ganar",
-      "Stoke va 4.º con 42 puntos y Bristol City, 22.º con 20"
-     ],
-     "en contra": [
-      "Bristol City juega mejor de lo que dicen sus resultados",
-      "Stoke, con 4 bajas: Ampah, Soumaré, Bocat, Cissé"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Stoke): 0-0",
-     "2026-05-02 (campo de Bristol City): 2-0",
-     "2025-11-01 (campo de Stoke): 5-1",
-     "2025-02-12 (campo de Bristol City): 2-0",
-     "2024-10-22 (campo de Stoke): 2-2",
-     "2024-05-04 (campo de Stoke): 4-0"
-    ],
-    "ultimos": {
-     "Bristol City": "PPPPE",
-     "Stoke": "GPGEP"
-    }
-   }
-  },
-  {
-   "partido": "Burnley - Lincoln",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Burnley",
-      43
-     ],
-     "1X2:1": [
-      "Empate",
-      29
-     ],
-     "1X2:2": [
-      "Gana Lincoln",
-      29
-     ],
-     "DO:2": [
-      "Burnley o empate",
-      71
-     ],
-     "DO:0": [
-      "Lincoln o empate",
-      57
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      75
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      50
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      28
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      56
-     ],
-     "Gh0.5": [
-      "Burnley más de 0,5 goles",
-      78
-     ],
-     "Gh1.5": [
-      "Burnley más de 1,5 goles",
-      44
-     ],
-     "Ga0.5": [
-      "Lincoln más de 0,5 goles",
-      71
-     ],
-     "Ga1.5": [
-      "Lincoln más de 1,5 goles",
-      34
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      76
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      65
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      53
-     ],
-     "Ch3.5": [
-      "Burnley más de 3,5 córners",
-      78
-     ],
-     "Ch4.5": [
-      "Burnley más de 4,5 córners",
-      63
-     ],
-     "Ca3.5": [
-      "Lincoln más de 3,5 córners",
-      58
-     ],
-     "Ca4.5": [
-      "Lincoln más de 4,5 córners",
-      42
-     ],
-     "C1X2:0": [
-      "Burnley saca más córners",
-      59
-     ],
-     "C1X2:2": [
-      "Lincoln saca más córners",
-      31
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      66
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      48
-     ],
-     "Th3.5": [
-      "Burnley más de 3,5 tiros a puerta",
-      65
-     ],
-     "Th4.5": [
-      "Burnley más de 4,5 tiros a puerta",
-      47
-     ],
-     "Ta3.5": [
-      "Lincoln más de 3,5 tiros a puerta",
-      52
-     ],
-     "Ta4.5": [
-      "Lincoln más de 4,5 tiros a puerta",
-      34
-     ]
-    },
-    "bet365": {
-     "1": 2.1,
-     "X": 3.4,
-     "2": 3.25
-    },
-    "espera": {
-     "goles": [
-      1.5,
-      1.2
-     ],
-     "remates": [
-      14.9,
-      13.0
-     ],
-     "tiros a puerta": [
-      4.5,
-      3.8
-     ],
-     "corners": [
-      5.7,
-      4.3
-     ],
-     "tarjetas": [
-      2.3,
-      2.2
-     ]
-    },
-    "si gana Burnley": {
-     "a favor": [],
-     "en contra": [
-      "Burnley en casa: 0 victorias, 8 empates y 3 derrotas",
-      "Burnley lleva 5 sin ganar",
-      "Lincoln lleva 4 sin perder",
-      "Burnley va 23.º con 17 puntos, por detrás de Lincoln (19.º, 22)"
-     ]
-    },
-    "si gana Lincoln": {
-     "a favor": [
-      "Burnley en casa: 0 victorias, 8 empates y 3 derrotas",
-      "Lincoln lleva 4 sin perder",
-      "Burnley lleva 5 sin ganar",
-      "Lincoln va 19.º con 22 puntos y Burnley, 23.º con 17"
-     ],
-     "en contra": [
-      "Lincoln fuera: 3 victorias, 2 empates y 6 derrotas"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Lincoln): 4-1"
-    ],
-    "ultimos": {
-     "Burnley": "EEPEP",
-     "Lincoln": "PGEEE"
-    }
-   }
-  },
-  {
-   "partido": "Derby - Sheffield United",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Derby",
-      28
-     ],
-     "1X2:1": [
-      "Empate",
-      29
-     ],
-     "1X2:2": [
-      "Gana Sheffield United",
-      43
-     ],
-     "DO:2": [
-      "Derby o empate",
-      57
-     ],
-     "DO:0": [
-      "Sheffield United o empate",
-      72
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      73
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      47
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      25
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      53
-     ],
-     "Gh0.5": [
-      "Derby más de 0,5 goles",
-      68
-     ],
-     "Gh1.5": [
-      "Derby más de 1,5 goles",
-      30
-     ],
-     "Ga0.5": [
-      "Sheffield United más de 0,5 goles",
-      76
-     ],
-     "Ga1.5": [
-      "Sheffield United más de 1,5 goles",
-      42
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      76
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      65
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      53
-     ],
-     "Ch3.5": [
-      "Derby más de 3,5 córners",
-      66
-     ],
-     "Ch4.5": [
-      "Derby más de 4,5 córners",
-      50
-     ],
-     "Ca3.5": [
-      "Sheffield United más de 3,5 córners",
-      72
-     ],
-     "Ca4.5": [
-      "Sheffield United más de 4,5 córners",
-      56
-     ],
-     "C1X2:0": [
-      "Derby saca más córners",
-      41
-     ],
-     "C1X2:2": [
-      "Sheffield United saca más córners",
-      49
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      69
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      50
-     ],
-     "Th3.5": [
-      "Derby más de 3,5 tiros a puerta",
-      48
-     ],
-     "Th4.5": [
-      "Derby más de 4,5 tiros a puerta",
-      30
-     ],
-     "Ta3.5": [
-      "Sheffield United más de 3,5 tiros a puerta",
-      63
-     ],
-     "Ta4.5": [
-      "Sheffield United más de 4,5 tiros a puerta",
-      44
-     ]
-    },
-    "bet365": {
-     "1": 3.2,
-     "X": 3.4,
-     "2": 2.15
-    },
-    "espera": {
-     "goles": [
-      1.1,
-      1.4
-     ],
-     "remates": [
-      11.9,
-      13.5
-     ],
-     "tiros a puerta": [
-      3.6,
-      4.4
-     ],
-     "corners": [
-      4.8,
-      5.2
-     ],
-     "tarjetas": [
-      2.6,
-      2.1
-     ]
-    },
-    "si gana Derby": {
-     "a favor": [
-      "Sheffield United, con 4 bajas: Seriki, Doherty, Chong, Oné",
-      "Derby lleva 6 sin perder"
-     ],
-     "en contra": [
-      "Remates por partido: Derby hace 10,9 y recibe 18,8; Sheffield United, 11,3 y 10,3",
-      "Derby, con 6 bajas: Forsyth, Taylor, Murkin, Langås y 2 más",
-      "Goles por partido: Derby marca 1,0 y encaja 1,3; Sheffield United, 1,7 y 1,1",
-      "Derby en casa: 2 victorias, 4 empates y 5 derrotas",
-      "Derby va 21.º con 20 puntos, por detrás de Sheffield United (9.º, 35)"
-     ]
-    },
-    "si gana Sheffield United": {
-     "a favor": [
-      "Remates por partido: Sheffield United hace 11,3 y recibe 10,3; Derby, 10,9 y 18,8",
-      "Derby, con 6 bajas: Forsyth, Taylor, Murkin, Langås y 2 más",
-      "Goles por partido: Sheffield United marca 1,7 y encaja 1,1; Derby, 1,0 y 1,3",
-      "Derby en casa: 2 victorias, 4 empates y 5 derrotas",
-      "Entre ellos, Sheffield United ganó 3 de los últimos 6",
-      "Sheffield United va 9.º con 35 puntos y Derby, 21.º con 20"
-     ],
-     "en contra": [
-      "Sheffield United, con 4 bajas: Seriki, Doherty, Chong, Oné",
-      "Sheffield United fuera: 3 victorias, 4 empates y 4 derrotas",
-      "Derby lleva 6 sin perder"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Sheffield United): 1-1",
-     "2026-05-02 (campo de Derby): 1-2",
-     "2025-11-01 (campo de Sheffield United): 1-3",
-     "2025-02-01 (campo de Derby): 0-1",
-     "2024-09-21 (campo de Sheffield United): 1-0",
-     "2022-01-15 (campo de Derby): 2-0"
-    ],
-    "ultimos": {
-     "Derby": "EGGEE",
-     "Sheffield United": "EEGPG"
-    }
-   }
-  },
-  {
-   "partido": "Middlesbrough - Bolton",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Middlesbrough",
-      70
-     ],
-     "1X2:1": [
-      "Empate",
-      18
-     ],
-     "1X2:2": [
-      "Gana Bolton",
-      12
-     ],
-     "DO:2": [
-      "Middlesbrough o empate",
-      88
-     ],
-     "DO:0": [
-      "Bolton o empate",
-      30
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      86
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      67
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      43
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      58
-     ],
-     "Gh0.5": [
-      "Middlesbrough más de 0,5 goles",
-      92
-     ],
-     "Gh1.5": [
-      "Middlesbrough más de 1,5 goles",
-      70
-     ],
-     "Ga0.5": [
-      "Bolton más de 0,5 goles",
-      64
-     ],
-     "Ga1.5": [
-      "Bolton más de 1,5 goles",
-      26
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      81
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      70
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      59
-     ],
-     "Ch3.5": [
-      "Middlesbrough más de 3,5 córners",
-      86
-     ],
-     "Ch4.5": [
-      "Middlesbrough más de 4,5 córners",
-      75
-     ],
-     "Ca3.5": [
-      "Bolton más de 3,5 córners",
-      50
-     ],
-     "Ca4.5": [
-      "Bolton más de 4,5 córners",
-      33
-     ],
-     "C1X2:0": [
-      "Middlesbrough saca más córners",
-      72
-     ],
-     "C1X2:2": [
-      "Bolton saca más córners",
-      20
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      48
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      30
-     ],
-     "Th3.5": [
-      "Middlesbrough más de 3,5 tiros a puerta",
-      86
-     ],
-     "Th4.5": [
-      "Middlesbrough más de 4,5 tiros a puerta",
-      74
-     ],
-     "Ta3.5": [
-      "Bolton más de 3,5 tiros a puerta",
-      42
-     ],
-     "Ta4.5": [
-      "Bolton más de 4,5 tiros a puerta",
-      25
-     ]
-    },
-    "bet365": {
-     "1": 1.39,
-     "X": 4.75,
-     "2": 6.5
-    },
-    "espera": {
-     "goles": [
-      2.4,
-      1.0
-     ],
-     "remates": [
-      18.1,
-      10.6
-     ],
-     "tiros a puerta": [
-      6.3,
-      3.3
-     ],
-     "corners": [
-      6.8,
-      3.8
-     ],
-     "tarjetas": [
-      1.5,
-      2.0
-     ]
-    },
-    "si gana Middlesbrough": {
-     "a favor": [
-      "Middlesbrough en casa: 8 victorias, 3 empates y 0 derrotas",
-      "Middlesbrough va 1.º con 45 puntos y Bolton, 13.º con 33"
-     ],
-     "en contra": [
-      "Middlesbrough, con 3 bajas: Lankshear, Peart-Harris, Pukstas"
-     ]
-    },
-    "si gana Bolton": {
-     "a favor": [
-      "Middlesbrough, con 3 bajas: Lankshear, Peart-Harris, Pukstas"
-     ],
-     "en contra": [
-      "Middlesbrough en casa: 8 victorias, 3 empates y 0 derrotas",
-      "Bolton va 13.º con 33 puntos, por detrás de Middlesbrough (1.º, 45)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-23 (campo de Bolton): 1-5",
-     "2019-04-09 (campo de Bolton): 0-2"
-    ],
-    "ultimos": {
-     "Middlesbrough": "EGGGP",
-     "Bolton": "GGGPG"
-    }
-   }
-  },
-  {
-   "partido": "Millwall - Portsmouth",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [
-    "1X2:0"
-   ],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Millwall",
-      50
-     ],
-     "1X2:1": [
-      "Empate",
-      28
-     ],
-     "1X2:2": [
-      "Gana Portsmouth",
-      22
-     ],
-     "DO:2": [
-      "Millwall o empate",
-      78
-     ],
-     "DO:0": [
-      "Portsmouth o empate",
-      50
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      72
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      46
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      24
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      51
-     ],
-     "Gh0.5": [
-      "Millwall más de 0,5 goles",
-      79
-     ],
-     "Gh1.5": [
-      "Millwall más de 1,5 goles",
-      45
-     ],
-     "Ga0.5": [
-      "Portsmouth más de 0,5 goles",
-      63
-     ],
-     "Ga1.5": [
-      "Portsmouth más de 1,5 goles",
-      26
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      80
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      70
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      59
-     ],
-     "Ch3.5": [
-      "Millwall más de 3,5 córners",
-      80
-     ],
-     "Ch4.5": [
-      "Millwall más de 4,5 córners",
-      66
-     ],
-     "Ca3.5": [
-      "Portsmouth más de 3,5 córners",
-      63
-     ],
-     "Ca4.5": [
-      "Portsmouth más de 4,5 córners",
-      46
-     ],
-     "C1X2:0": [
-      "Millwall saca más córners",
-      59
-     ],
-     "C1X2:2": [
-      "Portsmouth saca más córners",
-      32
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      67
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      49
-     ],
-     "Th3.5": [
-      "Millwall más de 3,5 tiros a puerta",
-      62
-     ],
-     "Th4.5": [
-      "Millwall más de 4,5 tiros a puerta",
-      44
-     ],
-     "Ta3.5": [
-      "Portsmouth más de 3,5 tiros a puerta",
-      38
-     ],
-     "Ta4.5": [
-      "Portsmouth más de 4,5 tiros a puerta",
-      21
-     ]
-    },
-    "bet365": {
-     "1": 1.81,
-     "X": 3.4,
-     "2": 3.9
-    },
-    "espera": {
-     "goles": [
-      1.5,
-      1.0
-     ],
-     "remates": [
-      13.9,
-      10.8
-     ],
-     "tiros a puerta": [
-      4.4,
-      3.1
-     ],
-     "corners": [
-      6.0,
-      4.6
-     ],
-     "tarjetas": [
-      2.2,
-      2.4
-     ]
-    },
-    "si gana Millwall": {
-     "a favor": [
-      "Millwall lleva 5 sin perder"
-     ],
-     "en contra": [
-      "Remates por partido: Millwall hace 12,4 y recibe 16,2; Portsmouth, 10,4 y 11,1",
-      "Goles por partido: Millwall marca 0,8 y encaja 1,5; Portsmouth, 1,1 y 1,3",
-      "Millwall en casa: 3 victorias, 4 empates y 4 derrotas",
-      "Millwall va 18.º con 27 puntos, por detrás de Portsmouth (14.º, 30)"
-     ]
-    },
-    "si gana Portsmouth": {
-     "a favor": [
-      "Entre ellos, Portsmouth ganó 3 de los últimos 5",
-      "Portsmouth va 14.º con 30 puntos y Millwall, 18.º con 27"
-     ],
-     "en contra": [
-      "Portsmouth fuera: 3 victorias, 4 empates y 4 derrotas",
-      "Millwall lleva 5 sin perder"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Portsmouth): 2-1",
-     "2026-02-21 (campo de Millwall): 1-3",
-     "2025-11-22 (campo de Portsmouth): 3-1",
-     "2025-04-05 (campo de Millwall): 2-1",
-     "2025-01-28 (campo de Portsmouth): 0-1"
-    ],
-    "ultimos": {
-     "Millwall": "GEEEG",
-     "Portsmouth": "PGPPE"
-    }
-   }
-  },
-  {
-   "partido": "Norwich - Charlton",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [
-    "1X2:0"
-   ],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Norwich",
-      63
-     ],
-     "1X2:1": [
-      "Empate",
-      21
-     ],
-     "1X2:2": [
-      "Gana Charlton",
-      16
-     ],
-     "DO:2": [
-      "Norwich o empate",
-      84
-     ],
-     "DO:0": [
-      "Charlton o empate",
-      37
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      81
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      60
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      36
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      56
-     ],
-     "Gh0.5": [
-      "Norwich más de 0,5 goles",
-      89
-     ],
-     "Gh1.5": [
-      "Norwich más de 1,5 goles",
-      62
-     ],
-     "Ga0.5": [
-      "Charlton más de 0,5 goles",
-      64
-     ],
-     "Ga1.5": [
-      "Charlton más de 1,5 goles",
-      26
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      78
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      68
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      56
-     ],
-     "Ch3.5": [
-      "Norwich más de 3,5 córners",
-      86
-     ],
-     "Ch4.5": [
-      "Norwich más de 4,5 córners",
-      75
-     ],
-     "Ca3.5": [
-      "Charlton más de 3,5 córners",
-      45
-     ],
-     "Ca4.5": [
-      "Charlton más de 4,5 córners",
-      29
-     ],
-     "C1X2:0": [
-      "Norwich saca más córners",
-      75
-     ],
-     "C1X2:2": [
-      "Charlton saca más córners",
-      17
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      55
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      36
-     ],
-     "Th3.5": [
-      "Norwich más de 3,5 tiros a puerta",
-      84
-     ],
-     "Th4.5": [
-      "Norwich más de 4,5 tiros a puerta",
-      71
-     ],
-     "Ta3.5": [
-      "Charlton más de 3,5 tiros a puerta",
-      38
-     ],
-     "Ta4.5": [
-      "Charlton más de 4,5 tiros a puerta",
-      22
-     ]
-    },
-    "bet365": {
-     "1": 1.49,
-     "X": 4.2,
-     "2": 5.5
-    },
-    "espera": {
-     "goles": [
-      2.1,
-      1.0
-     ],
-     "remates": [
-      18.7,
-      9.4
-     ],
-     "tiros a puerta": [
-      6.0,
-      3.2
-     ],
-     "corners": [
-      6.8,
-      3.6
-     ],
-     "tarjetas": [
-      1.5,
-      2.4
-     ]
-    },
-    "si gana Norwich": {
-     "a favor": [
-      "Remates por partido: Norwich hace 15,3 y recibe 12,7; Charlton, 11,7 y 17,0",
-      "Goles por partido: Norwich marca 2,2 y encaja 1,0; Charlton, 1,3 y 1,1",
-      "Charlton fuera: 1 victoria, 3 empates y 7 derrotas",
-      "Norwich lleva 12 sin perder",
-      "Norwich va 11.º con 33 puntos y Charlton, 17.º con 28"
-     ],
-     "en contra": [
-      "Norwich lleva más goles de los que merecen sus tiros",
-      "Norwich, con 4 bajas: McLean (sancionado), Touré, Schwartau, Slimane"
-     ]
-    },
-    "si gana Charlton": {
-     "a favor": [
-      "Norwich lleva más goles de los que merecen sus tiros",
-      "Norwich, con 4 bajas: McLean (sancionado), Touré, Schwartau, Slimane"
-     ],
-     "en contra": [
-      "Remates por partido: Charlton hace 11,7 y recibe 17,0; Norwich, 15,3 y 12,7",
-      "Goles por partido: Charlton marca 1,3 y encaja 1,1; Norwich, 2,2 y 1,0",
-      "Charlton fuera: 1 victoria, 3 empates y 7 derrotas",
-      "Norwich lleva 12 sin perder",
-      "Charlton va 17.º con 28 puntos, por detrás de Norwich (11.º, 33)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Charlton): 1-3",
-     "2026-03-21 (campo de Charlton): 0-1",
-     "2025-12-26 (campo de Norwich): 1-0"
-    ],
-    "ultimos": {
-     "Norwich": "EEEGE",
-     "Charlton": "GPEEG"
-    }
-   }
-  },
-  {
-   "partido": "Swansea - QPR",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Swansea",
-      47
-     ],
-     "1X2:1": [
-      "Empate",
-      26
-     ],
-     "1X2:2": [
-      "Gana QPR",
-      27
-     ],
-     "DO:2": [
-      "Swansea o empate",
-      73
-     ],
-     "DO:0": [
-      "QPR o empate",
-      53
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      81
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      59
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      35
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      60
-     ],
-     "Gh0.5": [
-      "Swansea más de 0,5 goles",
-      83
-     ],
-     "Gh1.5": [
-      "Swansea más de 1,5 goles",
-      52
-     ],
-     "Ga0.5": [
-      "QPR más de 0,5 goles",
-      73
-     ],
-     "Ga1.5": [
-      "QPR más de 1,5 goles",
-      37
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      77
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      66
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      54
-     ],
-     "Ch3.5": [
-      "Swansea más de 3,5 córners",
-      75
-     ],
-     "Ch4.5": [
-      "Swansea más de 4,5 córners",
-      61
-     ],
-     "Ca3.5": [
-      "QPR más de 3,5 córners",
-      63
-     ],
-     "Ca4.5": [
-      "QPR más de 4,5 córners",
-      46
-     ],
-     "C1X2:0": [
-      "Swansea saca más córners",
-      54
-     ],
-     "C1X2:2": [
-      "QPR saca más córners",
-      36
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      52
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      33
-     ],
-     "Th3.5": [
-      "Swansea más de 3,5 tiros a puerta",
-      72
-     ],
-     "Th4.5": [
-      "Swansea más de 4,5 tiros a puerta",
-      55
-     ],
-     "Ta3.5": [
-      "QPR más de 3,5 tiros a puerta",
-      55
-     ],
-     "Ta4.5": [
-      "QPR más de 4,5 tiros a puerta",
-      37
-     ]
-    },
-    "bet365": {
-     "1": 1.86,
-     "X": 3.6,
-     "2": 3.4
-    },
-    "espera": {
-     "goles": [
-      1.7,
-      1.3
-     ],
-     "remates": [
-      14.5,
-      12.2
-     ],
-     "tiros a puerta": [
-      5.0,
-      4.0
-     ],
-     "corners": [
-      5.6,
-      4.6
-     ],
-     "tarjetas": [
-      1.6,
-      2.1
-     ]
-    },
-    "si gana Swansea": {
-     "a favor": [
-      "QPR, con 6 bajas: Dunne, Clarke-Salter, Mbengue, Cirkin y 2 más",
-      "Entre ellos, Swansea ganó 3 de los últimos 6",
-      "Swansea va 7.º con 36 puntos y QPR, 12.º con 33"
-     ],
-     "en contra": [
-      "Remates por partido: Swansea hace 14,2 y recibe 14,0; QPR, 15,6 y 12,2",
-      "Swansea, con 6 bajas: Stamenic, Burgess, Franco, Fulton y 2 más",
-      "Swansea lleva 4 sin ganar"
-     ]
-    },
-    "si gana QPR": {
-     "a favor": [
-      "Swansea, con 6 bajas: Stamenic, Burgess, Franco, Fulton y 2 más",
-      "Swansea lleva 4 sin ganar",
-      "Entre ellos, QPR ganó 3 de los últimos 6"
-     ],
-     "en contra": [
-      "QPR, con 6 bajas: Dunne, Clarke-Salter, Mbengue, Cirkin y 2 más",
-      "QPR fuera: 3 victorias, 4 empates y 4 derrotas",
-      "QPR va 12.º con 33 puntos, por detrás de Swansea (7.º, 36)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de QPR): 5-0",
-     "2026-04-21 (campo de QPR): 1-2",
-     "2025-10-22 (campo de Swansea): 0-1",
-     "2025-04-21 (campo de QPR): 1-2",
-     "2024-12-26 (campo de Swansea): 3-0",
-     "2024-04-01 (campo de Swansea): 0-1"
-    ],
-    "ultimos": {
-     "Swansea": "GPEEE",
-     "QPR": "PPGPE"
-    }
-   }
-  },
-  {
-   "partido": "Watford - Wolves",
-   "div": "E1",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [
-    "1X2:2"
-   ],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Watford",
-      17
-     ],
-     "1X2:1": [
-      "Empate",
-      23
-     ],
-     "1X2:2": [
-      "Gana Wolves",
-      60
-     ],
-     "DO:2": [
-      "Watford o empate",
-      40
-     ],
-     "DO:0": [
-      "Wolves o empate",
-      83
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      81
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      59
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      35
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      57
-     ],
-     "Gh0.5": [
-      "Watford más de 0,5 goles",
-      64
-     ],
-     "Gh1.5": [
-      "Watford más de 1,5 goles",
-      27
-     ],
-     "Ga0.5": [
-      "Wolves más de 0,5 goles",
-      86
-     ],
-     "Ga1.5": [
-      "Wolves más de 1,5 goles",
-      59
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      79
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      68
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      57
-     ],
-     "Ch3.5": [
-      "Watford más de 3,5 córners",
-      57
-     ],
-     "Ch4.5": [
-      "Watford más de 4,5 córners",
-      41
-     ],
-     "Ca3.5": [
-      "Wolves más de 3,5 córners",
-      81
-     ],
-     "Ca4.5": [
-      "Wolves más de 4,5 córners",
-      68
-     ],
-     "C1X2:0": [
-      "Watford saca más córners",
-      28
-     ],
-     "C1X2:2": [
-      "Wolves saca más córners",
-      63
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      76
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      59
-     ],
-     "Th3.5": [
-      "Watford más de 3,5 tiros a puerta",
-      42
-     ],
-     "Th4.5": [
-      "Watford más de 4,5 tiros a puerta",
-      25
-     ],
-     "Ta3.5": [
-      "Wolves más de 3,5 tiros a puerta",
-      79
-     ],
-     "Ta4.5": [
-      "Wolves más de 4,5 tiros a puerta",
-      64
-     ]
-    },
-    "bet365": {
-     "1": 4.75,
-     "X": 3.9,
-     "2": 1.68
-    },
-    "espera": {
-     "goles": [
-      1.0,
-      2.0
-     ],
-     "remates": [
-      10.9,
-      17.7
-     ],
-     "tiros a puerta": [
-      3.4,
       5.6
      ],
      "corners": [
-      4.3,
-      6.1
+      3.9,
+      5.9
      ],
      "tarjetas": [
       2.8,
       2.4
      ]
     },
-    "si gana Watford": {
+    "si gana Ipswich": {
      "a favor": [
-      "Wolves, con 3 bajas: Jiménez, Djiga, James"
+      "Chelsea, con 4 bajas: James, Hato, Emegha, Anselmino"
      ],
      "en contra": [
-      "Remates por partido: Watford hace 13,7 y recibe 13,7; Wolves, 21,1 y 7,8",
-      "Watford, con 3 bajas: Ngakia, Bola, Maamma",
-      "Goles por partido: Watford marca 1,4 y encaja 1,9; Wolves, 1,7 y 1,0",
-      "Entre ellos, Watford ganó 1 de los últimos 6",
-      "Watford va 20.º con 21 puntos, por detrás de Wolves (3.º, 43)"
+      "Remates por partido: Ipswich hace 10,6 y recibe 16,2; Chelsea, 14,5 y 11,9",
+      "Goles por partido: Ipswich marca 0,7 y encaja 2,0; Chelsea, 1,6 y 1,7",
+      "Ipswich en casa: 2 victorias, 3 empates y 3 derrotas",
+      "Ipswich lleva 11 sin ganar",
+      "Ipswich va 20.º con 13 puntos, por detrás de Chelsea (8.º, 26)"
      ]
     },
-    "si gana Wolves": {
+    "si gana Chelsea": {
      "a favor": [
-      "Remates por partido: Wolves hace 21,1 y recibe 7,8; Watford, 13,7 y 13,7",
-      "Watford, con 3 bajas: Ngakia, Bola, Maamma",
-      "Goles por partido: Wolves marca 1,7 y encaja 1,0; Watford, 1,4 y 1,9",
-      "Entre ellos, Wolves ganó 5 de los últimos 6",
-      "Wolves va 3.º con 43 puntos y Watford, 20.º con 21"
+      "Remates por partido: Chelsea hace 14,5 y recibe 11,9; Ipswich, 10,6 y 16,2",
+      "Goles por partido: Chelsea marca 1,6 y encaja 1,7; Ipswich, 0,7 y 2,0",
+      "Ipswich en casa: 2 victorias, 3 empates y 3 derrotas",
+      "Ipswich lleva 11 sin ganar",
+      "Chelsea va 8.º con 26 puntos y Ipswich, 20.º con 13"
      ],
      "en contra": [
-      "Wolves, con 3 bajas: Jiménez, Djiga, James"
+      "Chelsea, con 4 bajas: James, Hato, Emegha, Anselmino"
      ]
     },
     "entre ellos": [
-     "2026-10-24 (campo de Wolves): 1-0",
-     "2022-03-10 (campo de Wolves): 4-0",
-     "2021-09-11 (campo de Watford): 0-2",
-     "2020-01-01 (campo de Watford): 2-1",
-     "2019-09-28 (campo de Wolves): 2-0",
-     "2019-04-27 (campo de Watford): 1-2"
+     "2025-04-13 (campo de Chelsea): 2-2",
+     "2024-12-30 (campo de Ipswich): 2-0"
     ],
     "ultimos": {
-     "Watford": "PEPGE",
-     "Wolves": "GGEPE"
+     "Ipswich": "PPPPE",
+     "Chelsea": "GGEPG"
     }
    }
   },
   {
-   "partido": "West Brom - Preston",
-   "div": "E1",
+   "partido": "Aberdeen - Motherwell",
+   "div": "SC0",
    "hora": "20:45",
    "elegidas": [],
-   "precio": [
-    "1X2:0"
-   ],
+   "precio": [],
    "jugadores": 1,
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana West Brom",
-      68
-     ],
-     "1X2:1": [
-      "Empate",
-      20
-     ],
-     "1X2:2": [
-      "Gana Preston",
-      12
-     ],
-     "DO:2": [
-      "West Brom o empate",
-      88
-     ],
-     "DO:0": [
-      "Preston o empate",
-      32
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      80
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      57
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      34
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      52
-     ],
-     "Gh0.5": [
-      "West Brom más de 0,5 goles",
-      90
-     ],
-     "Gh1.5": [
-      "West Brom más de 1,5 goles",
-      64
-     ],
-     "Ga0.5": [
-      "Preston más de 0,5 goles",
-      57
-     ],
-     "Ga1.5": [
-      "Preston más de 1,5 goles",
-      20
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      83
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      74
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      63
-     ],
-     "Ch3.5": [
-      "West Brom más de 3,5 córners",
-      90
-     ],
-     "Ch4.5": [
-      "West Brom más de 4,5 córners",
-      81
-     ],
-     "Ca3.5": [
-      "Preston más de 3,5 córners",
-      44
-     ],
-     "Ca4.5": [
-      "Preston más de 4,5 córners",
-      28
-     ],
-     "C1X2:0": [
-      "West Brom saca más córners",
-      80
-     ],
-     "C1X2:2": [
-      "Preston saca más córners",
-      14
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      58
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      39
-     ],
-     "Th3.5": [
-      "West Brom más de 3,5 tiros a puerta",
-      83
-     ],
-     "Th4.5": [
-      "West Brom más de 4,5 tiros a puerta",
-      69
-     ],
-     "Ta3.5": [
-      "Preston más de 3,5 tiros a puerta",
-      26
-     ],
-     "Ta4.5": [
-      "Preston más de 4,5 tiros a puerta",
-      13
-     ]
-    },
-    "bet365": {
-     "1": 1.35,
-     "X": 4.75,
-     "2": 7.0
-    },
-    "espera": {
-     "goles": [
-      2.1,
-      0.8
-     ],
-     "remates": [
-      19.9,
-      9.2
-     ],
-     "tiros a puerta": [
-      5.9,
-      2.6
-     ],
-     "corners": [
-      7.5,
-      3.5
-     ],
-     "tarjetas": [
-      1.4,
-      2.7
-     ]
-    },
-    "si gana West Brom": {
-     "a favor": [
-      "Remates por partido: West Brom hace 16,1 y recibe 9,2; Preston, 11,6 y 19,9",
-      "Preston lleva más goles de los que merecen sus tiros",
-      "West Brom en casa: 6 victorias, 4 empates y 1 derrota",
-      "Preston fuera: 1 victoria, 4 empates y 6 derrotas",
-      "Preston lleva 6 sin ganar",
-      "Entre ellos, West Brom ganó 4 de los últimos 6",
-      "West Brom va 2.º con 43 puntos y Preston, 24.º con 16"
-     ],
-     "en contra": [
-      "West Brom, con 5 bajas: Nzingoula (sancionado), Bany, Townsend, Collyer y 1 más"
-     ]
-    },
-    "si gana Preston": {
-     "a favor": [
-      "West Brom, con 5 bajas: Nzingoula (sancionado), Bany, Townsend, Collyer y 1 más"
-     ],
-     "en contra": [
-      "Remates por partido: Preston hace 11,6 y recibe 19,9; West Brom, 16,1 y 9,2",
-      "Preston lleva más goles de los que merecen sus tiros",
-      "Goles por partido: Preston marca 1,3 y encaja 1,2; West Brom, 1,5 y 0,6",
-      "Preston fuera: 1 victoria, 4 empates y 6 derrotas",
-      "West Brom en casa: 6 victorias, 4 empates y 1 derrota",
-      "Preston lleva 6 sin ganar",
-      "Entre ellos, Preston ganó 0 de los últimos 6",
-      "Preston va 24.º con 16 puntos, por detrás de West Brom (2.º, 43)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Preston): 1-1",
-     "2026-04-18 (campo de Preston): 0-2",
-     "2025-10-18 (campo de West Brom): 2-1",
-     "2025-01-01 (campo de West Brom): 3-1",
-     "2024-11-30 (campo de Preston): 1-1",
-     "2024-05-04 (campo de West Brom): 3-0"
-    ],
-    "ultimos": {
-     "West Brom": "GEPGE",
-     "Preston": "EPPEE"
-    }
-   }
-  },
-  {
-   "partido": "Birmingham - Cardiff",
-   "div": "E1",
-   "hora": "21:00",
-   "elegidas": [
-    "1X2:2"
-   ],
-   "precio": [
-    "1X2:0",
-    "1X2:2"
-   ],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Birmingham",
-      50
-     ],
-     "1X2:1": [
-      "Empate",
-      23
-     ],
-     "1X2:2": [
-      "Gana Cardiff",
-      27
-     ],
-     "DO:2": [
-      "Birmingham o empate",
-      73
-     ],
-     "DO:0": [
-      "Cardiff o empate",
-      50
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      89
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      73
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      50
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      69
-     ],
-     "Gh0.5": [
-      "Birmingham más de 0,5 goles",
-      89
-     ],
-     "Gh1.5": [
-      "Birmingham más de 1,5 goles",
-      64
-     ],
-     "Ga0.5": [
-      "Cardiff más de 0,5 goles",
-      80
-     ],
-     "Ga1.5": [
-      "Cardiff más de 1,5 goles",
-      46
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      84
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      74
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      63
-     ],
-     "Ch3.5": [
-      "Birmingham más de 3,5 córners",
-      81
-     ],
-     "Ch4.5": [
-      "Birmingham más de 4,5 córners",
-      68
-     ],
-     "Ca3.5": [
-      "Cardiff más de 3,5 córners",
-      67
-     ],
-     "Ca4.5": [
-      "Cardiff más de 4,5 córners",
-      51
-     ],
-     "C1X2:0": [
-      "Birmingham saca más córners",
-      57
-     ],
-     "C1X2:2": [
-      "Cardiff saca más córners",
-      34
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      48
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      30
-     ],
-     "Th3.5": [
-      "Birmingham más de 3,5 tiros a puerta",
-      85
-     ],
-     "Th4.5": [
-      "Birmingham más de 4,5 tiros a puerta",
-      72
-     ],
-     "Ta3.5": [
-      "Cardiff más de 3,5 tiros a puerta",
-      73
-     ],
-     "Ta4.5": [
-      "Cardiff más de 4,5 tiros a puerta",
-      56
-     ]
-    },
-    "bet365": {
-     "1": 1.96,
-     "X": 4.1,
-     "2": 3.2
-    },
-    "espera": {
-     "goles": [
-      2.1,
-      1.6
-     ],
-     "remates": [
-      16.8,
-      14.6
-     ],
-     "tiros a puerta": [
-      6.2,
-      5.1
-     ],
-     "corners": [
-      6.1,
-      4.9
-     ],
-     "tarjetas": [
-      1.7,
-      1.9
-     ]
-    },
-    "si gana Birmingham": {
-     "a favor": [
-      "Cardiff, con 6 bajas: Lawlor, Fish, Chambers, Osho y 2 más",
-      "Cardiff fuera: 1 victoria, 3 empates y 7 derrotas",
-      "Birmingham va 5.º con 39 puntos y Cardiff, 16.º con 28"
-     ],
-     "en contra": [
-      "Remates por partido: Birmingham hace 14,6 y recibe 15,0; Cardiff, 17,4 y 16,1",
-      "Entre ellos, Birmingham ganó 1 de los últimos 6"
-     ]
-    },
-    "si gana Cardiff": {
-     "a favor": [
-      "Entre ellos, Cardiff ganó 4 de los últimos 6"
-     ],
-     "en contra": [
-      "Cardiff, con 6 bajas: Lawlor, Fish, Chambers, Osho y 2 más",
-      "Goles por partido: Cardiff marca 2,1 y encaja 2,2; Birmingham, 1,6 y 1,3",
-      "Cardiff fuera: 1 victoria, 3 empates y 7 derrotas",
-      "Cardiff va 16.º con 28 puntos, por detrás de Birmingham (5.º, 39)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de Cardiff): 1-0",
-     "2024-04-10 (campo de Birmingham): 0-1",
-     "2023-12-13 (campo de Cardiff): 0-1",
-     "2023-02-14 (campo de Birmingham): 0-2",
-     "2022-08-13 (campo de Cardiff): 1-0",
-     "2022-04-30 (campo de Cardiff): 1-1"
-    ],
-    "ultimos": {
-     "Birmingham": "PEGPG",
-     "Cardiff": "GEGGP"
-    }
-   }
-  },
-  {
-   "partido": "Southampton - West Ham",
-   "div": "E1",
-   "hora": "21:15",
-   "elegidas": [
-    "1X2:2"
-   ],
-   "precio": [
-    "1X2:2"
-   ],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Southampton",
-      36
-     ],
-     "1X2:1": [
-      "Empate",
-      26
-     ],
-     "1X2:2": [
-      "Gana West Ham",
-      38
-     ],
-     "DO:2": [
-      "Southampton o empate",
-      62
-     ],
-     "DO:0": [
-      "West Ham o empate",
-      64
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      84
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      63
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      40
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      64
-     ],
-     "Gh0.5": [
-      "Southampton más de 0,5 goles",
-      81
-     ],
-     "Gh1.5": [
-      "Southampton más de 1,5 goles",
-      48
-     ],
-     "Ga0.5": [
-      "West Ham más de 0,5 goles",
-      81
-     ],
-     "Ga1.5": [
-      "West Ham más de 1,5 goles",
-      48
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      85
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      77
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      66
-     ],
-     "Ch3.5": [
-      "Southampton más de 3,5 córners",
-      78
-     ],
-     "Ch4.5": [
-      "Southampton más de 4,5 córners",
-      64
-     ],
-     "Ca3.5": [
-      "West Ham más de 3,5 córners",
-      75
-     ],
-     "Ca4.5": [
-      "West Ham más de 4,5 córners",
-      60
-     ],
-     "C1X2:0": [
-      "Southampton saca más córners",
-      48
-     ],
-     "C1X2:2": [
-      "West Ham saca más córners",
+      "Gana Aberdeen",
       43
      ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      68
+     "1X2:1": [
+      "Empate",
+      27
      ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      49
+     "1X2:2": [
+      "Gana Motherwell",
+      30
      ],
-     "Th3.5": [
-      "Southampton más de 3,5 tiros a puerta",
+     "DO:2": [
+      "Aberdeen o empate",
       70
      ],
-     "Th4.5": [
-      "Southampton más de 4,5 tiros a puerta",
-      52
-     ],
-     "Ta3.5": [
-      "West Ham más de 3,5 tiros a puerta",
-      78
-     ],
-     "Ta4.5": [
-      "West Ham más de 4,5 tiros a puerta",
-      62
-     ]
-    },
-    "bet365": {
-     "1": 2.5,
-     "X": 3.75,
-     "2": 2.55
-    },
-    "espera": {
-     "goles": [
-      1.6,
-      1.6
-     ],
-     "remates": [
-      14.7,
-      17.2
-     ],
-     "tiros a puerta": [
-      4.8,
-      5.5
-     ],
-     "corners": [
-      5.8,
-      5.5
-     ],
-     "tarjetas": [
-      1.9,
-      2.7
-     ]
-    },
-    "si gana Southampton": {
-     "a favor": [
-      "West Ham, con 4 bajas: Bowen, Álvarez, Austbø, Lamadrid",
-      "Southampton en casa: 9 victorias, 2 empates y 0 derrotas"
-     ],
-     "en contra": [
-      "Remates por partido: Southampton hace 16,4 y recibe 18,2; West Ham, 19,3 y 9,4",
-      "West Ham juega mejor de lo que dicen sus resultados",
-      "Southampton, con 3 bajas: Downes, Welington, Bree",
-      "Goles por partido: Southampton marca 1,3 y encaja 1,6; West Ham, 1,2 y 1,1"
-     ]
-    },
-    "si gana West Ham": {
-     "a favor": [
-      "Remates por partido: West Ham hace 19,3 y recibe 9,4; Southampton, 16,4 y 18,2",
-      "West Ham juega mejor de lo que dicen sus resultados",
-      "Southampton, con 3 bajas: Downes, Welington, Bree"
-     ],
-     "en contra": [
-      "West Ham, con 4 bajas: Bowen, Álvarez, Austbø, Lamadrid",
-      "Southampton en casa: 9 victorias, 2 empates y 0 derrotas",
-      "West Ham va 8.º con 35 puntos, por detrás de Southampton (6.º, 39)"
-     ]
-    },
-    "entre ellos": [
-     "2026-10-24 (campo de West Ham): 2-3",
-     "2025-04-19 (campo de West Ham): 1-1",
-     "2024-12-26 (campo de Southampton): 0-1",
-     "2023-04-02 (campo de West Ham): 1-0",
-     "2022-10-16 (campo de Southampton): 1-1",
-     "2021-12-26 (campo de West Ham): 2-3"
-    ],
-    "ultimos": {
-     "Southampton": "PEPGP",
-     "West Ham": "EPGGE"
-    }
-   }
-  },
-  {
-   "partido": "Benfica - Sp Lisbon",
-   "div": "P1",
-   "hora": "21:45",
-   "elegidas": [],
-   "precio": [],
-   "jugadores": 1,
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Benfica",
+     "DO:0": [
+      "Motherwell o empate",
       57
      ],
-     "1X2:1": [
-      "Empate",
-      24
-     ],
-     "1X2:2": [
-      "Gana Sp Lisbon",
-      19
-     ],
-     "DO:2": [
-      "Benfica o empate",
-      81
-     ],
-     "DO:0": [
-      "Sp Lisbon o empate",
-      43
-     ],
      "G1.5": [
       "Más de 1,5 goles",
-      83
+      80
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      62
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      39
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      60
-     ],
-     "Gh0.5": [
-      "Benfica más de 0,5 goles",
-      88
-     ],
-     "Gh1.5": [
-      "Benfica más de 1,5 goles",
-      61
-     ],
-     "Ga0.5": [
-      "Sp Lisbon más de 0,5 goles",
-      69
-     ],
-     "Ga1.5": [
-      "Sp Lisbon más de 1,5 goles",
-      32
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      71
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      60
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      48
-     ],
-     "Ch3.5": [
-      "Benfica más de 3,5 córners",
-      78
-     ],
-     "Ch4.5": [
-      "Benfica más de 4,5 córners",
-      64
-     ],
-     "Ca3.5": [
-      "Sp Lisbon más de 3,5 córners",
-      48
-     ],
-     "Ca4.5": [
-      "Sp Lisbon más de 4,5 córners",
-      32
-     ],
-     "C1X2:0": [
-      "Benfica saca más córners",
-      66
-     ],
-     "C1X2:2": [
-      "Sp Lisbon saca más córners",
-      25
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      73
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      56
-     ],
-     "Th3.5": [
-      "Benfica más de 3,5 tiros a puerta",
-      79
-     ],
-     "Th4.5": [
-      "Benfica más de 4,5 tiros a puerta",
-      64
-     ],
-     "Ta3.5": [
-      "Sp Lisbon más de 3,5 tiros a puerta",
-      53
-     ],
-     "Ta4.5": [
-      "Sp Lisbon más de 4,5 tiros a puerta",
-      34
-     ]
-    },
-    "bet365": {
-     "1": 1.66,
-     "X": 4.0,
-     "2": 4.75
-    },
-    "espera": {
-     "goles": [
-      2.0,
-      1.1
-     ],
-     "remates": [
-      16.4,
-      10.7
-     ],
-     "tiros a puerta": [
-      5.5,
-      3.9
-     ],
-     "corners": [
-      5.8,
-      3.7
-     ],
-     "tarjetas": [
-      2.1,
-      2.9
-     ]
-    },
-    "si gana Benfica": {
-     "a favor": [
-      "Benfica en casa: 6 victorias, 1 empate y 0 derrotas",
-      "Benfica ha ganado los 8 últimos"
-     ],
-     "en contra": [
-      "Benfica lleva más goles de los que merecen sus tiros",
-      "Sp Lisbon fuera: 4 victorias, 2 empates y 1 derrota",
-      "Sp Lisbon ha ganado los 3 últimos"
-     ]
-    },
-    "si gana Sp Lisbon": {
-     "a favor": [
-      "Benfica lleva más goles de los que merecen sus tiros",
-      "Sp Lisbon fuera: 4 victorias, 2 empates y 1 derrota",
-      "Sp Lisbon ha ganado los 3 últimos"
-     ],
-     "en contra": [
-      "Remates por partido: Sp Lisbon hace 17,0 y recibe 11,0; Benfica, 17,8 y 9,5",
-      "Goles por partido: Sp Lisbon marca 2,0 y encaja 1,1; Benfica, 2,8 y 1,1",
-      "Benfica en casa: 6 victorias, 1 empate y 0 derrotas",
-      "Benfica ha ganado los 8 últimos",
-      "Sp Lisbon va 3.º con 33 puntos, por detrás de Benfica (2.º, 40)"
-     ]
-    },
-    "entre ellos": [
-     "2026-04-19 (campo de Sp Lisbon): 1-2",
-     "2025-12-05 (campo de Benfica): 1-1",
-     "2025-05-10 (campo de Benfica): 1-1",
-     "2024-12-29 (campo de Sp Lisbon): 1-0",
-     "2024-04-06 (campo de Sp Lisbon): 2-1",
-     "2023-11-12 (campo de Benfica): 2-1"
-    ],
-    "ultimos": {
-     "Benfica": "GGGGG",
-     "Sp Lisbon": "GPGGG"
-    }
-   }
-  },
-  {
-   "partido": "AFC Wimbledon - Luton",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana AFC Wimbledon",
-      13
-     ],
-     "1X2:1": [
-      "Empate",
-      19
-     ],
-     "1X2:2": [
-      "Gana Luton",
-      68
-     ],
-     "DO:2": [
-      "AFC Wimbledon o empate",
-      32
-     ],
-     "DO:0": [
-      "Luton o empate",
-      87
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      84
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      64
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      40
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
       57
      ],
-     "Gh0.5": [
-      "AFC Wimbledon más de 0,5 goles",
-      62
-     ],
-     "Gh1.5": [
-      "AFC Wimbledon más de 1,5 goles",
-      25
-     ],
-     "Ga0.5": [
-      "Luton más de 0,5 goles",
-      90
-     ],
-     "Ga1.5": [
-      "Luton más de 1,5 goles",
-      65
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      82
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      72
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      60
-     ],
-     "Ch3.5": [
-      "AFC Wimbledon más de 3,5 córners",
-      56
-     ],
-     "Ch4.5": [
-      "AFC Wimbledon más de 4,5 córners",
-      40
-     ],
-     "Ca3.5": [
-      "Luton más de 3,5 córners",
-      84
-     ],
-     "Ca4.5": [
-      "Luton más de 4,5 córners",
-      72
-     ],
-     "C1X2:0": [
-      "AFC Wimbledon saca más córners",
-      24
-     ],
-     "C1X2:2": [
-      "Luton saca más córners",
-      67
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      53
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      34
-     ],
-     "Th3.5": [
-      "AFC Wimbledon más de 3,5 tiros a puerta",
-      37
-     ],
-     "Th4.5": [
-      "AFC Wimbledon más de 4,5 tiros a puerta",
-      21
-     ],
-     "Ta3.5": [
-      "Luton más de 3,5 tiros a puerta",
-      81
-     ],
-     "Ta4.5": [
-      "Luton más de 4,5 tiros a puerta",
-      67
-     ]
-    },
-    "bet365": {
-     "1": 6.5,
-     "X": 4.2,
-     "2": 1.44
-    },
-    "espera": {
-     "goles": [
-      1.0,
-      2.2
-     ],
-     "remates": [
-      10.5,
-      17.5
-     ],
-     "tiros a puerta": [
-      3.1,
-      5.8
-     ],
-     "corners": [
-      4.2,
-      6.5
-     ],
-     "tarjetas": [
-      2.1,
-      1.6
-     ]
-    },
-    "si gana AFC Wimbledon": {
-     "a favor": [
-      "Luton lleva más goles de los que merecen sus tiros"
-     ],
-     "en contra": [
-      "Remates por partido: AFC Wimbledon hace 10,9 y recibe 16,2; Luton, 16,7 y 11,3",
-      "Goles por partido: AFC Wimbledon marca 0,9 y encaja 1,8; Luton, 2,1 y 1,0",
-      "Luton fuera: 5 victorias, 2 empates y 3 derrotas",
-      "AFC Wimbledon ha perdido los 3 últimos",
-      "Entre ellos, AFC Wimbledon ganó 0 de los últimos 4",
-      "AFC Wimbledon va 20.º con 20 puntos, por detrás de Luton (4.º, 35)"
-     ]
-    },
-    "si gana Luton": {
-     "a favor": [
-      "Remates por partido: Luton hace 16,7 y recibe 11,3; AFC Wimbledon, 10,9 y 16,2",
-      "Goles por partido: Luton marca 2,1 y encaja 1,0; AFC Wimbledon, 0,9 y 1,8",
-      "Luton fuera: 5 victorias, 2 empates y 3 derrotas",
-      "AFC Wimbledon ha perdido los 3 últimos",
-      "Entre ellos, Luton ganó 3 de los últimos 4",
-      "Luton va 4.º con 35 puntos y AFC Wimbledon, 20.º con 20"
-     ],
-     "en contra": [
-      "Luton lleva más goles de los que merecen sus tiros"
-     ]
-    },
-    "entre ellos": [
-     "2026-04-06 (campo de AFC Wimbledon): 0-3",
-     "2025-08-01 (campo de Luton): 1-0",
-     "2019-04-23 (campo de Luton): 2-2",
-     "2018-10-27 (campo de AFC Wimbledon): 0-2"
-    ],
-    "ultimos": {
-     "AFC Wimbledon": "GEPPP",
-     "Luton": "EGPEG"
-    }
-   }
-  },
-  {
-   "partido": "Barnsley - Burton",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Barnsley",
-      59
-     ],
-     "1X2:1": [
-      "Empate",
-      22
-     ],
-     "1X2:2": [
-      "Gana Burton",
-      19
-     ],
-     "DO:2": [
-      "Barnsley o empate",
-      81
-     ],
-     "DO:0": [
-      "Burton o empate",
-      41
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      83
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      63
-     ],
      "G3.5": [
       "Más de 3,5 goles",
-      39
+      34
      ],
      "BTTS": [
       "Ambos marcan: sí",
       60
      ],
      "Gh0.5": [
-      "Barnsley más de 0,5 goles",
-      89
+      "Aberdeen más de 0,5 goles",
+      81
      ],
      "Gh1.5": [
-      "Barnsley más de 1,5 goles",
-      62
+      "Aberdeen más de 1,5 goles",
+      48
      ],
      "Ga0.5": [
-      "Burton más de 0,5 goles",
-      69
-     ],
-     "Ga1.5": [
-      "Burton más de 1,5 goles",
-      32
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      84
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      75
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      64
-     ],
-     "Ch3.5": [
-      "Barnsley más de 3,5 córners",
-      85
-     ],
-     "Ch4.5": [
-      "Barnsley más de 4,5 córners",
+      "Motherwell más de 0,5 goles",
       74
      ],
-     "Ca3.5": [
-      "Burton más de 3,5 córners",
-      61
-     ],
-     "Ca4.5": [
-      "Burton más de 4,5 córners",
-      45
-     ],
-     "C1X2:0": [
-      "Barnsley saca más córners",
-      65
-     ],
-     "C1X2:2": [
-      "Burton saca más córners",
-      26
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      52
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      33
-     ],
-     "Th3.5": [
-      "Barnsley más de 3,5 tiros a puerta",
-      83
-     ],
-     "Th4.5": [
-      "Barnsley más de 4,5 tiros a puerta",
-      69
-     ],
-     "Ta3.5": [
-      "Burton más de 3,5 tiros a puerta",
-      43
-     ],
-     "Ta4.5": [
-      "Burton más de 4,5 tiros a puerta",
-      25
-     ]
-    },
-    "bet365": {
-     "1": 1.62,
-     "X": 3.9,
-     "2": 4.33
-    },
-    "espera": {
-     "goles": [
-      2.0,
-      1.1
-     ],
-     "remates": [
-      18.7,
-      11.0
-     ],
-     "tiros a puerta": [
-      5.9,
-      3.4
-     ],
-     "corners": [
-      6.7,
-      4.5
-     ],
-     "tarjetas": [
-      1.8,
-      1.9
-     ]
-    },
-    "si gana Barnsley": {
-     "a favor": [
-      "Remates por partido: Barnsley hace 16,2 y recibe 15,2; Burton, 11,1 y 15,6",
-      "Barnsley juega mejor de lo que dicen sus resultados",
-      "Entre ellos, Barnsley ganó 4 de los últimos 6"
-     ],
-     "en contra": [
-      "Barnsley en casa: 1 victoria, 4 empates y 5 derrotas",
-      "Barnsley va 23.º con 15 puntos, por detrás de Burton (15.º, 25)"
-     ]
-    },
-    "si gana Burton": {
-     "a favor": [
-      "Barnsley en casa: 1 victoria, 4 empates y 5 derrotas",
-      "Burton va 15.º con 25 puntos y Barnsley, 23.º con 15"
-     ],
-     "en contra": [
-      "Remates por partido: Burton hace 11,1 y recibe 15,6; Barnsley, 16,2 y 15,2",
-      "Barnsley juega mejor de lo que dicen sus resultados",
-      "Entre ellos, Burton ganó 0 de los últimos 6"
-     ]
-    },
-    "entre ellos": [
-     "2026-04-03 (campo de Burton): 1-1",
-     "2025-08-09 (campo de Barnsley): 3-2",
-     "2025-02-01 (campo de Barnsley): 0-0",
-     "2024-09-21 (campo de Burton): 1-2",
-     "2024-04-01 (campo de Burton): 1-3",
-     "2023-09-16 (campo de Barnsley): 2-0"
-    ],
-    "ultimos": {
-     "Barnsley": "EEEPG",
-     "Burton": "GEPGE"
-    }
-   }
-  },
-  {
-   "partido": "Blackpool - Bradford",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Blackpool",
-      25
-     ],
-     "1X2:1": [
-      "Empate",
-      27
-     ],
-     "1X2:2": [
-      "Gana Bradford",
-      48
-     ],
-     "DO:2": [
-      "Blackpool o empate",
-      52
-     ],
-     "DO:0": [
-      "Bradford o empate",
-      75
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      76
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      52
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      29
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      56
-     ],
-     "Gh0.5": [
-      "Blackpool más de 0,5 goles",
-      68
-     ],
-     "Gh1.5": [
-      "Blackpool más de 1,5 goles",
-      31
-     ],
-     "Ga0.5": [
-      "Bradford más de 0,5 goles",
-      80
-     ],
      "Ga1.5": [
-      "Bradford más de 1,5 goles",
-      47
+      "Motherwell más de 1,5 goles",
+      39
      ],
      "C7.5": [
       "Más de 7,5 córners",
@@ -3815,2084 +1923,1248 @@
       59
      ],
      "Ch3.5": [
-      "Blackpool más de 3,5 córners",
-      63
-     ],
-     "Ch4.5": [
-      "Blackpool más de 4,5 córners",
-      47
-     ],
-     "Ca3.5": [
-      "Bradford más de 3,5 córners",
-      80
-     ],
-     "Ca4.5": [
-      "Bradford más de 4,5 córners",
-      66
-     ],
-     "C1X2:0": [
-      "Blackpool saca más córners",
-      33
-     ],
-     "C1X2:2": [
-      "Bradford saca más córners",
-      58
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      61
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      42
-     ],
-     "Th3.5": [
-      "Blackpool más de 3,5 tiros a puerta",
-      46
-     ],
-     "Th4.5": [
-      "Blackpool más de 4,5 tiros a puerta",
-      29
-     ],
-     "Ta3.5": [
-      "Bradford más de 3,5 tiros a puerta",
-      67
-     ],
-     "Ta4.5": [
-      "Bradford más de 4,5 tiros a puerta",
-      49
-     ]
-    },
-    "bet365": {
-     "1": 3.4,
-     "X": 3.6,
-     "2": 1.95
-    },
-    "espera": {
-     "goles": [
-      1.1,
-      1.6
-     ],
-     "remates": [
-      11.4,
-      14.6
-     ],
-     "tiros a puerta": [
-      3.6,
-      4.7
-     ],
-     "corners": [
-      4.6,
-      6.0
-     ],
-     "tarjetas": [
-      2.0,
-      2.2
-     ]
-    },
-    "si gana Blackpool": {
-     "a favor": [],
-     "en contra": [
-      "Remates por partido: Blackpool hace 11,1 y recibe 18,0; Bradford, 11,5 y 13,2",
-      "Goles por partido: Blackpool marca 0,6 y encaja 1,6; Bradford, 1,1 y 1,1",
-      "Blackpool en casa: 2 victorias, 3 empates y 5 derrotas",
-      "Blackpool lleva 10 sin ganar",
-      "Blackpool va 22.º con 15 puntos, por detrás de Bradford (6.º, 34)"
-     ]
-    },
-    "si gana Bradford": {
-     "a favor": [
-      "Remates por partido: Bradford hace 11,5 y recibe 13,2; Blackpool, 11,1 y 18,0",
-      "Goles por partido: Bradford marca 1,1 y encaja 1,1; Blackpool, 0,6 y 1,6",
-      "Blackpool en casa: 2 victorias, 3 empates y 5 derrotas",
-      "Blackpool lleva 10 sin ganar",
-      "Bradford va 6.º con 34 puntos y Blackpool, 22.º con 15"
-     ],
-     "en contra": []
-    },
-    "entre ellos": [
-     "2026-01-04 (campo de Blackpool): 1-2",
-     "2025-09-27 (campo de Bradford): 1-0",
-     "2019-03-23 (campo de Bradford): 1-4"
-    ],
-    "ultimos": {
-     "Blackpool": "EPPPE",
-     "Bradford": "EEGGP"
-    }
-   }
-  },
-  {
-   "partido": "Bromley - Oxford",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Bromley",
-      18
-     ],
-     "1X2:1": [
-      "Empate",
-      23
-     ],
-     "1X2:2": [
-      "Gana Oxford",
-      59
-     ],
-     "DO:2": [
-      "Bromley o empate",
-      41
-     ],
-     "DO:0": [
-      "Oxford o empate",
-      82
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      80
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      57
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      34
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      56
-     ],
-     "Gh0.5": [
-      "Bromley más de 0,5 goles",
-      64
-     ],
-     "Gh1.5": [
-      "Bromley más de 1,5 goles",
-      27
-     ],
-     "Ga0.5": [
-      "Oxford más de 0,5 goles",
-      86
-     ],
-     "Ga1.5": [
-      "Oxford más de 1,5 goles",
-      57
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      82
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      73
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      61
-     ],
-     "Ch3.5": [
-      "Bromley más de 3,5 córners",
-      64
-     ],
-     "Ch4.5": [
-      "Bromley más de 4,5 córners",
-      48
-     ],
-     "Ca3.5": [
-      "Oxford más de 3,5 córners",
-      81
-     ],
-     "Ca4.5": [
-      "Oxford más de 4,5 córners",
-      68
-     ],
-     "C1X2:0": [
-      "Bromley saca más córners",
-      32
-     ],
-     "C1X2:2": [
-      "Oxford saca más córners",
-      58
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      62
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      43
-     ],
-     "Th3.5": [
-      "Bromley más de 3,5 tiros a puerta",
-      44
-     ],
-     "Th4.5": [
-      "Bromley más de 4,5 tiros a puerta",
-      27
-     ],
-     "Ta3.5": [
-      "Oxford más de 3,5 tiros a puerta",
-      81
-     ],
-     "Ta4.5": [
-      "Oxford más de 4,5 tiros a puerta",
-      67
-     ]
-    },
-    "bet365": {
-     "1": 4.5,
-     "X": 3.8,
-     "2": 1.67
-    },
-    "espera": {
-     "goles": [
-      1.0,
-      1.9
-     ],
-     "remates": [
-      12.0,
-      16.8
-     ],
-     "tiros a puerta": [
-      3.5,
-      5.9
-     ],
-     "corners": [
-      4.7,
-      6.1
-     ],
-     "tarjetas": [
-      2.3,
-      1.9
-     ]
-    },
-    "si gana Bromley": {
-     "a favor": [
-      "Oxford, con 4 bajas: Dembélé, Helik, Harris, McDonnell"
-     ],
-     "en contra": [
-      "Remates por partido: Bromley hace 10,3 y recibe 16,8; Oxford, 19,3 y 13,4",
-      "Goles por partido: Bromley marca 0,9 y encaja 2,1; Oxford, 1,6 y 1,2",
-      "Bromley en casa: 1 victoria, 3 empates y 5 derrotas",
-      "Bromley lleva 6 sin ganar",
-      "Bromley va 24.º con 15 puntos, por detrás de Oxford (3.º, 40)"
-     ]
-    },
-    "si gana Oxford": {
-     "a favor": [
-      "Remates por partido: Oxford hace 19,3 y recibe 13,4; Bromley, 10,3 y 16,8",
-      "Goles por partido: Oxford marca 1,6 y encaja 1,2; Bromley, 0,9 y 2,1",
-      "Bromley en casa: 1 victoria, 3 empates y 5 derrotas",
-      "Bromley lleva 6 sin ganar",
-      "Oxford va 3.º con 40 puntos y Bromley, 24.º con 15"
-     ],
-     "en contra": [
-      "Oxford, con 4 bajas: Dembélé, Helik, Harris, McDonnell"
-     ]
-    },
-    "ultimos": {
-     "Bromley": "PEEPP",
-     "Oxford": "EGPGP"
-    }
-   }
-  },
-  {
-   "partido": "Cambridge - Doncaster",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Cambridge",
-      46
-     ],
-     "1X2:1": [
-      "Empate",
-      28
-     ],
-     "1X2:2": [
-      "Gana Doncaster",
-      25
-     ],
-     "DO:2": [
-      "Cambridge o empate",
-      75
-     ],
-     "DO:0": [
-      "Doncaster o empate",
-      54
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      74
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      48
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      26
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      53
-     ],
-     "Gh0.5": [
-      "Cambridge más de 0,5 goles",
-      80
-     ],
-     "Gh1.5": [
-      "Cambridge más de 1,5 goles",
-      45
-     ],
-     "Ga0.5": [
-      "Doncaster más de 0,5 goles",
-      67
-     ],
-     "Ga1.5": [
-      "Doncaster más de 1,5 goles",
-      29
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      81
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      71
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      59
-     ],
-     "Ch3.5": [
-      "Cambridge más de 3,5 córners",
-      84
-     ],
-     "Ch4.5": [
-      "Cambridge más de 4,5 córners",
-      71
-     ],
-     "Ca3.5": [
-      "Doncaster más de 3,5 córners",
-      57
-     ],
-     "Ca4.5": [
-      "Doncaster más de 4,5 córners",
-      40
-     ],
-     "C1X2:0": [
-      "Cambridge saca más córners",
-      66
-     ],
-     "C1X2:2": [
-      "Doncaster saca más córners",
-      25
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      54
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      35
-     ],
-     "Th3.5": [
-      "Cambridge más de 3,5 tiros a puerta",
-      65
-     ],
-     "Th4.5": [
-      "Cambridge más de 4,5 tiros a puerta",
-      47
-     ],
-     "Ta3.5": [
-      "Doncaster más de 3,5 tiros a puerta",
-      42
-     ],
-     "Ta4.5": [
-      "Doncaster más de 4,5 tiros a puerta",
-      24
-     ]
-    },
-    "bet365": {
-     "1": 2.05,
-     "X": 3.5,
-     "2": 3.4
-    },
-    "espera": {
-     "goles": [
-      1.5,
-      1.1
-     ],
-     "remates": [
-      14.5,
-      11.1
-     ],
-     "tiros a puerta": [
-      4.5,
-      3.3
-     ],
-     "corners": [
-      6.4,
-      4.2
-     ],
-     "tarjetas": [
-      1.7,
-      2.1
-     ]
-    },
-    "si gana Cambridge": {
-     "a favor": [
-      "Cambridge juega mejor de lo que dicen sus resultados",
-      "Cambridge en casa: 5 victorias, 2 empates y 3 derrotas",
-      "Cambridge va 9.º con 30 puntos y Doncaster, 14.º con 26"
-     ],
-     "en contra": [
-      "Goles por partido: Cambridge marca 1,2 y encaja 1,9; Doncaster, 1,5 y 1,6",
-      "Doncaster ha ganado los 3 últimos"
-     ]
-    },
-    "si gana Doncaster": {
-     "a favor": [
-      "Doncaster ha ganado los 3 últimos"
-     ],
-     "en contra": [
-      "Remates por partido: Doncaster hace 13,2 y recibe 15,3; Cambridge, 12,8 y 11,9",
-      "Cambridge juega mejor de lo que dicen sus resultados",
-      "Doncaster fuera: 3 victorias, 2 empates y 5 derrotas",
-      "Cambridge en casa: 5 victorias, 2 empates y 3 derrotas",
-      "Doncaster va 14.º con 26 puntos, por detrás de Cambridge (9.º, 30)"
-     ]
-    },
-    "entre ellos": [
-     "2022-01-18 (campo de Cambridge): 3-1",
-     "2021-10-26 (campo de Doncaster): 1-1"
-    ],
-    "ultimos": {
-     "Cambridge": "GGPGP",
-     "Doncaster": "GEGGG"
-    }
-   }
-  },
-  {
-   "partido": "Leyton Orient - Leicester",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Leyton Orient",
-      22
-     ],
-     "1X2:1": [
-      "Empate",
-      24
-     ],
-     "1X2:2": [
-      "Gana Leicester",
-      54
-     ],
-     "DO:2": [
-      "Leyton Orient o empate",
-      46
-     ],
-     "DO:0": [
-      "Leicester o empate",
+      "Aberdeen más de 3,5 córners",
       78
      ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      85
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      66
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      42
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      63
-     ],
-     "Gh0.5": [
-      "Leyton Orient más de 0,5 goles",
-      73
-     ],
-     "Gh1.5": [
-      "Leyton Orient más de 1,5 goles",
-      36
-     ],
-     "Ga0.5": [
-      "Leicester más de 0,5 goles",
-      87
-     ],
-     "Ga1.5": [
-      "Leicester más de 1,5 goles",
-      59
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      81
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      71
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      60
-     ],
-     "Ch3.5": [
-      "Leyton Orient más de 3,5 córners",
-      65
-     ],
      "Ch4.5": [
-      "Leyton Orient más de 4,5 córners",
-      48
+      "Aberdeen más de 4,5 córners",
+      64
      ],
      "Ca3.5": [
-      "Leicester más de 3,5 córners",
-      79
+      "Motherwell más de 3,5 córners",
+      67
      ],
      "Ca4.5": [
-      "Leicester más de 4,5 córners",
-      66
-     ],
-     "C1X2:0": [
-      "Leyton Orient saca más córners",
-      34
-     ],
-     "C1X2:2": [
-      "Leicester saca más córners",
-      57
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
+      "Motherwell más de 4,5 córners",
       50
      ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      30
-     ],
-     "Th3.5": [
-      "Leyton Orient más de 3,5 tiros a puerta",
+     "C1X2:0": [
+      "Aberdeen saca más córners",
       54
      ],
-     "Th4.5": [
-      "Leyton Orient más de 4,5 tiros a puerta",
-      36
-     ],
-     "Ta3.5": [
-      "Leicester más de 3,5 tiros a puerta",
-      81
-     ],
-     "Ta4.5": [
-      "Leicester más de 4,5 tiros a puerta",
-      67
-     ]
-    },
-    "bet365": {
-     "1": 3.75,
-     "X": 3.7,
-     "2": 1.73
-    },
-    "espera": {
-     "goles": [
-      1.3,
-      2.0
-     ],
-     "remates": [
-      12.1,
-      16.0
-     ],
-     "tiros a puerta": [
-      3.9,
-      5.8
-     ],
-     "corners": [
-      4.7,
-      5.9
-     ],
-     "tarjetas": [
-      1.6,
-      2.0
-     ]
-    },
-    "si gana Leyton Orient": {
-     "a favor": [
-      "Leyton Orient en casa: 5 victorias, 0 empates y 5 derrotas"
-     ],
-     "en contra": [
-      "Remates por partido: Leyton Orient hace 13,8 y recibe 13,4; Leicester, 16,0 y 9,8",
-      "Leyton Orient lleva más goles de los que merecen sus tiros",
-      "Goles por partido: Leyton Orient marca 1,4 y encaja 1,2; Leicester, 1,6 y 1,1",
-      "Leyton Orient lleva 4 sin ganar",
-      "Leyton Orient va 13.º con 27 puntos, por detrás de Leicester (7.º, 32)"
-     ]
-    },
-    "si gana Leicester": {
-     "a favor": [
-      "Remates por partido: Leicester hace 16,0 y recibe 9,8; Leyton Orient, 13,8 y 13,4",
-      "Leyton Orient lleva más goles de los que merecen sus tiros",
-      "Leyton Orient lleva 4 sin ganar",
-      "Leicester va 7.º con 32 puntos y Leyton Orient, 13.º con 27"
-     ],
-     "en contra": [
-      "Leicester fuera: 3 victorias, 4 empates y 3 derrotas",
-      "Leyton Orient en casa: 5 victorias, 0 empates y 5 derrotas"
-     ]
-    },
-    "ultimos": {
-     "Leyton Orient": "GPPEP",
-     "Leicester": "GPGPG"
-    }
-   }
-  },
-  {
-   "partido": "Sheffield Weds - Mansfield",
-   "div": "E2",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Sheffield Weds",
-      40
-     ],
-     "1X2:1": [
-      "Empate",
-      26
-     ],
-     "1X2:2": [
-      "Gana Mansfield",
-      34
-     ],
-     "DO:2": [
-      "Sheffield Weds o empate",
-      66
-     ],
-     "DO:0": [
-      "Mansfield o empate",
-      60
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      82
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      62
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      38
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      63
-     ],
-     "Gh0.5": [
-      "Sheffield Weds más de 0,5 goles",
-      82
-     ],
-     "Gh1.5": [
-      "Sheffield Weds más de 1,5 goles",
-      48
-     ],
-     "Ga0.5": [
-      "Mansfield más de 0,5 goles",
-      78
-     ],
-     "Ga1.5": [
-      "Mansfield más de 1,5 goles",
-      44
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      78
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      67
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      55
-     ],
-     "Ch3.5": [
-      "Sheffield Weds más de 3,5 córners",
-      73
-     ],
-     "Ch4.5": [
-      "Sheffield Weds más de 4,5 córners",
-      58
-     ],
-     "Ca3.5": [
-      "Mansfield más de 3,5 córners",
-      68
-     ],
-     "Ca4.5": [
-      "Mansfield más de 4,5 córners",
-      52
-     ],
-     "C1X2:0": [
-      "Sheffield Weds saca más córners",
-      49
-     ],
      "C1X2:2": [
-      "Mansfield saca más córners",
-      41
+      "Motherwell saca más córners",
+      36
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      39
+      59
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      21
+      40
      ],
      "Th3.5": [
-      "Sheffield Weds más de 3,5 tiros a puerta",
-      69
+      "Aberdeen más de 3,5 tiros a puerta",
+      72
      ],
      "Th4.5": [
-      "Sheffield Weds más de 4,5 tiros a puerta",
-      51
+      "Aberdeen más de 4,5 tiros a puerta",
+      55
      ],
      "Ta3.5": [
-      "Mansfield más de 3,5 tiros a puerta",
-      62
+      "Motherwell más de 3,5 tiros a puerta",
+      61
      ],
      "Ta4.5": [
-      "Mansfield más de 4,5 tiros a puerta",
-      44
+      "Motherwell más de 4,5 tiros a puerta",
+      42
      ]
     },
     "bet365": {
      "1": 2.15,
-     "X": 3.5,
-     "2": 2.8
+     "X": 3.7,
+     "2": 3.0
     },
     "espera": {
      "goles": [
       1.6,
-      1.5
+      1.3
      ],
      "remates": [
-      14.5,
-      13.4
+      15.4,
+      12.8
      ],
      "tiros a puerta": [
-      4.8,
-      4.4
+      5.0,
+      4.3
      ],
      "corners": [
-      5.3,
+      5.8,
       4.9
      ],
      "tarjetas": [
-      1.5,
-      1.6
+      1.9,
+      2.2
      ]
     },
-    "si gana Sheffield Weds": {
+    "si gana Aberdeen": {
      "a favor": [
-      "Mansfield fuera: 2 victorias, 3 empates y 4 derrotas",
-      "Mansfield lleva 9 sin ganar",
-      "Sheffield Weds va 10.º con 29 puntos y Mansfield, 19.º con 22"
+      "Aberdeen juega mejor de lo que dicen sus resultados",
+      "Motherwell fuera: 1 victoria, 5 empates y 4 derrotas"
      ],
      "en contra": [
-      "Mansfield juega mejor de lo que dicen sus resultados",
-      "Sheffield Weds en casa: 3 victorias, 5 empates y 2 derrotas",
-      "Sheffield Weds lleva 6 sin ganar"
+      "Goles por partido: Aberdeen marca 1,3 y encaja 2,1; Motherwell, 1,2 y 1,1",
+      "Aberdeen en casa: 3 victorias, 1 empate y 6 derrotas",
+      "Aberdeen va 9.º con 21 puntos, por detrás de Motherwell (7.º, 21)"
      ]
     },
-    "si gana Mansfield": {
+    "si gana Motherwell": {
      "a favor": [
-      "Mansfield juega mejor de lo que dicen sus resultados",
-      "Sheffield Weds lleva 6 sin ganar"
+      "Goles por partido: Motherwell marca 1,2 y encaja 1,1; Aberdeen, 1,3 y 2,1",
+      "Entre ellos, Motherwell ganó 3 de los últimos 6"
      ],
      "en contra": [
-      "Mansfield fuera: 2 victorias, 3 empates y 4 derrotas",
-      "Mansfield lleva 9 sin ganar",
-      "Mansfield va 19.º con 22 puntos, por detrás de Sheffield Weds (10.º, 29)"
+      "Remates por partido: Motherwell hace 11,7 y recibe 16,9; Aberdeen, 13,7 y 17,7",
+      "Aberdeen juega mejor de lo que dicen sus resultados",
+      "Motherwell fuera: 1 victoria, 5 empates y 4 derrotas"
      ]
     },
+    "entre ellos": [
+     "2026-09-15 (campo de Motherwell): 0-4",
+     "2026-02-15 (campo de Motherwell): 2-0",
+     "2025-11-09 (campo de Aberdeen): 1-1",
+     "2025-09-27 (campo de Motherwell): 2-0",
+     "2025-03-29 (campo de Aberdeen): 4-1",
+     "2025-01-05 (campo de Motherwell): 2-0"
+    ],
     "ultimos": {
-     "Sheffield Weds": "PPPEE",
-     "Mansfield": "PPEEP"
+     "Aberdeen": "PPEPG",
+     "Motherwell": "EPPGE"
     }
    }
   },
   {
-   "partido": "Wigan - Notts County",
-   "div": "E2",
+   "partido": "Dundee United - Celtic",
+   "div": "SC0",
    "hora": "20:45",
-   "elegidas": [],
+   "elegidas": [
+    "1X2:2+Ga1.5"
+   ],
    "precio": [],
+   "jugadores": 1,
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Wigan",
-      31
+      "Gana Dundee United",
+      15
      ],
      "1X2:1": [
       "Empate",
-      28
+      19
      ],
      "1X2:2": [
-      "Gana Notts County",
-      40
+      "Gana Celtic",
+      66
      ],
      "DO:2": [
-      "Wigan o empate",
-      60
+      "Dundee United o empate",
+      34
      ],
      "DO:0": [
-      "Notts County o empate",
-      69
+      "Celtic o empate",
+      85
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      72
+      90
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      46
+      73
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      24
+      52
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      53
+      65
      ],
      "Gh0.5": [
-      "Wigan más de 0,5 goles",
-      69
+      "Dundee United más de 0,5 goles",
+      72
      ],
      "Gh1.5": [
-      "Wigan más de 1,5 goles",
-      32
+      "Dundee United más de 1,5 goles",
+      35
      ],
      "Ga0.5": [
-      "Notts County más de 0,5 goles",
+      "Celtic más de 0,5 goles",
+      92
+     ],
+     "Ga1.5": [
+      "Celtic más de 1,5 goles",
+      71
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      89
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      82
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      72
+     ],
+     "Ch3.5": [
+      "Dundee United más de 3,5 córners",
+      59
+     ],
+     "Ch4.5": [
+      "Dundee United más de 4,5 córners",
+      43
+     ],
+     "Ca3.5": [
+      "Celtic más de 3,5 córners",
+      91
+     ],
+     "Ca4.5": [
+      "Celtic más de 4,5 córners",
+      82
+     ],
+     "C1X2:0": [
+      "Dundee United saca más córners",
+      19
+     ],
+     "C1X2:2": [
+      "Celtic saca más córners",
+      74
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      45
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      27
+     ],
+     "Th3.5": [
+      "Dundee United más de 3,5 tiros a puerta",
+      61
+     ],
+     "Th4.5": [
+      "Dundee United más de 4,5 tiros a puerta",
+      43
+     ],
+     "Ta3.5": [
+      "Celtic más de 3,5 tiros a puerta",
+      92
+     ],
+     "Ta4.5": [
+      "Celtic más de 4,5 tiros a puerta",
+      83
+     ]
+    },
+    "bet365": {
+     "1": 5.25,
+     "X": 4.75,
+     "2": 1.5
+    },
+    "espera": {
+     "goles": [
+      1.2,
+      2.5
+     ],
+     "remates": [
+      12.4,
+      21.2
+     ],
+     "tiros a puerta": [
+      4.3,
+      7.4
+     ],
+     "corners": [
+      4.4,
+      7.7
+     ],
+     "tarjetas": [
+      1.7,
+      1.7
+     ]
+    },
+    "si gana Dundee United": {
+     "a favor": [
+      "Celtic, con 5 bajas: Johnston, Osmand, Baur, Tounekti y 1 más"
+     ],
+     "en contra": [
+      "Remates por partido: Dundee United hace 15,3 y recibe 19,9; Celtic, 21,4 y 9,0",
+      "Goles por partido: Dundee United marca 1,6 y encaja 1,8; Celtic, 2,2 y 1,2",
+      "Celtic fuera: 7 victorias, 0 empates y 2 derrotas",
+      "Celtic lleva 4 sin perder",
+      "Dundee United va 4.º con 29 puntos, por detrás de Celtic (2.º, 44)"
+     ]
+    },
+    "si gana Celtic": {
+     "a favor": [
+      "Remates por partido: Celtic hace 21,4 y recibe 9,0; Dundee United, 15,3 y 19,9",
+      "Goles por partido: Celtic marca 2,2 y encaja 1,2; Dundee United, 1,6 y 1,8",
+      "Celtic fuera: 7 victorias, 0 empates y 2 derrotas",
+      "Celtic lleva 4 sin perder",
+      "Entre ellos, Celtic ganó 3 de los últimos 6"
+     ],
+     "en contra": [
+      "Celtic, con 5 bajas: Johnston, Osmand, Baur, Tounekti y 1 más"
+     ]
+    },
+    "entre ellos": [
+     "2026-10-28 (campo de Celtic): 2-2",
+     "2026-03-22 (campo de Dundee United): 2-0",
+     "2026-01-10 (campo de Celtic): 4-0",
+     "2025-12-17 (campo de Dundee United): 2-1",
+     "2025-04-26 (campo de Dundee United): 0-5",
+     "2025-02-15 (campo de Celtic): 3-0"
+    ],
+    "ultimos": {
+     "Dundee United": "PGPGG",
+     "Celtic": "PGGGE"
+    }
+   }
+  },
+  {
+   "partido": "Hibernian - St Mirren",
+   "div": "SC0",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Hibernian",
+      58
+     ],
+     "1X2:1": [
+      "Empate",
+      23
+     ],
+     "1X2:2": [
+      "Gana St Mirren",
+      19
+     ],
+     "DO:2": [
+      "Hibernian o empate",
+      81
+     ],
+     "DO:0": [
+      "St Mirren o empate",
+      42
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      80
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      58
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      34
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      57
+     ],
+     "Gh0.5": [
+      "Hibernian más de 0,5 goles",
+      87
+     ],
+     "Gh1.5": [
+      "Hibernian más de 1,5 goles",
+      58
+     ],
+     "Ga0.5": [
+      "St Mirren más de 0,5 goles",
+      66
+     ],
+     "Ga1.5": [
+      "St Mirren más de 1,5 goles",
+      28
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      81
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      71
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      59
+     ],
+     "Ch3.5": [
+      "Hibernian más de 3,5 córners",
+      83
+     ],
+     "Ch4.5": [
+      "Hibernian más de 4,5 córners",
+      70
+     ],
+     "Ca3.5": [
+      "St Mirren más de 3,5 córners",
+      58
+     ],
+     "Ca4.5": [
+      "St Mirren más de 4,5 córners",
+      41
+     ],
+     "C1X2:0": [
+      "Hibernian saca más córners",
+      64
+     ],
+     "C1X2:2": [
+      "St Mirren saca más córners",
+      27
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      65
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      47
+     ],
+     "Th3.5": [
+      "Hibernian más de 3,5 tiros a puerta",
+      73
+     ],
+     "Th4.5": [
+      "Hibernian más de 4,5 tiros a puerta",
+      56
+     ],
+     "Ta3.5": [
+      "St Mirren más de 3,5 tiros a puerta",
+      42
+     ],
+     "Ta4.5": [
+      "St Mirren más de 4,5 tiros a puerta",
+      25
+     ]
+    },
+    "bet365": {
+     "1": 1.76,
+     "X": 4.0,
+     "2": 4.5
+    },
+    "espera": {
+     "goles": [
+      1.9,
+      1.0
+     ],
+     "remates": [
+      15.0,
+      10.7
+     ],
+     "tiros a puerta": [
+      5.0,
+      3.3
+     ],
+     "corners": [
+      6.3,
+      4.3
+     ],
+     "tarjetas": [
+      1.7,
+      2.8
+     ]
+    },
+    "si gana Hibernian": {
+     "a favor": [
+      "St Mirren, con 4 bajas: Ayunga, Baccus, Mochrie, Dijksteel"
+     ],
+     "en contra": [
+      "St Mirren juega mejor de lo que dicen sus resultados",
+      "Hibernian, con 4 bajas: Bushiri, Passlack, Megwa, Suto",
+      "Hibernian en casa: 1 victoria, 2 empates y 7 derrotas",
+      "Hibernian va 11.º con 18 puntos, por detrás de St Mirren (10.º, 21)"
+     ]
+    },
+    "si gana St Mirren": {
+     "a favor": [
+      "St Mirren juega mejor de lo que dicen sus resultados",
+      "Hibernian, con 4 bajas: Bushiri, Passlack, Megwa, Suto",
+      "Hibernian en casa: 1 victoria, 2 empates y 7 derrotas"
+     ],
+     "en contra": [
+      "Remates por partido: St Mirren hace 11,9 y recibe 14,4; Hibernian, 12,8 y 13,9",
+      "St Mirren, con 4 bajas: Ayunga, Baccus, Mochrie, Dijksteel",
+      "Goles por partido: St Mirren marca 1,3 y encaja 2,3; Hibernian, 1,3 y 1,7",
+      "Entre ellos, St Mirren ganó 0 de los últimos 6"
+     ]
+    },
+    "entre ellos": [
+     "2026-10-28 (campo de St Mirren): 1-1",
+     "2026-02-14 (campo de Hibernian): 2-0",
+     "2025-11-08 (campo de St Mirren): 0-3",
+     "2025-08-31 (campo de Hibernian): 1-1",
+     "2025-05-14 (campo de St Mirren): 2-2",
+     "2025-02-16 (campo de St Mirren): 0-0"
+    ],
+    "ultimos": {
+     "Hibernian": "PGPEP",
+     "St Mirren": "GPGEP"
+    }
+   }
+  },
+  {
+   "partido": "Kilmarnock - Falkirk",
+   "div": "SC0",
+   "hora": "20:45",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Kilmarnock",
+      45
+     ],
+     "1X2:1": [
+      "Empate",
+      26
+     ],
+     "1X2:2": [
+      "Gana Falkirk",
+      29
+     ],
+     "DO:2": [
+      "Kilmarnock o empate",
+      71
+     ],
+     "DO:0": [
+      "Falkirk o empate",
+      55
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      81
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      59
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      36
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      61
+     ],
+     "Gh0.5": [
+      "Kilmarnock más de 0,5 goles",
+      83
+     ],
+     "Gh1.5": [
+      "Kilmarnock más de 1,5 goles",
+      51
+     ],
+     "Ga0.5": [
+      "Falkirk más de 0,5 goles",
       74
      ],
      "Ga1.5": [
-      "Notts County más de 1,5 goles",
+      "Falkirk más de 1,5 goles",
       39
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      74
+      81
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      62
+      71
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      50
+      60
      ],
      "Ch3.5": [
-      "Wigan más de 3,5 córners",
-      67
+      "Kilmarnock más de 3,5 córners",
+      79
      ],
      "Ch4.5": [
-      "Wigan más de 4,5 córners",
-      51
+      "Kilmarnock más de 4,5 córners",
+      65
      ],
      "Ca3.5": [
-      "Notts County más de 3,5 córners",
-      68
+      "Falkirk más de 3,5 córners",
+      66
      ],
      "Ca4.5": [
-      "Notts County más de 4,5 córners",
-      52
+      "Falkirk más de 4,5 córners",
+      49
      ],
      "C1X2:0": [
-      "Wigan saca más córners",
-      44
+      "Kilmarnock saca más córners",
+      56
      ],
      "C1X2:2": [
-      "Notts County saca más córners",
-      45
+      "Falkirk saca más córners",
+      34
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      71
+      68
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      54
+      49
      ],
      "Th3.5": [
-      "Wigan más de 3,5 tiros a puerta",
-      47
+      "Kilmarnock más de 3,5 tiros a puerta",
+      78
      ],
      "Th4.5": [
-      "Wigan más de 4,5 tiros a puerta",
-      29
+      "Kilmarnock más de 4,5 tiros a puerta",
+      62
      ],
      "Ta3.5": [
-      "Notts County más de 3,5 tiros a puerta",
-      57
+      "Falkirk más de 3,5 tiros a puerta",
+      56
      ],
      "Ta4.5": [
-      "Notts County más de 4,5 tiros a puerta",
+      "Falkirk más de 4,5 tiros a puerta",
       38
      ]
     },
     "bet365": {
-     "1": 2.9,
-     "X": 3.3,
-     "2": 2.3
+     "1": 2.1,
+     "X": 3.75,
+     "2": 3.1
     },
     "espera": {
      "goles": [
-      1.1,
+      1.7,
       1.3
      ],
      "remates": [
-      11.0,
-      12.3
+      15.7,
+      11.8
      ],
      "tiros a puerta": [
-      3.6,
+      5.4,
       4.1
      ],
      "corners": [
-      4.9,
-      4.9
+      5.9,
+      4.8
      ],
      "tarjetas": [
-      2.2,
-      2.6
+      2.3,
+      2.4
      ]
     },
-    "si gana Wigan": {
-     "a favor": [],
-     "en contra": [
-      "Remates por partido: Wigan hace 11,8 y recibe 13,8; Notts County, 12,9 y 10,2",
-      "Goles por partido: Wigan marca 1,3 y encaja 1,3; Notts County, 1,4 y 0,4",
-      "Notts County ha ganado los 4 últimos",
-      "Wigan va 17.º con 23 puntos, por detrás de Notts County (12.º, 28)"
-     ]
-    },
-    "si gana Notts County": {
+    "si gana Kilmarnock": {
      "a favor": [
-      "Remates por partido: Notts County hace 12,9 y recibe 10,2; Wigan, 11,8 y 13,8",
-      "Goles por partido: Notts County marca 1,4 y encaja 0,4; Wigan, 1,3 y 1,3",
-      "Notts County ha ganado los 4 últimos",
-      "Notts County va 12.º con 28 puntos y Wigan, 17.º con 23"
-     ],
-     "en contra": []
-    },
-    "ultimos": {
-     "Wigan": "EEGEP",
-     "Notts County": "EGGGG"
-    }
-   }
-  },
-  {
-   "partido": "Gillingham - Barnet",
-   "div": "E3",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Gillingham",
-      25
-     ],
-     "1X2:1": [
-      "Empate",
-      26
-     ],
-     "1X2:2": [
-      "Gana Barnet",
-      49
-     ],
-     "DO:2": [
-      "Gillingham o empate",
-      51
-     ],
-     "DO:0": [
-      "Barnet o empate",
-      75
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      78
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      55
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      31
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      57
-     ],
-     "Gh0.5": [
-      "Gillingham más de 0,5 goles",
-      69
-     ],
-     "Gh1.5": [
-      "Gillingham más de 1,5 goles",
-      32
-     ],
-     "Ga0.5": [
-      "Barnet más de 0,5 goles",
-      81
-     ],
-     "Ga1.5": [
-      "Barnet más de 1,5 goles",
-      49
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      76
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      65
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      53
-     ],
-     "Ch3.5": [
-      "Gillingham más de 3,5 córners",
-      58
-     ],
-     "Ch4.5": [
-      "Gillingham más de 4,5 córners",
-      42
-     ],
-     "Ca3.5": [
-      "Barnet más de 3,5 córners",
-      78
-     ],
-     "Ca4.5": [
-      "Barnet más de 4,5 córners",
-      63
-     ],
-     "C1X2:0": [
-      "Gillingham saca más córners",
-      31
-     ],
-     "C1X2:2": [
-      "Barnet saca más córners",
-      59
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      52
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      33
-     ],
-     "Th3.5": [
-      "Gillingham más de 3,5 tiros a puerta",
-      46
-     ],
-     "Th4.5": [
-      "Gillingham más de 4,5 tiros a puerta",
-      29
-     ],
-     "Ta3.5": [
-      "Barnet más de 3,5 tiros a puerta",
-      66
-     ],
-     "Ta4.5": [
-      "Barnet más de 4,5 tiros a puerta",
-      48
-     ]
-    },
-    "bet365": {
-     "1": 3.4,
-     "X": 3.6,
-     "2": 1.95
-    },
-    "espera": {
-     "goles": [
-      1.1,
-      1.7
-     ],
-     "remates": [
-      10.8,
-      14.0
-     ],
-     "tiros a puerta": [
-      3.6,
-      4.6
-     ],
-     "corners": [
-      4.3,
-      5.7
-     ],
-     "tarjetas": [
-      2.1,
-      1.7
-     ]
-    },
-    "si gana Gillingham": {
-     "a favor": [
-      "Barnet lleva más goles de los que merecen sus tiros"
+      "Remates por partido: Kilmarnock hace 15,2 y recibe 14,5; Falkirk, 11,0 y 18,4",
+      "Falkirk lleva más goles de los que merecen sus tiros",
+      "Falkirk lleva 6 sin ganar"
      ],
      "en contra": [
-      "Remates por partido: Gillingham hace 12,1 y recibe 12,8; Barnet, 14,7 y 10,0",
-      "Goles por partido: Gillingham marca 1,4 y encaja 1,7; Barnet, 1,5 y 0,7",
-      "Barnet lleva 4 sin perder",
-      "Gillingham va 9.º con 31 puntos, por detrás de Barnet (1.º, 40)"
+      "Goles por partido: Kilmarnock marca 1,5 y encaja 1,9; Falkirk, 1,4 y 1,0",
+      "Kilmarnock en casa: 2 victorias, 2 empates y 6 derrotas",
+      "Entre ellos, Kilmarnock ganó 0 de los últimos 4",
+      "Kilmarnock va 12.º con 18 puntos, por detrás de Falkirk (5.º, 27)"
      ]
     },
-    "si gana Barnet": {
+    "si gana Falkirk": {
      "a favor": [
-      "Remates por partido: Barnet hace 14,7 y recibe 10,0; Gillingham, 12,1 y 12,8",
-      "Goles por partido: Barnet marca 1,5 y encaja 0,7; Gillingham, 1,4 y 1,7",
-      "Barnet lleva 4 sin perder",
-      "Barnet va 1.º con 40 puntos y Gillingham, 9.º con 31"
+      "Kilmarnock en casa: 2 victorias, 2 empates y 6 derrotas",
+      "Entre ellos, Falkirk ganó 4 de los últimos 4",
+      "Falkirk va 5.º con 27 puntos y Kilmarnock, 12.º con 18"
      ],
      "en contra": [
-      "Barnet lleva más goles de los que merecen sus tiros"
+      "Remates por partido: Falkirk hace 11,0 y recibe 18,4; Kilmarnock, 15,2 y 14,5",
+      "Falkirk lleva más goles de los que merecen sus tiros",
+      "Falkirk fuera: 3 victorias, 4 empates y 3 derrotas",
+      "Falkirk lleva 6 sin ganar"
      ]
     },
     "entre ellos": [
-     "2026-04-25 (campo de Barnet): 6-2",
-     "2025-11-22 (campo de Gillingham): 1-1"
+     "2026-10-24 (campo de Falkirk): 3-0",
+     "2026-02-28 (campo de Falkirk): 5-1",
+     "2025-12-20 (campo de Kilmarnock): 0-1",
+     "2025-11-01 (campo de Falkirk): 3-1"
     ],
     "ultimos": {
-     "Gillingham": "GGPGE",
-     "Barnet": "PGGEG"
+     "Kilmarnock": "PGGPP",
+     "Falkirk": "EPEEP"
     }
    }
   },
   {
-   "partido": "Newport County - Shrewsbury",
-   "div": "E3",
+   "partido": "Rangers - Dundee",
+   "div": "SC0",
    "hora": "20:45",
-   "elegidas": [],
+   "elegidas": [
+    "Gh1.5+Th6.5"
+   ],
    "precio": [],
+   "jugadores": 1,
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Newport County",
-      50
+      "Gana Rangers",
+      88
      ],
      "1X2:1": [
       "Empate",
-      27
+      8
      ],
      "1X2:2": [
-      "Gana Shrewsbury",
-      23
+      "Gana Dundee",
+      4
      ],
      "DO:2": [
-      "Newport County o empate",
-      77
+      "Rangers o empate",
+      96
      ],
      "DO:0": [
-      "Shrewsbury o empate",
-      50
+      "Dundee o empate",
+      12
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      72
+      90
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      47
+      75
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      25
+      54
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      52
-     ],
-     "Gh0.5": [
-      "Newport County más de 0,5 goles",
-      80
-     ],
-     "Gh1.5": [
-      "Newport County más de 1,5 goles",
-      46
-     ],
-     "Ga0.5": [
-      "Shrewsbury más de 0,5 goles",
-      64
-     ],
-     "Ga1.5": [
-      "Shrewsbury más de 1,5 goles",
-      26
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      64
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      52
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      40
-     ],
-     "Ch3.5": [
-      "Newport County más de 3,5 córners",
-      68
-     ],
-     "Ch4.5": [
-      "Newport County más de 4,5 córners",
-      52
-     ],
-     "Ca3.5": [
-      "Shrewsbury más de 3,5 córners",
-      52
-     ],
-     "Ca4.5": [
-      "Shrewsbury más de 4,5 córners",
-      35
-     ],
-     "C1X2:0": [
-      "Newport County saca más córners",
-      55
-     ],
-     "C1X2:2": [
-      "Shrewsbury saca más córners",
-      34
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      75
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      58
-     ],
-     "Th3.5": [
-      "Newport County más de 3,5 tiros a puerta",
-      58
-     ],
-     "Th4.5": [
-      "Newport County más de 4,5 tiros a puerta",
-      40
-     ],
-     "Ta3.5": [
-      "Shrewsbury más de 3,5 tiros a puerta",
-      38
-     ],
-     "Ta4.5": [
-      "Shrewsbury más de 4,5 tiros a puerta",
-      22
-     ]
-    },
-    "bet365": {
-     "1": 1.9,
-     "X": 3.5,
-     "2": 3.9
-    },
-    "espera": {
-     "goles": [
-      1.5,
-      1.0
-     ],
-     "remates": [
-      12.7,
-      10.7
-     ],
-     "tiros a puerta": [
-      4.2,
-      3.2
-     ],
-     "corners": [
-      5.0,
-      4.0
-     ],
-     "tarjetas": [
-      1.9,
-      3.2
-     ]
-    },
-    "si gana Newport County": {
-     "a favor": [
-      "Goles por partido: Newport County marca 1,8 y encaja 1,3; Shrewsbury, 1,6 y 2,4",
-      "Newport County en casa: 5 victorias, 5 empates y 0 derrotas",
-      "Newport County lleva 4 sin perder",
-      "Newport County va 12.º con 28 puntos y Shrewsbury, 18.º con 24"
-     ],
-     "en contra": [
-      "Shrewsbury juega mejor de lo que dicen sus resultados"
-     ]
-    },
-    "si gana Shrewsbury": {
-     "a favor": [
-      "Shrewsbury juega mejor de lo que dicen sus resultados"
-     ],
-     "en contra": [
-      "Goles por partido: Shrewsbury marca 1,6 y encaja 2,4; Newport County, 1,8 y 1,3",
-      "Shrewsbury fuera: 3 victorias, 2 empates y 5 derrotas",
-      "Newport County en casa: 5 victorias, 5 empates y 0 derrotas",
-      "Newport County lleva 4 sin perder",
-      "Shrewsbury va 18.º con 24 puntos, por detrás de Newport County (12.º, 28)"
-     ]
-    },
-    "entre ellos": [
-     "2026-03-28 (campo de Newport County): 1-0",
-     "2025-11-15 (campo de Shrewsbury): 1-0"
-    ],
-    "ultimos": {
-     "Newport County": "PEEEG",
-     "Shrewsbury": "PPPGP"
-    }
-   }
-  },
-  {
-   "partido": "Rochdale - Salford",
-   "div": "E3",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Rochdale",
-      25
-     ],
-     "1X2:1": [
-      "Empate",
-      24
-     ],
-     "1X2:2": [
-      "Gana Salford",
       50
      ],
-     "DO:2": [
-      "Rochdale o empate",
-      50
-     ],
-     "DO:0": [
-      "Salford o empate",
-      75
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      82
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      61
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      37
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      61
-     ],
      "Gh0.5": [
-      "Rochdale más de 0,5 goles",
-      73
+      "Rangers más de 0,5 goles",
+      97
      ],
      "Gh1.5": [
-      "Rochdale más de 1,5 goles",
-      36
-     ],
-     "Ga0.5": [
-      "Salford más de 0,5 goles",
+      "Rangers más de 1,5 goles",
       84
      ],
+     "Ga0.5": [
+      "Dundee más de 0,5 goles",
+      51
+     ],
      "Ga1.5": [
-      "Salford más de 1,5 goles",
-      54
+      "Dundee más de 1,5 goles",
+      16
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      80
+      85
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      70
+      76
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      58
+      65
      ],
      "Ch3.5": [
-      "Rochdale más de 3,5 córners",
-      66
+      "Rangers más de 3,5 córners",
+      94
      ],
      "Ch4.5": [
-      "Rochdale más de 4,5 córners",
-      50
+      "Rangers más de 4,5 córners",
+      86
      ],
      "Ca3.5": [
-      "Salford más de 3,5 córners",
-      77
-     ],
-     "Ca4.5": [
-      "Salford más de 4,5 córners",
-      63
-     ],
-     "C1X2:0": [
-      "Rochdale saca más córners",
-      36
-     ],
-     "C1X2:2": [
-      "Salford saca más córners",
-      54
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      36
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      19
-     ],
-     "Th3.5": [
-      "Rochdale más de 3,5 tiros a puerta",
-      52
-     ],
-     "Th4.5": [
-      "Rochdale más de 4,5 tiros a puerta",
-      34
-     ],
-     "Ta3.5": [
-      "Salford más de 3,5 tiros a puerta",
-      73
-     ],
-     "Ta4.5": [
-      "Salford más de 4,5 tiros a puerta",
-      56
-     ]
-    },
-    "bet365": {
-     "1": 3.4,
-     "X": 4.0,
-     "2": 1.85
-    },
-    "espera": {
-     "goles": [
-      1.3,
-      1.8
-     ],
-     "remates": [
-      11.6,
-      15.7
-     ],
-     "tiros a puerta": [
-      3.8,
-      5.1
-     ],
-     "corners": [
-      4.8,
-      5.7
-     ],
-     "tarjetas": [
-      1.4,
-      1.6
-     ]
-    },
-    "si gana Rochdale": {
-     "a favor": [
-      "Salford lleva más goles de los que merecen sus tiros",
-      "Rochdale en casa: 5 victorias, 1 empate y 4 derrotas"
-     ],
-     "en contra": [
-      "Remates por partido: Rochdale hace 9,9 y recibe 17,2; Salford, 13,6 y 14,8",
-      "Goles por partido: Rochdale marca 1,6 y encaja 2,2; Salford, 1,5 y 1,2",
-      "Rochdale va 16.º con 27 puntos, por detrás de Salford (2.º, 38)"
-     ]
-    },
-    "si gana Salford": {
-     "a favor": [
-      "Remates por partido: Salford hace 13,6 y recibe 14,8; Rochdale, 9,9 y 17,2",
-      "Goles por partido: Salford marca 1,5 y encaja 1,2; Rochdale, 1,6 y 2,2",
-      "Salford va 2.º con 38 puntos y Rochdale, 16.º con 27"
-     ],
-     "en contra": [
-      "Salford lleva más goles de los que merecen sus tiros",
-      "Rochdale en casa: 5 victorias, 1 empate y 4 derrotas"
-     ]
-    },
-    "entre ellos": [
-     "2023-02-04 (campo de Salford): 2-1",
-     "2022-11-08 (campo de Rochdale): 1-0",
-     "2022-03-15 (campo de Rochdale): 1-1",
-     "2021-10-19 (campo de Salford): 0-0"
-    ],
-    "ultimos": {
-     "Rochdale": "GGPGG",
-     "Salford": "PPGEE"
-    }
-   }
-  },
-  {
-   "partido": "Swindon - Exeter",
-   "div": "E3",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Swindon",
-      36
-     ],
-     "1X2:1": [
-      "Empate",
+      "Dundee más de 3,5 córners",
       30
      ],
-     "1X2:2": [
-      "Gana Exeter",
-      34
-     ],
-     "DO:2": [
-      "Swindon o empate",
-      66
-     ],
-     "DO:0": [
-      "Exeter o empate",
-      64
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      72
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      46
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      24
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      53
-     ],
-     "Gh0.5": [
-      "Swindon más de 0,5 goles",
-      73
-     ],
-     "Gh1.5": [
-      "Swindon más de 1,5 goles",
-      36
-     ],
-     "Ga0.5": [
-      "Exeter más de 0,5 goles",
-      72
-     ],
-     "Ga1.5": [
-      "Exeter más de 1,5 goles",
-      35
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      77
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      66
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      54
-     ],
-     "Ch3.5": [
-      "Swindon más de 3,5 córners",
-      71
-     ],
-     "Ch4.5": [
-      "Swindon más de 4,5 córners",
-      55
-     ],
-     "Ca3.5": [
-      "Exeter más de 3,5 córners",
-      69
-     ],
      "Ca4.5": [
-      "Exeter más de 4,5 córners",
-      53
+      "Dundee más de 4,5 córners",
+      17
      ],
      "C1X2:0": [
-      "Swindon saca más córners",
-      46
+      "Rangers saca más córners",
+      89
      ],
      "C1X2:2": [
-      "Exeter saca más córners",
-      43
+      "Dundee saca más córners",
+      7
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      44
+      35
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      26
+      18
      ],
      "Th3.5": [
-      "Swindon más de 3,5 tiros a puerta",
-      59
+      "Rangers más de 3,5 tiros a puerta",
+      96
      ],
      "Th4.5": [
-      "Swindon más de 4,5 tiros a puerta",
-      41
+      "Rangers más de 4,5 tiros a puerta",
+      91
      ],
      "Ta3.5": [
-      "Exeter más de 3,5 tiros a puerta",
-      52
+      "Dundee más de 3,5 tiros a puerta",
+      23
      ],
      "Ta4.5": [
-      "Exeter más de 4,5 tiros a puerta",
-      33
+      "Dundee más de 4,5 tiros a puerta",
+      11
      ]
     },
     "bet365": {
-     "1": 2.6,
-     "X": 3.3,
-     "2": 2.6
+     "1": 1.14,
+     "X": 7.5,
+     "2": 17.0
     },
     "espera": {
      "goles": [
-      1.3,
-      1.2
+      3.2,
+      0.7
      ],
      "remates": [
-      12.6,
-      11.6
+      24.1,
+      7.3
      ],
      "tiros a puerta": [
-      4.2,
-      3.8
+      8.4,
+      2.5
      ],
      "corners": [
-      5.2,
-      5.0
+      8.4,
+      2.8
      ],
      "tarjetas": [
-      1.8,
-      1.6
-     ]
-    },
-    "si gana Swindon": {
-     "a favor": [
-      "Exeter fuera: 1 victoria, 3 empates y 6 derrotas"
-     ],
-     "en contra": [
-      "Remates por partido: Swindon hace 10,6 y recibe 15,2; Exeter, 11,6 y 13,0",
-      "Goles por partido: Swindon marca 0,8 y encaja 1,4; Exeter, 1,2 y 1,1",
-      "Entre ellos, Swindon ganó 1 de los últimos 6",
-      "Swindon va 19.º con 23 puntos, por detrás de Exeter (13.º, 28)"
-     ]
-    },
-    "si gana Exeter": {
-     "a favor": [
-      "Entre ellos, Exeter ganó 4 de los últimos 6",
-      "Exeter va 13.º con 28 puntos y Swindon, 19.º con 23"
-     ],
-     "en contra": [
-      "Exeter fuera: 1 victoria, 3 empates y 6 derrotas"
-     ]
-    },
-    "entre ellos": [
-     "2022-03-08 (campo de Exeter): 3-1",
-     "2022-02-05 (campo de Swindon): 1-2",
-     "2020-02-01 (campo de Swindon): 2-1",
-     "2019-08-17 (campo de Exeter): 1-1",
-     "2019-01-01 (campo de Swindon): 0-2",
-     "2018-10-13 (campo de Exeter): 2-0"
-    ],
-    "ultimos": {
-     "Swindon": "PPPEG",
-     "Exeter": "EPGEP"
-    }
-   }
-  },
-  {
-   "partido": "Boston Utd - Harrogate",
-   "div": "EC",
-   "hora": "20:45",
-   "elegidas": [],
-   "precio": [],
-   "datos": {
-    "prob": {
-     "1X2:0": [
-      "Gana Boston Utd",
-      22
-     ],
-     "1X2:1": [
-      "Empate",
-      25
-     ],
-     "1X2:2": [
-      "Gana Harrogate",
-      53
-     ],
-     "DO:2": [
-      "Boston Utd o empate",
-      47
-     ],
-     "DO:0": [
-      "Harrogate o empate",
-      78
-     ],
-     "G1.5": [
-      "Más de 1,5 goles",
-      79
-     ],
-     "G2.5": [
-      "Más de 2,5 goles",
-      56
-     ],
-     "G3.5": [
-      "Más de 3,5 goles",
-      32
-     ],
-     "BTTS": [
-      "Ambos marcan: sí",
-      57
-     ],
-     "Gh0.5": [
-      "Boston Utd más de 0,5 goles",
-      67
-     ],
-     "Gh1.5": [
-      "Boston Utd más de 1,5 goles",
-      30
-     ],
-     "Ga0.5": [
-      "Harrogate más de 0,5 goles",
-      83
-     ],
-     "Ga1.5": [
-      "Harrogate más de 1,5 goles",
-      53
-     ],
-     "C7.5": [
-      "Más de 7,5 córners",
-      79
-     ],
-     "C8.5": [
-      "Más de 8,5 córners",
-      69
-     ],
-     "C9.5": [
-      "Más de 9,5 córners",
-      57
-     ],
-     "Ch3.5": [
-      "Boston Utd más de 3,5 córners",
-      64
-     ],
-     "Ch4.5": [
-      "Boston Utd más de 4,5 córners",
-      48
-     ],
-     "Ca3.5": [
-      "Harrogate más de 3,5 córners",
-      77
-     ],
-     "Ca4.5": [
-      "Harrogate más de 4,5 córners",
-      63
-     ],
-     "C1X2:0": [
-      "Boston Utd saca más córners",
-      35
-     ],
-     "C1X2:2": [
-      "Harrogate saca más córners",
-      55
-     ],
-     "K3.5": [
-      "Más de 3,5 tarjetas",
-      56
-     ],
-     "K4.5": [
-      "Más de 4,5 tarjetas",
-      37
-     ],
-     "Th3.5": [
-      "Boston Utd más de 3,5 tiros a puerta",
-      45
-     ],
-     "Th4.5": [
-      "Boston Utd más de 4,5 tiros a puerta",
-      28
-     ],
-     "Ta3.5": [
-      "Harrogate más de 3,5 tiros a puerta",
-      74
-     ],
-     "Ta4.5": [
-      "Harrogate más de 4,5 tiros a puerta",
-      57
-     ]
-    },
-    "bet365": {
-     "1": 3.75,
-     "X": 3.7,
-     "2": 1.8
-    },
-    "espera": {
-     "goles": [
       1.1,
       1.8
-     ],
-     "remates": [
-      7.5,
-      9.6
-     ],
-     "tiros a puerta": [
-      3.5,
-      5.2
-     ],
-     "corners": [
-      4.7,
-      5.7
-     ],
-     "tarjetas": [
-      2.0,
-      1.9
      ]
     },
-    "si gana Boston Utd": {
+    "si gana Rangers": {
      "a favor": [
-      "Boston Utd juega mejor de lo que dicen sus resultados",
-      "Harrogate lleva 4 sin ganar"
+      "Remates por partido: Rangers hace 21,6 y recibe 9,2; Dundee, 10,9 y 15,8",
+      "Dundee, con 3 bajas: Murray, Robertson, Halliday",
+      "Goles por partido: Rangers marca 2,8 y encaja 0,9; Dundee, 1,1 y 2,5",
+      "Rangers en casa: 8 victorias, 0 empates y 1 derrota",
+      "Dundee fuera: 2 victorias, 0 empates y 8 derrotas",
+      "Rangers ha ganado los 8 últimos",
+      "Entre ellos, Rangers ganó 3 de los últimos 6",
+      "Rangers va 1.º con 48 puntos y Dundee, 6.º con 23"
      ],
      "en contra": [
-      "Remates por partido: Boston Utd hace 8,1 y recibe 6,9; Harrogate, 11,3 y 5,6",
-      "Goles por partido: Boston Utd marca 0,8 y encaja 1,9; Harrogate, 1,8 y 1,7",
-      "Boston Utd en casa: 3 victorias, 1 empate y 8 derrotas",
-      "Boston Utd ha perdido los 8 últimos",
-      "Boston Utd va 23.º con 18 puntos, por detrás de Harrogate (7.º, 40)"
+      "Rangers lleva más goles de los que merecen sus tiros",
+      "Rangers, con 3 bajas: Chermiti, Yokota, Neil"
      ]
     },
-    "si gana Harrogate": {
+    "si gana Dundee": {
      "a favor": [
-      "Remates por partido: Harrogate hace 11,3 y recibe 5,6; Boston Utd, 8,1 y 6,9",
-      "Goles por partido: Harrogate marca 1,8 y encaja 1,7; Boston Utd, 0,8 y 1,9",
-      "Boston Utd en casa: 3 victorias, 1 empate y 8 derrotas",
-      "Boston Utd ha perdido los 8 últimos",
-      "Harrogate va 7.º con 40 puntos y Boston Utd, 23.º con 18"
+      "Rangers lleva más goles de los que merecen sus tiros",
+      "Rangers, con 3 bajas: Chermiti, Yokota, Neil"
      ],
      "en contra": [
-      "Boston Utd juega mejor de lo que dicen sus resultados",
-      "Harrogate lleva 4 sin ganar"
+      "Remates por partido: Dundee hace 10,9 y recibe 15,8; Rangers, 21,6 y 9,2",
+      "Dundee, con 3 bajas: Murray, Robertson, Halliday",
+      "Goles por partido: Dundee marca 1,1 y encaja 2,5; Rangers, 2,8 y 0,9",
+      "Dundee fuera: 2 victorias, 0 empates y 8 derrotas",
+      "Rangers en casa: 8 victorias, 0 empates y 1 derrota",
+      "Rangers ha ganado los 8 últimos",
+      "Entre ellos, Dundee ganó 0 de los últimos 6",
+      "Dundee va 6.º con 23 puntos, por detrás de Rangers (1.º, 48)"
      ]
     },
+    "entre ellos": [
+     "2026-10-17 (campo de Dundee): 2-2",
+     "2026-01-25 (campo de Rangers): 3-0",
+     "2025-11-09 (campo de Dundee): 0-3",
+     "2025-08-09 (campo de Rangers): 1-1",
+     "2025-03-29 (campo de Dundee): 3-4",
+     "2025-01-09 (campo de Dundee): 1-1"
+    ],
     "ultimos": {
-     "Boston Utd": "PPPPP",
-     "Harrogate": "GEPEP"
+     "Rangers": "GGGGG",
+     "Dundee": "PGPPG"
     }
    }
   },
   {
-   "partido": "Reading - Peterboro",
-   "div": "E2",
-   "hora": "21:00",
-   "elegidas": [],
+   "partido": "St Johnstone - Hearts",
+   "div": "SC0",
+   "hora": "20:45",
+   "elegidas": [
+    "1X2:2+Sa11.5"
+   ],
    "precio": [],
+   "jugadores": 1,
    "datos": {
     "prob": {
      "1X2:0": [
-      "Gana Reading",
-      64
+      "Gana St Johnstone",
+      17
      ],
      "1X2:1": [
       "Empate",
       21
      ],
      "1X2:2": [
-      "Gana Peterboro",
-      16
+      "Gana Hearts",
+      62
      ],
      "DO:2": [
-      "Reading o empate",
-      84
+      "St Johnstone o empate",
+      38
      ],
      "DO:0": [
-      "Peterboro o empate",
-      36
+      "Hearts o empate",
+      83
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      83
+      84
      ],
      "G2.5": [
       "Más de 2,5 goles",
-      62
+      64
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      38
+      41
+     ],
+     "BTTS": [
+      "Ambos marcan: sí",
+      60
+     ],
+     "Gh0.5": [
+      "St Johnstone más de 0,5 goles",
+      67
+     ],
+     "Gh1.5": [
+      "St Johnstone más de 1,5 goles",
+      30
+     ],
+     "Ga0.5": [
+      "Hearts más de 0,5 goles",
+      88
+     ],
+     "Ga1.5": [
+      "Hearts más de 1,5 goles",
+      63
+     ],
+     "C7.5": [
+      "Más de 7,5 córners",
+      83
+     ],
+     "C8.5": [
+      "Más de 8,5 córners",
+      73
+     ],
+     "C9.5": [
+      "Más de 9,5 córners",
+      62
+     ],
+     "Ch3.5": [
+      "St Johnstone más de 3,5 córners",
+      58
+     ],
+     "Ch4.5": [
+      "St Johnstone más de 4,5 córners",
+      42
+     ],
+     "Ca3.5": [
+      "Hearts más de 3,5 córners",
+      84
+     ],
+     "Ca4.5": [
+      "Hearts más de 4,5 córners",
+      72
+     ],
+     "C1X2:0": [
+      "St Johnstone saca más córners",
+      26
+     ],
+     "C1X2:2": [
+      "Hearts saca más córners",
+      66
+     ],
+     "K3.5": [
+      "Más de 3,5 tarjetas",
+      53
+     ],
+     "K4.5": [
+      "Más de 4,5 tarjetas",
+      34
+     ],
+     "Th3.5": [
+      "St Johnstone más de 3,5 tiros a puerta",
+      40
+     ],
+     "Th4.5": [
+      "St Johnstone más de 4,5 tiros a puerta",
+      23
+     ],
+     "Ta3.5": [
+      "Hearts más de 3,5 tiros a puerta",
+      78
+     ],
+     "Ta4.5": [
+      "Hearts más de 4,5 tiros a puerta",
+      62
+     ]
+    },
+    "bet365": {
+     "1": 4.75,
+     "X": 4.33,
+     "2": 1.56
+    },
+    "espera": {
+     "goles": [
+      1.1,
+      2.2
+     ],
+     "remates": [
+      10.8,
+      15.0
+     ],
+     "tiros a puerta": [
+      3.3,
+      5.5
+     ],
+     "corners": [
+      4.3,
+      6.5
+     ],
+     "tarjetas": [
+      2.1,
+      1.7
+     ]
+    },
+    "si gana St Johnstone": {
+     "a favor": [
+      "Hearts lleva más goles de los que merecen sus tiros",
+      "Hearts, con 3 bajas: Milne, Ageu, Miller"
+     ],
+     "en contra": [
+      "Remates por partido: St Johnstone hace 13,0 y recibe 15,9; Hearts, 18,0 y 11,8",
+      "St Johnstone, con 3 bajas: Mitchell, Boyes, Alvarez",
+      "Goles por partido: St Johnstone marca 2,0 y encaja 2,7; Hearts, 3,1 y 1,3",
+      "St Johnstone lleva 4 sin ganar",
+      "Entre ellos, St Johnstone ganó 0 de los últimos 6",
+      "St Johnstone va 8.º con 21 puntos, por detrás de Hearts (3.º, 38)"
+     ]
+    },
+    "si gana Hearts": {
+     "a favor": [
+      "Remates por partido: Hearts hace 18,0 y recibe 11,8; St Johnstone, 13,0 y 15,9",
+      "St Johnstone, con 3 bajas: Mitchell, Boyes, Alvarez",
+      "Goles por partido: Hearts marca 3,1 y encaja 1,3; St Johnstone, 2,0 y 2,7",
+      "St Johnstone lleva 4 sin ganar",
+      "Entre ellos, Hearts ganó 6 de los últimos 6",
+      "Hearts va 3.º con 38 puntos y St Johnstone, 8.º con 21"
+     ],
+     "en contra": [
+      "Hearts lleva más goles de los que merecen sus tiros",
+      "Hearts, con 3 bajas: Milne, Ageu, Miller"
+     ]
+    },
+    "entre ellos": [
+     "2026-08-29 (campo de Hearts): 2-1",
+     "2025-05-14 (campo de Hearts): 2-1",
+     "2025-02-23 (campo de St Johnstone): 1-2",
+     "2024-12-22 (campo de Hearts): 2-1",
+     "2024-11-02 (campo de St Johnstone): 1-2",
+     "2024-02-07 (campo de St Johnstone): 0-1"
+    ],
+    "ultimos": {
+     "St Johnstone": "GPPEP",
+     "Hearts": "GGGPG"
+    }
+   }
+  },
+  {
+   "partido": "Estoril - Alverca",
+   "div": "P1",
+   "hora": "21:15",
+   "elegidas": [],
+   "precio": [],
+   "jugadores": 1,
+   "datos": {
+    "prob": {
+     "1X2:0": [
+      "Gana Estoril",
+      36
+     ],
+     "1X2:1": [
+      "Empate",
+      29
+     ],
+     "1X2:2": [
+      "Gana Alverca",
+      35
+     ],
+     "DO:2": [
+      "Estoril o empate",
+      65
+     ],
+     "DO:0": [
+      "Alverca o empate",
+      64
+     ],
+     "G1.5": [
+      "Más de 1,5 goles",
+      77
+     ],
+     "G2.5": [
+      "Más de 2,5 goles",
+      52
+     ],
+     "G3.5": [
+      "Más de 3,5 goles",
+      30
      ],
      "BTTS": [
       "Ambos marcan: sí",
       57
      ],
      "Gh0.5": [
-      "Reading más de 0,5 goles",
-      90
+      "Estoril más de 0,5 goles",
+      76
      ],
      "Gh1.5": [
-      "Reading más de 1,5 goles",
-      64
+      "Estoril más de 1,5 goles",
+      40
      ],
      "Ga0.5": [
-      "Peterboro más de 0,5 goles",
-      65
+      "Alverca más de 0,5 goles",
+      75
      ],
      "Ga1.5": [
-      "Peterboro más de 1,5 goles",
-      27
+      "Alverca más de 1,5 goles",
+      40
      ],
      "C7.5": [
       "Más de 7,5 córners",
-      75
+      72
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      64
+      60
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      52
+      48
      ],
      "Ch3.5": [
-      "Reading más de 3,5 córners",
-      80
-     ],
-     "Ch4.5": [
-      "Reading más de 4,5 córners",
-      67
-     ],
-     "Ca3.5": [
-      "Peterboro más de 3,5 córners",
-      52
-     ],
-     "Ca4.5": [
-      "Peterboro más de 4,5 córners",
-      35
-     ],
-     "C1X2:0": [
-      "Reading saca más córners",
+      "Estoril más de 3,5 córners",
       66
      ],
+     "Ch4.5": [
+      "Estoril más de 4,5 córners",
+      50
+     ],
+     "Ca3.5": [
+      "Alverca más de 3,5 córners",
+      65
+     ],
+     "Ca4.5": [
+      "Alverca más de 4,5 córners",
+      49
+     ],
+     "C1X2:0": [
+      "Estoril saca más córners",
+      45
+     ],
      "C1X2:2": [
-      "Peterboro saca más córners",
-      25
+      "Alverca saca más córners",
+      44
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      51
+      69
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      32
+      51
      ],
      "Th3.5": [
-      "Reading más de 3,5 tiros a puerta",
-      85
+      "Estoril más de 3,5 tiros a puerta",
+      65
      ],
      "Th4.5": [
-      "Reading más de 4,5 tiros a puerta",
-      72
+      "Estoril más de 4,5 tiros a puerta",
+      47
      ],
      "Ta3.5": [
-      "Peterboro más de 3,5 tiros a puerta",
-      44
+      "Alverca más de 3,5 tiros a puerta",
+      60
      ],
      "Ta4.5": [
-      "Peterboro más de 4,5 tiros a puerta",
-      26
+      "Alverca más de 4,5 tiros a puerta",
+      42
      ]
     },
     "bet365": {
-     "1": 1.5,
-     "X": 4.1,
-     "2": 5.5
+     "1": 2.5,
+     "X": 3.3,
+     "2": 2.65
     },
     "espera": {
      "goles": [
-      2.1,
-      1.0
+      1.4,
+      1.4
      ],
      "remates": [
-      17.4,
-      10.6
+      13.7,
+      12.5
      ],
      "tiros a puerta": [
-      6.2,
-      3.4
+      4.5,
+      4.3
      ],
      "corners": [
-      6.0,
-      3.9
+      4.8,
+      4.8
      ],
      "tarjetas": [
-      1.6,
-      2.1
+      2.3,
+      2.4
      ]
     },
-    "si gana Reading": {
+    "si gana Estoril": {
      "a favor": [
-      "Remates por partido: Reading hace 15,8 y recibe 11,1; Peterboro, 12,3 y 13,0",
-      "Goles por partido: Reading marca 1,8 y encaja 1,3; Peterboro, 1,0 y 1,4",
-      "Reading en casa: 6 victorias, 1 empate y 3 derrotas",
-      "Peterboro fuera: 2 victorias, 3 empates y 5 derrotas",
-      "Reading ha ganado los 3 últimos",
-      "Reading va 5.º con 34 puntos y Peterboro, 21.º con 19"
+      "Estoril juega mejor de lo que dicen sus resultados"
      ],
-     "en contra": []
-    },
-    "si gana Peterboro": {
-     "a favor": [],
      "en contra": [
-      "Remates por partido: Peterboro hace 12,3 y recibe 13,0; Reading, 15,8 y 11,1",
-      "Goles por partido: Peterboro marca 1,0 y encaja 1,4; Reading, 1,8 y 1,3",
-      "Peterboro fuera: 2 victorias, 3 empates y 5 derrotas",
-      "Reading en casa: 6 victorias, 1 empate y 3 derrotas",
-      "Reading ha ganado los 3 últimos",
-      "Peterboro va 21.º con 19 puntos, por detrás de Reading (5.º, 34)"
+      "Remates por partido: Estoril hace 13,2 y recibe 16,6; Alverca, 13,5 y 12,5",
+      "Goles por partido: Estoril marca 0,7 y encaja 1,9; Alverca, 1,6 y 1,1",
+      "Estoril en casa: 1 victoria, 3 empates y 3 derrotas",
+      "Estoril va 18.º con 6 puntos, por detrás de Alverca (9.º, 18)"
+     ]
+    },
+    "si gana Alverca": {
+     "a favor": [
+      "Remates por partido: Alverca hace 13,5 y recibe 12,5; Estoril, 13,2 y 16,6",
+      "Goles por partido: Alverca marca 1,6 y encaja 1,1; Estoril, 0,7 y 1,9",
+      "Estoril en casa: 1 victoria, 3 empates y 3 derrotas",
+      "Alverca va 9.º con 18 puntos y Estoril, 18.º con 6"
+     ],
+     "en contra": [
+      "Estoril juega mejor de lo que dicen sus resultados"
      ]
     },
     "entre ellos": [
-     "2025-12-29 (campo de Peterboro): 1-1",
-     "2025-12-09 (campo de Reading): 1-2",
-     "2025-03-29 (campo de Reading): 3-1",
-     "2024-11-23 (campo de Peterboro): 1-2",
-     "2023-12-26 (campo de Peterboro): 2-2",
-     "2023-08-05 (campo de Reading): 0-1"
+     "2026-05-10 (campo de Alverca): 1-1",
+     "2025-12-27 (campo de Estoril): 4-1"
     ],
     "ultimos": {
-     "Reading": "GPGGG",
-     "Peterboro": "EEPEG"
+     "Estoril": "PPEGP",
+     "Alverca": "EGGPP"
     }
    }
   }
