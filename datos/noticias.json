@@ -2000,7 +2000,17 @@
      "Schade",
      "Thiago"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     3
+    ],
+    "ok": {
+     "DO:0": 1
+    },
+    "por": "Brentford marcó tres: Coventry sigue encajando mucho, como se había dicho."
+   }
   },
   "Rangers - Dundee": {
    "h": "2026-12-30 09:23",
@@ -2038,7 +2048,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/rangers/preview/rangers-vs-dundee-prediction-team-news-lineups_611968.html",
     "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     0
+    ],
+    "ok": {
+     "Gh1.5": 1
+    },
+    "por": "Dominó como se esperaba, pero ayudó mucho la expulsión del portero de Dundee en el minuto 11."
+   }
   },
   "Dundee United - Celtic": {
    "h": "2026-12-30 20:13",
@@ -2112,6 +2132,16 @@
    ],
    "q": {
     "1X2:2+Ga1.5": 0
+   },
+   "r": {
+    "g": [
+     1,
+     2
+    ],
+    "ok": {
+     "Ga1.5": 1
+    },
+    "por": "Durán marcó los dos, el segundo tras un penalti rechazado. Salió justo: Celtic sufrió al final."
    }
   },
   "St Johnstone - Hearts": {
@@ -2157,7 +2187,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/st-johnstone/preview/st-johnstone-vs-hearts-prediction-team-news-lineups_611986.html",
     "https://plzsoccer.com/news/scottish-premiership-matchday-21-preview"
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     0
+    ],
+    "ok": {
+     "1X2:2": 0
+    },
+    "por": "Hearts tuvo tres ocasiones claras y no marcó. Pesó su flojo registro fuera, que ya estaba en contra."
+   }
   },
   "Hibernian - St Mirren": {
    "h": "2026-12-30 09:23",
@@ -2205,7 +2245,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/hibernian/preview/hibernian-vs-st-mirren-prediction-team-news-lineups_611965.html",
     "https://sports.yahoo.com/soccer/articles/key-questions-wednesdays-scottish-premiership-220203427.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     0
+    ],
+    "ok": {
+     "1X2:0": 1
+    },
+    "por": "Ganó el favorito con un gol en el 10, aunque St Mirren remató 22 veces por 7."
+   }
   },
   "Aston Villa - Liverpool": {
    "h": "2026-12-30 20:13",
@@ -2289,6 +2339,16 @@
    "q": {
     "1X2:2": 0,
     "Ta3.5+Ca4.5": 0
+   },
+   "r": {
+    "g": [
+     2,
+     5
+    ],
+    "ok": {
+     "DO:2": 0
+    },
+    "por": "Villa ganaba 2-0, pero expulsaron a Mings en el 40 y Liverpool remontó. No se podía prever."
    }
   },
   "Newcastle - Nott'm Forest": {
@@ -2324,7 +2384,17 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-nottm-forest-prediction-team-news-lineups_611954.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     2
+    ],
+    "ok": {
+     "DO:2": 1
+    },
+    "por": "Acabó en empate: hizo bien cubrirlo, porque Newcastle gana poco en su campo."
+   }
   },
   "Fulham - Arsenal": {
    "h": "2026-12-30 20:13",
@@ -2400,6 +2470,16 @@
    ],
    "q": {
     "DO:0+Ta3.5": 0
+   },
+   "r": {
+    "g": [
+     1,
+     2
+    ],
+    "ok": {
+     "Gh1.5!": 1
+    },
+    "por": "Fulham solo marcó el gol de Bassey en el 12; Arsenal remontó antes del descanso."
    }
   },
   "Ipswich - Chelsea": {
@@ -2450,7 +2530,17 @@
    "u": [
     "https://www.aol.co.uk/articles/chelsea-xi-vs-ipswich-confirmed-100455000.html",
     "https://www.sportsmole.co.uk/football/ipswich-town/injury-news/team-news/ipswich-vs-chelsea-injury-suspension-list-predicted-xis_612033.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     4
+    ],
+    "ok": {
+     "1X2:2": 1
+    },
+    "por": "Ipswich volvió a quedarse sin marcar y Caicedo hizo dos goles. Tal como se esperaba."
+   }
   },
   "Crystal Palace - Bournemouth": {
    "h": "2026-12-30 20:13",
@@ -2532,6 +2622,16 @@
    ],
    "q": {
     "1X2:2": 0
+   },
+   "r": {
+    "g": [
+     0,
+     2
+    ],
+    "ok": {
+     "1X2:2": 1
+    },
+    "por": "Ganó el favorito: di demasiado peso a la mala racha de Bournemouth."
    }
   },
   "Man United - Sunderland": {
@@ -2624,6 +2724,423 @@
      "Tutierov",
      "Isidor"
     ]
+   ],
+   "r": {
+    "g": [
+     2,
+     0
+    ],
+    "ok": {
+     "C1X2:0": 0
+    },
+    "por": "United marcó en el minuto 2 y no necesitó apretar: solo sacó un córner, por cinco de Sunderland."
+   }
+  }
+ },
+ "2027-01-01": {
+  "Middlesbrough - Preston": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Lankshear",
+    "Barron",
+    "Peart-Harris",
+    "Pukstas"
+   ],
+   "v": [
+    "Lang",
+    "Clarke",
+    "Valentin",
+    "Kenny (duda)",
+    "Gibbs (duda)",
+    "Lindsay (duda)"
+   ],
+   "a": "Oliver Langford",
+   "m": "El líder, que en su campo no ha perdido, contra el colista. Espero a Middlesbrough mandando desde el principio y a Preston con mucha gente atrás. El 0-6 que metió Preston el martes es un aviso, pero antes llevaba seis partidos sin ganar. Lo puede torcer que el gol tarde: falta Lankshear, el goleador.",
+   "n": "Middlesbrough es líder con 48 puntos y Preston, último con 19. Los dos ganaron el martes: 3-2 al Bolton y 0-6 en West Brom.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Middlesbrough",
+     "v": "clara",
+     "si": [
+      "En casa lleva nueve victorias y tres empates",
+      "Ya ganó 1-3 en Preston en diciembre",
+      "Sin Lankshear marcó tres al Bolton el martes",
+      "Preston ha ganado 4 de sus 24 partidos de liga"
+     ],
+     "no": [
+      "Preston viene de ganar 0-6 en West Brom",
+      "Sigue sin Lankshear, que lleva 16 goles",
+      "En sus tres últimas salidas Preston no ha perdido"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/middlesbrough/championship-promotion-race/preview/middlesbrough-vs-preston-prediction-team-news-lineups_612117.html",
+    "https://www.telefootball.net/GB/Middlesbrough-Preston-North-End-2027-01-01-688897.html"
+   ]
+  },
+  "Leeds - Everton": {
+   "h": "2026-12-31 09:18",
+   "i": "21:00",
+   "d": "E0",
+   "l": [
+    "Joseph",
+    "Aaronson"
+   ],
+   "v": [
+    "Norgaard"
+   ],
+   "m": "Leeds en su campo es otra cosa: no ha perdido y casi no encaja. Everton lleva sin ganar en liga desde principios de noviembre y fuera sufre, así que lo espero esperando atrás. Veo a Leeds mandando. Lo que puede torcerlo es que Everton se cierre como ante el City y acabe en empate, y por eso lo cubro.",
+   "n": "Leeds es cuarto y viene de ganar 0-5 en Hull. Everton, decimotercero, empató sin goles con el City y recupera a Grealish.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Leeds o empate",
+     "v": "clara",
+     "si": [
+      "No ha perdido en casa en liga: 5 victorias y 3 empates",
+      "Solo ha encajado cuatro goles en su campo",
+      "Everton ha ganado una de sus nueve salidas",
+      "Everton no gana en liga desde principios de noviembre"
+     ],
+     "no": [
+      "Everton viene de no encajar ante el City",
+      "Vuelve Grealish y se espera a Barry, su goleador, en el once"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html",
+    "https://www.squawka.com/us/news/premier-league/match-preview-leeds-vs-everton-01-01-27-premier-league/"
+   ]
+  },
+  "Norwich - Lincoln": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "McLean (sancionado)",
+    "Ben Slimane",
+    "Schwartau",
+    "Toure",
+    "Forsyth",
+    "Ahmed"
+   ],
+   "v": [
+    "Darikwa",
+    "Elerewe",
+    "Oyegoke",
+    "McGrandles",
+    "Thorn",
+    "Collins"
+   ],
+   "m": "Norwich lleva 13 partidos sin perder y marca con facilidad. Lincoln llega tocado: segundo viaje en menos de tres días y fuera casi no suma. Lo espero con tres centrales, aguantando. Lo veo para Norwich, aunque no por mucho. Lo puede torcer que Lincoln resista: ya le sacó un 2-2 en diciembre.",
+   "n": "Norwich ganó 1-0 al Charlton en el primer partido del interino Tomasson. Lincoln perdió 1-0 en Burnley el martes y está cerca del descenso.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Norwich",
+     "v": "buena",
+     "si": [
+      "Norwich lleva 13 partidos sin perder",
+      "Ha sumado 14 puntos en sus últimos seis en casa",
+      "Lincoln, un punto en sus seis últimas salidas",
+      "Lincoln no ha marcado en sus dos últimos"
+     ],
+     "no": [
+      "Norwich ha empatado cuatro de sus seis últimos",
+      "Lincoln ha empatado tres de sus cuatro últimos",
+      "Falta McLean, que cumple su último partido de sanción"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-lincoln-prediction-team-news-lineups_612060.html",
+    "https://footballwhispers.com/blog/norwich-city-vs-lincoln-city-prediction-01-01-2027/"
+   ]
+  },
+  "Bristol City - West Ham": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Yah",
+    "Pring",
+    "Twine",
+    "Tolaj"
+   ],
+   "v": [
+    "Bowen",
+    "Edson Alvarez",
+    "Solomon",
+    "Austbo"
+   ],
+   "m": "Bristol City está hundido y encaja mucho, justo contra el equipo que más marca de la categoría. West Ham llega entonado y ya le ganó sin apuros hace tres semanas. Lo veo superior aun sin Bowen. Lo puede torcer que Bristol estrene entrenador y salga con otra cara, porque se espera a Aaron Ramsey.",
+   "n": "Bristol City, penúltimo, despidió a Skubala a principios de diciembre y espera a Aaron Ramsey. West Ham, sexto, ganó 0-3 en Southampton el martes.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana West Ham",
+     "v": "buena",
+     "si": [
+      "Bristol ha perdido cinco de sus seis últimos",
+      "Ha encajado 17 goles en esos seis",
+      "West Ham es el que más marca: 48 goles en 24 partidos",
+      "West Ham ya le ganó 2-0 en diciembre"
+     ],
+     "no": [
+      "West Ham sigue sin Bowen, Solomon ni Álvarez",
+      "Bristol puede estrenar entrenador",
+      "West Ham empató dos de sus seis últimos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-west-ham-prediction-team-news-lineups_612092.html"
+   ]
+  },
+  "Southampton - Cardiff": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Bree",
+    "Welington",
+    "Downes"
+   ],
+   "v": [
+    "Salech (sancionado)",
+    "Ng",
+    "Chambers",
+    "Lawlor",
+    "Osho",
+    "Fish"
+   ],
+   "m": "Los partidos de Cardiff son de ida y vuelta: ataca muy bien y defiende mal, y llega con media defensa de baja. Southampton en casa marca mucho y necesita reaccionar ante su gente. Espero ocasiones en las dos áreas. Lo puede torcer que Southampton salga con miedo tras los pitos del martes.",
+   "n": "Southampton perdió 0-3 con West Ham, su primera derrota en casa. Cardiff ganó 3-4 en Birmingham con tres goles de Moylan, pero expulsaron a Salech.",
+   "p": [
+    {
+     "k": "G2.5",
+     "t": "Más de 2 goles",
+     "v": "buena",
+     "si": [
+      "Los 24 partidos de Cardiff han tenido 89 goles",
+      "Cardiff ganó 4-1 a Southampton en diciembre",
+      "Southampton lleva 28 goles en casa, el tope de la liga",
+      "Cinco de los seis últimos de Southampton pasaron de dos"
+     ],
+     "no": [
+      "Cardiff pierde a Salech, sancionado",
+      "Southampton no marcó en su último partido",
+      "El Cardiff - Millwall acabó 0-1"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/southampton/preview/southampton-vs-cardiff-prediction-team-news-lineups_612061.html",
+    "https://www.thestatszone.com/southampton-vs-cardiff-preview-team-news-prediction-256766"
+   ]
+  },
+  "Swansea - Charlton": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Stamenic",
+    "Fulton",
+    "Franco",
+    "Burgess"
+   ],
+   "v": [
+    "Sichenje",
+    "Knibbs",
+    "Apter"
+   ],
+   "m": "Charlton fuera de su campo es muy poca cosa: no gana una salida desde agosto y casi no marca. Swansea está siendo irregular con su nuevo entrenador, pero contra un rival así veo difícil que pierda. No me atrevo con la victoria porque lleva cuatro empates seguidos.",
+   "n": "Swansea es séptimo y empató 2-2 con QPR el martes. Charlton perdió 1-0 en Norwich el mismo día.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Swansea o empate",
+     "v": "buena",
+     "si": [
+      "Charlton no gana en sus 11 últimas salidas de liga",
+      "Charlton solo ha marcado ocho goles fuera",
+      "Swansea encajó 10 goles en 12 partidos en casa",
+      "Charlton no gana a Swansea desde 2009"
+     ],
+     "no": [
+      "Swansea lleva cinco partidos sin ganar",
+      "Aún no ha ganado en casa con Alexandersson",
+      "Ha encajado cinco goles en sus tres últimos en casa"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-charlton-prediction-team-news-lineups_612108.html"
+   ]
+  },
+  "Burnley - Sheffield United": {
+   "h": "2026-12-31 09:18",
+   "i": "18:30",
+   "d": "E1",
+   "l": [
+    "Cullen (sancionado)",
+    "Walker",
+    "Vardy",
+    "Ekdal",
+    "Bruun Larsen",
+    "Hannibal",
+    "Obafemi"
+   ],
+   "v": [
+    "Cooper",
+    "Seriki",
+    "Doherty",
+    "Chong",
+    "One",
+    "Phillips (duda)"
+   ],
+   "m": "Burnley por fin ganó en casa, pero fue al Lincoln y ahora pierde a Cullen, con una lista de bajas muy larga. Sheffield United es más equipo y ya le hizo tres hace unas semanas. Lo espero igualado, con el visitante más peligroso. Lo puede torcer el ánimo de Burnley, porque Sheffield fuera gana poco.",
+   "n": "Burnley ganó 1-0 al Lincoln tras 435 días sin ganar en casa en liga, pero expulsaron a Cullen. Sheffield United empató 2-2 en Derby y es noveno.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Sheffield United",
+     "v": "buena",
+     "si": [
+      "Burnley ha ganado uno de sus 12 partidos en casa",
+      "Sheffield United le ganó 3-0 en diciembre",
+      "Burnley pierde a Cullen y sigue sin Walker ni Vardy",
+      "Sheffield viene de ganar al líder y empatar en Derby"
+     ],
+     "no": [
+      "Sheffield no gana fuera desde principios de noviembre",
+      "Le falta Cooper, su portero",
+      "Burnley llega animado tras ganar al Lincoln"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-sheff-utd-prediction-team-news-lineups_612112.html"
+   ]
+  },
+  "Millwall - Wolves": {
+   "h": "2026-12-31 09:18",
+   "i": "13:30",
+   "d": "E1",
+   "l": [
+    "Doughty",
+    "Osei-Tutu",
+    "Sturge (duda)"
+   ],
+   "v": [
+    "Armstrong (sancionado)",
+    "Raul Jimenez",
+    "Krejci",
+    "Djiga"
+   ],
+   "m": "Wolves tiene mejor equipo y tirará bastante, pero llega sin Armstrong, su goleador, ni Raúl Jiménez, y ya le costaba marcar fuera. Millwall está en su mejor momento y ya le sacó un empate en diciembre. Veo un partido apretado y a Wolves con poco gol. Lo puede torcer la defensa de Millwall, que encaja a menudo.",
+   "n": "Wolves es tercero, pero lleva cuatro partidos sin ganar. Millwall suma seis sin perder y el martes ganó 4-2 al Portsmouth.",
+   "p": [
+    {
+     "k": "Ga1.5!",
+     "t": "Wolves marca un gol como mucho",
+     "v": "buena",
+     "si": [
+      "Wolves no pasa de un gol en sus cinco últimas salidas",
+      "Armstrong, su máximo goleador, está sancionado",
+      "Tampoco está Raúl Jiménez",
+      "El Wolves - Millwall de diciembre acabó 1-1"
+     ],
+     "no": [
+      "Las estadísticas le esperan más de 12 remates a Wolves",
+      "Millwall encajó en cinco de sus seis últimos",
+      "Millwall pierde a Doughty y Osei-Tutu atrás"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/wolves/preview/millwall-vs-wolves-prediction-team-news-lineups_612058.html"
+   ]
+  },
+  "Leyton Orient - Oxford": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E2",
+   "l": [
+    "Connolly"
+   ],
+   "v": [
+    "Harris (sancionado)",
+    "Lynch"
+   ],
+   "m": "Dos equipos con dudas y sin gol. Orient lleva seis partidos sin ganar y pierde a Connolly. Oxford juega con interino, porque su entrenador está a punto de irse, y sin Harris arriba. Espero un partido con más pelea que acierto y pocos goles. Lo puede torcer un gol pronto, porque los dos rematan bastante.",
+   "n": "Oxford es tercero, pero ha perdido tres de sus cuatro últimos. Aaron Ramsey está a punto de irse al Bristol City y dirige Appleton.",
+   "p": [
+    {
+     "k": "G3.5!",
+     "t": "Menos de 4 goles",
+     "v": "buena",
+     "si": [
+      "Solo uno de los seis últimos de Orient pasó de tres goles",
+      "A Oxford le pasó lo mismo en sus seis últimos",
+      "Oxford pierde a Harris, expulsado el martes",
+      "Orient pierde a Connolly, lesionado ante el Leicester"
+     ],
+     "no": [
+      "Las estadísticas esperan un partido de muchos remates",
+      "El Oxford - Blackpool acabó 3-1",
+      "Oxford encajó dos en cada uno de sus dos últimos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/oxford-united/preview/leyton-orient-vs-oxford-utd-prediction-team-news-lineups_612086.html"
+   ]
+  },
+  "Wrexham - Bolton": {
+   "h": "2026-12-31 09:18",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Broadhead (sancionado)",
+    "O'Hare",
+    "Windass",
+    "Smith",
+    "Cleworth (duda)",
+    "Rathbone (duda)",
+    "Sheaf (duda)"
+   ],
+   "v": [
+    "Famewo",
+    "McAtee",
+    "Bazunu (duda)"
+   ],
+   "m": "Wrexham en casa es duro y Bolton fuera deja muchos huecos atrás. Pero a Wrexham se le han caído casi todos los de arriba, y el martes ya no marcó. Bolton siempre hace daño cuando sale. Me inclino un poco por el local, sin verlo claro: depende de quién le quede sano a Parkinson.",
+   "n": "Wrexham perdió 0-1 con Blackburn y se quedó sin Broadhead, sancionado tres partidos. Bolton perdió 3-2 en casa del líder.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Wrexham o empate",
+     "v": "dudosa",
+     "si": [
+      "La del martes fue su primera derrota en casa desde octubre",
+      "No encaja más de uno en sus siete últimos",
+      "Bolton encajó dos o más en cuatro de sus cinco salidas"
+     ],
+     "no": [
+      "Faltan Broadhead, O'Hare, Windass y Smith",
+      "Bolton le ganó 1-0 en diciembre",
+      "Bolton marcó dos en cada una de sus tres últimas salidas"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/wrexham/preview/wrexham-vs-bolton-prediction-team-news-lineups_612130.html"
    ]
   }
  }
