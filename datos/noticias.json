@@ -2783,18 +2783,21 @@
    ]
   },
   "Leeds - Everton": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 18:12",
    "i": "21:00",
    "d": "E0",
    "l": [
     "Joseph",
     "Aaronson",
-    "Okafor (duda)"
+    "Okafor (duda)",
+    "Rodon (duda)",
+    "Gudmundsson (duda)",
+    "Stach (duda)"
    ],
    "v": [
     "Norgaard"
    ],
-   "m": "Leeds en su campo es otra cosa: no ha perdido y casi no encaja. Everton lleva sin ganar en liga desde principios de noviembre y fuera sufre, así que lo espero esperando atrás. Veo a Leeds mandando. Lo que puede torcerlo es que Everton se cierre como ante el City y acabe en empate, y por eso lo cubro.",
+   "m": "Leeds en su campo no ha perdido y casi no encaja. Everton lleva sin ganar en liga desde principios de noviembre y fuera sufre, así que lo espero atrás. Veo a Leeds mandando, aunque varios recién recuperados son duda. Lo puede torcer que Everton se cierre como ante el City y acabe en empate, y por eso lo cubro.",
    "n": "Leeds pelea por entrar en Europa y viene de ganar 0-5 en Hull. Everton empató sin goles con el City, no gana en liga desde principios de noviembre y recupera a Grealish.",
    "p": [
     {
@@ -2809,14 +2812,14 @@
      ],
      "no": [
       "Everton viene de no encajar ante el City",
-      "Vuelve Grealish y se espera a Barry, su goleador, en el once",
-      "Leeds puede dar descanso a alguno de los recién recuperados"
+      "Vuelve Grealish, que no pudo jugar ante el City",
+      "Rodon, Gudmundsson, Stach y Okafor son duda hasta última hora"
      ]
     }
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html",
-    "https://lastwordonsports.com/football/2026/12/31/leeds-united-vs-everton/"
+    "https://readeverton.com/leeds-united-everton-how-to-watch-tv-channel-kick-off-time/"
    ],
    "a": "Farai Hallam"
   },
@@ -3018,27 +3021,24 @@
    ]
   },
   "Burnley - Sheffield United": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 18:12",
    "i": "18:30",
    "d": "E1",
    "l": [
     "Cullen (sancionado)",
-    "Walker",
     "Vardy",
     "Ekdal",
     "Bruun Larsen",
-    "Hannibal",
     "Obafemi"
    ],
    "v": [
-    "Cooper",
     "Seriki",
     "Doherty",
     "Chong",
     "One",
-    "Phillips (duda)"
+    "Phillips"
    ],
-   "m": "Burnley por fin ganó en casa, pero fue al Lincoln y ahora pierde a Cullen, con una lista de bajas muy larga. Sheffield United es más equipo y ya le hizo tres hace unas semanas. Lo espero igualado, con el visitante más peligroso. Lo puede torcer el ánimo de Burnley, porque Sheffield fuera gana poco.",
+   "m": "Sheffield United recupera a Cooper en la portería y sale con Brereton Díaz y Ayew arriba. Burnley pierde a Cullen y deja en el banquillo a Walker, Amdouni y Hountondji. Lo espero igualado, con el visitante más peligroso. Lo puede torcer el ánimo de Burnley, porque Sheffield fuera gana poco.",
    "n": "Burnley ganó 1-0 al Lincoln tras 435 días sin ganar en casa en liga, pero expulsaron a Cullen. Sheffield United empató 2-2 en Derby y es noveno.",
    "p": [
     {
@@ -3048,18 +3048,47 @@
      "si": [
       "Burnley ha ganado uno de sus 12 partidos en casa",
       "Sheffield United le ganó 3-0 en diciembre",
-      "Burnley pierde a Cullen y sigue sin Walker ni Vardy",
-      "Sheffield viene de ganar al líder y empatar en Derby"
+      "Burnley pierde a Cullen y Walker empieza en el banquillo",
+      "Vuelve Cooper, el portero de Sheffield United"
      ],
      "no": [
       "Sheffield no gana fuera desde principios de noviembre",
-      "Le falta Cooper, su portero",
+      "Siguen fuera Seriki, Doherty y Chong",
       "Burnley llega animado tras ganar al Lincoln"
      ]
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-sheff-utd-prediction-team-news-lineups_612112.html"
+    "https://www.sportsmole.co.uk/football/burnley/preview/burnley-vs-sheff-utd-prediction-team-news-lineups_612112.html",
+    "https://www.whoscored.com/news/SiGArNuBMkedrefZVKi16Q/show/burnley-vs-sheffield-united-confirmed-lineups"
+   ],
+   "t": [
+    [
+     "Weiss",
+     "Roberts",
+     "Igor Julio",
+     "Ahmedhodzic",
+     "Sonne",
+     "Laurent",
+     "Raghouber",
+     "Alleyne",
+     "Ramazani",
+     "Ramsey",
+     "Banel"
+    ],
+    [
+     "Cooper",
+     "Norrington-Davies",
+     "Kitching",
+     "Tanganga",
+     "Choudhury",
+     "Donovan",
+     "Peck",
+     "Arblaster",
+     "Burrows",
+     "Brereton Díaz",
+     "Ayew"
+    ]
    ]
   },
   "Millwall - Wolves": {
