@@ -1,6 +1,6 @@
 {
  "fecha": "2027-01-01",
- "generado": "2027-01-01 09:23",
+ "generado": "2027-01-01 12:42",
  "grandes": 13,
  "quedan": 32,
  "destacan": [
@@ -897,6 +897,7 @@
      ],
      "en contra": [
       "Remates por partido: Millwall hace 12,2 y recibe 15,6; Wolves, 20,9 y 8,5",
+      "Millwall, con 4 bajas: Taylor, Coburn, Kelly, Luongo",
       "Goles por partido: Millwall marca 1,2 y encaja 1,4; Wolves, 1,5 y 0,9",
       "Millwall va 16.º con 30 puntos, por detrás de Wolves (3.º, 44)"
      ]
@@ -904,6 +905,7 @@
     "si gana Wolves": {
      "a favor": [
       "Remates por partido: Wolves hace 20,9 y recibe 8,5; Millwall, 12,2 y 15,6",
+      "Millwall, con 4 bajas: Taylor, Coburn, Kelly, Luongo",
       "Wolves va 3.º con 44 puntos y Millwall, 16.º con 30"
      ],
      "en contra": [
