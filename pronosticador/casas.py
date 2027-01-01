@@ -127,8 +127,9 @@ def cuotas(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp) -> pd.D
     return pd.concat(trozos, ignore_index=True) if trozos else pd.DataFrame(columns=[*APUESTA, "hora", "b365", "justa", "media", "asia"])
 
 
-def partidos(t: pd.DataFrame, prox: pd.DataFrame) -> pd.DataFrame:
-    """Los que football-data aún no ha publicado, con el mismo formato que los suyos. Sin la mejor cuota: de esas casas solo interesa Bet365."""
+def partidos(t: pd.DataFrame, prox: pd.DataFrame, sin365=()) -> pd.DataFrame:
+    """Los que football-data aún no ha publicado, con el mismo formato que los suyos. Sin la mejor cuota: de esas casas solo interesa Bet365.
+    `sin365`: ligas que valen aunque no se sepa lo que paga Bet365."""
     if t.empty:
         return prox.iloc[:0]
     ya = set(prox[PARTIDO].itertuples(index=False, name=None)) if len(prox) else set()
@@ -141,7 +142,7 @@ def partidos(t: pd.DataFrame, prox: pd.DataFrame) -> pd.DataFrame:
         d["O" + c], d["P" + c], d["N" + c] = col("b365", k), col("media", k), 1 / (col("justa", k) - quita)
     for c, k in (("O25", "G2.5|1"), ("U25", "G2.5|0")):
         d[c], d["P" + c] = col("b365", k), col("media", k)
-    d = d[d[["O1", "OX", "O2", "P1", "PX", "P2"]].notna().all(axis=1) & np.array([k not in ya for k in d[PARTIDO].itertuples(index=False, name=None)], bool)]
+    d = d[d[["P1", "PX", "P2", "N1", "NX", "N2"]].notna().all(axis=1) & (d[["O1", "OX", "O2"]].notna().all(axis=1) | d["Div"].isin(list(sin365))) & np.array([k not in ya for k in d[PARTIDO].itertuples(index=False, name=None)], bool)]
     return datos.limpiar(d)
 
 

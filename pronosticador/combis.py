@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .ligas import OTRAS
 from .mercados import juntas, matriz_goles
 from .oferta import LIGAS_OFERTA
 
@@ -22,7 +23,7 @@ CATEGORIA = "Combis"
 # donde Bet365 suele tener tiros, remates, córners y tarjetas: las del pago anticipado y otras primeras divisiones
 LIGAS = (*LIGAS_OFERTA, "N1", "P1", "B1", "T1", "G1", "SC0")
 BASICO = {"Resultado", "Goles"}               # en las demás, solo lo que hay en cualquier partido
-LEJOS = {"ARG", "BRA", "MEX", "USA", "JPN", "CHN"}          # para las de cada día, solo Europa
+LEJOS = {"ARG", "BRA", "MEX", "USA", "JPN", "CHN", *OTRAS}   # para las de cada día, solo Europa y con histórico
 # nivel: cuota que se busca, probabilidad (de menos a más), cuántas partes y cuánto tiene que salir cada una por sí sola
 OBJETIVOS = {"combi15": (1.6, (.585, .67), (2,), (.66, .96)), "combi": (2, (.46, .585), (2,), (.55, .92)), "combi3": (3, (.29, .37), (2, 3), (.55, .92)), "combi5": (5, (.175, .235), (3, 4), (.52, .92))}
 DIARIAS = {"combi15": 3, "combi": 2}          # cuántas se eligen cada día de cada cuota

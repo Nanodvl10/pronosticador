@@ -855,6 +855,17 @@ def test_copas(tmp_path, monkeypatch):
     assert r[["Local", "Visitante", "GH", "GA"]].values.tolist() == [["Dortmund", "FC Koln", 3, 1]]                 # el 1-0 sin minuto se queda fuera
     assert copas.dos_goles(tmp_path, hist, r, {"DFB"}) == {("DFB", "2026-12-02", "Dortmund", "FC Koln", "1X2:0")}
     assert set(casas.partidos(t, hist.iloc[:0])["Div"]) == {"DFB"}
+    # una liga sin histórico: entra con sus cuotas, su resultado no lleva prórroga y todas tienen país, nombre y carpeta
+    from pronosticador import ligas
+    assert set(copas.OTRAS) == set(ligas.OTRAS) and not set(ligas.OTRAS) & (set(ligas.LIGAS) | set(ligas.COPAS)) and all(ligas.pais_de(d) for d in ligas.TODAS) and ligas.pais_de("X") == ""
+    tablas[("MAR", "fixtures")] = pd.DataFrame({"date": ["2026-12-08"], "home": ["Wydad"], "away": ["Raja"]})
+    tablas[("MAR", "results")] = pd.DataFrame({"date": ["2026-12-02"], "home": ["Raja"], "away": ["Wydad"], "ft_home": [2], "ft_away": [1]})
+    tablas[("MAR", "odds_markets")] = tablas["DFB", "odds_markets"].query("match_id.str.contains('dortmund_vs')").assign(match_id="MAR_20261208T1900_wydad_vs_raja")
+    t = copas.cuotas(tmp_path, hist, pd.Timestamp("2026-12-07 10:00", tz="Europe/Madrid"))
+    assert set(t.loc[t["Div"] == "MAR", "Local"]) == {"Wydad"}
+    sin = t[t["Div"] == "MAR"].assign(b365=np.nan)                 # sin la cuota de Bet365 también vale, pero solo en estas
+    assert len(casas.partidos(sin, hist.iloc[:0], copas.OTRAS)) == 1 and casas.partidos(sin, hist.iloc[:0]).empty
+    assert copas.resultados(tmp_path, hist, {"MAR"})[["Local", "GH", "GA"]].values.tolist() == [["Raja", 2, 1]]
 
 
 def test_si_sube_la_cuota_sube_la_minima(tmp_path):
@@ -941,11 +952,11 @@ def test_alineacion_y_lista_del_dia(tmp_path):
     info = {"generado": hoy + " 09:20", "dias": [{"fecha": hoy, "partidos": [p("A", "B", "E0"), p("C", "D", "E1", j=[{"e": 1}]), p("E", "F", "E3"), p("G", "H", "SP1")]}], "cerca": [{"fecha": hoy, "partido": "G - H", "k": "1X2:2"}]}
     M.para_la_tarea(ruta, info, r, hoy)
     x = json.loads(ruta.read_text())
-    assert (x["grandes"], x["quedan"]) == (3, 4) and [(y["partido"], y["precio"]) for y in x["partidos"]] == [("A - B", ["1X2:0"]), ("G - H", ["1X2:2"]), ("C - D", [])]
+    assert (x["grandes"], x["quedan"], x["paises"]) == (3, 4, {"Inglaterra": 3, "España": 1}) and [(y["partido"], y["precio"]) for y in x["partidos"]] == [("A - B", ["1X2:0"]), ("G - H", ["1X2:2"]), ("C - D", []), ("E - F", [])]
     info["dias"][0]["partidos"] = info["dias"][0]["partidos"][:1]
     M.para_la_tarea(ruta, info, r, hoy)
     x = json.loads(ruta.read_text())
-    assert (x["grandes"], x["quedan"]) == (3, 1)
+    assert (x["grandes"], x["quedan"], x["total"]) == (3, 1, 4)
 
 
 def test_once_de_hoy():

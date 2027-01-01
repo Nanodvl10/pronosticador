@@ -1,4 +1,4 @@
-"""Copas y competiciones europeas: los días de entre semana en los que no hay liga.
+"""Copas, competiciones europeas y ligas de las que no hay histórico.
 
 Sin liga común no se puede valorar a un equipo contra otro, así que aquí no opina el modelo: la probabilidad es la que dan las
 demás casas (sin su margen), pasada por la misma calibración, y solo hay resultado y goles. Todo es a 90 minutos, como en Bet365.
@@ -24,6 +24,12 @@ log = logging.getLogger(__name__)
 CARPETA = {"UCL": "UEFA_1_champions-league", "UEL": "UEFA_1_europa-league", "UEC": "UEFA_1_conference-league", "CDR": "ESP_CUP_copa-del-rey",
            "FAC": "ENG_CUP_fa-cup", "EFL": "ENG_CUP_efl-cup", "CIT": "ITA_CUP_coppa-italia", "SCI": "ITA_CUP_supercoppa", "DFB": "GER_CUP_dfb-pokal", "CDF": "FRA_CUP_coupe-de-france",
            "KNV": "NED_CUP_knvb-beker", "TAC": "POR_CUP_taca-de-portugal", "SFA": "SCO_CUP_scottish-cup", "SLC": "SCO_CUP_league-cup"}
+# Ligas sin histórico (`ligas.OTRAS`): se tratan igual, pero sin prórroga y sin contar como copa al mirar quién puede rotar
+OTRAS = {"N2": "NED_2_eerste-divisie", "P2": "POR_2_liga-portugal-2", "D3": "GER_3_3-liga", "I3": "ITA_3_serie-c-group-a", "B2": "BEL_2_challenger-pro-league", "T2": "TUR_2_1-lig", "G2": "GRE_2_super-league-2",
+         "CZE": "CZE_1_chance-liga", "CRO": "CRO_1_hnl", "SVK": "SVK_1_nike-liga", "SVN": "SVN_1_prva-liga", "UKR": "UKR_1_premier-league", "CYP": "CYP_1_first-division", "WAL": "WAL_1_cymru-premier",
+         "MAR": "MAR_1_botola-pro", "EGY": "EGY_1_premier-league", "ALG": "ALG_1_ligue-1", "UAE": "UAE_1_uae-league", "THA": "THA_1_thai-league-1", "HKG": "HKG_1_premier-league",
+         "COL": "COL_1_primera-a", "PER": "PER_1_liga-1", "BOL": "BOL_1_division-profesional", "CRC": "CRC_1_primera-division", "AR2": "ARG_2_primera-nacional", "BR2": "BRA_2_serie-b"}
+TODAS = {**CARPETA, **OTRAS}
 # Empate a los 90, directamente a penaltis; menos en las últimas rondas, que se juegan de febrero a mayo. En Europa, la fase de liga acaba en enero
 SIN_PRORROGA = {"EFL", "CIT", "CDF", "UCL", "UEL", "UEC"}
 ARTICULO = {"UCL": "la Champions", "UEL": "la Europa League", "UEC": "la Conference", "EFL": "la Copa de la Liga", "FAC": "la FA Cup", "SCI": "la Supercopa", "SLC": "la Copa de la Liga"}
@@ -36,7 +42,7 @@ CLUB = {"atleti": "Ath Madrid", "atletico madrid": "Ath Madrid", "atl madrid": "
 LEJOS = {"ARG", "BRA", "MEX", "USA", "JPN", "CHN"}
 
 
-def _leer(carpeta, div: str, cual: str, señal: bytes, de=CARPETA) -> pd.DataFrame:
+def _leer(carpeta, div: str, cual: str, señal: bytes, de=TODAS) -> pd.DataFrame:
     f = casas._bajar(carpeta, div, cual, señal, de)
     return pd.read_csv(f, low_memory=False) if f else pd.DataFrame()
 
@@ -96,9 +102,9 @@ def agenda(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp, dias=12
 
 
 def cuotas(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp) -> pd.DataFrame:
-    """Igual que `casas.cuotas`, pero de las copas."""
+    """Igual que `casas.cuotas`, pero de las copas y las ligas sin histórico."""
     trozos = []
-    for div in CARPETA:
+    for div in TODAS:
         try:
             d = _leer(carpeta, div, "odds_markets", b"match_id")
             if d.empty:
@@ -117,7 +123,7 @@ def cuotas(carpeta: str | Path, hist: pd.DataFrame, ahora: pd.Timestamp) -> pd.D
 
 def predecir(t: pd.DataFrame, hist: pd.DataFrame, motor: Motor) -> tuple[pd.DataFrame, dict]:
     """Candidatas y contexto con lo que dicen las casas. Los goles esperados son los que cuadran con sus cuotas."""
-    x = casas.partidos(t, hist.iloc[:0])
+    x = casas.partidos(t, hist.iloc[:0], OTRAS)
     x = x[x[["PO25", "PU25"]].notna().all(axis=1)].reset_index(drop=True)
     if x.empty:
         return pd.DataFrame(), {}
@@ -155,7 +161,7 @@ def _a_los_90(r, g: pd.DataFrame | None, puede: bool) -> tuple[float, float]:
 def resultados(carpeta: str | Path, hist: pd.DataFrame, divs) -> pd.DataFrame:
     """Los de las copas `divs`, con el formato del histórico y solo el marcador."""
     out = []
-    for div in sorted(set(divs) & set(CARPETA)):
+    for div in sorted(set(divs) & set(TODAS)):
         try:
             r, g = _leer(carpeta, div, "results", b"ft_home"), _leer(carpeta, div, "goals", b"score_home")
             if r.empty:
@@ -164,7 +170,7 @@ def resultados(carpeta: str | Path, hist: pd.DataFrame, divs) -> pd.DataFrame:
             dic = _nuestros(carpeta, div, hist)
             por = {k: v for k, v in g.groupby(["date", "home", "away"])} if len(g) else {}
             for u in r.itertuples():
-                puede = div not in SIN_PRORROGA or pd.Timestamp(u.date).month in ((2, 3, 4, 5, 6, 7, 8) if pais(div) == "EUR" else (2, 3, 4, 5))
+                puede = div in CARPETA and (div not in SIN_PRORROGA or pd.Timestamp(u.date).month in ((2, 3, 4, 5, 6, 7, 8) if pais(div) == "EUR" else (2, 3, 4, 5)))
                 a, b = _a_los_90(u, por.get((u.date, u.home, u.away)), puede)
                 if a == a:
                     out.append({"Div": div, "Fecha": pd.Timestamp(u.date), "Local": dic.get(calendario.limpio(u.home), u.home), "Visitante": dic.get(calendario.limpio(u.away), u.away), "GH": a, "GA": b})

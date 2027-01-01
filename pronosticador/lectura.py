@@ -11,7 +11,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from .ligas import nombre
+from .ligas import TODAS, nombre, pais_de
 from .mercados import Mercado, acierto, resultados
 from .combis import familia
 from .ranking import hora_espanola, rachas
@@ -80,7 +80,7 @@ def reunir(nn: dict, hist: pd.DataFrame, proximos: list[dict], dias=8) -> dict:
                     tot["n"], tot["ok"] = tot["n"] + 1, tot["ok"] + x["ok"]
                     if "o" in x:
                         tot["nq"], tot["saldo"] = tot["nq"] + 1, tot["saldo"] + x["ok"] * x["o"] - 1
-            out.setdefault(f, []).append({"m": m, "hora": hora, "div": div, "liga": nombre(div) if div else "", **x})
+            out.setdefault(f, []).append({"m": m, "hora": hora, "div": div, "liga": nombre(div) if div in TODAS else "", "ps": pais_de(div), **x})
     for L in out.values():
         L.sort(key=lambda x: (VEREDICTOS.index(x["v"]), x["hora"]))
     tot["saldo"] = round(tot["saldo"], 2)

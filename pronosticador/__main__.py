@@ -21,7 +21,7 @@ import pandas as pd
 
 from . import backtest as bt
 from . import analisis, arbitros, calendario, casas, combis, copas, datos, jugadores, lectura, registro, web
-from .ligas import PRINCIPALES, nombre
+from .ligas import PRINCIPALES, nombre, pais_de
 from .oferta import AQUI, BAJAN, COPAS_OFERTA, FUERTE, HASTA, LIGAS_OFERTA, PRUEBA, PRUEBA_DIA, PRUEBA_DOBLES, MARGEN, PRUEBA_PROBABLE, aqui, cerca, con_ventaja, dobles
 from .mercados import CATEGORIAS, Motor
 from .modelo import Modelo, preparar
@@ -201,7 +201,7 @@ def ultimos_precios(t: pd.DataFrame, prox: pd.DataFrame, vistos: dict) -> dict:
 
 
 def para_la_tarea(ruta: Path, info: dict, r: pd.DataFrame, hoy: str, destacan: list[dict] = ()) -> None:
-    """`hoy.json`: qué partidos de hoy quedan por analizar, con lo que se sabe de cada uno, lo que más destaca de todo el mercado (`destacan`) y cuántos hay en las ligas grandes. Lo lee la tarea que los analiza."""
+    """`hoy.json`: todos los partidos de hoy que quedan por jugar, con lo que se sabe de cada uno, lo que más destaca de todo el mercado (`destacan`), cuántos hay de cada país y cuántos en las ligas grandes. Lo lee la tarea que los analiza."""
     try:
         antes = json.loads(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -209,17 +209,23 @@ def para_la_tarea(ruta: Path, info: dict, r: pd.DataFrame, hoy: str, destacan: l
     dia = next((d for d in info["dias"] if d["fecha"] == hoy), {"partidos": []})
     n = sum(p["div"] in GRANDES for p in dia["partidos"])
     mias = r[(r["fecha"] == hoy) & (r["mia"] > 0) & r["acierto"].isna() & (r["anulado"] == 0)] if len(r) else r
-    out, asoman = [], {x["partido"] for x in destacan}
+    out, paises = [], {}
     for p in dia["partidos"]:
         m = f"{p['l']} - {p['v']}"
         g = mias[(mias["local"] == p["l"]) & (mias["visitante"] == p["v"])] if len(mias) else mias
         px = [k for k in g.loc[g["mia"] != 3, "clave"] if k in ("1X2:0", "1X2:2")] if len(g) else []
         px += [c["k"] for c in info.get("cerca", []) if c["fecha"] == hoy and c["partido"] == m and c["k"] not in px]
         j = any(x.get("e") for x in p["e"].get("j", []))
-        if len(g) or px or j or p["div"] in GRANDES or m in asoman:
-            out.append({"partido": m, "div": p["div"], "hora": p["hora"], "elegidas": sorted(set(g["clave"])) if len(g) else [], "precio": sorted(set(px)), **({"jugadores": 1} if j else {}), "datos": lectura.dossier(p, info.get("mercados", []))})
+        ps = pais_de(p["div"])
+        paises[ps] = paises.get(ps, 0) + 1
+        out.append({"partido": m, "pais": ps, "div": p["div"], "liga": nombre(p["div"]), "hora": p["hora"], "elegidas": sorted(set(g["clave"])) if len(g) else [], "precio": sorted(set(px)), **({"jugadores": 1} if j else {}), "datos": lectura.dossier(p, info.get("mercados", []))})
     out.sort(key=lambda x: (GRANDES.index(x["div"]) if x["div"] in GRANDES else 99, x["hora"]))         # por lo que importa el partido, no por lo que paga
-    ruta.write_text(json.dumps({"fecha": hoy, "generado": info["generado"], "grandes": max(n, antes.get("grandes", 0) if antes.get("fecha") == hoy else 0), "quedan": len(dia["partidos"]), "destacan": list(destacan), "partidos": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    d = {"fecha": hoy, "generado": info["generado"], "grandes": max(n, antes.get("grandes", 0) if antes.get("fecha") == hoy else 0), "quedan": len(dia["partidos"]),
+         "total": max(len(dia["partidos"]), antes.get("total", 0) if antes.get("fecha") == hoy else 0),
+         "paises": dict(sorted(paises.items(), key=lambda x: -x[1])), "destacan": list(destacan), "partidos": out}
+    # un partido por línea: son todos los del día, y así el fichero ocupa la tercera parte
+    txt = lambda v: "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in v) + "\n]" if isinstance(v, list) and v else json.dumps(v, ensure_ascii=False)
+    ruta.write_text("{" + ",\n".join(f"{json.dumps(k)}: {txt(v)}" for k, v in d.items()) + "}\n", encoding="utf-8")
 
 
 def main(argv=None) -> int:
@@ -272,8 +278,10 @@ def main(argv=None) -> int:
         paquete = modelo_vigente(hist)
         ahora = datetime.now(MADRID)
         dos = casas.dos_goles(DATOS / "csv", hist, LIGAS_OFERTA)
-        r0 = registro.leer(REGISTRO)       # de las copas, los resultados de las que tengan algo apuntado hace poco
-        vistas = set(r0.loc[r0["fecha"] >= f"{ahora - pd.Timedelta(days=20):%Y-%m-%d}", "div"]) & set(copas.CARPETA) if len(r0) else set()
+        r0, nn = registro.leer(REGISTRO), analisis.noticias(NOTICIAS)       # de las copas y ligas sin histórico, los resultados de las que tengan algo apuntado o analizado hace poco
+        desde = f"{ahora - pd.Timedelta(days=20):%Y-%m-%d}"
+        vistas = (set(r0.loc[r0["fecha"] >= desde, "div"]) if len(r0) else set()) | {str(v.get("d") or "") for (d, _), v in nn.items() if d >= desde}
+        vistas &= set(copas.TODAS)
         jugadas = copas.resultados(DATOS / "csv", hist, vistas)
         dos |= copas.dos_goles(DATOS / "csv", hist, jugadas, set(COPAS_OFERTA) & vistas)
         con_copas = pd.concat([hist, jugadas], ignore_index=True) if len(jugadas) else hist
@@ -285,7 +293,6 @@ def main(argv=None) -> int:
         mas = casas.partidos(t, prox)
         prox = pd.concat([prox, mas], ignore_index=True) if len(mas) else prox
         sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
-        nn = analisis.noticias(NOTICIAS)
         tabla = arbitros.de_noticias(tabla, nn, prox, hist) if len(prox) else tabla
         f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
         fc, cc = copas.predecir(tc, hist, paquete["motor"])
@@ -338,6 +345,7 @@ def main(argv=None) -> int:
                     jugadores.con_el_once(x, x["k"] == "1X2:2", o, MARGEN, cuota_minima)
             for g in ("elegidas", "altas", "combis"):
                 analisis.razonar(info[g]["dias"], fichas_, nn, hist, f"{ahora:%Y-%m-%d}")
+        info["sinhist"] = [d for d in copas.OTRAS if any(p["div"] == d for x in info["dias"] for p in x["partidos"])]
         info["lecturas"] = lectura.reunir(nn, con_copas, info["dias"])
         para_la_tarea(REGISTRO.with_name("hoy.json"), info, r, f"{ahora:%Y-%m-%d}", lectura.criba(f, hist, f"{ahora:%Y-%m-%d}", f"{ahora:%Y-%m-%d %H:%M}") if len(f) else [])
     for d in info["dias"]:

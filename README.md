@@ -1,6 +1,6 @@
 # Pronosticador
 
-Cada día analiza los partidos de 38 ligas, calcula la probabilidad de cada apuesta y saca un ranking por categorías en una web.
+Cada día analiza los partidos de 64 ligas de 44 países y 14 copas, calcula la probabilidad de cada apuesta y saca un ranking por categorías en una web.
 
 ## Ponerlo en marcha
 
@@ -24,6 +24,7 @@ Automático y gratis en GitHub: sube la carpeta a un repositorio, activa **Setti
 |---|---|
 | España, Inglaterra, Italia, Alemania, Francia, Holanda, Portugal, Bélgica, Turquía, Grecia, Escocia (22 divisiones) | Resultado, doble oportunidad, goles, ambos marcan, goles por equipo, hándicap, 1ª parte, tiros a puerta, remates, córners, tarjetas |
 | Noruega, Suecia, Dinamarca, Finlandia, Austria, Suiza, Polonia, Rumanía, Irlanda, Rusia, Argentina, Brasil, México, EE. UU., Japón, China | Los que dependen de los goles: la fuente no publica córners, tarjetas ni 1ª parte |
+| Chequia, Croacia, Eslovaquia, Eslovenia, Ucrania, Chipre, Gales, Marruecos, Egipto, Argelia, Emiratos, Tailandia, Hong Kong, Colombia, Perú, Bolivia, Costa Rica, y más divisiones de Países Bajos, Portugal, Alemania, Italia, Bélgica, Turquía, Grecia, Argentina y Brasil | Resultado y goles, con lo que dicen las casas: no hay histórico |
 | Champions, Europa League, Conference, Copa del Rey y las copas de otros siete países | Resultado y goles, con lo que dicen las casas |
 
 La National League inglesa no tiene córners ni tiros.
@@ -109,6 +110,13 @@ Varias apuestas del mismo partido en una («Crear apuesta»), de cualquier merca
 - Trae los minutos de los goles, así que se sabe si un equipo fue 2 arriba en la 2ª parte. Le faltan goles en 4 de cada 10 partidos de las ligas grandes: en esos solo cuenta el descanso.
 
 Lo mantiene una persona y puede desaparecer. Si falla, la app sigue sin ello.
+
+### Ligas sin histórico (`OTRAS`, en `copas.py`)
+
+Son 26 ligas que trae open-matchday y football-data no. Como en las copas, no opina el modelo: la probabilidad es la de 5 casas o más, sin su margen. Salen cuando la fuente tiene sus cuotas, que no es todos los días, y en algunas no se sabe lo que paga Bet365. No entran en las elegidas por cuota ni en las combis del día.
+
+- **Prueba** (649 partidos de ligas sin contar las inglesas, del 20 de noviembre al 31 de diciembre de 2026, con la última cuota antes de cada uno; incluye alguna liga más de las que se usan). Ganar: entre el 60 y el 70 % decía 64,6 y salió 66,3 (98 casos); entre el 70 y el 80 %, 73,9 y 77,8 (54). Más de 2,5 goles, del 60 al 70 %: 64,4 y 65,4 (208). «Ambos marcan» promete de más: del 50 al 60 % decía 54,6 y salió 51,1 (450).
+- Arabia Saudí y Australia no están porque la fuente no trae sus cuotas.
 
 ### Copas y competiciones europeas (`copas.py`)
 
