@@ -2739,7 +2739,7 @@
  },
  "2027-01-01": {
   "Middlesbrough - Preston": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2783,18 +2783,19 @@
    ]
   },
   "Leeds - Everton": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "21:00",
    "d": "E0",
    "l": [
     "Joseph",
-    "Aaronson"
+    "Aaronson",
+    "Okafor (duda)"
    ],
    "v": [
     "Norgaard"
    ],
    "m": "Leeds en su campo es otra cosa: no ha perdido y casi no encaja. Everton lleva sin ganar en liga desde principios de noviembre y fuera sufre, así que lo espero esperando atrás. Veo a Leeds mandando. Lo que puede torcerlo es que Everton se cierre como ante el City y acabe en empate, y por eso lo cubro.",
-   "n": "Leeds es cuarto y viene de ganar 0-5 en Hull. Everton, decimotercero, empató sin goles con el City y recupera a Grealish.",
+   "n": "Leeds pelea por entrar en Europa y viene de ganar 0-5 en Hull. Everton empató sin goles con el City, no gana en liga desde principios de noviembre y recupera a Grealish.",
    "p": [
     {
      "k": "DO:2",
@@ -2803,22 +2804,24 @@
      "si": [
       "No ha perdido en casa en liga: 5 victorias y 3 empates",
       "Solo ha encajado cuatro goles en su campo",
-      "Everton ha ganado una de sus nueve salidas",
+      "Everton ha ganado una de sus nueve salidas, con siete goles",
       "Everton no gana en liga desde principios de noviembre"
      ],
      "no": [
       "Everton viene de no encajar ante el City",
-      "Vuelve Grealish y se espera a Barry, su goleador, en el once"
+      "Vuelve Grealish y se espera a Barry, su goleador, en el once",
+      "Leeds puede dar descanso a alguno de los recién recuperados"
      ]
     }
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html",
-    "https://www.squawka.com/us/news/premier-league/match-preview-leeds-vs-everton-01-01-27-premier-league/"
-   ]
+    "https://lastwordonsports.com/football/2026/12/31/leeds-united-vs-everton/"
+   ],
+   "a": "Farai Hallam"
   },
   "Norwich - Lincoln": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2860,10 +2863,11 @@
    "u": [
     "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-lincoln-prediction-team-news-lineups_612060.html",
     "https://footballwhispers.com/blog/norwich-city-vs-lincoln-city-prediction-01-01-2027/"
-   ]
+   ],
+   "a": "Anthony Backhouse"
   },
   "Bristol City - West Ham": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2878,8 +2882,8 @@
     "Solomon",
     "Austbo"
    ],
-   "m": "Bristol City está hundido y encaja mucho, justo contra el equipo que más marca de la categoría. West Ham llega entonado y ya le ganó sin apuros hace tres semanas. Lo veo superior aun sin Bowen. Lo puede torcer que Bristol estrene entrenador y salga con otra cara, porque se espera a Aaron Ramsey.",
-   "n": "Bristol City, penúltimo, despidió a Skubala a principios de diciembre y espera a Aaron Ramsey. West Ham, sexto, ganó 0-3 en Southampton el martes.",
+   "m": "Bristol City está hundido y encaja mucho, justo contra el equipo que más marca de la categoría. West Ham llega entonado y ya le ganó sin apuros hace tres semanas. Lo veo superior aun sin Bowen. Lo que puede torcerlo es el estreno de Aaron Ramsey en el banquillo local, que suele traer otra cara.",
+   "n": "Bristol City, penúltimo, estrena entrenador: Aaron Ramsey, fichado el 30 de diciembre. West Ham, sexto, ganó 0-3 en Southampton el martes.",
    "p": [
     {
      "k": "1X2:2",
@@ -2892,18 +2896,20 @@
       "West Ham ya le ganó 2-0 en diciembre"
      ],
      "no": [
+      "Bristol City estrena entrenador: Aaron Ramsey",
       "West Ham sigue sin Bowen, Solomon ni Álvarez",
-      "Bristol puede estrenar entrenador",
       "West Ham empató dos de sus seis últimos"
      ]
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-west-ham-prediction-team-news-lineups_612092.html"
-   ]
+    "https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-west-ham-prediction-team-news-lineups_612092.html",
+    "https://www.bcfc.co.uk/city-men-news/ramsey-appointed-head-coach/"
+   ],
+   "a": "Edward Duckworth"
   },
   "Southampton - Cardiff": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2945,14 +2951,15 @@
    ]
   },
   "Swansea - Charlton": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E1",
    "l": [
+    "Burgess",
     "Stamenic",
     "Fulton",
     "Franco",
-    "Burgess"
+    "Idah"
    ],
    "v": [
     "Sichenje",
@@ -2984,7 +2991,7 @@
    ]
   },
   "Burnley - Sheffield United": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "18:30",
    "d": "E1",
    "l": [
@@ -3029,7 +3036,7 @@
    ]
   },
   "Millwall - Wolves": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "13:30",
    "d": "E1",
    "l": [
@@ -3040,8 +3047,9 @@
    "v": [
     "Armstrong (sancionado)",
     "Raul Jimenez",
-    "Krejci",
-    "Djiga"
+    "Djiga",
+    "Bellegarde",
+    "Krejci (duda)"
    ],
    "m": "Wolves tiene mejor equipo y tirará bastante, pero llega sin Armstrong, su goleador, ni Raúl Jiménez, y ya le costaba marcar fuera. Millwall está en su mejor momento y ya le sacó un empate en diciembre. Veo un partido apretado y a Wolves con poco gol. Lo puede torcer la defensa de Millwall, que encaja a menudo.",
    "n": "Wolves es tercero, pero lleva cuatro partidos sin ganar. Millwall suma seis sin perder y el martes ganó 4-2 al Portsmouth.",
@@ -3064,11 +3072,12 @@
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/wolves/preview/millwall-vs-wolves-prediction-team-news-lineups_612058.html"
+    "https://www.sportsmole.co.uk/football/wolves/preview/millwall-vs-wolves-prediction-team-news-lineups_612058.html",
+    "https://www.wolves.co.uk/news/features/20261231-the-preview-millwall-vs-wolves/"
    ]
   },
   "Leyton Orient - Oxford": {
-   "h": "2026-12-31 09:18",
+   "h": "2027-01-01 09:21",
    "i": "16:00",
    "d": "E2",
    "l": [
@@ -3078,8 +3087,8 @@
     "Harris (sancionado)",
     "Lynch"
    ],
-   "m": "Dos equipos con dudas y sin gol. Orient lleva seis partidos sin ganar y pierde a Connolly. Oxford juega con interino, porque su entrenador está a punto de irse, y sin Harris arriba. Espero un partido con más pelea que acierto y pocos goles. Lo puede torcer un gol pronto, porque los dos rematan bastante.",
-   "n": "Oxford es tercero, pero ha perdido tres de sus cuatro últimos. Aaron Ramsey está a punto de irse al Bristol City y dirige Appleton.",
+   "m": "Dos equipos con dudas y sin gol. Orient lleva seis partidos sin ganar y pierde a Connolly. Oxford acaba de perder a su entrenador y juega con interino, sin Harris arriba. Espero un partido con más pelea que acierto y pocos goles. Lo puede torcer un gol pronto, porque los dos rematan bastante.",
+   "n": "Oxford es tercero, pero ha perdido tres de sus cuatro últimos. Aaron Ramsey se ha ido al Bristol City y dirige Appleton.",
    "p": [
     {
      "k": "G3.5!",
@@ -3099,7 +3108,8 @@
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/oxford-united/preview/leyton-orient-vs-oxford-utd-prediction-team-news-lineups_612086.html"
+    "https://www.sportsmole.co.uk/football/oxford-united/preview/leyton-orient-vs-oxford-utd-prediction-team-news-lineups_612086.html",
+    "https://www.bcfc.co.uk/city-men-news/ramsey-appointed-head-coach/"
    ]
   },
   "Wrexham - Bolton": {
@@ -3141,6 +3151,98 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/wrexham/preview/wrexham-vs-bolton-prediction-team-news-lineups_612130.html"
+   ]
+  },
+  "Birmingham - Portsmouth": {
+   "h": "2027-01-01 09:21",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Laird",
+    "Leonard",
+    "Paik",
+    "Gardner-Hickman (duda)"
+   ],
+   "v": [
+    "Bishop",
+    "Waddingham",
+    "Murphy",
+    "Meghoma",
+    "Schmid (duda)",
+    "Pack (duda)",
+    "Anderson (duda)",
+    "Mohamed (duda)"
+   ],
+   "a": "Elliot Bell",
+   "m": "Espero a Birmingham con el balón y atacando por fuera contra un Portsmouth en cuadro: sin sus delanteros, con medio equipo entre bajas y dudas y encajando mucho. Lo veo para el local. Lo puede torcer su propia defensa, que el martes encajó cuatro, y que lleva semanas sin ganar ante su gente.",
+   "n": "Birmingham es quinto y perdió 3-4 con Cardiff el martes. Portsmouth, decimoséptimo, perdió 4-2 en Millwall tras empatar 4-4 con Watford, y puede jugar otra vez sin Schmid, su portero.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Birmingham",
+     "v": "buena",
+     "si": [
+      "Ya ganó 0-1 en Portsmouth en diciembre",
+      "Portsmouth viaja sin Bishop, Waddingham ni Murphy arriba",
+      "Portsmouth encajó ocho goles en sus dos últimos partidos",
+      "Portsmouth no marcó en ocho de sus diez últimas visitas"
+     ],
+     "no": [
+      "Birmingham lleva cuatro partidos sin ganar en casa",
+      "Encajó cuatro goles de Cardiff el martes",
+      "Portsmouth marcó seis goles en sus dos últimos partidos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-portsmouth-prediction-team-news-lineups_612110.html",
+    "https://thehardtackle.com/round-up/2026/12/31/birmingham-city-vs-portsmouth-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+   ]
+  },
+  "Watford - QPR": {
+   "h": "2027-01-01 09:21",
+   "i": "16:00",
+   "d": "E1",
+   "l": [
+    "Coulibaly",
+    "Bola",
+    "Zemura",
+    "Ngakia",
+    "Maamma",
+    "Chikovani",
+    "Kjerrumgaard (duda)"
+   ],
+   "v": [
+    "Dunne",
+    "Clarke-Salter",
+    "Poku",
+    "Cirkin",
+    "Mbengue",
+    "Lloyd"
+   ],
+   "m": "No veo claro quién gana: Watford en casa compite y QPR llega con media defensa de baja. Lo que sí espero es a QPR haciendo daño, porque llega mucho y Watford encaja casi siempre, a menudo muy pronto. Lo puede torcer que a QPR le falte acierto: Kone no marca y Poku no está.",
+   "n": "Watford es decimonoveno y lleva tres partidos sin perder. QPR, duodécimo, le ganó 3-2 en diciembre, pero suma tres partidos sin ganar y tiene seis bajas.",
+   "p": [
+    {
+     "k": "Ga0.5",
+     "t": "QPR marca",
+     "v": "buena",
+     "si": [
+      "Watford ha encajado 42 goles en 24 partidos",
+      "Watford solo ha dejado su portería a cero cinco veces",
+      "QPR ha marcado en sus cuatro últimos partidos",
+      "QPR le hizo tres goles en diciembre"
+     ],
+     "no": [
+      "QPR no marcó en dos de sus seis últimos partidos",
+      "Watford viene de un 0-0 con Wolves",
+      "Kone, su delantero, lleva nueve partidos sin marcar"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/watford/preview/watford-vs-qpr-prediction-team-news-lineups_612118.html",
+    "https://footballlowdown.com/previews/watford-v-queens-park-rangers-2027-01-01"
    ]
   }
  }
