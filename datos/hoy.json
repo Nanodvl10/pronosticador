@@ -1,6 +1,6 @@
 {
  "fecha": "2027-01-01",
- "generado": "2027-01-01 12:42",
+ "generado": "2027-01-01 15:20",
  "grandes": 13,
  "quedan": 32,
  "destacan": [
@@ -27,18 +27,6 @@
    "normal": 26,
    "Southampton": "8 de 10",
    "Cardiff": "8 de 10"
-  },
-  {
-   "partido": "Millwall - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "13:30",
-   "k": "Sa12.5",
-   "t": "Wolves más de 12,5 remates",
-   "prob": 76,
-   "normal": 35,
-   "Millwall": "7 de 10",
-   "Wolves": "9 de 10"
   },
   {
    "partido": "Rochdale - Chesterfield",
@@ -149,6 +137,18 @@
    "Charlton": "8 de 10"
   },
   {
+   "partido": "AFC Wimbledon - Peterboro",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "16:00",
+   "k": "Sa11.5",
+   "t": "Peterboro más de 11,5 remates",
+   "prob": 68,
+   "normal": 41,
+   "AFC Wimbledon": "9 de 10",
+   "Peterboro": "6 de 10"
+  },
+  {
    "partido": "Bristol City - West Ham",
    "div": "E1",
    "liga": "Championship",
@@ -185,18 +185,6 @@
    "West Ham": "7 de 10"
   },
   {
-   "partido": "Millwall - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "13:30",
-   "k": "Ca4.5",
-   "t": "Wolves más de 4,5 córners",
-   "prob": 66,
-   "normal": 45,
-   "Millwall": "8 de 10",
-   "Wolves": "9 de 10"
-  },
-  {
    "partido": "Barnsley - Notts County",
    "div": "E2",
    "liga": "League One",
@@ -231,18 +219,6 @@
    "normal": 58,
    "Walsall": "7 de 10",
    "Cheltenham": "7 de 10"
-  },
-  {
-   "partido": "Millwall - Wolves",
-   "div": "E1",
-   "liga": "Championship",
-   "hora": "13:30",
-   "k": "DO:0",
-   "t": "Wolves o empate",
-   "prob": 74,
-   "normal": 57,
-   "Millwall": "7 de 10",
-   "Wolves": "9 de 10"
   },
   {
    "partido": "Southampton - Cardiff",
@@ -473,6 +449,18 @@
    "Peterboro": "6 de 10"
   },
   {
+   "partido": "Wycombe - Leicester",
+   "div": "E2",
+   "liga": "League One",
+   "hora": "16:00",
+   "k": "Ca3.5",
+   "t": "Leicester más de 3,5 córners",
+   "prob": 74,
+   "normal": 62,
+   "Wycombe": "8 de 10",
+   "Leicester": "6 de 10"
+  },
+  {
    "partido": "Port Vale - Fleetwood Town",
    "div": "E3",
    "liga": "League Two",
@@ -543,6 +531,18 @@
    "normal": 70,
    "Wycombe": "7 de 10",
    "Leicester": "9 de 10"
+  },
+  {
+   "partido": "Middlesbrough - Preston",
+   "div": "E1",
+   "liga": "Championship",
+   "hora": "16:00",
+   "k": "Ga1.5!",
+   "t": "Preston menos de 1,5 goles",
+   "prob": 80,
+   "normal": 69,
+   "Middlesbrough": "8 de 10",
+   "Preston": "8 de 10"
   }
  ],
  "partidos": [
@@ -741,17 +741,15 @@
   {
    "partido": "Millwall - Wolves",
    "div": "E1",
-   "hora": "13:30",
+   "hora": "",
    "elegidas": [],
-   "precio": [
-    "1X2:2"
-   ],
+   "precio": [],
    "jugadores": 1,
    "datos": {
     "prob": {
      "1X2:0": [
       "Gana Millwall",
-      26
+      22
      ],
      "1X2:1": [
       "Empate",
@@ -759,19 +757,19 @@
      ],
      "1X2:2": [
       "Gana Wolves",
-      47
+      50
      ],
      "DO:2": [
       "Millwall o empate",
-      53
+      50
      ],
      "DO:0": [
       "Wolves o empate",
-      74
+      78
      ],
      "G1.5": [
       "Más de 1,5 goles",
-      77
+      78
      ],
      "G2.5": [
       "Más de 2,5 goles",
@@ -779,27 +777,27 @@
      ],
      "G3.5": [
       "Más de 3,5 goles",
-      30
+      31
      ],
      "BTTS": [
       "Ambos marcan: sí",
-      56
+      57
      ],
      "Gh0.5": [
       "Millwall más de 0,5 goles",
-      69
+      67
      ],
      "Gh1.5": [
       "Millwall más de 1,5 goles",
-      32
+      30
      ],
      "Ga0.5": [
       "Wolves más de 0,5 goles",
-      80
+      82
      ],
      "Ga1.5": [
       "Wolves más de 1,5 goles",
-      48
+      50
      ],
      "C7.5": [
       "Más de 7,5 córners",
@@ -807,43 +805,43 @@
      ],
      "C8.5": [
       "Más de 8,5 córners",
-      73
+      72
      ],
      "C9.5": [
       "Más de 9,5 córners",
-      62
+      61
      ],
      "Ch3.5": [
       "Millwall más de 3,5 córners",
-      67
+      68
      ],
      "Ch4.5": [
       "Millwall más de 4,5 córners",
-      51
+      53
      ],
      "Ca3.5": [
       "Wolves más de 3,5 córners",
-      80
+      79
      ],
      "Ca4.5": [
       "Wolves más de 4,5 córners",
-      66
+      65
      ],
      "C1X2:0": [
       "Millwall saca más córners",
-      35
+      36
      ],
      "C1X2:2": [
       "Wolves saca más córners",
-      56
+      54
      ],
      "K3.5": [
       "Más de 3,5 tarjetas",
-      66
+      59
      ],
      "K4.5": [
       "Más de 4,5 tarjetas",
-      47
+      40
      ],
      "Th3.5": [
       "Millwall más de 3,5 tiros a puerta",
@@ -851,7 +849,7 @@
      ],
      "Th4.5": [
       "Millwall más de 4,5 tiros a puerta",
-      27
+      29
      ],
      "Ta3.5": [
       "Wolves más de 3,5 tiros a puerta",
@@ -862,19 +860,14 @@
       53
      ]
     },
-    "bet365": {
-     "1": 3.4,
-     "X": 3.5,
-     "2": 2.0
-    },
     "espera": {
      "goles": [
       1.1,
-      1.6
+      1.7
      ],
      "remates": [
-      11.4,
-      16.4
+      11.5,
+      16.3
      ],
      "tiros a puerta": [
       3.5,
@@ -882,11 +875,11 @@
      ],
      "corners": [
       4.9,
-      6.0
+      5.9
      ],
      "tarjetas": [
-      2.3,
-      2.2
+      2.1,
+      2.0
      ]
     },
     "si gana Millwall": {
@@ -1074,7 +1067,7 @@
     },
     "si gana Birmingham": {
      "a favor": [
-      "Portsmouth, con 4 bajas: Bishop, Waddingham, Murphy, Meghoma",
+      "Portsmouth, con 6 bajas: Bishop, Waddingham, Murphy, Meghoma y 2 más",
       "Portsmouth fuera: 3 victorias, 4 empates y 5 derrotas",
       "Portsmouth lleva 4 sin ganar",
       "Birmingham va 5.º con 39 puntos y Portsmouth, 17.º con 30"
@@ -1088,7 +1081,7 @@
       "Birmingham, con 3 bajas: Laird, Leonard, Paik"
      ],
      "en contra": [
-      "Portsmouth, con 4 bajas: Bishop, Waddingham, Murphy, Meghoma",
+      "Portsmouth, con 6 bajas: Bishop, Waddingham, Murphy, Meghoma y 2 más",
       "Goles por partido: Portsmouth marca 1,0 y encaja 1,6; Birmingham, 1,6 y 1,7",
       "Portsmouth fuera: 3 victorias, 4 empates y 5 derrotas",
       "Portsmouth lleva 4 sin ganar",
@@ -1831,7 +1824,7 @@
     "si gana Norwich": {
      "a favor": [
       "Remates por partido: Norwich hace 15,6 y recibe 12,9; Lincoln, 12,3 y 16,0",
-      "Lincoln, con 6 bajas: Darikwa, Elerewe, Oyegoke, McGrandles y 2 más",
+      "Lincoln, con 5 bajas: Darikwa, Elerewe, McGrandles, Thorn y 1 más",
       "Goles por partido: Norwich marca 1,9 y encaja 1,0; Lincoln, 0,8 y 1,4",
       "Norwich en casa: 6 victorias, 2 empates y 4 derrotas",
       "Lincoln fuera: 3 victorias, 2 empates y 7 derrotas",
@@ -1851,7 +1844,7 @@
      ],
      "en contra": [
       "Remates por partido: Lincoln hace 12,3 y recibe 16,0; Norwich, 15,6 y 12,9",
-      "Lincoln, con 6 bajas: Darikwa, Elerewe, Oyegoke, McGrandles y 2 más",
+      "Lincoln, con 5 bajas: Darikwa, Elerewe, McGrandles, Thorn y 1 más",
       "Goles por partido: Lincoln marca 0,8 y encaja 1,4; Norwich, 1,9 y 1,0",
       "Lincoln fuera: 3 victorias, 2 empates y 7 derrotas",
       "Norwich en casa: 6 victorias, 2 empates y 4 derrotas",
@@ -2257,7 +2250,9 @@
    "div": "E1",
    "hora": "16:00",
    "elegidas": [],
-   "precio": [],
+   "precio": [
+    "1X2:2"
+   ],
    "jugadores": 1,
    "datos": {
     "prob": {
