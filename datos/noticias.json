@@ -2821,7 +2821,7 @@
    "a": "Farai Hallam"
   },
   "Norwich - Lincoln": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 15:16",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2835,12 +2835,11 @@
    "v": [
     "Darikwa",
     "Elerewe",
-    "Oyegoke",
     "McGrandles",
     "Thorn",
     "Collins"
    ],
-   "m": "Norwich lleva 13 partidos sin perder y marca con facilidad. Lincoln llega tocado: segundo viaje en menos de tres días y fuera casi no suma. Lo espero con tres centrales, aguantando. Lo veo para Norwich, aunque no por mucho. Lo puede torcer que Lincoln resista: ya le sacó un 2-2 en diciembre.",
+   "m": "Norwich sale con cuatro defensas y Kvistgaarden arriba. Lincoln recupera a Oyegoke y pone tres centrales, así que lo espero aguantando atrás. Norwich lleva 13 partidos sin perder y el rival casi no suma fuera. Lo puede torcer que Lincoln resista, como en el 2-2 de diciembre.",
    "n": "Norwich ganó 1-0 al Charlton en el primer partido del interino Tomasson. Lincoln perdió 1-0 en Burnley el martes y está cerca del descenso.",
    "p": [
     {
@@ -2862,12 +2861,40 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/norwich-city/preview/norwich-vs-lincoln-prediction-team-news-lineups_612060.html",
-    "https://footballwhispers.com/blog/norwich-city-vs-lincoln-city-prediction-01-01-2027/"
+    "https://www.whoscored.com/news/ZokhrfOZKUaLCKBI9ndb8w/show/norwich-vs-lincoln-city-confirmed-lineups"
    ],
-   "a": "Anthony Backhouse"
+   "a": "Anthony Backhouse",
+   "t": [
+    [
+     "Grimshaw",
+     "Stacey",
+     "McConville",
+     "Chrisene",
+     "Darling",
+     "Musaba",
+     "Mattsson",
+     "Wright",
+     "Brooks",
+     "Field",
+     "Kvistgaarden"
+    ],
+    [
+     "Wickens",
+     "Bradley",
+     "Towler",
+     "Hamer",
+     "Reach",
+     "Coubis",
+     "Varfolomeev",
+     "Oyegoke",
+     "House",
+     "Ogbene",
+     "Street"
+    ]
+   ]
   },
   "Bristol City - West Ham": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 15:16",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2882,8 +2909,8 @@
     "Solomon",
     "Austbo"
    ],
-   "m": "Bristol City está hundido y encaja mucho, justo contra el equipo que más marca de la categoría. West Ham llega entonado y ya le ganó sin apuros hace tres semanas. Lo veo superior aun sin Bowen. Lo que puede torcerlo es el estreno de Aaron Ramsey en el banquillo local, que suele traer otra cara.",
-   "n": "Bristol City, penúltimo, estrena entrenador: Aaron Ramsey, fichado el 30 de diciembre. West Ham, sexto, ganó 0-3 en Southampton el martes.",
+   "m": "Bristol City está hundido y encaja mucho, justo contra el equipo que más marca de la categoría. West Ham no rota: repite diez de los once que ganaron el martes. Lo veo superior aun sin Bowen. Lo que puede torcerlo es el estreno de Aaron Ramsey en el banquillo local, que suele traer otra cara.",
+   "n": "Bristol City, penúltimo, estrena entrenador: Aaron Ramsey. West Ham, sexto, ganó 0-3 en Southampton el martes y solo hace un cambio: Mukasa por Cornet.",
    "p": [
     {
      "k": "1X2:2",
@@ -2893,7 +2920,7 @@
       "Bristol ha perdido cinco de sus seis últimos",
       "Ha encajado 17 goles en esos seis",
       "West Ham es el que más marca: 48 goles en 24 partidos",
-      "West Ham ya le ganó 2-0 en diciembre"
+      "West Ham repite diez titulares del 0-3 en Southampton"
      ],
      "no": [
       "Bristol City estrena entrenador: Aaron Ramsey",
@@ -2904,12 +2931,12 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-west-ham-prediction-team-news-lineups_612092.html",
-    "https://www.bcfc.co.uk/city-men-news/ramsey-appointed-head-coach/"
+    "https://www.thewesthamway.com/2027/01/01/1-change-parker-names-his-west-ham-xi-vs-bristol-city/"
    ],
    "a": "Edward Duckworth"
   },
   "Southampton - Cardiff": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 15:16",
    "i": "16:00",
    "d": "E1",
    "l": [
@@ -2925,8 +2952,8 @@
     "Osho",
     "Fish"
    ],
-   "m": "Los partidos de Cardiff son de ida y vuelta: ataca muy bien y defiende mal, y llega con media defensa de baja. Southampton en casa marca mucho y necesita reaccionar ante su gente. Espero ocasiones en las dos áreas. Lo puede torcer que Southampton salga con miedo tras los pitos del martes.",
-   "n": "Southampton perdió 0-3 con West Ham, su primera derrota en casa. Cardiff ganó 3-4 en Birmingham con tres goles de Moylan, pero expulsaron a Salech.",
+   "m": "Los partidos de Cardiff son de ida y vuelta: ataca bien y defiende mal, y llega con media defensa de baja. Sin Salech, sale de inicio Isaak Davies, junto a Moylan y Willock. Southampton en casa marca mucho y necesita reaccionar. Lo puede torcer que salga con miedo tras los pitos del martes.",
+   "n": "Southampton perdió 0-3 con West Ham, su primera derrota en casa. Cardiff ganó 3-4 en Birmingham con tres goles de Moylan y hace dos cambios: entran Robertson e Isaak Davies.",
    "p": [
     {
      "k": "G2.5",
@@ -2939,7 +2966,7 @@
       "Cinco de los seis últimos de Southampton pasaron de dos"
      ],
      "no": [
-      "Cardiff pierde a Salech, sancionado",
+      "Falta Salech e Isaak Davies se estrena de titular en liga",
       "Southampton no marcó en su último partido",
       "El Cardiff - Millwall acabó 0-1"
      ]
@@ -2947,7 +2974,7 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/southampton/preview/southampton-vs-cardiff-prediction-team-news-lineups_612061.html",
-    "https://www.thestatszone.com/southampton-vs-cardiff-preview-team-news-prediction-256766"
+    "https://www.cardiffcityfc.co.uk/news/team-news-southampton-vs-cardiff-city-0"
    ]
   },
   "Swansea - Charlton": {
@@ -3158,28 +3185,25 @@
    ]
   },
   "Birmingham - Portsmouth": {
-   "h": "2027-01-01 09:21",
+   "h": "2027-01-01 15:16",
    "i": "16:00",
    "d": "E1",
    "l": [
     "Laird",
     "Leonard",
-    "Paik",
-    "Gardner-Hickman (duda)"
+    "Paik"
    ],
    "v": [
     "Bishop",
     "Waddingham",
     "Murphy",
     "Meghoma",
-    "Schmid (duda)",
-    "Pack (duda)",
-    "Anderson (duda)",
-    "Mohamed (duda)"
+    "Schmid",
+    "Mohamed"
    ],
    "a": "Elliot Bell",
-   "m": "Espero a Birmingham con el balón y atacando por fuera contra un Portsmouth en cuadro: sin sus delanteros, con medio equipo entre bajas y dudas y encajando mucho. Lo veo para el local. Lo puede torcer su propia defensa, que el martes encajó cuatro, y que lleva semanas sin ganar ante su gente.",
-   "n": "Birmingham es quinto y perdió 3-4 con Cardiff el martes. Portsmouth, decimoséptimo, perdió 4-2 en Millwall tras empatar 4-4 con Watford, y puede jugar otra vez sin Schmid, su portero.",
+   "m": "Birmingham sale a atacar: Priske arriba, con Stansfield, Roberts y Millar detrás. Portsmouth recupera a Pack, pero juega sin Schmid, su portero, y sin sus delanteros. Lo veo para el local. Lo puede torcer su propia defensa, que el martes encajó cuatro, y que lleva semanas sin ganar ante su gente.",
+   "n": "Birmingham es quinto y perdió 3-4 con Cardiff el martes. Portsmouth, decimoséptimo, perdió 4-2 en Millwall tras empatar 4-4 con Watford. Killip juega en la portería en lugar de Schmid.",
    "p": [
     {
      "k": "1X2:0",
@@ -3187,7 +3211,7 @@
      "v": "buena",
      "si": [
       "Ya ganó 0-1 en Portsmouth en diciembre",
-      "Portsmouth viaja sin Bishop, Waddingham ni Murphy arriba",
+      "Portsmouth juega sin Schmid, su portero, ni Bishop, Waddingham y Murphy",
       "Portsmouth encajó ocho goles en sus dos últimos partidos",
       "Portsmouth no marcó en ocho de sus diez últimas visitas"
      ],
@@ -3200,7 +3224,35 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/birmingham-city/preview/birmingham-vs-portsmouth-prediction-team-news-lineups_612110.html",
-    "https://thehardtackle.com/round-up/2026/12/31/birmingham-city-vs-portsmouth-preview-prediction-probable-lineups-tactics-team-news-key-stats/"
+    "https://www.whoscored.com/news/I3i5B60JhECt0VstbKlQHw/show/birmingham-vs-portsmouth-confirmed-lineups"
+   ],
+   "t": [
+    [
+     "Beadle",
+     "Gardner-Hickman",
+     "Neumann",
+     "Klarer",
+     "Buchanan",
+     "Solís",
+     "Iwata",
+     "Roberts",
+     "Stansfield",
+     "Millar",
+     "Priske"
+    ],
+    [
+     "Killip",
+     "Devlin",
+     "Poole",
+     "Bailey",
+     "Swanson",
+     "Pack",
+     "Shein",
+     "Kamara",
+     "Kenny",
+     "Kavuma-McQueen",
+     "Shade"
+    ]
    ]
   },
   "Watford - QPR": {
