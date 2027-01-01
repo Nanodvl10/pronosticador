@@ -288,11 +288,11 @@ def main(argv=None) -> int:
         registro.liquidar(REGISTRO, con_copas, dos)
         t = casas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
         tc = copas.cuotas(DATOS / "csv", hist, pd.Timestamp(ahora))
-        prox = datos.proximos(DATOS / "csv")
-        prox = datos.sin_empezar(prox, pd.Timestamp(ahora))
+        publicados = datos.proximos(DATOS / "csv")
+        prox = datos.sin_empezar(publicados, pd.Timestamp(ahora))
         mas = casas.partidos(t, prox)
         prox = pd.concat([prox, mas], ignore_index=True) if len(mas) else prox
-        sin = calendario.adelanto(DATOS / "csv", hist, prox, pd.Timestamp(ahora))
+        sin = calendario.adelanto(DATOS / "csv", hist, pd.concat([publicados, mas], ignore_index=True), pd.Timestamp(ahora))       # con los ya empezados: el calendario a veces no trae la hora y volvían a salir
         tabla = arbitros.de_noticias(tabla, nn, prox, hist) if len(prox) else tabla
         f, ctx = predecir_todo(hist, arbitros.poner(prox, tabla), arbitros.poner(sin, tabla), paquete)
         fc, cc = copas.predecir(tc, hist, paquete["motor"])
