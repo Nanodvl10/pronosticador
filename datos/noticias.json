@@ -2783,22 +2783,19 @@
    ]
   },
   "Leeds - Everton": {
-   "h": "2027-01-01 18:12",
+   "h": "2027-01-01 20:11",
    "i": "21:00",
    "d": "E0",
    "l": [
     "Joseph",
-    "Aaronson",
-    "Okafor (duda)",
-    "Rodon (duda)",
-    "Gudmundsson (duda)",
-    "Stach (duda)"
+    "Aaronson"
    ],
    "v": [
-    "Norgaard"
+    "Norgaard",
+    "Hackney"
    ],
-   "m": "Leeds en su campo no ha perdido y casi no encaja. Everton lleva sin ganar en liga desde principios de noviembre y fuera sufre, así que lo espero atrás. Veo a Leeds mandando, aunque varios recién recuperados son duda. Lo puede torcer que Everton se cierre como ante el City y acabe en empate, y por eso lo cubro.",
-   "n": "Leeds pelea por entrar en Europa y viene de ganar 0-5 en Hull. Everton empató sin goles con el City, no gana en liga desde principios de noviembre y recupera a Grealish.",
+   "m": "Leeds sale con tres centrales y con Okafor y Gudmundsson, que eran duda, junto a Calvert-Lewin. Everton deja a Grealish y a Barry en el banquillo, así que lo espero cerrado y con poca llegada. Veo a Leeds mandando en su campo. Lo puede torcer que Everton aguante atrás, como ante el City, y por eso cubro el empate.",
+   "n": "Onces oficiales: Okafor y Gudmundsson llegan a tiempo; Rodon, Stach y Wilson, suplentes en Leeds. En Everton vuelve Röhl al once, no está Hackney y Grealish empieza en el banquillo.",
    "p": [
     {
      "k": "DO:2",
@@ -2808,20 +2805,49 @@
       "No ha perdido en casa en liga: 5 victorias y 3 empates",
       "Solo ha encajado cuatro goles en su campo",
       "Everton ha ganado una de sus nueve salidas, con siete goles",
-      "Everton no gana en liga desde principios de noviembre"
+      "Everton no gana en liga desde noviembre; Grealish y Barry, suplentes"
      ],
      "no": [
       "Everton viene de no encajar ante el City",
-      "Vuelve Grealish, que no pudo jugar ante el City",
-      "Rodon, Gudmundsson, Stach y Okafor son duda hasta última hora"
+      "Rodon y Stach llegaban con dudas y empiezan en el banquillo",
+      "Grealish puede salir en la segunda parte",
+      "Leeds solo ha ganado uno de los últimos seis entre ellos"
      ]
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html",
-    "https://readeverton.com/leeds-united-everton-how-to-watch-tv-channel-kick-off-time/"
+    "https://www.whoscored.com/news/TGrSbmdqY0iTGV0tIrv9Ug/show/leeds-vs-everton-confirmed-lineups",
+    "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html"
    ],
-   "a": "Farai Hallam"
+   "a": "Farai Hallam",
+   "t": [
+    [
+     "Trafford",
+     "Muharemovic",
+     "Elvedi",
+     "Justin",
+     "Bogle",
+     "Ampadu",
+     "Tanaka",
+     "Gudmundsson",
+     "Longstaff",
+     "Okafor",
+     "Calvert-Lewin"
+    ],
+    [
+     "Pickford",
+     "O'Brien",
+     "Tarkowski",
+     "Branthwaite",
+     "Mykolenko",
+     "Garner",
+     "Armstrong",
+     "Dewsbury-Hall",
+     "Röhl",
+     "Alcaraz",
+     "Johnson"
+    ]
+   ]
   },
   "Norwich - Lincoln": {
    "h": "2027-01-01 15:16",
