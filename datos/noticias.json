@@ -4169,7 +4169,7 @@
    ]
   },
   "Monza - Milan": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:13",
    "i": "20:45",
    "d": "I1",
    "l": [
@@ -4180,15 +4180,16 @@
     "Akinsanmiro (duda)"
    ],
    "v": [
-    "Gila",
     "Rabiot",
+    "Gila",
     "Gabbia",
     "Saelemaekers",
     "Chukwueze",
-    "Moreira (duda)",
-    "Pulisic (duda)"
+    "Torriani",
+    "Pulisic (duda)",
+    "Moreira (duda)"
    ],
-   "m": "Monza está en su mejor momento y en su campo planta cara, pero Milan casi nunca pierde y fuera aún no lo ha hecho. Espero un partido igualado, con Milan llevando el balón y Monza buscando a Varela. Cubro el empate porque a Milan se le han escapado dos victorias seguidas y llega con muchas bajas.",
+   "m": "Monza está en su mejor momento y en su campo planta cara, pero Milan casi nunca pierde y fuera aún no lo ha hecho. Espero un partido igualado, con Milan llevando el balón y Monza buscando a Varela. Cubro el empate porque Milan llega sin Rabiot y con Pulisic y Moreira justos, seguramente en el banquillo.",
    "n": "Milan es tercero y ha empatado sus dos últimos partidos 1-1. Monza, duodécimo, ha ganado tres seguidos, uno en el campo de la Juventus.",
    "p": [
     {
@@ -4203,17 +4204,18 @@
      "no": [
       "Monza ha ganado cuatro de sus cinco últimos",
       "Milan se dejó empatar en sus dos últimos partidos",
-      "Milan tiene cinco bajas, y Pulisic y Moreira llegan justos"
+      "Milan, sin Rabiot ni Gabbia; Pulisic y Moreira llegan justos"
      ]
     }
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/monza/preview/monza-vs-ac-milan-prediction-team-news-lineups_612104.html",
-    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
-   ]
+    "https://www.milannews.it/news/probabile-formazione-monza-milan-2-gennaio-2027-rabiot-gila-bartesaghi-cisse-641320"
+   ],
+   "a": "Marco Guida"
   },
   "Espanol - Barcelona": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:13",
    "i": "21:00",
    "d": "SP1",
    "l": [
@@ -4221,10 +4223,12 @@
    ],
    "v": [
     "Gerard Martín (sancionado)",
-    "Eric García (duda)"
+    "De Jong",
+    "Christensen",
+    "Roony"
    ],
    "a": "Javier Alberola Rojas",
-   "m": "Barça llega lanzado y recupera a Pedri y a Lamine Yamal. Espanyol está ordenado con Sarabia y es difícil de ganar, así que espero que se encierre y que aguante un rato. Aun así, veo difícil que pare tanta llegada durante 90 minutos. Lo puede torcer que Barça vuelva frío del parón.",
+   "m": "Barça llega lanzado y recupera a Pedri y a Lamine Yamal, aunque no se sabe si Yamal saldrá de inicio. Espanyol está ordenado con Sarabia y es difícil de ganar: espero que se encierre y que aguante un rato. Aun así, veo difícil que pare tanta llegada en 90 minutos. Lo puede torcer que Barça vuelva frío del parón.",
    "n": "Barça es líder con 51 puntos y vuelven Pedri y Lamine Yamal. Espanyol lleva siete partidos sin perder con Sarabia, pero no gana a Barça en liga desde hace 18 años.",
    "p": [
     {
@@ -4240,7 +4244,7 @@
      "no": [
       "Espanyol lleva siete partidos sin perder y encaja poco",
       "Barça vuelve tras el parón de Navidad",
-      "Eric García ha estado con gripe"
+      "Lamine Yamal vuelve de una lesión y quizá no sea titular"
      ]
     }
    ],
@@ -4259,7 +4263,8 @@
     "1X2:2+Ga2.5": 0
    },
    "u": [
-    "https://www.infobae.com/america/agencias/2027/01/01/previa-del-espanyol-fc-barcelona/"
+    "https://www.infobae.com/america/agencias/2027/01/01/previa-del-espanyol-fc-barcelona/",
+    "https://vavel.com/es/futbol/2027/01/02/fc-barcelona/1285759-el-primer-grupo-de-hansi-flick-del-2027-ante-el-espanyol.html"
    ]
   },
   "Lorient - Auxerre": {
@@ -4305,17 +4310,21 @@
    ]
   },
   "Monaco - Nice": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:13",
    "i": "21:00",
    "d": "F1",
    "l": [
     "Brunner",
+    "Biereth",
+    "Detourbet",
     "Golovin (duda)"
    ],
    "v": [
     "Mendy",
     "Abergel",
     "Bombito",
+    "Abdi",
+    "Mandza",
     "Boudaoui (duda)",
     "Diop (duda)",
     "Abdul Samed (duda)"
@@ -4331,7 +4340,7 @@
       "Mónaco no ha perdido en casa: tres victorias y tres empates",
       "Ha marcado en todos sus partidos de liga en casa",
       "Balogun lleva cinco goles en sus tres últimos partidos",
-      "Niza pierde a Mendy, Abergel y Bombito, con tres dudas más"
+      "Niza, sin Mendy, Abergel, Bombito ni Abdi, y con tres dudas"
      ],
      "no": [
       "Niza puntuó en tres de sus cuatro últimas visitas",
@@ -4341,16 +4350,18 @@
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-nice-prediction-team-news-lineups_612134.html"
+    "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-nice-prediction-team-news-lineups_612134.html",
+    "https://m.dongqiudi.com/fr/news/577325"
    ]
   },
   "Toulouse - Angers": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:13",
    "i": "21:00",
    "d": "F1",
    "l": [
     "McKenzie",
-    "Nicolaisen (duda)"
+    "Nicolaisen",
+    "Hidalgo"
    ],
    "v": [
     "Lefort",
@@ -4394,11 +4405,12 @@
     "1X2:0+Th4.5": 0
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-angers-prediction-team-news-lineups_612273.html"
+    "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-angers-prediction-team-news-lineups_612273.html",
+    "https://m.maxifoot.fr/ligue-1/toulouse-angers-les-compos-probables-foot-470579.htm"
    ]
   },
   "Troyes - Rennes": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:13",
    "i": "21:00",
    "d": "F1",
    "l": [
@@ -4411,12 +4423,13 @@
     "Le Douaron (duda)"
    ],
    "v": [
+    "Samba",
+    "Merlin",
     "Do Marcolino",
-    "Samba (duda)",
-    "Merlin (duda)",
-    "Camara (duda)"
+    "Camara",
+    "Reynolds"
    ],
-   "m": "Rennes es el que más marca de la liga y de los que más encaja, y fuera es un coladero. Troyes en casa pierde a menudo, pero casi siempre hace su gol. Espero un partido abierto. Lo puede torcer el estreno de Regragui en liga: si empieza por ordenar la defensa, el partido puede ser mucho más cerrado.",
+   "m": "Rennes es el que más marca de la liga y de los que más encaja, y hoy juega sin su portero Samba ni el lateral Merlin. Troyes en casa pierde a menudo, pero casi siempre hace su gol. Espero un partido abierto. Lo puede torcer el estreno de Regragui en liga: si empieza por ordenar la defensa, habrá menos goles.",
    "n": "Regragui debuta en liga con Rennes, que es sexto y suma cuatro victorias seguidas. Troyes, decimocuarto, ganó 0-1 en Brest en su última jornada.",
    "p": [
     {
@@ -4426,7 +4439,7 @@
      "si": [
       "Los seis últimos de liga de Rennes tuvieron goles de los dos",
       "Rennes ha encajado 18 goles en seis salidas",
-      "Troyes ha marcado en sus cinco últimos partidos",
+      "Troyes ha marcado en sus cinco últimos y Rennes no tiene a Samba",
       "Lepaul, de Rennes, ha marcado en cinco seguidos"
      ],
      "no": [
@@ -4453,7 +4466,7 @@
    },
    "u": [
     "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-rennes-prediction-team-news-lineups_612133.html",
-    "https://www.topmercato.com/2165923-pronostic-troyes-vs-rennes-02-01-2027/"
+    "https://www.butfootballclub.fr/1724970-stade-rennais-le-groupe-de-regragui-pour-troyes-est-connu/"
    ]
   },
   "Sp Lisbon - Santa Clara": {
