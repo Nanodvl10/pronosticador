@@ -3818,19 +3818,20 @@
    ]
   },
   "Arsenal - Ipswich": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 15:18",
    "i": "16:00",
    "d": "E0",
    "l": [
-    "Saka (duda)"
+    "Hincapié"
    ],
    "v": [
     "Lukic",
+    "Ouattara",
     "Furlong",
     "Palacios"
    ],
-   "m": "El líder en su campo contra el último, que juega con un entrenador interino y se deshace fuera de casa. Espero a Arsenal encerrándolo desde el principio, aunque cambie a varios por el cansancio. Lo que menos claro veo es que no encaje. Lo puede torcer que Ipswich aguante la primera parte y Arsenal se atasque sin Saka.",
-   "n": "Arsenal lleva 13 partidos de liga sin perder. Ipswich suma 12 sin ganar y cuatro sin marcar; dirige Aluko mientras el club busca entrenador.",
+   "m": "Con los onces fuera sigo viendo a Arsenal muy superior, aunque Arteta cambia a ocho. Arriba quedan Gyokeres, Eze y Odegaard, y Saka y Havertz esperan en el banquillo. Ipswich viene de encajar cuatro en casa y cambia a cinco. Lo puede torcer que tanto cambio atasque a Arsenal y que Ipswich aguante la primera parte.",
+   "n": "Arsenal repite solo con Raya, Gabriel y Odegaard; Saka vuelve y empieza en el banquillo. Ipswich perdió 0-4 con Chelsea y no tiene a Lukic, lesionado.",
    "p": [
     {
      "k": "Gh1.5",
@@ -3840,17 +3841,46 @@
       "Arsenal ha marcado dos o más en nueve de 11 partidos en casa",
       "Ipswich encajó dos o más en ocho de sus nueve salidas",
       "Ipswich ha encajado 23 goles fuera, el peor de la liga",
-      "Ipswich está sin entrenador fijo: dirige Aluko"
+      "Ipswich encajó cuatro con Chelsea en su último partido"
      ],
      "no": [
-      "Saka es duda",
-      "Arteta puede cambiar a varios por el cansancio",
+      "Arteta cambia a ocho titulares: Rice, Saliba y Havertz, al banquillo",
+      "Saka vuelve de lesión y no sale de inicio",
       "Ipswich aguantó un 0-0 con Brentford hace poco"
      ]
     }
    ],
    "u": [
+    "https://www.sportsmole.co.uk/football/arsenal/news/saka-on-bench-no-mls-arsenal-ipswich-lineups-confirmed_612360.html",
     "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-ipswich-prediction-team-news-lineups_612161.html"
+   ],
+   "t": [
+    [
+     "Raya",
+     "White",
+     "Konsa",
+     "Gabriel",
+     "Calafiori",
+     "Zubimendi",
+     "Merino",
+     "Dowman",
+     "Odegaard",
+     "Eze",
+     "Gyokeres"
+    ],
+    [
+     "Walton",
+     "O'Shea",
+     "Diop",
+     "Greaves",
+     "Davis",
+     "Florentino",
+     "Matusiwa",
+     "Fatawu",
+     "Enciso",
+     "Philogene",
+     "Flemming"
+    ]
    ]
   },
   "Hearts - Kilmarnock": {
@@ -3910,13 +3940,11 @@
    ]
   },
   "APOEL - Anorthosis": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 15:18",
    "i": "16:00",
    "d": "CYP",
    "l": [
     "Marquinhos (sancionado)",
-    "Sotiriou",
-    "Vrondis",
     "Kattirtzis"
    ],
    "v": [
@@ -3928,7 +3956,7 @@
     "Charalambous",
     "Aboagye (duda)"
    ],
-   "m": "APOEL ha ganado todo lo que ha jugado en su campo y casi no encaja. Anorthosis mejora con Itzhaki, pero fuera suele perder y llega con la defensa muy tocada. Veo a APOEL llevando el partido. Lo puede torcer que se juega sin público y que Anorthosis ya le ganó en septiembre.",
+   "m": "APOEL ha ganado todo lo que ha jugado en su campo y casi no encaja. Sale con Bakasetas, Dálcio y Barak, y recupera para el banquillo a Sotiriou y Vrondis. Anorthosis fuera suele perder y llega con la defensa tocada. Lo puede torcer que se juega sin público y que Anorthosis ya le ganó en septiembre.",
    "n": "APOEL es tercero a tres puntos del líder y perdió 4-2 con el AEL en su último partido. Anorthosis es octavo. Se juega a puerta cerrada por sanción.",
    "p": [
     {
@@ -3949,24 +3977,24 @@
     }
    ],
    "u": [
-    "https://www.matchmoney.com.gr/analuseis-agonon/apoel-anorthosi-prognostika-02-01-2027/",
-    "https://sportime.sigmalive.com/podosfairo/kypros/a-katigoria/proti-galazokitrini-apostoli-gia-to-2027-me-fonto-tin-epistrofi-stis-nikesand/"
+    "https://sportime.sigmalive.com/podosfairo/kypros/a-katigoria/entekada-apoel/",
+    "https://www.matchmoney.com.gr/analuseis-agonon/apoel-anorthosi-prognostika-02-01-2027/"
    ]
   },
   "Roma - Frosinone": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 15:18",
    "i": "18:00",
    "d": "I1",
    "l": [
     "Mancini",
-    "Molina",
-    "Hermoso (duda)"
+    "Hermoso",
+    "Molina"
    ],
    "v": [
     "Oyono (duda)"
    ],
-   "m": "Roma llega con prisas y sin media defensa, y Frosinone no se encierra con nadie: sale a atacar y deja espacios. Por eso espero un partido abierto, con ocasiones en las dos áreas. Lo puede torcer el bajón de Roma, que lleva dos partidos en su campo sin marcar y no tiene a Gasperini en el banquillo.",
-   "n": "Roma es cuarta, pero ha perdido tres seguidos en liga. Frosinone es séptimo y perdió 2-6 con Lazio. Gasperini cumple sanción.",
+   "m": "Roma llega con prisas y sin Mancini ni Hermoso atrás, aunque recupera a Wesley. Frosinone no se encierra con nadie: sale a atacar y deja espacios. Por eso espero un partido abierto, con ocasiones en las dos áreas. Lo puede torcer el bajón de Roma, que lleva dos partidos en su campo sin marcar.",
+   "n": "Roma es cuarta, pero ha perdido tres seguidos en liga. Gasperini, sancionado, convoca a 20, con Wesley y sin Hermoso ni Mancini. Frosinone perdió 2-6 con Lazio.",
    "p": [
     {
      "k": "G2.5",
@@ -3976,7 +4004,7 @@
       "Cuatro de los seis últimos de Frosinone pasaron de dos goles",
       "Frosinone encajó seis con Lazio y cinco con Milan",
       "Roma tiene el segundo mejor ataque: 41 goles",
-      "A Roma le faltan Mancini y Molina, y Hermoso es duda"
+      "A Roma le faltan Mancini, Hermoso y Molina en la defensa"
      ],
      "no": [
       "Roma ha marcado un gol en sus cuatro últimos partidos",
@@ -3986,8 +4014,8 @@
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-frosinone-prediction-team-news-lineups_612120.html",
-    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+    "https://www.tuttomercatoweb.com/serie-a/roma-frosinone-convocati-gasperini-ritorna-wesley-out-hermoso-mancini-2308919",
+    "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-frosinone-prediction-team-news-lineups_612120.html"
    ]
   },
   "Bournemouth - Aston Villa": {
@@ -4414,25 +4442,25 @@
    ]
   },
   "Brest - Marseille": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 15:18",
    "i": "17:00",
    "d": "F1",
    "l": [
     "Mboup (sancionado)",
-    "Diambou (duda)",
+    "Diambou",
     "Baldé (duda)",
     "Doumbia (duda)"
    ],
    "v": [
-    "Cornelius (duda)",
-    "Emerson (duda)",
-    "Garcia (duda)"
+    "Cornelius",
+    "Garcia"
    ],
-   "n": "Brest es noveno y perdió en casa con Troyes en su última jornada. Marsella es segundo y ha ganado sus tres últimos partidos de liga. Brest pierde a Mboup por sanción.",
+   "n": "Brest es noveno y Marsella, segundo. Vuelve Emerson; faltan Cornelius y Garcia. Marsella retrasó su viaje por la tormenta Éric y se espera viento.",
    "f": {
     "1X2:0": {
      "si": [
-      "Ganó 2-0 a Marsella en este campo la temporada pasada"
+      "Ganó 2-0 a Marsella en este campo la temporada pasada",
+      "Marsella retrasó su viaje por una tormenta"
      ],
      "no": [
       "Marsella ha marcado en sus cinco últimas salidas"
@@ -4443,7 +4471,28 @@
     "1X2:0": 0
    },
    "u": [
+    "https://www.footballclubdemarseille.fr/om-actualites/brest-om-feuille-de-match-2-janvier-2027.html",
     "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-marseille-prediction-team-news-lineups_612137.html"
+   ],
+   "a": "Willy Delajod",
+   "m": "Marsella llega mejor: gana casi siempre que sale y ha enlazado tres victorias. Brest perdió sus dos últimos y no tiene a Mboup. Pero Brest aprieta mucho en su campo y va bien por arriba, y a Marsella le rematan bastante. Por eso cubro el empate. Lo puede torcer el viento y que Marsella ya perdió aquí en febrero.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Marsella",
+     "v": "buena",
+     "si": [
+      "Marsella ha ganado cinco de sus siete salidas de liga",
+      "Ha ganado sus tres últimos partidos de liga",
+      "Brest ha perdido sus dos últimos, uno en casa con Troyes",
+      "Brest juega sin Mboup, sancionado"
+     ],
+     "no": [
+      "Brest le ganó 2-0 en este campo en febrero",
+      "A Marsella le rematan mucho: 18 veces por partido",
+      "Marsella retrasó el viaje por una tormenta y habrá viento"
+     ]
+    }
    ]
   },
   "Biskra - Olympique Akbou": {
@@ -4473,6 +4522,101 @@
    ],
    "u": [
     "https://sportnewsafrica.com/actualites/calendrier-ligue-1-algerienne-programme-et-horaires-du-week-end-2-4-janvier-2027/"
+   ]
+  },
+  "Levante - Valencia": {
+   "h": "2027-01-02 15:18",
+   "i": "16:15",
+   "d": "SP1",
+   "l": [
+    "Toljan"
+   ],
+   "v": [
+    "Danjuma"
+   ],
+   "t": [
+    [
+     "Ryan",
+     "De la Fuente",
+     "Mandi",
+     "Prpic",
+     "Marc Santos",
+     "Brugué",
+     "Olasagasti",
+     "Oriol Rey",
+     "Requena",
+     "Iván Romero",
+     "Etta Eyong"
+    ],
+    [
+     "Dimitrievski",
+     "Arnau Martínez",
+     "Tárrega",
+     "Copete",
+     "Gayà",
+     "Raba",
+     "Guido Rodríguez",
+     "Pepelu",
+     "Rioja",
+     "Javi Guerra",
+     "Sadiq"
+    ]
+   ],
+   "a": "Alejandro Quintero",
+   "m": "Derbi de nervios entre dos equipos de abajo. Levante lleva ocho partidos sin ganar, aunque recupera a Oriol Rey y sale con Etta Eyong e Iván Romero arriba. Valencia se maneja mejor fuera que en casa y en este campo se le da bien. Lo veo igualado y cubro el empate. Lo puede torcer que a Valencia le rematan mucho.",
+   "n": "Levante es antepenúltimo con 13 puntos y no gana desde el 21 de octubre. Valencia suma 17. Danjuma no llega y Oriol Rey, que era duda, sale de inicio.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Valencia",
+     "v": "buena",
+     "si": [
+      "Valencia fuera: cuatro victorias, dos empates y dos derrotas",
+      "Levante lleva ocho partidos sin ganar",
+      "Valencia ha ganado sus dos últimas visitas a este campo",
+      "Levante ha ganado dos de sus ocho partidos en casa"
+     ],
+     "no": [
+      "Valencia remata poco y recibe unos 16 remates por partido",
+      "Es un derbi y Levante necesita los puntos para salir de abajo",
+      "En Valencia falta Danjuma"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.comuniate.com/noticias/40074/alineaciones-confirmadas-del-levante-valencia-de-la-jornada-18",
+    "https://plazadeportiva.valenciaplaza.com/plazadeportiva/levanteud/un-derbi-con-dudas"
+   ]
+  },
+  "Al Wasl - Al Nasr": {
+   "h": "2027-01-02 15:18",
+   "i": "17:00",
+   "d": "UAE",
+   "l": [],
+   "v": [],
+   "m": "Derbi de Dubái entre dos equipos que llegan encajando. Al Wasl marca casi siempre, pero no consigue cerrar los partidos, y Al Nasr viene de llevarse cuatro en Sharjah. Espero a Al Wasl atacando y dejando huecos atrás. Lo puede torcer que Al Nasr se cierre tras esa goleada. No he encontrado las bajas.",
+   "n": "Al Wasl es tercero con 24 puntos y no gana en liga desde hace cuatro jornadas. Al Nasr, noveno con 14, perdió 4-0 en Sharjah el martes.",
+   "p": [
+    {
+     "k": "G2.5",
+     "t": "Más de 2 goles",
+     "v": "buena",
+     "si": [
+      "Cinco de los seis últimos de Al Wasl pasaron de dos goles",
+      "Al Wasl ha encajado en sus seis últimos partidos",
+      "Al Wasl marcó en los seis",
+      "Al Nasr encajó cuatro en Sharjah el martes"
+     ],
+     "no": [
+      "Al Wasl empató 1-1 su último partido de liga en casa",
+      "Al Nasr puntuó en el campo del líder",
+      "No se sabe qué jugadores faltan en cada equipo"
+     ]
+    }
+   ],
+   "u": [
+    "https://dawriq.com/team/2872",
+    "https://www.365scores.com/ar/news/magazine/%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D9%88%D8%B5%D9%84-%D8%B6%D8%AF-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A9-13-%D9%85%D9%86-%D8%AF%D9%88%D8%B1%D9%8A/"
    ]
   }
  }
