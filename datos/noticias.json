@@ -2780,7 +2780,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/middlesbrough/championship-promotion-race/preview/middlesbrough-vs-preston-prediction-team-news-lineups_612117.html",
     "https://www.telefootball.net/GB/Middlesbrough-Preston-North-End-2027-01-01-688897.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     7,
+     1
+    ],
+    "ok": {
+     "1X2:0": 1
+    },
+    "por": "Salió por lo que se dijo: mandó desde el principio y ganaba 4-0 al descanso, también sin Lankshear."
+   }
   },
   "Leeds - Everton": {
    "h": "2027-01-01 20:11",
@@ -2847,7 +2857,17 @@
      "Alcaraz",
      "Johnson"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     1
+    ],
+    "ok": {
+     "DO:2": 1
+    },
+    "por": "Salió por lo que se dijo: Leeds mandó en su campo y ganaba 3-0 al descanso."
+   }
   },
   "Norwich - Lincoln": {
    "h": "2027-01-01 15:16",
@@ -2920,7 +2940,17 @@
      "Ogbene",
      "Street"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     0
+    ],
+    "ok": {
+     "1X2:0": 1
+    },
+    "por": "Norwich fue superior: 1-0 al descanso y sentenció en la segunda parte."
+   }
   },
   "Bristol City - West Ham": {
    "h": "2027-01-01 15:16",
@@ -2962,7 +2992,17 @@
     "https://www.sportsmole.co.uk/football/bristol-city/preview/bristol-city-vs-west-ham-prediction-team-news-lineups_612092.html",
     "https://www.thewesthamway.com/2027/01/01/1-change-parker-names-his-west-ham-xi-vs-bristol-city/"
    ],
-   "a": "Edward Duckworth"
+   "a": "Edward Duckworth",
+   "r": {
+    "g": [
+     1,
+     2
+    ],
+    "ok": {
+     "1X2:2": 1
+    },
+    "por": "Salió justo: Bristol City empató y West Ham ganó con un gol en el 84."
+   }
   },
   "Southampton - Cardiff": {
    "h": "2027-01-01 15:16",
@@ -3004,7 +3044,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/southampton/preview/southampton-vs-cardiff-prediction-team-news-lineups_612061.html",
     "https://www.cardiffcityfc.co.uk/news/team-news-southampton-vs-cardiff-city-0"
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     1
+    ],
+    "ok": {
+     "G2.5": 1
+    },
+    "por": "Salió por un gol: dos de Manning y uno de Cardiff."
+   }
   },
   "Swansea - Charlton": {
    "h": "2027-01-01 09:21",
@@ -3044,7 +3094,17 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-charlton-prediction-team-news-lineups_612108.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     3,
+     1
+    ],
+    "ok": {
+     "DO:2": 1
+    },
+    "por": "Swansea ya ganaba 3-1 al descanso: Charlton fuera volvió a ser débil."
+   }
   },
   "Burnley - Sheffield United": {
    "h": "2027-01-01 18:12",
@@ -3115,7 +3175,17 @@
      "Brereton Díaz",
      "Ayew"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     4,
+     2
+    ],
+    "ok": {
+     "DO:0": 0
+    },
+    "por": "Sheffield ganaba 0-2 al descanso y Burnley remontó con cuatro goles. Me fié de más de un visitante que fuera gana poco."
+   }
   },
   "Millwall - Wolves": {
    "h": "2027-01-01 12:37",
@@ -3160,7 +3230,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/wolves/preview/millwall-vs-wolves-prediction-team-news-lineups_612058.html",
     "https://www.wolves.co.uk/news/features/20261231-the-preview-millwall-vs-wolves/"
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     0
+    ],
+    "ok": {
+     "Ga1.5!": 1
+    },
+    "por": "Wolves no marcó: sin Armstrong ni Jiménez le faltó gol, como se había dicho."
+   }
   },
   "Leyton Orient - Oxford": {
    "h": "2027-01-01 09:21",
@@ -3196,7 +3276,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/oxford-united/preview/leyton-orient-vs-oxford-utd-prediction-team-news-lineups_612086.html",
     "https://www.bcfc.co.uk/city-men-news/ramsey-appointed-head-coach/"
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     0
+    ],
+    "ok": {
+     "G3.5!": 1
+    },
+    "por": "Partido cerrado, con el único gol en el 83. Oxford falló varias ocasiones claras."
+   }
   },
   "Wrexham - Bolton": {
    "h": "2026-12-31 09:18",
@@ -3237,7 +3327,17 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/wrexham/preview/wrexham-vs-bolton-prediction-team-news-lineups_612130.html"
-   ]
+   ],
+   "r": {
+    "g": [
+     1,
+     2
+    ],
+    "ok": {
+     "DO:2": 0
+    },
+    "por": "Bolton se puso 0-2 y Wrexham, con muchas bajas arriba, no llegó a empatar."
+   }
   },
   "Birmingham - Portsmouth": {
    "h": "2027-01-01 15:16",
@@ -3308,7 +3408,17 @@
      "Kavuma-McQueen",
      "Shade"
     ]
-   ]
+   ],
+   "r": {
+    "g": [
+     2,
+     1
+    ],
+    "ok": {
+     "1X2:0": 1
+    },
+    "por": "Salió justo: perdía al descanso y Klarer hizo el 2-1 en el 80."
+   }
   },
   "Watford - QPR": {
    "h": "2027-01-01 09:21",
@@ -3354,7 +3464,17 @@
    "u": [
     "https://www.sportsmole.co.uk/football/watford/preview/watford-vs-qpr-prediction-team-news-lineups_612118.html",
     "https://footballlowdown.com/previews/watford-v-queens-park-rangers-2027-01-01"
-   ]
+   ],
+   "r": {
+    "g": [
+     0,
+     1
+    ],
+    "ok": {
+     "Ga0.5": 1
+    },
+    "por": "Chair marcó pronto: QPR hizo daño y Watford volvió a encajar."
+   }
   }
  }
 }
