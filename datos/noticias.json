@@ -3606,23 +3606,25 @@
    ]
   },
   "Dundee - Dundee United": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 12:20",
    "i": "13:30",
    "d": "SC0",
    "l": [
     "Goodman (sancionado)",
     "Murray",
-    "Bevan",
     "Halliday",
+    "Robertson",
+    "Bevan",
     "Moorhouse"
    ],
    "v": [
-    "Cameron (duda)",
-    "Farrugia (duda)",
-    "Ferry (duda)"
+    "Cameron",
+    "Farrugia",
+    "Ferry (duda)",
+    "Iqbal (duda)"
    ],
-   "m": "Derbi entre un Dundee con entrenador interino y sin su portero, expulsado en el último partido, y un United que va cuarto y suele salir bien parado de este campo. Veo al visitante más hecho. No me atrevo con su victoria porque es un derbi, llega con bajas y Dundee en casa compite.",
-   "n": "Dundee juega con Longwell de interino y sin Goodman ni Murray. Dundee United perdió con el Celtic el miércoles, pero le aguantó buena parte del partido.",
+   "m": "Derbi entre un Dundee con entrenador interino y sin su portero, expulsado a los diez minutos en el último partido, y un United que va cuarto y gana mucho fuera. Veo al visitante más hecho. No me atrevo con su victoria porque es un derbi, le faltan hombres y Dundee ha ganado sus dos últimos partidos en casa.",
+   "n": "Dundee juega con Longwell de interino y O'Hara apunta a la portería por Goodman. Dundee United ha ganado tres de sus cuatro últimas salidas de liga.",
    "p": [
     {
      "k": "DO:0",
@@ -3636,12 +3638,13 @@
      ],
      "no": [
       "Dundee ganó 0-2 en el campo de United en agosto",
-      "Dundee ha ganado cinco de sus diez partidos en casa",
-      "United puede repetir las bajas de Cameron, Farrugia y Ferry"
+      "Dundee ha ganado sus dos últimos partidos en casa",
+      "United sigue sin Cameron ni Farrugia, y Ferry es duda"
      ]
     }
    ],
    "u": [
+    "https://www.sportsmole.co.uk/football/dundee-united/dundee-derby/preview/dundee-vs-dundee-utd-prediction-team-news-lineups_612233.html",
     "https://www.livescore.com/en/news/football/scottish-premiership/predictions/scottish-premiership-predictions-all-6-matchday-22-games/"
    ]
   },
@@ -3676,7 +3679,7 @@
    ]
   },
   "Vallecano - Ath Madrid": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 12:13",
    "i": "14:00",
    "d": "SP1",
    "l": [
@@ -3687,11 +3690,13 @@
    ],
    "v": [
     "Baena",
-    "Lookman",
-    "Hjulmand"
+    "Hjulmand",
+    "Lookman (duda)",
+    "Sorloth (duda)",
+    "Hancko (duda)"
    ],
-   "m": "Atlético gana casi siempre que sale y aquí se encuentra a un Rayo sin Batalla, su portero, y con dudas en los centrales. Espero a Atlético con más llegada y a Rayo apretando por bandas con su gente. Lo puede torcer que Simeone guarde a alguien para la copa o que pesen las bajas de Baena y Lookman.",
-   "n": "Atlético es tercero con 38 puntos y Rayo, undécimo con 21. Rayo tiene bajas atrás y Atlético pierde a tres hombres de mitad de campo hacia arriba.",
+   "m": "Atlético gana casi siempre que sale y recupera a Julián Álvarez, que se perdió los tres últimos partidos. Rayo juega sin Batalla, su portero, y con dudas en los centrales. Espero a Atlético con más llegada y a Rayo apretando por bandas con su gente. Lo puede torcer que Simeone guarde a alguien para la copa.",
+   "n": "Atlético es tercero con 38 puntos y Rayo, undécimo con 21. Vuelve Julián Álvarez tras un golpe; Sorloth y Lookman están en la última fase de su recuperación.",
    "p": [
     {
      "k": "1X2:2",
@@ -3700,21 +3705,22 @@
      "si": [
       "Atlético ha ganado ocho de sus diez salidas de liga",
       "Rayo juega sin Batalla, su portero, ni Luiz Felipe",
-      "Atlético ha ganado cuatro de los seis últimos entre ellos",
+      "Vuelve Julián Álvarez, baja en los tres últimos partidos",
       "Rayo ha encajado 32 goles en 17 partidos"
      ],
      "no": [
       "Rayo le ganó 3-0 en este campo en febrero",
       "Rayo ha ganado cinco de sus nueve partidos en casa",
       "Atlético juega la copa en tres días y puede rotar",
-      "Faltan Baena, Lookman y Hjulmand"
+      "Faltan Baena y Hjulmand, y Lookman, Sorloth y Hancko son duda"
      ]
     }
    ],
    "u": [
-    "https://www.footboom1.com/es/news/football/1763259029-rayo-vallecano-vs-atl-madrid-prediction",
-    "https://www.infobae.com/america/agencias/2027/01/01/previa-la-real-busca-asaltar-europa-y-levante-y-valencia-viven-un-derbi-por-la-zona-baja-en-el-ciutat/"
-   ]
+    "https://www.infobae.com/espana/agencias/2027/01/01/el-reinicio-de-julian-alvarez-y-la-encrucijada-del-rayo/",
+    "https://www.footboom1.com/es/news/football/1763259029-rayo-vallecano-vs-atl-madrid-prediction"
+   ],
+   "a": "Carlos Muñiz Muñoz"
   },
   "Fiorentina - Lazio": {
    "h": "2027-01-02 12:12",
