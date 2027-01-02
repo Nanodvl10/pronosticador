@@ -135,29 +135,89 @@ fecha,div,local,visitante,jugador,id,cosa,linea,prob,apuntado,ok
 2026-12-30,SC0,Rangers,Dundee,Ryan Naderi,392280,shots,3,0.6258,2026-12-30 09:28,0.0
 2026-12-30,SC0,St Johnstone,Hearts,Enes Alic,321973,shots,1,0.7022,2026-12-30 09:28,1.0
 2026-12-30,SC0,St Johnstone,Hearts,Cláudio Braga,405624,shots,3,0.5526,2026-12-30 09:28,0.0
-2027-01-01,E0,Leeds,Everton,James Justin,231863,shots,1,0.5751,2027-01-01 09:23,
-2027-01-01,E0,Leeds,Everton,Jayden Bogle,243408,shots,1,0.7319,2027-01-01 09:23,
-2027-01-01,E1,Millwall,Wolves,Jake Cooper,190963,shots,1,0.589,2027-01-01 09:23,
-2027-01-01,E1,Millwall,Wolves,Mark Sykes,205701,shots,1,0.5784,2027-01-01 09:23,
-2027-01-01,E1,Birmingham,Portsmouth,Jay Stansfield,301248,shots,2,0.6568,2027-01-01 09:23,
-2027-01-01,E1,Birmingham,Portsmouth,Terry Devlin,338292,shots,1,0.5597,2027-01-01 09:23,
-2027-01-01,E1,Bristol City,West Ham,Tomás Soucek,230666,shots,2,0.6325,2027-01-01 09:23,
-2027-01-01,E1,Bristol City,West Ham,Konstantinos Mavropanos,242705,shots,1,0.7006,2027-01-01 09:23,
-2027-01-01,E1,Derby,Blackburn,Bobby Clark,330607,shots,1,0.7889,2027-01-01 09:23,
-2027-01-01,E1,Derby,Blackburn,Sammie Szmodics,223547,shots,2,0.7029,2027-01-01 09:23,
-2027-01-01,E1,Middlesbrough,Preston,Amario Cozier-Duberry,327170,shots,3,0.5516,2027-01-01 09:23,
-2027-01-01,E1,Middlesbrough,Preston,Aidan Morris,293826,shots,2,0.51,2027-01-01 09:23,
-2027-01-01,E1,Norwich,Lincoln,Jacob Wright,365340,shots,2,0.6069,2027-01-01 09:23,
-2027-01-01,E1,Norwich,Lincoln,Harry Darling,246922,shots,1,0.5741,2027-01-01 09:23,
-2027-01-01,E1,Southampton,Cardiff,Jack Moylan,378638,sot,1,0.6655,2027-01-01 09:23,
-2027-01-01,E1,Southampton,Cardiff,Finn Azaz,251631,shots,3,0.5586,2027-01-01 09:23,
-2027-01-01,E1,Swansea,Charlton,Melker Widell,330240,shots,2,0.5174,2027-01-01 09:23,
-2027-01-01,E1,Swansea,Charlton,Ben Cabango,275596,shots,1,0.5493,2027-01-01 09:23,
-2027-01-01,E1,Watford,QPR,Ilias Chair,261089,shots,2,0.5827,2027-01-01 09:23,
-2027-01-01,E1,Watford,QPR,Harvey Vale,306532,shots,1,0.7547,2027-01-01 09:23,
-2027-01-01,E1,West Brom,Stoke,Callum Styles,236141,shots,1,0.6394,2027-01-01 09:23,
-2027-01-01,E1,West Brom,Stoke,Bosun Lawal,323201,shots,1,0.5288,2027-01-01 09:23,
-2027-01-01,E1,Wrexham,Bolton,Callum Doyle,310598,shots,1,0.6183,2027-01-01 09:23,
-2027-01-01,E1,Wrexham,Bolton,Christian Forino Joseph,326207,shots,1,0.5503,2027-01-01 09:23,
-2027-01-01,E1,Burnley,Sheffield United,Largie Ramazani,291435,shots,3,0.5283,2027-01-01 09:23,
-2027-01-01,E1,Burnley,Sheffield United,Sydie Peck,354729,shots,1,0.7863,2027-01-01 09:23,
+2027-01-01,E0,Leeds,Everton,James Justin,231863,shots,1,0.5751,2027-01-01 09:23,0.0
+2027-01-01,E0,Leeds,Everton,Jayden Bogle,243408,shots,1,0.7319,2027-01-01 09:23,1.0
+2027-01-01,E1,Millwall,Wolves,Jake Cooper,190963,shots,1,0.589,2027-01-01 09:23,1.0
+2027-01-01,E1,Millwall,Wolves,Mark Sykes,205701,shots,1,0.5784,2027-01-01 09:23,-1.0
+2027-01-01,E1,Birmingham,Portsmouth,Jay Stansfield,301248,shots,2,0.6568,2027-01-01 09:23,1.0
+2027-01-01,E1,Birmingham,Portsmouth,Terry Devlin,338292,shots,1,0.5597,2027-01-01 09:23,0.0
+2027-01-01,E1,Bristol City,West Ham,Tomás Soucek,230666,shots,2,0.6325,2027-01-01 09:23,0.0
+2027-01-01,E1,Bristol City,West Ham,Konstantinos Mavropanos,242705,shots,1,0.7006,2027-01-01 09:23,0.0
+2027-01-01,E1,Derby,Blackburn,Bobby Clark,330607,shots,1,0.7889,2027-01-01 09:23,1.0
+2027-01-01,E1,Derby,Blackburn,Sammie Szmodics,223547,shots,2,0.7029,2027-01-01 09:23,1.0
+2027-01-01,E1,Middlesbrough,Preston,Amario Cozier-Duberry,327170,shots,3,0.5516,2027-01-01 09:23,1.0
+2027-01-01,E1,Middlesbrough,Preston,Aidan Morris,293826,shots,2,0.51,2027-01-01 09:23,1.0
+2027-01-01,E1,Norwich,Lincoln,Jacob Wright,365340,shots,2,0.6069,2027-01-01 09:23,0.0
+2027-01-01,E1,Norwich,Lincoln,Harry Darling,246922,shots,1,0.5741,2027-01-01 09:23,1.0
+2027-01-01,E1,Southampton,Cardiff,Jack Moylan,378638,sot,1,0.6655,2027-01-01 09:23,0.0
+2027-01-01,E1,Southampton,Cardiff,Finn Azaz,251631,shots,3,0.5586,2027-01-01 09:23,1.0
+2027-01-01,E1,Swansea,Charlton,Melker Widell,330240,shots,2,0.5174,2027-01-01 09:23,1.0
+2027-01-01,E1,Swansea,Charlton,Ben Cabango,275596,shots,1,0.5493,2027-01-01 09:23,0.0
+2027-01-01,E1,Watford,QPR,Ilias Chair,261089,shots,2,0.5827,2027-01-01 09:23,1.0
+2027-01-01,E1,Watford,QPR,Harvey Vale,306532,shots,1,0.7547,2027-01-01 09:23,1.0
+2027-01-01,E1,West Brom,Stoke,Callum Styles,236141,shots,1,0.6394,2027-01-01 09:23,1.0
+2027-01-01,E1,West Brom,Stoke,Bosun Lawal,323201,shots,1,0.5288,2027-01-01 09:23,1.0
+2027-01-01,E1,Wrexham,Bolton,Callum Doyle,310598,shots,1,0.6183,2027-01-01 09:23,1.0
+2027-01-01,E1,Wrexham,Bolton,Christian Forino Joseph,326207,shots,1,0.5503,2027-01-01 09:23,1.0
+2027-01-01,E1,Burnley,Sheffield United,Largie Ramazani,291435,shots,3,0.5283,2027-01-01 09:23,1.0
+2027-01-01,E1,Burnley,Sheffield United,Sydie Peck,354729,shots,1,0.7863,2027-01-01 09:23,1.0
+2027-01-02,SP1,Vallecano,Ath Madrid,Florian Lejeune,140754,shots,1,0.7164,2027-01-02 09:19,
+2027-01-02,SP1,Vallecano,Ath Madrid,Alejandro Grimaldo,166396,shots,1,0.7036,2027-01-02 09:19,
+2027-01-02,SP1,Levante,Valencia,Adrián de la Fuente,276841,shots,1,0.7682,2027-01-02 09:19,
+2027-01-02,SP1,Levante,Valencia,Roger Brugué,267591,shots,2,0.5549,2027-01-02 09:19,
+2027-01-02,SP1,Sociedad,Osasuna,Gonçalo Guedes,213141,shots,2,0.6754,2027-01-02 09:19,
+2027-01-02,SP1,Sociedad,Osasuna,Luka Sucic,306263,shots,2,0.6859,2027-01-02 09:19,
+2027-01-02,SP1,Espanol,Barcelona,Fermín López,354334,shots,2,0.63,2027-01-02 09:19,
+2027-01-02,SP1,Espanol,Barcelona,Dani Olmo,227765,shots,2,0.5755,2027-01-02 09:19,
+2027-01-02,SP2,Eibar,Sociedad B,Lander Astiazarán,406390,shots,2,0.5495,2027-01-02 09:19,
+2027-01-02,SP2,Eibar,Sociedad B,Anaitz Arbilla,150806,shots,1,0.599,2027-01-02 09:19,
+2027-01-02,SP2,Girona,Sabadell,Yáser Asprilla,311056,shots,2,0.5921,2027-01-02 09:19,
+2027-01-02,SP2,Girona,Sabadell,Carles Pérez,261468,shots,1,0.7568,2027-01-02 09:19,
+2027-01-02,SP2,Valladolid,Burgos,Víctor Fernández,367679,shots,2,0.6288,2027-01-02 09:19,
+2027-01-02,SP2,Valladolid,Burgos,Alberto Dadie,333167,shots,1,0.6549,2027-01-02 09:19,
+2027-01-02,SP2,Granada,Almeria,Gerard Gumbau,186181,shots,1,0.7161,2027-01-02 09:19,
+2027-01-02,SP2,Granada,Almeria,Pedro Alemañ,330246,shots,1,0.7107,2027-01-02 09:19,
+2027-01-02,E0,Brighton,Man United,Pascal Gross,132659,shots,2,0.5231,2027-01-02 09:19,
+2027-01-02,E0,Brighton,Man United,Diego Gómez,192278,shots,3,0.5133,2027-01-02 09:19,
+2027-01-02,E0,Arsenal,Ipswich,Gabriel Magalhães,236322,shots,1,0.5884,2027-01-02 09:19,
+2027-01-02,E0,Arsenal,Ipswich,Noni Madueke,293236,shots,2,0.6882,2027-01-02 09:19,
+2027-01-02,E0,Brentford,Crystal Palace,Keane Lewis-Potter,284490,shots,2,0.5047,2027-01-02 09:19,
+2027-01-02,E0,Brentford,Crystal Palace,Jaidon Anthony,307657,shots,2,0.6574,2027-01-02 09:19,
+2027-01-02,E0,Liverpool,Coventry,Dominik Szoboszlai,257206,shots,2,0.6244,2027-01-02 09:19,
+2027-01-02,E0,Liverpool,Coventry,Alexis Mac Allister,249299,shots,2,0.5886,2027-01-02 09:19,
+2027-01-02,E0,Nott'm Forest,Fulham,Murillo,338894,shots,1,0.6574,2027-01-02 09:19,
+2027-01-02,E0,Nott'm Forest,Fulham,Liam Delap,307114,shots,2,0.7061,2027-01-02 09:19,
+2027-01-02,E0,Sunderland,Hull,Mohamed Belloumi,320417,shots,2,0.546,2027-01-02 09:19,
+2027-01-02,E0,Sunderland,Hull,Nordi Mukiele,214188,shots,1,0.5928,2027-01-02 09:19,
+2027-01-02,E0,Bournemouth,Aston Villa,António Silva,346588,shots,1,0.5767,2027-01-02 09:19,
+2027-01-02,E0,Bournemouth,Aston Villa,Rayan,357719,shots,2,0.6811,2027-01-02 09:19,
+2027-01-02,I1,Cagliari,Genoa,Johan Vásquez,259975,shots,1,0.502,2027-01-02 09:19,
+2027-01-02,I1,Cagliari,Genoa,Alessandro Romano,6729,shots,1,0.6735,2027-01-02 09:19,
+2027-01-02,I1,Fiorentina,Lazio,Álex Jiménez,367861,shots,1,0.6431,2027-01-02 09:19,
+2027-01-02,I1,Fiorentina,Lazio,Franco Mastantuono,376473,shots,3,0.5464,2027-01-02 09:19,
+2027-01-02,I1,Torino,Venezia,Cesare Casadei,336394,shots,1,0.7072,2027-01-02 09:19,
+2027-01-02,I1,Torino,Venezia,Pietro Comuzzo,367168,shots,1,0.5111,2027-01-02 09:19,
+2027-01-02,I1,Roma,Frosinone,Donyell Malen,259481,shots,4,0.5569,2027-01-02 09:19,
+2027-01-02,I1,Roma,Frosinone,Leonardo Balerdi,271555,shots,1,0.6762,2027-01-02 09:19,
+2027-01-02,I1,Monza,Milan,Diego Moreira,340678,shots,2,0.5036,2027-01-02 09:19,
+2027-01-02,I1,Monza,Milan,Gustavo Varela,384482,shots,3,0.5336,2027-01-02 09:19,
+2027-01-02,F1,Brest,Marseille,Ludovic Ajorque,192015,shots,3,0.5385,2027-01-02 09:19,
+2027-01-02,F1,Brest,Marseille,Nayef Aguerd,245243,shots,1,0.5286,2027-01-02 09:19,
+2027-01-02,F1,Lorient,Auxerre,Isaak Touré,306535,shots,1,0.6038,2027-01-02 09:19,
+2027-01-02,F1,Lorient,Auxerre,Noah Cadiou,315215,shots,1,0.7238,2027-01-02 09:19,
+2027-01-02,F1,Monaco,Nice,Vanderson,310640,shots,1,0.6028,2027-01-02 09:19,
+2027-01-02,F1,Monaco,Nice,Matthis Abline,318389,shots,3,0.5041,2027-01-02 09:19,
+2027-01-02,F1,Toulouse,Angers,Casper Tengstedt,306664,shots,3,0.6105,2027-01-02 09:19,
+2027-01-02,F1,Toulouse,Angers,Ismail Diallo,397384,shots,1,0.5481,2027-01-02 09:19,
+2027-01-02,F1,Troyes,Rennes,Esteban Lepaul,323850,shots,3,0.6392,2027-01-02 09:19,
+2027-01-02,F1,Troyes,Rennes,Mahamadou Nagida,372260,shots,1,0.645,2027-01-02 09:19,
+2027-01-02,P1,Sp Lisbon,Santa Clara,Maxi Araújo,287025,shots,1,0.7094,2027-01-02 09:19,
+2027-01-02,P1,Sp Lisbon,Santa Clara,Luis Suárez,272722,shots,3,0.6017,2027-01-02 09:19,
+2027-01-02,SC0,Dundee,Dundee United,Ethan Hamilton,271166,shots,1,0.7798,2027-01-02 09:19,
+2027-01-02,SC0,Dundee,Dundee United,Kevin Ciubotaru,354403,shots,1,0.5295,2027-01-02 09:19,
+2027-01-02,SC0,Falkirk,Hibernian,Jacob Murrell,380712,shots,3,0.5047,2027-01-02 09:19,
+2027-01-02,SC0,Falkirk,Hibernian,Josh Mulligan,288580,shots,1,0.6723,2027-01-02 09:19,
+2027-01-02,SC0,Hearts,Kilmarnock,Cláudio Braga,405624,shots,3,0.6803,2027-01-02 09:19,
+2027-01-02,SC0,Hearts,Kilmarnock,Severin Sabri Guendouz,366334,shots,2,0.5405,2027-01-02 09:19,
+2027-01-02,SC0,Motherwell,St Johnstone,Alexander Lowry,291487,shots,3,0.5451,2027-01-02 09:19,
+2027-01-02,SC0,Motherwell,St Johnstone,Emmanuel Longelo,243554,shots,1,0.6951,2027-01-02 09:19,
