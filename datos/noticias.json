@@ -4019,7 +4019,7 @@
    ]
   },
   "Bournemouth - Aston Villa": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:11",
    "i": "18:30",
    "d": "E0",
    "l": [
@@ -4027,16 +4027,14 @@
     "Gannon-Doak",
     "Juanlu",
     "Tóth",
-    "Araujo",
-    "Hill (duda)"
+    "Araujo"
    ],
    "v": [
     "Mings (sancionado)",
     "Onana",
-    "Goretzka",
-    "Lindelöf (duda)"
+    "Goretzka"
    ],
-   "m": "Villa es mejor equipo de lo que dice el 2-5 con Liverpool: ganaba 2-0 hasta que se quedó con diez. Fuera rinde muy bien y a Bournemouth le cuesta ganar en su campo. Espero un partido igualado, con Villa más peligroso. Lo puede torcer la baja de Mings, que deja la defensa justa, y el ánimo de Bournemouth.",
+   "m": "Lindelöf llega a tiempo y forma con Pau Torres en el centro de la defensa, así que Villa tapa la baja de Mings. Arriba juega Jackson, con Buendía y McGinn por detrás. Bournemouth sale con Evanilson y Kluivert. Espero un partido igualado, con Villa difícil de ganar. Lo puede torcer el ánimo de Bournemouth.",
    "n": "Bournemouth ganó 0-2 en Crystal Palace y cortó siete partidos sin ganar. Villa perdió con Liverpool tras 13 jornadas de liga sin perder.",
    "p": [
     {
@@ -4047,11 +4045,11 @@
       "Villa fuera: cuatro victorias, tres empates y una derrota",
       "Bournemouth no gana a Villa en liga desde hace siete partidos",
       "Bournemouth lleva cuatro partidos en casa sin ganar",
-      "Christie, sancionado en Bournemouth"
+      "Lindelöf, que era duda, es titular"
      ],
      "no": [
       "Bournemouth le ganó 3-0 en casa en la copa, en octubre",
-      "Mings está sancionado y Lindelöf es duda",
+      "Mings está sancionado",
       "Villa encajó cinco goles el miércoles"
      ]
     }
@@ -4070,11 +4068,40 @@
     "1X2:0": 0
    },
    "u": [
-    "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-aston-villa-prediction-team-news-lineups_612193.html"
+    "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-aston-villa-prediction-team-news-lineups_612193.html",
+    "https://www.whoscored.com/news/2djEksurm0OBOpvp5HTNrg/show/bournemouth-vs-aston-villa-confirmed-lineups"
+   ],
+   "t": [
+    [
+     "Petrovic",
+     "Smith",
+     "Diakité",
+     "António Silva",
+     "Truffert",
+     "Cook",
+     "Scott",
+     "Tavernier",
+     "Kluivert",
+     "Rayan",
+     "Evanilson"
+    ],
+    [
+     "Suzuki",
+     "Harwood-Bellis",
+     "Pau Torres",
+     "Lindelöf",
+     "Maatsen",
+     "Kamara",
+     "João Gomes",
+     "Buendía",
+     "McGinn",
+     "Alysson",
+     "Jackson"
+    ]
    ]
   },
   "Sociedad - Osasuna": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 18:11",
    "i": "18:30",
    "d": "SP1",
    "l": [
@@ -4088,7 +4115,7 @@
     "Moncayola (sancionado)"
    ],
    "a": "Isidro Díaz de Mera Escuderos",
-   "m": "Osasuna llega en su peor momento con Arrasate: fuera apenas suma y pierde por sanción a Boyomo y a Moncayola. La Real no está fina, pero en su campo remata mucho y tiene Europa cerca. La veo ganando. Lo puede torcer su defensa, que casi nunca acaba sin encajar, y las bajas arriba.",
+   "m": "La Real no guarda nada para la copa: juegan Kubo, Oyarzabal y Óskarsson arriba. Osasuna tira de Herrando en la defensa y de Torró en el medio, sin los sancionados Boyomo y Moncayola, y fuera apenas suma. Veo ganando a la Real. Lo puede torcer su defensa, que casi siempre encaja, y Budimir en el área.",
    "n": "La Real puede acercarse a los puestos europeos. Osasuna cerró el año con tres derrotas, una de ellas en la copa ante el Rayo Majadahonda.",
    "p": [
     {
@@ -4104,13 +4131,41 @@
      "no": [
       "La Real ha perdido cuatro de sus cinco últimos de liga",
       "Perdió dos de sus tres últimos en casa",
-      "Solo ha dejado la portería a cero tres veces",
-      "Juega la copa en cuatro días y puede rotar"
+      "Solo ha dejado la portería a cero tres veces"
      ]
     }
    ],
    "u": [
-    "https://www.infobae.com/america/agencias/2027/01/01/previa-la-real-busca-asaltar-europa-y-levante-y-valencia-viven-un-derbi-por-la-zona-baja-en-el-ciutat/"
+    "https://www.infobae.com/america/agencias/2027/01/01/previa-la-real-busca-asaltar-europa-y-levante-y-valencia-viven-un-derbi-por-la-zona-baja-en-el-ciutat/",
+    "https://www.sportaragon.com/futbol-aragon/alineaciones-confirmadas-real-sociedad-osasuna-laliga-ea-sports/20270102174010165198.html"
+   ],
+   "t": [
+    [
+     "Remiro",
+     "Aramburu",
+     "Zubeldia",
+     "Jon Martín",
+     "Sergio Gómez",
+     "Gorrotxategi",
+     "Yangel Herrera",
+     "Sucic",
+     "Kubo",
+     "Oyarzabal",
+     "Óskarsson"
+    ],
+    [
+     "Sergio Herrera",
+     "Rosier",
+     "Catena",
+     "Herrando",
+     "Diego Rico",
+     "Torró",
+     "Moi Gómez",
+     "Aimar Oroz",
+     "Rubén García",
+     "Raúl Moro",
+     "Budimir"
+    ]
    ]
   },
   "Monza - Milan": {
