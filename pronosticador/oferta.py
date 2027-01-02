@@ -22,7 +22,7 @@ from .factores import corregir
 AQUI = {"E1": .978, "SP2": .978}
 LIGAS_OFERTA = ("SP1", "SP2", "E0", "E1", "I1", "D1", "F1")     # las que cubre y de las que tenemos cuotas
 COPAS_OFERTA = ("UCL", "UEL", "UEC", "CDR")
-HASTA = "2026-12-31"                                              # último día publicado en bet365.es (la renuevan cada año)
+HASTA = "2027-06-30"                                              # último día publicado en bet365.es (mirado el 2-1-2027; hasta entonces ponía 31-12-2026)
 VENTAJA, CUOTA_MAX, ERRATA = .01, 4., .15
 CUOTA_DOBLE, AUMENTO, FUERTE = 2.6, .025, .05     # dobles: cuota máxima de cada una y lo que Bet365 añade a la ganancia ("combinadas aumentadas"). Desde FUERTE se le pone el doble
 # Reparto de goles por parte y cuánto cambia el ritmo (local, visitante) según la diferencia en el marcador.
