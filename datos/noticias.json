@@ -3479,21 +3479,20 @@
  },
  "2027-01-02": {
   "Cagliari - Genoa": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 12:12",
    "i": "12:30",
    "d": "I1",
    "l": [
     "Kofler",
     "Mina",
-    "Kevin Carlos (duda)"
+    "Kevin Carlos"
    ],
    "v": [
     "Messias",
-    "Colombo",
-    "Ostigard (duda)"
+    "Colombo"
    ],
-   "m": "Dos equipos con miedo a perder y con muy poco gol. Cagliari casi no marca en su campo y Genoa fuera tampoco. Lo espero trabado, con pocas ocasiones y decidido por un detalle. Lo puede torcer que se adelante uno pronto, porque Genoa encaja mucho en las últimas semanas y los dos estrenan delantero.",
-   "n": "Están empatados a puntos cerca del descenso y los dos cerraron el año perdiendo. Vitinha ha pasado de Genoa a Cagliari y Lucca llega cedido a Genoa.",
+   "m": "Con los onces ya fuera sigo viéndolo trabado. Cagliari pone a Sugamele, que solo había sido titular una vez, y sigue sin Mina atrás. Genoa recupera a Ostigard en la defensa y junta a Lucca con Osmajic. Dos equipos con poco gol y miedo a perder. Lo puede torcer un gol temprano.",
+   "n": "Cagliari no gana en liga desde el 7 de noviembre y Genoa ha sumado un punto en sus cuatro últimos partidos. Lucca y Ostigard salen de inicio con Genoa.",
    "p": [
     {
      "k": "G2.5!",
@@ -3508,12 +3507,41 @@
      "no": [
       "Genoa encajó siete goles en sus tres últimos partidos",
       "Cuatro de los seis últimos de Genoa tuvieron tres goles o más",
-      "Lucca puede debutar arriba con Genoa"
+      "Lucca sale de inicio junto a Osmajic: dos puntas en Genoa"
      ]
     }
    ],
    "u": [
-    "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-genoa-prediction-team-news-lineups_612095.html"
+    "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-genoa-prediction-team-news-lineups_612095.html",
+    "https://www.tuttomercatoweb.com/serie-a/cagliari-genoa-formazioni-ufficiali-2308923"
+   ],
+   "t": [
+    [
+     "Caprile",
+     "Zé Pedro",
+     "Rodríguez",
+     "Deiola",
+     "Obert",
+     "Adopo",
+     "Winks",
+     "Romano",
+     "Maldini",
+     "Fazzini",
+     "Sugamele"
+    ],
+    [
+     "Bijlow",
+     "Marcandalli",
+     "Ostigard",
+     "Vásquez",
+     "Ellertsson",
+     "Wiafe",
+     "Sow",
+     "Traoré",
+     "Mitaj",
+     "Lucca",
+     "Osmajic"
+    ]
    ]
   },
   "Brighton - Man United": {
@@ -3689,7 +3717,7 @@
    ]
   },
   "Fiorentina - Lazio": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 12:12",
    "i": "15:00",
    "d": "I1",
    "l": [
@@ -3701,11 +3729,11 @@
    "v": [
     "Sutalo",
     "Doekhi",
-    "Rovella (duda)",
+    "Rovella",
     "Cancellieri (duda)"
    ],
    "m": "El líder, que aún no ha perdido en liga, contra un equipo que encaja en todos los partidos y pelea por no bajar. Lazio sale con los que ganaron la Supercopa y hace mucho daño fuera. Fiorentina pierde a Oulai en el medio. Cubro el empate porque este campo se le da muy mal a Lazio.",
-   "n": "Lazio manda con cinco puntos sobre Inter y viene de ganar la Supercopa. Fiorentina es decimoséptima con 12 puntos y es el único equipo que no ha dejado su portería a cero.",
+   "n": "Lazio manda con cinco puntos sobre Inter y viene de ganar la Supercopa. Fiorentina es decimoséptima con 12 puntos y no ha dejado su portería a cero. Mastantuono apunta otra vez al banquillo.",
    "p": [
     {
      "k": "DO:0",
@@ -3739,11 +3767,11 @@
    },
    "u": [
     "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-lazio-prediction-team-news-lineups_612159.html",
-    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+    "https://sport.sky.it/calcio/serie-a/2027/01/01/fiorentina-lazio-probabili-formazioni-17-giornata"
    ]
   },
   "Torino - Venezia": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 12:12",
    "i": "15:00",
    "d": "I1",
    "l": [
@@ -3759,7 +3787,7 @@
     "Sohm (duda)"
    ],
    "m": "Venezia fuera de casa es muy poca cosa: solo ha sumado un punto y casi nunca marca. Además le falta Juan Jesus, su capitán. Torino llega algo mejor tras romper su mala racha. Pero en su campo es irregular y no está Mandragora, así que cubro el empate. Lo puede torcer que Venezia se encierre y salga rápido.",
-   "n": "Torino es undécimo con 19 puntos y ganó 1-0 a Cagliari tras siete partidos sin ganar. Venezia, penúltimo con 11, perdió en casa con Monza.",
+   "n": "Torino es undécimo con 19 puntos y recupera a Comuzzo, que cumplió sanción. Venezia, penúltimo con 11, perdió en casa con Monza y no tiene a Juan Jesus.",
    "p": [
     {
      "k": "DO:2",
@@ -3780,7 +3808,7 @@
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html",
-    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+    "https://sport.sky.it/calcio/serie-a/2027/01/01/torino-venezia-probabili-formazioni-17-giornata"
    ]
   },
   "Arsenal - Ipswich": {
@@ -4410,6 +4438,35 @@
    },
    "u": [
     "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-marseille-prediction-team-news-lineups_612137.html"
+   ]
+  },
+  "Biskra - Olympique Akbou": {
+   "h": "2027-01-02 12:12",
+   "i": "14:00",
+   "d": "ALG",
+   "l": [],
+   "v": [],
+   "m": "Biskra está en descenso y en su campo no gana nunca, aunque empata mucho. Akbou es tercero y suma bien fuera. Lo espero igualado y con Biskra apretando por necesidad, pero veo más hecho al visitante. Me quedo con que no pierda. Lo puede torcer que no he encontrado las bajas y que Akbou viene de perder.",
+   "n": "Akbou es tercero con 24 puntos y Biskra, decimoquinto con 10. Biskra ha ganado un solo partido de los 13 que lleva en liga.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Akbou",
+     "v": "buena",
+     "si": [
+      "Biskra no ha ganado en casa: cuatro empates y tres derrotas",
+      "Akbou ha perdido tres de sus 13 partidos de liga",
+      "Akbou le saca 14 puntos a Biskra"
+     ],
+     "no": [
+      "Akbou viene de perder su último partido",
+      "Biskra se juega salir del descenso y necesita ganar",
+      "No se sabe qué jugadores faltan en cada equipo"
+     ]
+    }
+   ],
+   "u": [
+    "https://sportnewsafrica.com/actualites/calendrier-ligue-1-algerienne-programme-et-horaires-du-week-end-2-4-janvier-2027/"
    ]
   }
  }
