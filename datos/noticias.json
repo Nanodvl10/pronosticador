@@ -4169,15 +4169,14 @@
    ]
   },
   "Monza - Milan": {
-   "h": "2027-01-02 18:13",
+   "h": "2027-01-02 20:13",
    "i": "20:45",
    "d": "I1",
    "l": [
     "Birindelli",
-    "Folorunsho (duda)",
-    "Lucchesi (duda)",
-    "Ngonge (duda)",
-    "Akinsanmiro (duda)"
+    "Folorunsho",
+    "Lucchesi",
+    "Ngonge"
    ],
    "v": [
     "Rabiot",
@@ -4185,11 +4184,9 @@
     "Gabbia",
     "Saelemaekers",
     "Chukwueze",
-    "Torriani",
-    "Pulisic (duda)",
-    "Moreira (duda)"
+    "Torriani"
    ],
-   "m": "Monza está en su mejor momento y en su campo planta cara, pero Milan casi nunca pierde y fuera aún no lo ha hecho. Espero un partido igualado, con Milan llevando el balón y Monza buscando a Varela. Cubro el empate porque Milan llega sin Rabiot y con Pulisic y Moreira justos, seguramente en el banquillo.",
+   "m": "Amorim cambia el dibujo: línea de cuatro y Jashari por detrás de Ramos. Con Modric, Milan debería llevar el balón, y Monza saldrá rápido buscando a Varela. Lo veo igualado y por eso cubro el empate. Lo puede torcer que a Milan le falte gente de ataque de inicio y que a Monza le sale casi todo últimamente.",
    "n": "Milan es tercero y ha empatado sus dos últimos partidos 1-1. Monza, duodécimo, ha ganado tres seguidos, uno en el campo de la Juventus.",
    "p": [
     {
@@ -4204,22 +4201,52 @@
      "no": [
       "Monza ha ganado cuatro de sus cinco últimos",
       "Milan se dejó empatar en sus dos últimos partidos",
-      "Milan, sin Rabiot ni Gabbia; Pulisic y Moreira llegan justos"
+      "Milan, sin Rabiot ni Gabbia; Pulisic y Moreira empiezan en el banquillo"
      ]
     }
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/monza/preview/monza-vs-ac-milan-prediction-team-news-lineups_612104.html",
-    "https://www.milannews.it/news/probabile-formazione-monza-milan-2-gennaio-2027-rabiot-gila-bartesaghi-cisse-641320"
+    "https://sempremilan.it/2027/01/02/formazioni-ufficiali-monza-milan-amorim-stravolge-tutto/"
    ],
-   "a": "Marco Guida"
+   "a": "Marco Guida",
+   "t": [
+    [
+     "Thiam",
+     "Kouadio",
+     "Ziółkowski",
+     "Carboni",
+     "Touré",
+     "Colombo",
+     "Pessina",
+     "Mangas",
+     "Akinsanmiro",
+     "Robinson",
+     "Varela"
+    ],
+    [
+     "Maignan",
+     "Tomori",
+     "De Winter",
+     "Pavlović",
+     "Bartesaghi",
+     "Hutchinson",
+     "Musah",
+     "Modrić",
+     "Cisse",
+     "Jashari",
+     "Ramos"
+    ]
+   ]
   },
   "Espanol - Barcelona": {
-   "h": "2027-01-02 18:13",
+   "h": "2027-01-02 20:13",
    "i": "21:00",
    "d": "SP1",
    "l": [
-    "Edu Expósito"
+    "Edu Expósito",
+    "Moscardo",
+    "Calatrava"
    ],
    "v": [
     "Gerard Martín (sancionado)",
@@ -4228,8 +4255,8 @@
     "Roony"
    ],
    "a": "Javier Alberola Rojas",
-   "m": "Barça llega lanzado y recupera a Pedri y a Lamine Yamal, aunque no se sabe si Yamal saldrá de inicio. Espanyol está ordenado con Sarabia y es difícil de ganar: espero que se encierre y que aguante un rato. Aun así, veo difícil que pare tanta llegada en 90 minutos. Lo puede torcer que Barça vuelva frío del parón.",
-   "n": "Barça es líder con 51 puntos y vuelven Pedri y Lamine Yamal. Espanyol lleva siete partidos sin perder con Sarabia, pero no gana a Barça en liga desde hace 18 años.",
+   "m": "Lamine Yamal sale de inicio y Barça pone arriba casi todo: Raphinha, Gordon, Olmo y Fermín. Espanyol deja a Dmitrovic en el banquillo y juega Fortuño en la portería. Espero que se encierre y aguante un rato, pero veo difícil que pare tanta llegada. Lo puede torcer que Barça vuelva frío del parón.",
+   "n": "Barça es líder con 51 puntos y Lamine Yamal vuelve al once; Pedri empieza en el banquillo. Espanyol lleva siete partidos sin perder, pero no gana a Barça en liga desde hace 18 años.",
    "p": [
     {
      "k": "Ga1.5",
@@ -4238,23 +4265,24 @@
      "si": [
       "Barça ha ganado sus ocho salidas de liga",
       "Marca casi cuatro goles por partido",
-      "Vuelven Pedri y Lamine Yamal",
+      "Lamine Yamal, Raphinha y Gordon salen de inicio",
       "Marcó dos o más en sus tres últimas visitas a Espanyol"
      ],
      "no": [
       "Espanyol lleva siete partidos sin perder y encaja poco",
       "Barça vuelve tras el parón de Navidad",
-      "Lamine Yamal vuelve de una lesión y quizá no sea titular"
+      "Yamal no juega desde su lesión y Pedri empieza en el banquillo"
      ]
     }
    ],
    "f": {
     "1X2:2+Ga2.5": {
      "si": [
-      "Barça llega con ocho victorias seguidas en liga"
+      "Barça llega con ocho victorias seguidas en liga",
+      "Salen de inicio Lamine Yamal, Raphinha y Gordon"
      ],
      "no": [
-      "Le espera una tanda de Liga, Copa y Champions: puede dosificar",
+      "Pedri y Balde empiezan en el banquillo",
       "En sus dos últimas visitas ganó 0-2"
      ]
     }
@@ -4264,27 +4292,54 @@
    },
    "u": [
     "https://www.infobae.com/america/agencias/2027/01/01/previa-del-espanyol-fc-barcelona/",
-    "https://vavel.com/es/futbol/2027/01/02/fc-barcelona/1285759-el-primer-grupo-de-hansi-flick-del-2027-ante-el-espanyol.html"
+    "https://www.whoscored.com/news/GVxNDE7EDU-N42GbFXaUTQ/show/espanyol-vs-barcelona-confirmed-lineups"
+   ],
+   "t": [
+    [
+     "Fortuño",
+     "Drkusic",
+     "Hartman",
+     "Riedel",
+     "Hinojo",
+     "Lozano",
+     "Javi Hernández",
+     "El Hilali",
+     "Jofre",
+     "Bryan Zaragoza",
+     "Roberto Fernández"
+    ],
+    [
+     "Joan García",
+     "Cancelo",
+     "Koundé",
+     "Cubarsí",
+     "Espart",
+     "Olmo",
+     "Rodri",
+     "Fermín",
+     "Raphinha",
+     "Gordon",
+     "Lamine Yamal"
+    ]
    ]
   },
   "Lorient - Auxerre": {
-   "h": "2027-01-02 09:28",
+   "h": "2027-01-02 20:13",
    "i": "21:00",
    "d": "F1",
    "l": [
-    "Adjei (duda)",
-    "Bamba (duda)",
-    "Fadiga (duda)"
+    "Adjei",
+    "Bamba",
+    "Fadiga",
+    "Baldé"
    ],
    "v": [
     "Dioussé",
-    "Okoh",
-    "Fofana (duda)",
-    "Sy (duda)",
-    "Danois (duda)",
-    "Faivre (duda)"
+    "Fofana",
+    "Sy",
+    "Namaso"
    ],
-   "m": "Lorient defiende muy bien y no regala nada, y Auxerre crea poquísimo. Espero a Lorient controlando sin volverse loco y a Auxerre atrás, buscando un punto. Marcar dos aquí le veo muy difícil. Lo puede torcer Archer, que lleva siete goles, y que a Auxerre este campo se le da bien.",
+   "m": "Lorient sale con su defensa de tres delante de Mvogo, y Auxerre con el mismo dibujo y Archer solo arriba, con Faivre por detrás. Espero a Lorient mandando sin volverse loco y a Auxerre atrás, buscando un punto. Marcar dos aquí le veo muy difícil. Lo puede torcer Archer, que lleva siete goles.",
    "n": "Lorient es octavo, con dos victorias seguidas sin encajar. Auxerre, decimosexto, lleva siete jornadas sin ganar y su entrenador, Still, está muy discutido.",
    "p": [
     {
@@ -4300,13 +4355,41 @@
      "no": [
       "Auxerre marcó dos aquí en marzo",
       "Ha puntuado en nueve de sus diez últimas visitas a Lorient",
-      "Archer lleva siete goles en 12 partidos"
+      "Archer, titular, lleva siete goles en 12 partidos; Faivre llega a tiempo"
      ]
     }
    ],
    "u": [
     "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-auxerre-prediction-team-news-lineups_612138.html",
-    "https://www.butfootballclub.fr/1721373-pronostic-lorient-auxerre-02-01-prono-cotes-et-compos/"
+    "https://www.befoot.net/lorient-auxerre-compos-officielles/"
+   ],
+   "t": [
+    [
+     "Mvogo",
+     "Kuzmic",
+     "Talbi",
+     "Isaak Touré",
+     "Sylla",
+     "Avom",
+     "Cadiou",
+     "Le Bris",
+     "Makengo",
+     "Jensen",
+     "Koné"
+    ],
+    [
+     "Nardi",
+     "Tuanzebe",
+     "Siwe",
+     "Mandengue",
+     "Senaya",
+     "Ahamada",
+     "Piedfort",
+     "Oppegård",
+     "Faivre",
+     "Labeau Lascary",
+     "Archer"
+    ]
    ]
   },
   "Monaco - Nice": {
@@ -4410,17 +4493,14 @@
    ]
   },
   "Troyes - Rennes": {
-   "h": "2027-01-02 18:13",
+   "h": "2027-01-02 20:13",
    "i": "21:00",
    "d": "F1",
    "l": [
     "Koné",
     "Titi",
-    "Phliponeau",
-    "Ripart (duda)",
-    "Boura (duda)",
-    "Gozzi (duda)",
-    "Le Douaron (duda)"
+    "Boura",
+    "Le Douaron"
    ],
    "v": [
     "Samba",
@@ -4429,7 +4509,7 @@
     "Camara",
     "Reynolds"
    ],
-   "m": "Rennes es el que más marca de la liga y de los que más encaja, y hoy juega sin su portero Samba ni el lateral Merlin. Troyes en casa pierde a menudo, pero casi siempre hace su gol. Espero un partido abierto. Lo puede torcer el estreno de Regragui en liga: si empieza por ordenar la defensa, habrá menos goles.",
+   "m": "Regragui se estrena en liga sin guardarse nada: Mayenda, Lepaul y Dia arriba, y Belazzoug en la portería por Samba. Rennes marca mucho y encaja mucho, y Troyes casi siempre hace su gol. Espero un partido abierto. Lo puede torcer que Troyes sale con Batola solo arriba y Ripart en el banquillo.",
    "n": "Regragui debuta en liga con Rennes, que es sexto y suma cuatro victorias seguidas. Troyes, decimocuarto, ganó 0-1 en Brest en su última jornada.",
    "p": [
     {
@@ -4445,7 +4525,7 @@
      "no": [
       "Regragui debuta en liga y puede cerrar más al equipo",
       "Troyes no ha encajado en sus dos últimos partidos",
-      "Solo tres de los seis últimos de Troyes tuvieron gol de los dos"
+      "Troyes, con un solo punta; sin Le Douaron y con Ripart en el banquillo"
      ]
     }
    ],
@@ -4466,7 +4546,35 @@
    },
    "u": [
     "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-rennes-prediction-team-news-lineups_612133.html",
-    "https://www.butfootballclub.fr/1724970-stade-rennais-le-groupe-de-regragui-pour-troyes-est-connu/"
+    "https://www.befoot.net/estac-troyes-rennes-compos-officielles/"
+   ],
+   "t": [
+    [
+     "Konaté",
+     "Maronnier",
+     "Monfray",
+     "Diaz",
+     "Ouzenadji",
+     "Dermane",
+     "Ifnaoui",
+     "Mille",
+     "Diop",
+     "Picard",
+     "Batola"
+    ],
+    [
+     "Belazzoug",
+     "Frankowski",
+     "Rouault",
+     "Oliveira",
+     "Nagida",
+     "Szymanski",
+     "Rongier",
+     "Thomasson",
+     "Mayenda",
+     "Lepaul",
+     "Dia"
+    ]
    ]
   },
   "Sp Lisbon - Santa Clara": {
@@ -4685,6 +4793,45 @@
    "u": [
     "https://dawriq.com/team/2872",
     "https://www.365scores.com/ar/news/magazine/%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D9%88%D8%B5%D9%84-%D8%B6%D8%AF-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A9-13-%D9%85%D9%86-%D8%AF%D9%88%D8%B1%D9%8A/"
+   ]
+  },
+  "Granada - Almeria": {
+   "h": "2027-01-02 20:13",
+   "i": "21:00",
+   "d": "SP2",
+   "l": [
+    "Ángelo",
+    "Rodelas",
+    "Pampín (duda)"
+   ],
+   "v": [
+    "Chirino",
+    "Quim Junyent",
+    "Vesga (duda)"
+   ],
+   "m": "Derbi andaluz entre dos equipos de arriba que llegan con prisa por ganar, y hace un mes ya se cruzaron en la Copa. Pacheta ha pedido apretar fuerte para que Almería no lleve el ritmo. No tengo claro quién gana, pero sí espero un partido de mucho roce y cortes. Lo puede torcer un árbitro que deje jugar.",
+   "n": "Almería es segundo con 39 puntos y Granada, sexto con 32. Granada lleva cuatro jornadas sin ganar, pero echó a Almería de la Copa en diciembre. Vuelve Gumbau.",
+   "p": [
+    {
+     "k": "K4.5",
+     "t": "Más de 4 tarjetas",
+     "v": "buena",
+     "si": [
+      "Más de 5 tarjetas en seis de los diez últimos de cada uno",
+      "Derbi andaluz entre el segundo y el sexto",
+      "Pacheta pide una presión agresiva",
+      "Granada lleva cuatro sin ganar y Almería, un punto de nueve"
+     ],
+     "no": [
+      "No he encontrado qué árbitro pita",
+      "En cuatro de los diez últimos de cada uno no pasaron de 5",
+      "Primer partido tras el parón de Navidad"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.vavel.com/es/futbol/2027/01/01/granada-cf/1285757-previa-granada-cf-ud-almeria-un-derbi-andaluz-para-comenzar-el-2027-con-un-triunfo.html",
+    "https://www.futbolfantasy.com/partidos/23419-granada-almeria"
    ]
   }
  }
