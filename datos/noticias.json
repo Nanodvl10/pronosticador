@@ -3476,5 +3476,941 @@
     "por": "Chair marcó pronto: QPR hizo daño y Watford volvió a encajar."
    }
   }
+ },
+ "2027-01-02": {
+  "Cagliari - Genoa": {
+   "h": "2027-01-02 09:28",
+   "i": "12:30",
+   "d": "I1",
+   "l": [
+    "Kofler",
+    "Mina",
+    "Kevin Carlos (duda)"
+   ],
+   "v": [
+    "Messias",
+    "Colombo",
+    "Ostigard (duda)"
+   ],
+   "m": "Dos equipos con miedo a perder y con muy poco gol. Cagliari casi no marca en su campo y Genoa fuera tampoco. Lo espero trabado, con pocas ocasiones y decidido por un detalle. Lo puede torcer que se adelante uno pronto, porque Genoa encaja mucho en las últimas semanas y los dos estrenan delantero.",
+   "n": "Están empatados a puntos cerca del descenso y los dos cerraron el año perdiendo. Vitinha ha pasado de Genoa a Cagliari y Lucca llega cedido a Genoa.",
+   "p": [
+    {
+     "k": "G2.5!",
+     "t": "Menos de 3 goles",
+     "v": "buena",
+     "si": [
+      "Cagliari solo ha marcado tres goles en su campo esta temporada",
+      "Cinco de los seis últimos de Cagliari no pasaron de dos goles",
+      "Genoa lleva cinco goles en siete salidas",
+      "Osmajic, el goleador de Genoa, lleva cuatro partidos sin marcar"
+     ],
+     "no": [
+      "Genoa encajó siete goles en sus tres últimos partidos",
+      "Cuatro de los seis últimos de Genoa tuvieron tres goles o más",
+      "Lucca puede debutar arriba con Genoa"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-genoa-prediction-team-news-lineups_612095.html"
+   ]
+  },
+  "Brighton - Man United": {
+   "h": "2027-01-02 09:28",
+   "i": "13:30",
+   "d": "E0",
+   "l": [
+    "Dunk",
+    "Mitoma",
+    "Yohanna",
+    "Yalcouyé",
+    "Ferguson",
+    "Boscagli (duda)"
+   ],
+   "v": [
+    "Santos (sancionado)",
+    "Mount",
+    "Sesko",
+    "Yoro",
+    "Baleba",
+    "Ugarte",
+    "De Ligt (duda)",
+    "Cunha (duda)"
+   ],
+   "a": "Paul Tierney",
+   "m": "Brighton en su campo manda y es el que menos encaja de la liga. United llega animado por dos victorias, pero las dos en casa: fuera todavía no ha ganado. Además pierde a Santos y tiene el centro del campo en cuadro. Veo a Brighton mejor. Lo puede torcer Rashford al contraataque, que vuelve a marcar.",
+   "n": "Brighton es tercero y lleva seis jornadas sin perder. United, decimoquinto, ganó sus dos últimos partidos, pero ha perdido sus cinco últimas salidas de liga.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Brighton",
+     "v": "buena",
+     "si": [
+      "Brighton en casa: seis victorias, un empate y una derrota",
+      "United no ha ganado fuera: tres empates y seis derrotas",
+      "United encajó dos o más en sus cinco últimas salidas",
+      "Brighton es el que menos goles ha encajado: 12"
+     ],
+     "no": [
+      "United viene de ganar dos seguidos 2-0",
+      "En mayo United ganó 0-3 en este campo",
+      "Brighton sigue sin Dunk ni Mitoma",
+      "Rashford ha marcado en los dos últimos partidos"
+     ]
+    }
+   ],
+   "f": {
+    "DO:2+Sh13.5": {
+     "si": [
+      "United concede mucho fuera: lleva cinco salidas perdiendo"
+     ],
+     "no": [
+      "United llega con dos victorias seguidas"
+     ]
+    }
+   },
+   "q": {
+    "DO:2+Sh13.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/man-utd/preview/brighton-vs-man-utd-prediction-team-news-lineups_612221.html"
+   ]
+  },
+  "Dundee - Dundee United": {
+   "h": "2027-01-02 09:28",
+   "i": "13:30",
+   "d": "SC0",
+   "l": [
+    "Goodman (sancionado)",
+    "Murray",
+    "Bevan",
+    "Halliday",
+    "Moorhouse"
+   ],
+   "v": [
+    "Cameron (duda)",
+    "Farrugia (duda)",
+    "Ferry (duda)"
+   ],
+   "m": "Derbi entre un Dundee con entrenador interino y sin su portero, expulsado en el último partido, y un United que va cuarto y suele salir bien parado de este campo. Veo al visitante más hecho. No me atrevo con su victoria porque es un derbi, llega con bajas y Dundee en casa compite.",
+   "n": "Dundee juega con Longwell de interino y sin Goodman ni Murray. Dundee United perdió con el Celtic el miércoles, pero le aguantó buena parte del partido.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Dundee United",
+     "v": "buena",
+     "si": [
+      "United no pierde en sus cinco últimas visitas de liga a Dundee",
+      "Dundee juega sin Goodman, su portero, sancionado",
+      "United ha ganado cinco de sus diez salidas",
+      "Dundee tiene un entrenador interino"
+     ],
+     "no": [
+      "Dundee ganó 0-2 en el campo de United en agosto",
+      "Dundee ha ganado cinco de sus diez partidos en casa",
+      "United puede repetir las bajas de Cameron, Farrugia y Ferry"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.livescore.com/en/news/football/scottish-premiership/predictions/scottish-premiership-predictions-all-6-matchday-22-games/"
+   ]
+  },
+  "United FC - Al Ain": {
+   "h": "2027-01-02 09:28",
+   "i": "13:55",
+   "d": "UAE",
+   "l": [],
+   "v": [],
+   "m": "El colista contra el segundo. United no marcó en sus dos últimos partidos y Pirlo, su entrenador, ya avisó de que le faltan jugadores importantes. Al Ain gana con regularidad y no puede fallar si quiere seguir cerca del líder. Lo veo claramente superior. Lo puede torcer que se cierre, porque United pierde por poco.",
+   "n": "Al Ain es segundo con 26 puntos y United, último con 9. Pirlo habló de bajas importantes en United, sin que la noticia diga los nombres.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Al Ain",
+     "v": "buena",
+     "si": [
+      "Al Ain ha ganado ocho de sus 12 partidos",
+      "United ha ganado dos de 12 y es último",
+      "Al Ain viene de ganar 3-0 a Ajman y 1-2 en Sharjah",
+      "United perdió 1-0 y 0-1 sus dos últimos partidos"
+     ],
+     "no": [
+      "No se sabe qué jugadores faltan en cada equipo",
+      "United perdió sus dos últimos solo por un gol",
+      "Al Ain jugó hace cuatro días"
+     ]
+    }
+   ],
+   "u": [
+    "https://kooora.ae/ar/%D8%A7%D9%84%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D9%88%D8%B1%D9%8A-%D8%A3%D8%AF%D9%86%D9%88%D9%83-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86/"
+   ]
+  },
+  "Vallecano - Ath Madrid": {
+   "h": "2027-01-02 09:28",
+   "i": "14:00",
+   "d": "SP1",
+   "l": [
+    "Batalla",
+    "Luiz Felipe",
+    "Lejeune (duda)",
+    "Fran Pérez (duda)"
+   ],
+   "v": [
+    "Baena",
+    "Lookman",
+    "Hjulmand"
+   ],
+   "m": "Atlético gana casi siempre que sale y aquí se encuentra a un Rayo sin Batalla, su portero, y con dudas en los centrales. Espero a Atlético con más llegada y a Rayo apretando por bandas con su gente. Lo puede torcer que Simeone guarde a alguien para la copa o que pesen las bajas de Baena y Lookman.",
+   "n": "Atlético es tercero con 38 puntos y Rayo, undécimo con 21. Rayo tiene bajas atrás y Atlético pierde a tres hombres de mitad de campo hacia arriba.",
+   "p": [
+    {
+     "k": "1X2:2",
+     "t": "Gana Atlético",
+     "v": "buena",
+     "si": [
+      "Atlético ha ganado ocho de sus diez salidas de liga",
+      "Rayo juega sin Batalla, su portero, ni Luiz Felipe",
+      "Atlético ha ganado cuatro de los seis últimos entre ellos",
+      "Rayo ha encajado 32 goles en 17 partidos"
+     ],
+     "no": [
+      "Rayo le ganó 3-0 en este campo en febrero",
+      "Rayo ha ganado cinco de sus nueve partidos en casa",
+      "Atlético juega la copa en tres días y puede rotar",
+      "Faltan Baena, Lookman y Hjulmand"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.footboom1.com/es/news/football/1763259029-rayo-vallecano-vs-atl-madrid-prediction",
+    "https://www.infobae.com/america/agencias/2027/01/01/previa-la-real-busca-asaltar-europa-y-levante-y-valencia-viven-un-derbi-por-la-zona-baja-en-el-ciutat/"
+   ]
+  },
+  "Fiorentina - Lazio": {
+   "h": "2027-01-02 09:28",
+   "i": "15:00",
+   "d": "I1",
+   "l": [
+    "Oulai (sancionado)",
+    "Parisi",
+    "Valdepeñas",
+    "Pedro Gonçalves (duda)"
+   ],
+   "v": [
+    "Sutalo",
+    "Doekhi",
+    "Rovella (duda)",
+    "Cancellieri (duda)"
+   ],
+   "m": "El líder, que aún no ha perdido en liga, contra un equipo que encaja en todos los partidos y pelea por no bajar. Lazio sale con los que ganaron la Supercopa y hace mucho daño fuera. Fiorentina pierde a Oulai en el medio. Cubro el empate porque este campo se le da muy mal a Lazio.",
+   "n": "Lazio manda con cinco puntos sobre Inter y viene de ganar la Supercopa. Fiorentina es decimoséptima con 12 puntos y es el único equipo que no ha dejado su portería a cero.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Lazio",
+     "v": "clara",
+     "si": [
+      "Lazio no ha perdido en liga: 13 victorias y tres empates",
+      "Lazio fuera: siete victorias, un empate y 23 goles",
+      "Fiorentina ha ganado uno de sus ocho partidos en casa",
+      "Fiorentina ha encajado en los 16 partidos de liga"
+     ],
+     "no": [
+      "Fiorentina ha ganado sus tres últimos en casa contra Lazio",
+      "Lazio perdió cuatro de los cinco últimos cruces de liga",
+      "Faltan Sutalo y Doekhi, dos centrales de Lazio"
+     ]
+    }
+   ],
+   "f": {
+    "Ga0.5+Ta3.5": {
+     "si": [
+      "Gattuso apunta a repetir el once de la Supercopa"
+     ],
+     "no": [
+      "Lazio recibe a Inter el día 6 y puede reservarse algo"
+     ]
+    }
+   },
+   "q": {
+    "Ga0.5+Ta3.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-lazio-prediction-team-news-lineups_612159.html",
+    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+   ]
+  },
+  "Torino - Venezia": {
+   "h": "2027-01-02 09:28",
+   "i": "15:00",
+   "d": "I1",
+   "l": [
+    "Mandragora",
+    "Ismajli",
+    "Belghali",
+    "Zapata (duda)"
+   ],
+   "v": [
+    "Juan Jesus (sancionado)",
+    "Sverko",
+    "Franjic (duda)",
+    "Sohm (duda)"
+   ],
+   "m": "Venezia fuera de casa es muy poca cosa: solo ha sumado un punto y casi nunca marca. Además le falta Juan Jesus, su capitán. Torino llega algo mejor tras romper su mala racha. Pero en su campo es irregular y no está Mandragora, así que cubro el empate. Lo puede torcer que Venezia se encierre y salga rápido.",
+   "n": "Torino es undécimo con 19 puntos y ganó 1-0 a Cagliari tras siete partidos sin ganar. Venezia, penúltimo con 11, perdió en casa con Monza.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Torino o empate",
+     "v": "buena",
+     "si": [
+      "Venezia ha sumado un punto en siete salidas",
+      "Venezia no marcó en cuatro de sus cinco últimas salidas",
+      "Torino ha marcado en diez de sus 12 últimos de liga",
+      "Juan Jesus, el capitán de Venezia, está sancionado"
+     ],
+     "no": [
+      "Torino ha perdido cuatro de sus ocho partidos en casa",
+      "Torino ha ganado uno de sus ocho últimos",
+      "Falta Mandragora, que marcó el último gol"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-venezia-prediction-team-news-lineups_612190.html",
+    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+   ]
+  },
+  "Arsenal - Ipswich": {
+   "h": "2027-01-02 09:28",
+   "i": "16:00",
+   "d": "E0",
+   "l": [
+    "Saka (duda)"
+   ],
+   "v": [
+    "Lukic",
+    "Furlong",
+    "Palacios"
+   ],
+   "m": "El líder en su campo contra el último, que juega con un entrenador interino y se deshace fuera de casa. Espero a Arsenal encerrándolo desde el principio, aunque cambie a varios por el cansancio. Lo que menos claro veo es que no encaje. Lo puede torcer que Ipswich aguante la primera parte y Arsenal se atasque sin Saka.",
+   "n": "Arsenal lleva 13 partidos de liga sin perder. Ipswich suma 12 sin ganar y cuatro sin marcar; dirige Aluko mientras el club busca entrenador.",
+   "p": [
+    {
+     "k": "Gh1.5",
+     "t": "Arsenal marca 2 goles o más",
+     "v": "clara",
+     "si": [
+      "Arsenal ha marcado dos o más en nueve de 11 partidos en casa",
+      "Ipswich encajó dos o más en ocho de sus nueve salidas",
+      "Ipswich ha encajado 23 goles fuera, el peor de la liga",
+      "Ipswich está sin entrenador fijo: dirige Aluko"
+     ],
+     "no": [
+      "Saka es duda",
+      "Arteta puede cambiar a varios por el cansancio",
+      "Ipswich aguantó un 0-0 con Brentford hace poco"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-ipswich-prediction-team-news-lineups_612161.html"
+   ]
+  },
+  "Hearts - Kilmarnock": {
+   "h": "2027-01-02 09:28",
+   "i": "16:00",
+   "d": "SC0",
+   "l": [
+    "Halkett",
+    "Milne",
+    "Miller",
+    "Ageu",
+    "Kingsley (duda)",
+    "McEntee (duda)",
+    "Spittal (duda)"
+   ],
+   "v": [
+    "Stryjek",
+    "Stanger"
+   ],
+   "m": "Hearts en su campo arrasa y Kilmarnock es el equipo que más encaja de la liga. Espero a Hearts con mucha llegada y a Kilmarnock defendiendo cerca de su portero. Lo puede torcer la lista de bajas de Hearts, que el miércoles ya no marcó, y que Kilmarnock se le suele atragantar.",
+   "n": "Hearts es tercero y el más goleador, pero empató 0-0 en St Johnstone fallando un penalti. Kilmarnock, penúltimo, ganó 2-1 al Falkirk.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana Hearts",
+     "v": "buena",
+     "si": [
+      "Hearts en casa: ocho victorias, un empate y una derrota",
+      "Kilmarnock ha encajado 43 goles, el que más de la liga",
+      "Hearts es el que más marca: 51 goles en 20 partidos",
+      "Hearts ganó sus tres últimos partidos en casa"
+     ],
+     "no": [
+      "Kilmarnock no ha perdido en los tres últimos entre ellos",
+      "Hearts tiene unas ocho bajas",
+      "Hearts no marcó el miércoles en St Johnstone",
+      "Kilmarnock ha ganado tres de sus seis últimos"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:0+Gh1.5": {
+     "si": [
+      "Quiere asentarse en el tercer puesto"
+     ],
+     "no": [
+      "Hearts jugó el miércoles y tiene poca plantilla sana"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0+Gh1.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/hearts/preview/hearts-vs-kilmarnock-prediction-team-news-lineups_612223.html",
+    "https://www.livescore.com/en/news/football/scottish-premiership/predictions/scottish-premiership-predictions-all-6-matchday-22-games/"
+   ]
+  },
+  "APOEL - Anorthosis": {
+   "h": "2027-01-02 09:28",
+   "i": "16:00",
+   "d": "CYP",
+   "l": [
+    "Marquinhos (sancionado)",
+    "Sotiriou",
+    "Vrondis",
+    "Kattirtzis"
+   ],
+   "v": [
+    "Thandi (sancionado)",
+    "Bergström",
+    "Tosic",
+    "Chrysostomou",
+    "Ioannou",
+    "Charalambous",
+    "Aboagye (duda)"
+   ],
+   "m": "APOEL ha ganado todo lo que ha jugado en su campo y casi no encaja. Anorthosis mejora con Itzhaki, pero fuera suele perder y llega con la defensa muy tocada. Veo a APOEL llevando el partido. Lo puede torcer que se juega sin público y que Anorthosis ya le ganó en septiembre.",
+   "n": "APOEL es tercero a tres puntos del líder y perdió 4-2 con el AEL en su último partido. Anorthosis es octavo. Se juega a puerta cerrada por sanción.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana APOEL",
+     "v": "buena",
+     "si": [
+      "APOEL ha ganado sus siete partidos en casa",
+      "Anorthosis ha perdido cinco de sus siete salidas",
+      "APOEL no encajó en cuatro de sus cinco últimos de liga",
+      "Anorthosis juega sin Bergström, clave en su defensa"
+     ],
+     "no": [
+      "Anorthosis le ganó 2-1 en septiembre",
+      "Se juega sin público, por sanción",
+      "APOEL viene de perder 4-2 y tiene sancionado a Marquinhos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.matchmoney.com.gr/analuseis-agonon/apoel-anorthosi-prognostika-02-01-2027/",
+    "https://sportime.sigmalive.com/podosfairo/kypros/a-katigoria/proti-galazokitrini-apostoli-gia-to-2027-me-fonto-tin-epistrofi-stis-nikesand/"
+   ]
+  },
+  "Roma - Frosinone": {
+   "h": "2027-01-02 09:28",
+   "i": "18:00",
+   "d": "I1",
+   "l": [
+    "Mancini",
+    "Molina",
+    "Hermoso (duda)"
+   ],
+   "v": [
+    "Oyono (duda)"
+   ],
+   "m": "Roma llega con prisas y sin media defensa, y Frosinone no se encierra con nadie: sale a atacar y deja espacios. Por eso espero un partido abierto, con ocasiones en las dos áreas. Lo puede torcer el bajón de Roma, que lleva dos partidos en su campo sin marcar y no tiene a Gasperini en el banquillo.",
+   "n": "Roma es cuarta, pero ha perdido tres seguidos en liga. Frosinone es séptimo y perdió 2-6 con Lazio. Gasperini cumple sanción.",
+   "p": [
+    {
+     "k": "G2.5",
+     "t": "Más de 2 goles",
+     "v": "buena",
+     "si": [
+      "Cuatro de los seis últimos de Frosinone pasaron de dos goles",
+      "Frosinone encajó seis con Lazio y cinco con Milan",
+      "Roma tiene el segundo mejor ataque: 41 goles",
+      "A Roma le faltan Mancini y Molina, y Hermoso es duda"
+     ],
+     "no": [
+      "Roma ha marcado un gol en sus cuatro últimos partidos",
+      "Roma no marcó en sus dos últimos en casa",
+      "Frosinone empató 0-0 con Parma en diciembre"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-frosinone-prediction-team-news-lineups_612120.html",
+    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+   ]
+  },
+  "Bournemouth - Aston Villa": {
+   "h": "2027-01-02 09:28",
+   "i": "18:30",
+   "d": "E0",
+   "l": [
+    "Christie (sancionado)",
+    "Gannon-Doak",
+    "Juanlu",
+    "Tóth",
+    "Araujo",
+    "Hill (duda)"
+   ],
+   "v": [
+    "Mings (sancionado)",
+    "Onana",
+    "Goretzka",
+    "Lindelöf (duda)"
+   ],
+   "m": "Villa es mejor equipo de lo que dice el 2-5 con Liverpool: ganaba 2-0 hasta que se quedó con diez. Fuera rinde muy bien y a Bournemouth le cuesta ganar en su campo. Espero un partido igualado, con Villa más peligroso. Lo puede torcer la baja de Mings, que deja la defensa justa, y el ánimo de Bournemouth.",
+   "n": "Bournemouth ganó 0-2 en Crystal Palace y cortó siete partidos sin ganar. Villa perdió con Liverpool tras 13 jornadas de liga sin perder.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Aston Villa",
+     "v": "buena",
+     "si": [
+      "Villa fuera: cuatro victorias, tres empates y una derrota",
+      "Bournemouth no gana a Villa en liga desde hace siete partidos",
+      "Bournemouth lleva cuatro partidos en casa sin ganar",
+      "Christie, sancionado en Bournemouth"
+     ],
+     "no": [
+      "Bournemouth le ganó 3-0 en casa en la copa, en octubre",
+      "Mings está sancionado y Lindelöf es duda",
+      "Villa encajó cinco goles el miércoles"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:0": {
+     "si": [
+      "Villa jugó más de medio partido con diez el miércoles"
+     ],
+     "no": [
+      "No gana en su campo desde hace cuatro partidos"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-aston-villa-prediction-team-news-lineups_612193.html"
+   ]
+  },
+  "Sociedad - Osasuna": {
+   "h": "2027-01-02 09:28",
+   "i": "18:30",
+   "d": "SP1",
+   "l": [
+    "Barrenetxea",
+    "Odriozola",
+    "Ochieng",
+    "Sarr"
+   ],
+   "v": [
+    "Boyomo (sancionado)",
+    "Moncayola (sancionado)"
+   ],
+   "a": "Isidro Díaz de Mera Escuderos",
+   "m": "Osasuna llega en su peor momento con Arrasate: fuera apenas suma y pierde por sanción a Boyomo y a Moncayola. La Real no está fina, pero en su campo remata mucho y tiene Europa cerca. La veo ganando. Lo puede torcer su defensa, que casi nunca acaba sin encajar, y las bajas arriba.",
+   "n": "La Real puede acercarse a los puestos europeos. Osasuna cerró el año con tres derrotas, una de ellas en la copa ante el Rayo Majadahonda.",
+   "p": [
+    {
+     "k": "1X2:0",
+     "t": "Gana la Real Sociedad",
+     "v": "buena",
+     "si": [
+      "Osasuna fuera: una victoria, un empate y seis derrotas",
+      "Osasuna ha perdido sus tres últimos partidos",
+      "Faltan Boyomo y Moncayola, sancionados",
+      "La Real no pierde con Osasuna desde hace cuatro partidos"
+     ],
+     "no": [
+      "La Real ha perdido cuatro de sus cinco últimos de liga",
+      "Perdió dos de sus tres últimos en casa",
+      "Solo ha dejado la portería a cero tres veces",
+      "Juega la copa en cuatro días y puede rotar"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.infobae.com/america/agencias/2027/01/01/previa-la-real-busca-asaltar-europa-y-levante-y-valencia-viven-un-derbi-por-la-zona-baja-en-el-ciutat/"
+   ]
+  },
+  "Monza - Milan": {
+   "h": "2027-01-02 09:28",
+   "i": "20:45",
+   "d": "I1",
+   "l": [
+    "Birindelli",
+    "Folorunsho (duda)",
+    "Lucchesi (duda)",
+    "Ngonge (duda)",
+    "Akinsanmiro (duda)"
+   ],
+   "v": [
+    "Gila",
+    "Rabiot",
+    "Gabbia",
+    "Saelemaekers",
+    "Chukwueze",
+    "Moreira (duda)",
+    "Pulisic (duda)"
+   ],
+   "m": "Monza está en su mejor momento y en su campo planta cara, pero Milan casi nunca pierde y fuera aún no lo ha hecho. Espero un partido igualado, con Milan llevando el balón y Monza buscando a Varela. Cubro el empate porque a Milan se le han escapado dos victorias seguidas y llega con muchas bajas.",
+   "n": "Milan es tercero y ha empatado sus dos últimos partidos 1-1. Monza, duodécimo, ha ganado tres seguidos, uno en el campo de la Juventus.",
+   "p": [
+    {
+     "k": "DO:0",
+     "t": "Empate o Milan",
+     "v": "buena",
+     "si": [
+      "Milan fuera: cuatro victorias, cuatro empates y ninguna derrota",
+      "Milan ha perdido un solo partido de liga",
+      "Milan ha ganado cinco de los seis últimos entre ellos"
+     ],
+     "no": [
+      "Monza ha ganado cuatro de sus cinco últimos",
+      "Milan se dejó empatar en sus dos últimos partidos",
+      "Milan tiene cinco bajas, y Pulisic y Moreira llegan justos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/monza/preview/monza-vs-ac-milan-prediction-team-news-lineups_612104.html",
+    "https://sport.sky.it/calcio/serie-a/2026/12/31/probabili-formazioni-serie-a-giornata-17-ultime-news"
+   ]
+  },
+  "Espanol - Barcelona": {
+   "h": "2027-01-02 09:28",
+   "i": "21:00",
+   "d": "SP1",
+   "l": [
+    "Edu Expósito"
+   ],
+   "v": [
+    "Gerard Martín (sancionado)",
+    "Eric García (duda)"
+   ],
+   "a": "Javier Alberola Rojas",
+   "m": "Barça llega lanzado y recupera a Pedri y a Lamine Yamal. Espanyol está ordenado con Sarabia y es difícil de ganar, así que espero que se encierre y que aguante un rato. Aun así, veo difícil que pare tanta llegada durante 90 minutos. Lo puede torcer que Barça vuelva frío del parón.",
+   "n": "Barça es líder con 51 puntos y vuelven Pedri y Lamine Yamal. Espanyol lleva siete partidos sin perder con Sarabia, pero no gana a Barça en liga desde hace 18 años.",
+   "p": [
+    {
+     "k": "Ga1.5",
+     "t": "Barcelona marca 2 goles o más",
+     "v": "clara",
+     "si": [
+      "Barça ha ganado sus ocho salidas de liga",
+      "Marca casi cuatro goles por partido",
+      "Vuelven Pedri y Lamine Yamal",
+      "Marcó dos o más en sus tres últimas visitas a Espanyol"
+     ],
+     "no": [
+      "Espanyol lleva siete partidos sin perder y encaja poco",
+      "Barça vuelve tras el parón de Navidad",
+      "Eric García ha estado con gripe"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:2+Ga2.5": {
+     "si": [
+      "Barça llega con ocho victorias seguidas en liga"
+     ],
+     "no": [
+      "Le espera una tanda de Liga, Copa y Champions: puede dosificar",
+      "En sus dos últimas visitas ganó 0-2"
+     ]
+    }
+   },
+   "q": {
+    "1X2:2+Ga2.5": 0
+   },
+   "u": [
+    "https://www.infobae.com/america/agencias/2027/01/01/previa-del-espanyol-fc-barcelona/"
+   ]
+  },
+  "Lorient - Auxerre": {
+   "h": "2027-01-02 09:28",
+   "i": "21:00",
+   "d": "F1",
+   "l": [
+    "Adjei (duda)",
+    "Bamba (duda)",
+    "Fadiga (duda)"
+   ],
+   "v": [
+    "Dioussé",
+    "Okoh",
+    "Fofana (duda)",
+    "Sy (duda)",
+    "Danois (duda)",
+    "Faivre (duda)"
+   ],
+   "m": "Lorient defiende muy bien y no regala nada, y Auxerre crea poquísimo. Espero a Lorient controlando sin volverse loco y a Auxerre atrás, buscando un punto. Marcar dos aquí le veo muy difícil. Lo puede torcer Archer, que lleva siete goles, y que a Auxerre este campo se le da bien.",
+   "n": "Lorient es octavo, con dos victorias seguidas sin encajar. Auxerre, decimosexto, lleva siete jornadas sin ganar y su entrenador, Still, está muy discutido.",
+   "p": [
+    {
+     "k": "Ga1.5!",
+     "t": "Auxerre marca un gol como mucho",
+     "v": "buena",
+     "si": [
+      "Auxerre no pasa de un gol desde hace ocho partidos",
+      "Lorient es el que menos encaja de la liga",
+      "Auxerre es el que menos ocasiones claras crea",
+      "Lorient no encajó en sus dos últimos partidos de liga"
+     ],
+     "no": [
+      "Auxerre marcó dos aquí en marzo",
+      "Ha puntuado en nueve de sus diez últimas visitas a Lorient",
+      "Archer lleva siete goles en 12 partidos"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-auxerre-prediction-team-news-lineups_612138.html",
+    "https://www.butfootballclub.fr/1721373-pronostic-lorient-auxerre-02-01-prono-cotes-et-compos/"
+   ]
+  },
+  "Monaco - Nice": {
+   "h": "2027-01-02 09:28",
+   "i": "21:00",
+   "d": "F1",
+   "l": [
+    "Brunner",
+    "Golovin (duda)"
+   ],
+   "v": [
+    "Mendy",
+    "Abergel",
+    "Bombito",
+    "Boudaoui (duda)",
+    "Diop (duda)",
+    "Abdul Samed (duda)"
+   ],
+   "m": "Derbi entre dos equipos que atacan mejor de lo que defienden. Mónaco en su campo no pierde y Balogun está en racha. Niza llega con el medio muy tocado. Lo veo algo mejor para el local, pero Niza suele sacar algo de aquí y por eso cubro el empate. Lo puede torcer la defensa de Mónaco, que encaja mucho.",
+   "n": "Mónaco es quinto y Niza, undécimo, a tres puntos. Los dos perdieron su último partido de liga: 4-2 en Rennes y 1-2 con el Lens.",
+   "p": [
+    {
+     "k": "DO:2",
+     "t": "Mónaco o empate",
+     "v": "buena",
+     "si": [
+      "Mónaco no ha perdido en casa: tres victorias y tres empates",
+      "Ha marcado en todos sus partidos de liga en casa",
+      "Balogun lleva cinco goles en sus tres últimos partidos",
+      "Niza pierde a Mendy, Abergel y Bombito, con tres dudas más"
+     ],
+     "no": [
+      "Niza puntuó en tres de sus cuatro últimas visitas",
+      "Mónaco encajó cuatro en Rennes en su último de liga",
+      "Golovin es duda"
+     ]
+    }
+   ],
+   "u": [
+    "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-nice-prediction-team-news-lineups_612134.html"
+   ]
+  },
+  "Toulouse - Angers": {
+   "h": "2027-01-02 09:28",
+   "i": "21:00",
+   "d": "F1",
+   "l": [
+    "McKenzie",
+    "Nicolaisen (duda)"
+   ],
+   "v": [
+    "Lefort",
+    "Biumla",
+    "Gernigon",
+    "Diatta",
+    "Zinga"
+   ],
+   "m": "Angers fuera de casa se viene abajo: encaja mucho y llega con varios defensas de baja. Toulouse no está brillante, pero en su campo sabe hacer daño con Tengstedt y Casseres. Lo veo marcando un par. Lo puede torcer su propia defensa, que se ha quedado casi sin centrales, y que el partido se le complique.",
+   "n": "Toulouse es duodécimo y lleva tres partidos sin ganar. Angers, penúltimo, ganó al Estrasburgo tras cinco derrotas seguidas. McKenzie se ha ido traspasado.",
+   "p": [
+    {
+     "k": "Gh1.5",
+     "t": "Toulouse marca 2 goles o más",
+     "v": "buena",
+     "si": [
+      "Angers encajó 13 goles en sus cuatro últimas salidas de liga",
+      "Angers ha encajado 30 goles en 14 partidos",
+      "Toulouse metió tres a Estrasburgo y a Rennes en casa",
+      "En Angers faltan Lefort y Biumla, dos defensas"
+     ],
+     "no": [
+      "Angers ganó 0-1 en este campo la temporada pasada",
+      "Toulouse no marcó al PSG en su último de liga en casa",
+      "Angers ganó 1-0 su último partido de liga"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:0+Th4.5": {
+     "si": [
+      "Angers perdió 3-0 en la copa con un equipo de cuarta"
+     ],
+     "no": [
+      "Toulouse ha perdido tres de sus siete partidos en casa",
+      "Toulouse se queda casi sin centrales"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0+Th4.5": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-angers-prediction-team-news-lineups_612273.html"
+   ]
+  },
+  "Troyes - Rennes": {
+   "h": "2027-01-02 09:28",
+   "i": "21:00",
+   "d": "F1",
+   "l": [
+    "Koné",
+    "Titi",
+    "Phliponeau",
+    "Ripart (duda)",
+    "Boura (duda)",
+    "Gozzi (duda)",
+    "Le Douaron (duda)"
+   ],
+   "v": [
+    "Do Marcolino",
+    "Samba (duda)",
+    "Merlin (duda)",
+    "Camara (duda)"
+   ],
+   "m": "Rennes es el que más marca de la liga y de los que más encaja, y fuera es un coladero. Troyes en casa pierde a menudo, pero casi siempre hace su gol. Espero un partido abierto. Lo puede torcer el estreno de Regragui en liga: si empieza por ordenar la defensa, el partido puede ser mucho más cerrado.",
+   "n": "Regragui debuta en liga con Rennes, que es sexto y suma cuatro victorias seguidas. Troyes, decimocuarto, ganó 0-1 en Brest en su última jornada.",
+   "p": [
+    {
+     "k": "BTTS",
+     "t": "Marcan los dos",
+     "v": "buena",
+     "si": [
+      "Los seis últimos de liga de Rennes tuvieron goles de los dos",
+      "Rennes ha encajado 18 goles en seis salidas",
+      "Troyes ha marcado en sus cinco últimos partidos",
+      "Lepaul, de Rennes, ha marcado en cinco seguidos"
+     ],
+     "no": [
+      "Regragui debuta en liga y puede cerrar más al equipo",
+      "Troyes no ha encajado en sus dos últimos partidos",
+      "Solo tres de los seis últimos de Troyes tuvieron gol de los dos"
+     ]
+    }
+   ],
+   "f": {
+    "1X2:0": {
+     "si": [
+      "Rennes no gana fuera en liga desde el 6 de septiembre",
+      "Rennes estrena entrenador en liga: Regragui"
+     ],
+     "no": [
+      "Rennes llega con cuatro victorias seguidas",
+      "Troyes ha ganado dos de siete en casa"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-rennes-prediction-team-news-lineups_612133.html",
+    "https://www.topmercato.com/2165923-pronostic-troyes-vs-rennes-02-01-2027/"
+   ]
+  },
+  "Sp Lisbon - Santa Clara": {
+   "h": "2027-01-02 09:28",
+   "i": "21:30",
+   "d": "P1",
+   "l": [
+    "Luis Suárez (sancionado)",
+    "Debast",
+    "João Simões"
+   ],
+   "v": [
+    "Lucas Soares",
+    "MT",
+    "Vinícius Lopes (duda)",
+    "Guilherme Romão (duda)"
+   ],
+   "a": "João Gonçalves",
+   "m": "Sporting juega sin Luis Suárez, su goleador, y cuatro días después de caer en Benfica. Santa Clara es la sorpresa: se junta atrás, sale rápido y fuera casi no encaja. Espero a Sporting mandando, pero con trabajo para marcar. Lo puede torcer un gol pronto que obligue a Santa Clara a abrirse.",
+   "n": "Sporting es tercero y Santa Clara, cuarto a cuatro puntos. Sporting perdió 3-1 en Benfica el martes y tiene sancionado a Luis Suárez, su capitán.",
+   "p": [
+    {
+     "k": "G3.5!",
+     "t": "Menos de 4 goles",
+     "v": "buena",
+     "si": [
+      "Santa Clara ha encajado cuatro goles en siete salidas",
+      "Sus siete partidos fuera suman 13 goles",
+      "Falta Luis Suárez, que lleva nueve goles",
+      "Santa Clara ha encajado 13 goles en 16 partidos"
+     ],
+     "no": [
+      "La última vez aquí ganó Sporting 4-2, en abril",
+      "Sporting marca más de dos goles por partido en casa",
+      "Santa Clara viene de ganar 4-0"
+     ]
+    }
+   ],
+   "u": [
+    "https://bolanarede.pt/nacional/sporting/reagir-em-alvalade-sem-o-capitao-sporting-x-santa-clara/"
+   ]
+  },
+  "Brest - Marseille": {
+   "h": "2027-01-02 09:28",
+   "i": "17:00",
+   "d": "F1",
+   "l": [
+    "Mboup (sancionado)",
+    "Diambou (duda)",
+    "Baldé (duda)",
+    "Doumbia (duda)"
+   ],
+   "v": [
+    "Cornelius (duda)",
+    "Emerson (duda)",
+    "Garcia (duda)"
+   ],
+   "n": "Brest es noveno y perdió en casa con Troyes en su última jornada. Marsella es segundo y ha ganado sus tres últimos partidos de liga. Brest pierde a Mboup por sanción.",
+   "f": {
+    "1X2:0": {
+     "si": [
+      "Ganó 2-0 a Marsella en este campo la temporada pasada"
+     ],
+     "no": [
+      "Marsella ha marcado en sus cinco últimas salidas"
+     ]
+    }
+   },
+   "q": {
+    "1X2:0": 0
+   },
+   "u": [
+    "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-marseille-prediction-team-news-lineups_612137.html"
+   ]
+  }
  }
 }
